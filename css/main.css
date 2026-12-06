@@ -1411,7 +1411,7 @@ pre code {
   vertical-align: middle;
 }
 .links-of-author a::before {
-  background: #ff9cb3;
+  background: #e45804;
   display: inline-block;
   margin-right: 3px;
   transform: translateY(-2px);
@@ -2978,7 +2978,8 @@ html .site-state-item a:hover {
 .back-to-top,
 .back2top {
   left: auto !important;
-  right: 14px !important;
+  right: 0 !important;
+  padding: 10px 8px !important;
   bottom: 90px !important;
 }
 .back-to-top {
@@ -3000,5 +3001,14 @@ html .post-toc .toc-number,
 html .post-toc a:hover,
 html .post-toc .toc-link.active:hover .toc-text {
   color: #fff !important;
+  text-decoration: none !important;
+}
+html .post-toc .nav .active > a,
+html .post-toc .nav .active-current > a,
+html .post-toc .nav .active-current > a:hover,
+html .post-toc .nav .active .toc-text,
+html .post-toc .nav .active-current .toc-text {
+  color: #fff !important;
+  font-weight: 700 !important;
   text-decoration: none !important;
 }
