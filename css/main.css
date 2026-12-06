@@ -1411,7 +1411,7 @@ pre code {
   vertical-align: middle;
 }
 .links-of-author a::before {
-  background: #e45804;
+  background: #6bfa0a;
   display: inline-block;
   margin-right: 3px;
   transform: translateY(-2px);
@@ -2871,7 +2871,6 @@ header.header {
   line-height: 1.4;
 }
 .post-body h2 {
-  border-bottom: 1px solid rgba(79,124,255,0.25);
   padding-bottom: 8px;
 }
 .post-body a {
