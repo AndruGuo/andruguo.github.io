@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;fibonacci-retracement&#x2F;   一、斐波那契到底是什么？先破一个迷信  二、怎么画：方向画反了，一切都白搭  上涨趋势的画法  下跌趋势的画法  常见错误  三、0.382到0.618：真正的关键区间  0.5位，被低估的”隐形支撑”  四、致命误解：到了区间就进场  什么是确认信号？  五、实战">
+<meta property="og:type" content="article">
+<meta property="og:title" content="斐波那契回撤：90%散户踩的坑和正确用法">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260224-fibonacci-retracement/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;fibonacci-retracement&#x2F;   一、斐波那契到底是什么？先破一个迷信  二、怎么画：方向画反了，一切都白搭  上涨趋势的画法  下跌趋势的画法  常见错误  三、0.382到0.618：真正的关键区间  0.5位，被低估的”隐形支撑”  四、致命误解：到了区间就进场  什么是确认信号？  五、实战">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-02-24T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.798Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="MACD">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="止损">
+<meta property="article:tag" content="黄金">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260224-fibonacci-retracement/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260224-fibonacci-retracement/","path":"交易/20260224-fibonacci-retracement/","title":"斐波那契回撤：90%散户踩的坑和正确用法"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>斐波那契回撤：90%散户踩的坑和正确用法 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%96%90%E6%B3%A2%E9%82%A3%E5%A5%91%E5%88%B0%E5%BA%95%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F%E5%85%88%E7%A0%B4%E4%B8%80%E4%B8%AA%E8%BF%B7%E4%BF%A1"><span class="nav-number">1.</span> <span class="nav-text">一、斐波那契到底是什么？先破一个迷信</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%80%8E%E4%B9%88%E7%94%BB%EF%BC%9A%E6%96%B9%E5%90%91%E7%94%BB%E5%8F%8D%E4%BA%86%EF%BC%8C%E4%B8%80%E5%88%87%E9%83%BD%E7%99%BD%E6%90%AD"><span class="nav-number">2.</span> <span class="nav-text">二、怎么画：方向画反了，一切都白搭</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8A%E6%B6%A8%E8%B6%8B%E5%8A%BF%E7%9A%84%E7%94%BB%E6%B3%95"><span class="nav-number">2.1.</span> <span class="nav-text">上涨趋势的画法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8B%E8%B7%8C%E8%B6%8B%E5%8A%BF%E7%9A%84%E7%94%BB%E6%B3%95"><span class="nav-number">2.2.</span> <span class="nav-text">下跌趋势的画法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E9%94%99%E8%AF%AF"><span class="nav-number">2.3.</span> <span class="nav-text">常见错误</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%810-382%E5%88%B00-618%EF%BC%9A%E7%9C%9F%E6%AD%A3%E7%9A%84%E5%85%B3%E9%94%AE%E5%8C%BA%E9%97%B4"><span class="nav-number">3.</span> <span class="nav-text">三、0.382到0.618：真正的关键区间</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#0-5%E4%BD%8D%EF%BC%8C%E8%A2%AB%E4%BD%8E%E4%BC%B0%E7%9A%84%E2%80%9D%E9%9A%90%E5%BD%A2%E6%94%AF%E6%92%91%E2%80%9D"><span class="nav-number">3.1.</span> <span class="nav-text">0.5位，被低估的”隐形支撑”</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E8%87%B4%E5%91%BD%E8%AF%AF%E8%A7%A3%EF%BC%9A%E5%88%B0%E4%BA%86%E5%8C%BA%E9%97%B4%E5%B0%B1%E8%BF%9B%E5%9C%BA"><span class="nav-number">4.</span> <span class="nav-text">四、致命误解：到了区间就进场</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF%E7%A1%AE%E8%AE%A4%E4%BF%A1%E5%8F%B7%EF%BC%9F"><span class="nav-number">4.1.</span> <span class="nav-text">什么是确认信号？</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%AE%9E%E6%88%98%E4%B8%89%E6%AD%A5%E6%9B%B2%EF%BC%9A%E8%B6%8B%E5%8A%BF-%E4%BD%8D%E7%BD%AE-%E4%BF%A1%E5%8F%B7"><span class="nav-number">5.</span> <span class="nav-text">五、实战三步曲：趋势 + 位置 + 信号</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E5%AE%9A%E8%B6%8B%E5%8A%BF"><span class="nav-number">5.1.</span> <span class="nav-text">第一步：定趋势</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E6%89%BE%E4%BD%8D%E7%BD%AE"><span class="nav-number">5.2.</span> <span class="nav-text">第二步：找位置</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5%EF%BC%9A%E7%AD%89%E4%BF%A1%E5%8F%B7"><span class="nav-number">5.3.</span> <span class="nav-text">第三步：等信号</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A1%A5%E5%85%85%EF%BC%9A%E6%AD%A2%E6%8D%9F%E6%80%8E%E4%B9%88%E8%AE%BE%EF%BC%9F"><span class="nav-number">5.4.</span> <span class="nav-text">补充：止损怎么设？</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E6%96%90%E6%B3%A2%E9%82%A3%E5%A5%91%E4%B8%8E%E5%85%B6%E4%BB%96%E5%B7%A5%E5%85%B7%E7%9A%84%E7%BB%84%E5%90%88"><span class="nav-number">6.</span> <span class="nav-text">六、斐波那契与其他工具的组合</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BB%84%E5%90%88%E4%B8%80%EF%BC%9A%E6%96%90%E6%B3%A2%E9%82%A3%E5%A5%91-%E6%B0%B4%E5%B9%B3%E6%94%AF%E6%92%91-%E9%98%BB%E5%8A%9B"><span class="nav-number">6.1.</span> <span class="nav-text">组合一：斐波那契 + 水平支撑&#x2F;阻力</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BB%84%E5%90%88%E4%BA%8C%EF%BC%9A%E6%96%90%E6%B3%A2%E9%82%A3%E5%A5%91-MACD"><span class="nav-number">6.2.</span> <span class="nav-text">组合二：斐波那契 + MACD</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BB%84%E5%90%88%E4%B8%89%EF%BC%9A%E6%96%90%E6%B3%A2%E9%82%A3%E5%A5%91-%E6%88%90%E4%BA%A4%E9%87%8F"><span class="nav-number">6.3.</span> <span class="nav-text">组合三：斐波那契 + 成交量</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E7%81%B5%E9%AD%82%E6%8B%B7%E9%97%AE"><span class="nav-number">7.</span> <span class="nav-text">七、灵魂拷问</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9E%E6%93%8D%E6%B8%85%E5%8D%95"><span class="nav-number">8.</span> <span class="nav-text">实操清单</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E8%AF%86%E5%88%AB%E7%BB%83%E4%B9%A0"><span class="nav-number">8.1.</span> <span class="nav-text">支撑阻力识别练习</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">8.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">9.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BA%84%E5%AE%B6%E6%80%95%E4%BD%A0%E8%BF%99%E6%A0%B7%E7%94%A8%E5%9D%87%E7%BA%BF%EF%BC%9A%E6%9C%BA%E6%9E%84%E8%A7%86%E8%A7%92%E4%B8%8B%E7%9A%84%E5%9D%87%E7%BA%BF%E5%AE%9E%E6%88%98"><span class="nav-number">9.1.</span> <span class="nav-text">庄家怕你这样用均线：机构视角下的均线实战</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#MACD%E9%87%91%E5%8F%89%E6%98%AF%E9%99%B7%E9%98%B1%EF%BC%9A90-%E6%95%A3%E6%88%B7%E4%B8%8D%E7%9F%A5%E9%81%93%E7%9A%84%E7%9C%9F%E7%9B%B8"><span class="nav-number">9.2.</span> <span class="nav-text">MACD金叉是陷阱：90%散户不知道的真相</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#K%E7%BA%BF%E5%BD%A2%E6%80%81%E7%9A%84%E7%9C%9F%E7%9B%B8%EF%BC%9A%E4%BD%A0%E7%9C%8B%E5%88%B0%E7%9A%84%E5%8F%AF%E8%83%BD%E6%98%AF%E9%99%B7%E9%98%B1"><span class="nav-number">9.3.</span> <span class="nav-text">K线形态的真相：你看到的可能是陷阱</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%86%E7%A0%B4%E5%81%87%E7%AA%81%E7%A0%B4%EF%BC%9A%E4%B8%BB%E5%8A%9B%E7%8C%8E%E6%9D%80%E6%95%A3%E6%88%B7%E7%9A%84%E5%9B%9B%E6%AD%A5%E6%93%8D%E7%9B%98%E6%9C%AF"><span class="nav-number">9.4.</span> <span class="nav-text">识破假突破：主力猎杀散户的四步操盘术</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8C%87%E6%A0%87%E8%B6%8A%E5%A4%9A%E8%B6%8A%E5%A5%BD%EF%BC%9F%E6%81%B0%E6%81%B0%E7%9B%B8%E5%8F%8D%EF%BC%9A%E5%88%87%E8%AE%B0%E9%9A%8F%E6%84%8F%E5%8F%A0%E5%8A%A0%E6%8A%80%E6%9C%AF%E6%8C%87%E6%A0%87"><span class="nav-number">9.5.</span> <span class="nav-text">指标越多越好？恰恰相反：切记随意叠加技术指标</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#AB-CD%E8%B0%90%E6%B3%A2%E5%BD%A2%E6%80%81%EF%BC%9A%E4%BD%A0%E8%83%BD%E8%AE%A4%E5%87%BA%E5%AE%83%EF%BC%8C%E4%BD%86%E4%BD%A0%E8%BF%98%E6%98%AF%E4%BC%9A%E4%BA%8F%E9%92%B1"><span class="nav-number">9.6.</span> <span class="nav-text">AB&#x3D;CD谐波形态：你能认出它，但你还是会亏钱</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260224-fibonacci-retracement/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="斐波那契回撤：90%散户踩的坑和正确用法 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          斐波那契回撤：90%散户踩的坑和正确用法
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-02-24 12:00:00" itemprop="dateCreated datePublished" datetime="2026-02-24T12:00:00+08:00">2026-02-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4.7k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/fibonacci-retracement/">https://www.xtradingtime.com/articles/fibonacci-retracement/</a></p>
+</blockquote>
+<ul>
+<li><p>一、斐波那契到底是什么？先破一个迷信</p>
+</li>
+<li><p>二、怎么画：方向画反了，一切都白搭</p>
+</li>
+<li><p>上涨趋势的画法</p>
+</li>
+<li><p>下跌趋势的画法</p>
+</li>
+<li><p>常见错误</p>
+</li>
+<li><p>三、0.382到0.618：真正的关键区间</p>
+</li>
+<li><p>0.5位，被低估的”隐形支撑”</p>
+</li>
+<li><p>四、致命误解：到了区间就进场</p>
+</li>
+<li><p>什么是确认信号？</p>
+</li>
+<li><p>五、实战三步曲：趋势 + 位置 + 信号</p>
+</li>
+<li><p>第一步：定趋势</p>
+</li>
+<li><p>第二步：找位置</p>
+</li>
+<li><p>第三步：等信号</p>
+</li>
+<li><p>补充：止损怎么设？</p>
+</li>
+<li><p>六、斐波那契与其他工具的组合</p>
+</li>
+<li><p>组合一：斐波那契 + 水平支撑&#x2F;阻力</p>
+</li>
+<li><p>组合二：斐波那契 + MACD</p>
+</li>
+<li><p>组合三：斐波那契 + 成交量</p>
+</li>
+<li><p>七、灵魂拷问</p>
+</li>
+<li><p>实操清单</p>
+</li>
+</ul>
+<p>当一个机会被所有人都看懂的时候，它大概率不再是机会了。主力最擅长的就是制造假突破，在所有人看到机会的地方设下陷阱。斐波那契工具就是这样，人人都知道0.618，人人都在那个位置挂单，然后人人都被收割。视频讲了核心三步，这篇文章把斐波那契的底层逻辑、画法细节、致命误区、以及真正能赚钱的组合用法全部补上。</p>
+<h2 id="一、斐波那契到底是什么？先破一个迷信"><a href="#一、斐波那契到底是什么？先破一个迷信" class="headerlink" title="一、斐波那契到底是什么？先破一个迷信"></a>一、斐波那契到底是什么？先破一个迷信</h2><p>很多人把斐波那契当成”神秘的自然密码”，黄金分割、向日葵螺旋、贝壳纹路……听起来很玄。</p>
+<p>但在交易中，斐波那契有效的原因非常朴素：足够多的人在用它。</p>
+<p>它不是魔法数字。它之所以在0.382和0.618的位置经常出现支撑或阻力，是因为全球成千上万的交易者都在盯着这些位置。当大量交易者在同一个价位挂买单，价格自然会在那个位置得到支撑。</p>
+<p>这本质上是一种市场共识。共识创造了行为，行为验证了共识，这是一个自我实现的预言。</p>
+<p>理解这个底层逻辑非常重要，因为它决定了你如何使用这个工具：</p>
+<ul>
+<li><p>如果你认为斐波那契是”宇宙真理”，你会盲目相信每个位置都一定有效，然后在失效时亏大钱。</p>
+</li>
+<li><p>如果你理解它是”市场共识”，你会知道它只在足够多人关注的时候有效，你会更谨慎地使用它。</p>
+</li>
+</ul>
+<p>斐波那契不是预测工具，是关注工具。它告诉你”全球交易者可能在哪个位置做出反应”，不是告诉你”价格一定会在这里停住”。</p>
+<h2 id="二、怎么画：方向画反了，一切都白搭"><a href="#二、怎么画：方向画反了，一切都白搭" class="headerlink" title="二、怎么画：方向画反了，一切都白搭"></a>二、怎么画：方向画反了，一切都白搭</h2><p>斐波那契回撤的画法看似简单，但方向错了，整个分析都是废的。</p>
+<h3 id="上涨趋势的画法"><a href="#上涨趋势的画法" class="headerlink" title="上涨趋势的画法"></a>上涨趋势的画法</h3><p>从波段最低点连到波段最高点。自下而上。</p>
+<p>这样系统会自动标出0.382、0.5、0.618等回调位。这些位置代表的是：价格从高点回调到这些位置时，可能遇到支撑。</p>
+<h3 id="下跌趋势的画法"><a href="#下跌趋势的画法" class="headerlink" title="下跌趋势的画法"></a>下跌趋势的画法</h3><p>从波段最高点连到波段最低点。自上而下。</p>
+<p>同样的比例位，但代表的是：价格从低点反弹到这些位置时，可能遇到阻力。</p>
+<h3 id="常见错误"><a href="#常见错误" class="headerlink" title="常见错误"></a>常见错误</h3><p>错误一：选错了起点和终点。 斐波那契应该画在一段清晰的趋势波段上。如果你选的是一段震荡行情，根本没有明确的高低点，画出来的位置也没有参考价值。</p>
+<p>错误二：画反了方向。 上涨趋势从低画到高，下跌趋势从高画到低。反过来的话，所有的回调位都是错的。</p>
+<p>错误三：频繁调整。 有些人价格一涨一点就重新画一次，这会让你不断追高。斐波那契应该基于已经确认的完整波段来画，不要因为价格的小波动而频繁调整。</p>
+<h2 id="三、0-382到0-618：真正的关键区间"><a href="#三、0-382到0-618：真正的关键区间" class="headerlink" title="三、0.382到0.618：真正的关键区间"></a>三、0.382到0.618：真正的关键区间</h2><p>斐波那契有很多比例位：0.236、0.382、0.5、0.618、0.786。但实战中最有用的是0.382到0.618这个区间。</p>
+<p>为什么？因为这个区间代表了一个”不深不浅”的回调幅度。</p>
+<ul>
+<li><p>回调不到0.382：太浅了，说明趋势太强不愿意回来多少，你可能根本买不到。</p>
+</li>
+<li><p>回调超过0.618：太深了，说明趋势力量可能已经在减弱，甚至可能已经反转了。</p>
+</li>
+<li><p>回调到0.382~0.618之间：恰到好处。趋势还在，只是正常呼吸。</p>
+</li>
+</ul>
+<p>统计数据支撑：在强趋势行情中，大约60-70%的有效回调都发生在0.382~0.618区间。这不是精确数字，但足以说明这个区间的实战价值远高于其他位置。</p>
+<h3 id="0-5位，被低估的”隐形支撑”"><a href="#0-5位，被低估的”隐形支撑”" class="headerlink" title="0.5位，被低估的”隐形支撑”"></a>0.5位，被低估的”隐形支撑”</h3><p>0.5不是斐波那契数列中的数字，但它是实战中最强的隐形支撑位之一。原因很简单：50%回调在心理上代表着”一半”。大量交易者在这个位置会本能地认为”已经回调够了”，从而开始买入。</p>
+<p>0.382到0.618是斐波那契的黄金区间。价格到了这个区域值得重点关注，但注意：关注不等于入场。</p>
+<h2 id="四、致命误解：到了区间就进场"><a href="#四、致命误解：到了区间就进场" class="headerlink" title="四、致命误解：到了区间就进场"></a>四、致命误解：到了区间就进场</h2><p>这是90%散户在用斐波那契时犯的最大错误。</p>
+<p>看到价格回调到0.618了，“教科书上说这是支撑位！买！”</p>
+<p>然后价格继续跌到0.786。</p>
+<p>然后继续跌破0.786。</p>
+<p>然后你被套了。</p>
+<p>区间只是观察窗口，不是交易信号。</p>
+<p>斐波那契告诉你的是”这个区域值得重点观察”，它缩小了你的关注范围。但它没有告诉你”现在就买”。</p>
+<p>进场的依据不能是”价格到了某个位置”。进场的依据必须是”价格到了某个位置+出现了反转的确认信号”。</p>
+<h3 id="什么是确认信号？"><a href="#什么是确认信号？" class="headerlink" title="什么是确认信号？"></a>什么是确认信号？</h3><ul>
+<li><p>看涨吞没：一根大阳线完全覆盖前一根阴线。说明买盘力量在这个位置强势压过了卖盘。</p>
+</li>
+<li><p>锤子线：长下影线+小实体。说明价格被砸下去之后有强烈的买盘把它拉回来了。</p>
+</li>
+<li><p>十字星+次日阳线：十字星说明多空犹豫，次日阳线说明多头胜出。</p>
+</li>
+</ul>
+<p>没有确认信号就入场，那不是交易，那是赌博。</p>
+<p>斐波那契区间 &#x3D; 你该盯着看的地方。K线确认信号 &#x3D; 你可以动手的证据。缺一不可。</p>
+<h2 id="五、实战三步曲：趋势-位置-信号"><a href="#五、实战三步曲：趋势-位置-信号" class="headerlink" title="五、实战三步曲：趋势 + 位置 + 信号"></a>五、实战三步曲：趋势 + 位置 + 信号</h2><p>把前面说的整合成一个完整的实战框架：</p>
+<h3 id="第一步：定趋势"><a href="#第一步：定趋势" class="headerlink" title="第一步：定趋势"></a>第一步：定趋势</h3><p>在画斐波那契之前，先确认趋势方向。</p>
+<p>均线向上、价格在均线上方 → 做多环境。只在回调中找买入机会。 均线向下、价格在均线下方 → 做空环境。只在反弹中找卖出机会。</p>
+<p>没有清晰趋势的震荡行情，不画斐波那契。 震荡行情中斐波那契位几乎没有参考价值。</p>
+<h3 id="第二步：找位置"><a href="#第二步：找位置" class="headerlink" title="第二步：找位置"></a>第二步：找位置</h3><p>确认趋势之后，找到最近一个完整的波段，画斐波那契。</p>
+<p>重点关注0.382~0.618区间。价格回调到这个区间时，开始高度关注。</p>
+<h3 id="第三步：等信号"><a href="#第三步：等信号" class="headerlink" title="第三步：等信号"></a>第三步：等信号</h3><p>价格到了区间之后，不急着动手。耐心等待K线确认信号。</p>
+<p>看涨吞没、锤子线、十字星+阳线，任何一种反转K线出现了，才考虑入场。</p>
+<p>三个条件全部满足：趋势正确 + 位置合理 + 信号确认 &#x3D; 这才是一笔完整的交易依据。</p>
+<h3 id="补充：止损怎么设？"><a href="#补充：止损怎么设？" class="headerlink" title="补充：止损怎么设？"></a>补充：止损怎么设？</h3><p>入场后，止损设在斐波那契0.618位下方（做多时）。如果价格跌破0.618，说明这波回调可能不只是正常呼吸，趋势可能在改变。</p>
+<p>趋势给你方向，斐波那契给你位置，K线给你时机。三者缺一，都不构成完整的交易依据。</p>
+<h2 id="六、斐波那契与其他工具的组合"><a href="#六、斐波那契与其他工具的组合" class="headerlink" title="六、斐波那契与其他工具的组合"></a>六、斐波那契与其他工具的组合</h2><p>视频里说”斐波那契只是系统的一环”。那它应该和什么搭配？这里给三个实战组合。</p>
+<h3 id="组合一：斐波那契-水平支撑-阻力"><a href="#组合一：斐波那契-水平支撑-阻力" class="headerlink" title="组合一：斐波那契 + 水平支撑&#x2F;阻力"></a>组合一：斐波那契 + 水平支撑&#x2F;阻力</h3><p>如果斐波那契的某个位置恰好和之前的水平支撑&#x2F;阻力位重合，这个位置的强度翻倍。</p>
+<p>比如：0.5回调位刚好是前期的一个明显支撑区域。那这个位置不仅有斐波那契的”共识支撑”，还有历史价格行为的”实证支撑”。两者叠加，可靠性大幅提升。</p>
+<h3 id="组合二：斐波那契-MACD"><a href="#组合二：斐波那契-MACD" class="headerlink" title="组合二：斐波那契 + MACD"></a>组合二：斐波那契 + MACD</h3><p>价格回调到0.382~0.618区间的时候，同时观察MACD。</p>
+<p>如果MACD在零轴上方出现金叉，说明多头力量在恢复。斐波那契的位置支撑 + MACD的动能确认 &#x3D; 双重验证。</p>
+<h3 id="组合三：斐波那契-成交量"><a href="#组合三：斐波那契-成交量" class="headerlink" title="组合三：斐波那契 + 成交量"></a>组合三：斐波那契 + 成交量</h3><p>价格回调到关键区间时，如果成交量在缩小，说明抛压在减弱。然后在区间内出现放量阳线，说明买盘开始进入。</p>
+<p>缩量回调 + 关键区间 + 放量反弹 &#x3D; 高概率的反转组合。</p>
+<h2 id="七、灵魂拷问"><a href="#七、灵魂拷问" class="headerlink" title="七、灵魂拷问"></a>七、灵魂拷问</h2><p>最后问你一个问题：</p>
+<p>你是在用工具辅助系统，还是把工具当成了系统？</p>
+<p>很多人学了斐波那契之后，把它当成唯一的决策依据。价格到了0.618就买，不到就不买。</p>
+<p>问题是，斐波那契只是一个工具，一个螺丝钉。你的交易系统才是整台机器。</p>
+<p>螺丝钉松了，机器可以修。但如果你只有螺丝钉没有机器，修什么都白搭。</p>
+<p>趋势判断、关键位分析、K线形态确认、仓位管理、止损止盈，这些加在一起才是一个完整的系统。斐波那契只是其中的”找位置”那一环。</p>
+<p>斐波那契只是系统的一环。别把工具当圣杯。系统完整才有复利。</p>
+<h2 id="实操清单"><a href="#实操清单" class="headerlink" title="实操清单"></a>实操清单</h2><ul>
+<li><p>打开常用品种日线图，找到最近一段清晰的上涨趋势，画出斐波那契回撤</p>
+</li>
+<li><p>观察0.382~0.618区间，标记最近3次价格进入该区间后的走势</p>
+</li>
+<li><p>找到一次斐波那契位与水平支撑位重合的案例，记录成功率</p>
+</li>
+<li><p>在模拟盘中练习”三步曲”：趋势确认 → 斐波那契画线 → 等K线确认入场</p>
+</li>
+<li><p>本周只在三条件全部满足时入场，记录结果</p>
+</li>
+</ul>
+<p>完整视频版：点击观看视频</p>
+<p>觉得有用？点个「在看」+「收藏」，下次找得到。</p>
+<p>评论区聊聊：你之前用斐波那契亏过钱吗？踩了哪个坑？</p>
+<p>免责声明：本文内容仅供学习交流，不构成任何投资建议。交易有风险，入市需谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="支撑阻力识别练习"><a href="#支撑阻力识别练习" class="headerlink" title="支撑阻力识别练习"></a>支撑阻力识别练习</h3><p>随机给你一段真实行情，先画你的关键位，再看它后面到底怎么走</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="庄家怕你这样用均线：机构视角下的均线实战"><a href="#庄家怕你这样用均线：机构视角下的均线实战" class="headerlink" title="庄家怕你这样用均线：机构视角下的均线实战"></a>庄家怕你这样用均线：机构视角下的均线实战</h3><p>金叉出来了，你准备买。庄家也看到了。他不是准备跟你一起买，他在等你排好队。均线金叉买、死叉卖这套方法，不是不对，是太对了，对到所有散户都在用，对到庄家可以利用它来收割你。视频讲了错误用法和正确框架，这篇文章把机构如何利用散户的均线交叉、正确的均线使用逻辑、以及实战中均线框架的搭建方法全部补上。 一、散户用均线最经典的方法，也是亏钱最经典的方法 先看一段真实走势。 价格从150一路跌</p>
+<h3 id="MACD金叉是陷阱：90-散户不知道的真相"><a href="#MACD金叉是陷阱：90-散户不知道的真相" class="headerlink" title="MACD金叉是陷阱：90%散户不知道的真相"></a>MACD金叉是陷阱：90%散户不知道的真相</h3><p>金叉买、死叉卖、顶背离做空、底背离抄底，这套说辞你一定听过。问题是，这恰恰是主力最希望你相信的东西。不是说MACD没用，而是你学到的用法，从第一天就是错的。视频讲了核心逻辑，这篇文章把视频里没展开的细节、不同周期的对比、以及MACD和其他指标的组合方法全部补上。 一、MACD到底是什么？先把底层逻辑搞清楚 MACD全称是Moving Average Convergence Diver</p>
+<h3 id="K线形态的真相：你看到的可能是陷阱"><a href="#K线形态的真相：你看到的可能是陷阱" class="headerlink" title="K线形态的真相：你看到的可能是陷阱"></a>K线形态的真相：你看到的可能是陷阱</h3><p>你学了十几种 K 线形态，背得滚瓜烂熟。锤子线看到就做多，吞没形态看到就翻仓。但实战中这些形态的胜率可能连 50% 都不到。不是形态骗了你，是你用错了形态。更残酷的是：某些形态可能是机构故意画给你看的。 形态不会骗人，但使用形态的人会被骗 先问一个问题：有没有一种 K 线形态出现了就一定会涨？ 这就像问有没有一种天气预报能 100% 保证明天不下雨。 答案当然是没有。 K</p>
+<h3 id="识破假突破：主力猎杀散户的四步操盘术"><a href="#识破假突破：主力猎杀散户的四步操盘术" class="headerlink" title="识破假突破：主力猎杀散户的四步操盘术"></a>识破假突破：主力猎杀散户的四步操盘术</h3><p>每次到关键支撑位，你的止损都会被精准触发，然后价格立刻反转拉回来。你以为是运气不好？不，这是主力精心设计的猎杀。你的止损单，就是主力想要的筹码。看完视频的朋友再来看这篇文字版，我把主力操盘的四步底层逻辑全部拆开讲透。 一、你的止损单，是主力的提款机 先还原一个场景。 价格一路下跌，终于到了你画好的关键支撑位。你心里想：到支撑位了，该止跌了吧？于是你买入做多，止损设在支撑位下方。</p>
+<h3 id="指标越多越好？恰恰相反：切记随意叠加技术指标"><a href="#指标越多越好？恰恰相反：切记随意叠加技术指标" class="headerlink" title="指标越多越好？恰恰相反：切记随意叠加技术指标"></a>指标越多越好？恰恰相反：切记随意叠加技术指标</h3><p>你的图表上挂了多少个指标？五个？八个？还是更多？如果你以为指标越多、信号越可靠，那你正在犯一个让无数散户亏钱的错误，指标堆砌，不是分析，是自我欺骗。 引子 有一种交易者，我见过太多次了。 他们的图表，打开来是这个样子的：K线上面挂着布林带，下面第一个副图是MACD，第二个副图是KD随机指标，第三个是RSI，有时候还要再加一个威廉指标，或者CCI，或者顺势指标。价格本身已经被各</p>
+<h3 id="AB-CD谐波形态：你能认出它，但你还是会亏钱"><a href="#AB-CD谐波形态：你能认出它，但你还是会亏钱" class="headerlink" title="AB&#x3D;CD谐波形态：你能认出它，但你还是会亏钱"></a>AB&#x3D;CD谐波形态：你能认出它，但你还是会亏钱</h3><p>学谐波交易半年，能在图上画出蝴蝶、螃蟹、蝙蝠，可一进场还是扛单还是亏。问题不是看不懂图，是不知道这次该不该用。AB&#x3D;CD是谐波里最简单的四点形态，本文把入门门槛、四句口诀、入场前三道关、止盈止损规则全部讲透，你会发现真正难的不是那些数字。</p>
+<p>配套免费工具</p>
+<p>支撑阻力识别练习</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/MACD/" rel="tag"># MACD</a>
+              <a href="/tags/%E9%BB%84%E9%87%91/" rel="tag"># 黄金</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260224-floating-profit-mistakes/" rel="prev" title="浮盈时你为什么更容易犯错：加仓心理机制拆解">
+                  <i class="fa fa-angle-left"></i> 浮盈时你为什么更容易犯错：加仓心理机制拆解
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260224-ep68-volume/" rel="next" title="成交量怎么看：6 种常见量柱形态、量价背离与跨市场判读法">
+                  成交量怎么看：6 种常见量柱形态、量价背离与跨市场判读法 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

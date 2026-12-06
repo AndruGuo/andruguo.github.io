@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;position-sizing-guide&#x2F;   引子：两个看对方向的人，一个赚翻一个出局  重仓为什么是致命的：它从两个方向同时杀你  第一个杀招：回撤被放大，一两笔就让你出局  第二个杀招：心态变形，拿不住单子  单笔风险该控制在多少：1-2% 规则和它背后的算法  为什么是 1-2%，不是 5%、10%  不">
+<meta property="og:type" content="article">
+<meta property="og:title" content="仓位该用多大？决定你能不能活下来的不是看得准，是押得对">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260621-position-sizing-guide/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;position-sizing-guide&#x2F;   引子：两个看对方向的人，一个赚翻一个出局  重仓为什么是致命的：它从两个方向同时杀你  第一个杀招：回撤被放大，一两笔就让你出局  第二个杀招：心态变形，拿不住单子  单笔风险该控制在多少：1-2% 规则和它背后的算法  为什么是 1-2%，不是 5%、10%  不">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-06-21T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.836Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="仓位管理">
+<meta property="article:tag" content="止损">
+<meta property="article:tag" content="资金管理">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260621-position-sizing-guide/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260621-position-sizing-guide/","path":"交易/20260621-position-sizing-guide/","title":"仓位该用多大？决定你能不能活下来的不是看得准，是押得对"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>仓位该用多大？决定你能不能活下来的不是看得准，是押得对 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%95%E5%AD%90%EF%BC%9A%E4%B8%A4%E4%B8%AA%E7%9C%8B%E5%AF%B9%E6%96%B9%E5%90%91%E7%9A%84%E4%BA%BA%EF%BC%8C%E4%B8%80%E4%B8%AA%E8%B5%9A%E7%BF%BB%E4%B8%80%E4%B8%AA%E5%87%BA%E5%B1%80"><span class="nav-number">1.</span> <span class="nav-text">引子：两个看对方向的人，一个赚翻一个出局</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%87%8D%E4%BB%93%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E8%87%B4%E5%91%BD%E7%9A%84%EF%BC%9A%E5%AE%83%E4%BB%8E%E4%B8%A4%E4%B8%AA%E6%96%B9%E5%90%91%E5%90%8C%E6%97%B6%E6%9D%80%E4%BD%A0"><span class="nav-number">2.</span> <span class="nav-text">重仓为什么是致命的：它从两个方向同时杀你</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E4%B8%AA%E6%9D%80%E6%8B%9B%EF%BC%9A%E5%9B%9E%E6%92%A4%E8%A2%AB%E6%94%BE%E5%A4%A7%EF%BC%8C%E4%B8%80%E4%B8%A4%E7%AC%94%E5%B0%B1%E8%AE%A9%E4%BD%A0%E5%87%BA%E5%B1%80"><span class="nav-number">2.1.</span> <span class="nav-text">第一个杀招：回撤被放大，一两笔就让你出局</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E4%B8%AA%E6%9D%80%E6%8B%9B%EF%BC%9A%E5%BF%83%E6%80%81%E5%8F%98%E5%BD%A2%EF%BC%8C%E6%8B%BF%E4%B8%8D%E4%BD%8F%E5%8D%95%E5%AD%90"><span class="nav-number">2.2.</span> <span class="nav-text">第二个杀招：心态变形，拿不住单子</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%95%E7%AC%94%E9%A3%8E%E9%99%A9%E8%AF%A5%E6%8E%A7%E5%88%B6%E5%9C%A8%E5%A4%9A%E5%B0%91%EF%BC%9A1-2-%E8%A7%84%E5%88%99%E5%92%8C%E5%AE%83%E8%83%8C%E5%90%8E%E7%9A%84%E7%AE%97%E6%B3%95"><span class="nav-number">3.</span> <span class="nav-text">单笔风险该控制在多少：1-2% 规则和它背后的算法</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF-1-2-%EF%BC%8C%E4%B8%8D%E6%98%AF-5-%E3%80%8110"><span class="nav-number">3.1.</span> <span class="nav-text">为什么是 1-2%，不是 5%、10%</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8D%E5%90%8C%E8%B4%A6%E6%88%B7%E9%98%B6%E6%AE%B5%E6%80%8E%E4%B9%88%E9%80%89"><span class="nav-number">3.2.</span> <span class="nav-text">不同账户阶段怎么选</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%8E%E4%B9%88%E6%A0%B9%E6%8D%AE%E6%AD%A2%E6%8D%9F%E8%B7%9D%E7%A6%BB%E5%8F%8D%E6%8E%A8%E4%BB%93%E4%BD%8D%EF%BC%9A%E4%B8%80%E4%B8%AA%E5%85%AC%E5%BC%8F%E6%90%9E%E5%AE%9A"><span class="nav-number">4.</span> <span class="nav-text">怎么根据止损距离反推仓位：一个公式搞定</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E4%B8%AA%E5%AE%8C%E6%95%B4%E7%9A%84%E4%BE%8B%E5%AD%90"><span class="nav-number">4.1.</span> <span class="nav-text">一个完整的例子</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A2%E6%8D%9F%E8%B6%8A%E8%BF%9C%EF%BC%8C%E4%BB%93%E4%BD%8D%E8%B6%8A%E5%B0%8F%EF%BC%8C%E8%BF%99%E6%89%8D%E6%98%AF%E5%AF%B9%E7%9A%84"><span class="nav-number">4.2.</span> <span class="nav-text">止损越远，仓位越小，这才是对的</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%9B%BA%E5%AE%9A%E6%AF%94%E4%BE%8B%E9%A3%8E%E9%99%A9%EF%BC%8C%E6%AF%94%E5%9B%BA%E5%AE%9A%E6%89%8B%E6%95%B0%E7%A7%91%E5%AD%A6"><span class="nav-number">5.</span> <span class="nav-text">为什么固定比例风险，比固定手数科学</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%97%AE%E9%A2%98%E4%B8%80%EF%BC%9A%E5%AE%83%E4%B8%8D%E9%9A%8F%E8%B4%A6%E6%88%B7%E5%A4%A7%E5%B0%8F%E8%B0%83%E6%95%B4%EF%BC%8C%E9%A3%8E%E9%99%A9%E5%BF%BD%E5%A4%A7%E5%BF%BD%E5%B0%8F"><span class="nav-number">5.1.</span> <span class="nav-text">问题一：它不随账户大小调整，风险忽大忽小</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%97%AE%E9%A2%98%E4%BA%8C%EF%BC%9A%E5%AE%83%E4%B8%8D%E9%9A%8F%E6%AD%A2%E6%8D%9F%E8%B7%9D%E7%A6%BB%E8%B0%83%E6%95%B4%EF%BC%8C%E6%AF%8F%E7%AC%94%E9%A3%8E%E9%99%A9%E4%B8%8D%E4%B8%80%E8%87%B4"><span class="nav-number">5.2.</span> <span class="nav-text">问题二：它不随止损距离调整，每笔风险不一致</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%BA%E5%AE%9A%E6%AF%94%E4%BE%8B%E9%A3%8E%E9%99%A9%E5%A5%BD%E5%9C%A8%E5%93%AA"><span class="nav-number">5.3.</span> <span class="nav-text">固定比例风险好在哪</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BD%BB%E4%BB%93%E7%9A%84%E5%A5%BD%E5%A4%84%EF%BC%9A%E4%BD%A0%E4%BB%A5%E4%B8%BA%E6%98%AF%E5%B0%91%E8%B5%9A%EF%BC%8C%E5%85%B6%E5%AE%9E%E6%98%AF%E5%A4%9A%E8%B5%9A"><span class="nav-number">6.</span> <span class="nav-text">轻仓的好处：你以为是少赚，其实是多赚</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A5%BD%E5%A4%84%E4%B8%80%EF%BC%9A%E6%89%9B%E5%BE%97%E4%BD%8F%E6%B5%AE%E4%BA%8F%EF%BC%8C%E6%89%8D%E6%8B%BF%E5%BE%97%E4%BD%8F%E5%8D%95%E5%AD%90"><span class="nav-number">6.1.</span> <span class="nav-text">好处一：扛得住浮亏，才拿得住单子</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A5%BD%E5%A4%84%E4%BA%8C%EF%BC%9A%E5%BF%83%E6%80%81%E7%A8%B3%EF%BC%8C%E5%88%A4%E6%96%AD%E4%B8%8D%E5%8F%98%E5%BD%A2"><span class="nav-number">6.2.</span> <span class="nav-text">好处二：心态稳，判断不变形</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A5%BD%E5%A4%84%E4%B8%89%EF%BC%9A%E7%95%99%E8%B6%B3%E5%AD%90%E5%BC%B9%EF%BC%8C%E6%9C%BA%E4%BC%9A%E6%9D%A5%E4%BA%86%E8%83%BD%E4%B8%8B%E6%89%8B"><span class="nav-number">6.3.</span> <span class="nav-text">好处三：留足子弹，机会来了能下手</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E5%A5%97%E8%83%BD%E7%9B%B4%E6%8E%A5%E4%B8%8A%E6%89%8B%E7%9A%84%E4%BB%93%E4%BD%8D%E7%AE%A1%E7%90%86%E6%B5%81%E7%A8%8B"><span class="nav-number">7.</span> <span class="nav-text">一套能直接上手的仓位管理流程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E%EF%BC%9A%E4%BB%93%E4%BD%8D%E5%A4%B1%E6%8E%A7%E6%98%AF%E7%9C%8B%E4%B8%8D%E8%A7%81%E7%9A%84%EF%BC%8C%E9%99%A4%E9%9D%9E%E4%BD%A0%E6%8A%8A%E5%AE%83%E5%A4%8D%E7%9B%98%E5%87%BA%E6%9D%A5"><span class="nav-number">8.</span> <span class="nav-text">写在最后：仓位失控是看不见的，除非你把它复盘出来</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%93%E4%BD%8D%E8%AE%A1%E7%AE%97%E5%AE%9E%E9%AA%8C%E5%AE%A4"><span class="nav-number">8.1.</span> <span class="nav-text">仓位计算实验室</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">8.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">9.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%80%81%E6%81%B6%E9%AD%94%E8%B5%84%E9%87%91%E7%AE%A1%E7%90%86%E6%80%8E%E4%B9%88%E5%81%9A%E7%9A%84%EF%BC%9A5-%E5%88%B0-10-%E4%BB%BD%E6%9C%AC%E9%87%91%E5%88%87%E5%88%86%E3%80%813-%E5%80%8D%E5%BC%BA%E5%88%B6%E6%8F%90%E7%8E%B0%E4%B8%8E%E5%8F%8D%E5%BD%92%E9%9B%B6%E6%95%B0%E5%AD%A6"><span class="nav-number">9.1.</span> <span class="nav-text">老恶魔资金管理怎么做的：5 到 10 份本金切分、3 倍强制提现与反归零数学</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%8F%E5%AE%8C%E7%AB%8B%E5%88%BB%E6%83%B3%E5%81%9A%E4%B8%8B%E4%B8%80%E5%8D%95%EF%BC%9A%E5%8D%95%E7%AC%94%E9%A3%8E%E9%99%A9%E4%BB%8E-1-%E6%8F%90%E5%88%B0-2-%EF%BC%8C%E5%90%8C%E6%A0%B7%E4%BA%94%E8%BF%9E%E4%BA%8F%E7%9A%84%E8%B4%A6%E6%88%B7%E6%8D%9F%E5%A4%B1%E4%BB%8E-4-9-%E5%8F%98%E6%88%90-9-6"><span class="nav-number">9.2.</span> <span class="nav-text">亏完立刻想做下一单：单笔风险从 1% 提到 2%，同样五连亏的账户损失从 4.9% 变成 9.6%</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%97%A5%E4%BA%8F%E6%8D%9F%E4%B8%8A%E9%99%90%E8%AE%BE%E5%A4%9A%E5%B0%91%EF%BC%9A%E6%8C%89%E6%9C%AC%E9%87%91%E6%AF%94%E4%BE%8B%E7%9A%84%E4%B8%89%E6%A1%A3-1-%E3%80%812-%E3%80%813-%EF%BC%8C%E4%BB%A5%E5%8F%8A%E6%97%A5%E5%86%85%E7%86%94%E6%96%AD%E4%B8%BA%E4%BB%80%E4%B9%88%E6%AF%94%E6%9C%88%E5%BA%A6%E6%9B%B4%E9%87%8D%E8%A6%81"><span class="nav-number">9.3.</span> <span class="nav-text">日亏损上限设多少：按本金比例的三档 1%、2%、3%，以及日内熔断为什么比月度更重要</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B4%A6%E6%88%B7%E5%9B%9E%E6%92%A4%E5%88%B0%E5%A4%9A%E5%B0%91%E8%AF%A5%E5%81%9C%E6%89%8B%EF%BC%9A%E4%B8%89%E6%A1%A3%E9%98%88%E5%80%BC-8-%E3%80%8115-%E3%80%8125-%EF%BC%8C%E5%90%84%E5%B8%A6%E6%81%A2%E5%A4%8D%E6%9D%A1%E4%BB%B6"><span class="nav-number">9.4.</span> <span class="nav-text">账户回撤到多少该停手：三档阈值 8%、15%、25%，各带恢复条件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%88%E5%BA%A6%E6%9C%80%E5%A4%A7%E5%9B%9E%E6%92%A4%E4%B8%8A%E9%99%90%E8%AE%BE%E5%A4%9A%E5%B0%91%EF%BC%9A%E4%B8%89%E6%A1%A3-4-%E3%80%817-%E3%80%818-%EF%BC%8C%E4%BB%A5%E5%8F%8A%E5%AE%83%E4%B8%BA%E4%BB%80%E4%B9%88%E5%8F%AA%E6%9C%89%E4%B8%A4%E4%B8%AA%E7%99%BE%E5%88%86%E7%82%B9%E7%9A%84%E8%87%AA%E7%94%B1%E5%BA%A6"><span class="nav-number">9.5.</span> <span class="nav-text">月度最大回撤上限设多少：三档 4%、7%、8%，以及它为什么只有两个百分点的自由度</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%8D%81%E6%9D%A1%E9%93%81%E5%BE%8B%EF%BC%9A%E6%83%B3%E5%9C%A8%E5%B8%82%E5%9C%BA%E6%B4%BB%E4%B8%8B%E6%9D%A5%EF%BC%8C%E8%AF%B7%E5%86%99%E4%B8%8B%E6%9D%A5%E8%B4%B4%E5%9C%A8%E7%94%B5%E8%84%91%E6%97%81"><span class="nav-number">9.6.</span> <span class="nav-text">交易十条铁律：想在市场活下来，请写下来贴在电脑旁</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260621-position-sizing-guide/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="仓位该用多大？决定你能不能活下来的不是看得准，是押得对 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          仓位该用多大？决定你能不能活下来的不是看得准，是押得对
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-06-21 12:00:00" itemprop="dateCreated datePublished" datetime="2026-06-21T12:00:00+08:00">2026-06-21</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>7.6k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>7 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/position-sizing-guide/">https://www.xtradingtime.com/articles/position-sizing-guide/</a></p>
+</blockquote>
+<ul>
+<li><p>引子：两个看对方向的人，一个赚翻一个出局</p>
+</li>
+<li><p>重仓为什么是致命的：它从两个方向同时杀你</p>
+</li>
+<li><p>第一个杀招：回撤被放大，一两笔就让你出局</p>
+</li>
+<li><p>第二个杀招：心态变形，拿不住单子</p>
+</li>
+<li><p>单笔风险该控制在多少：1-2% 规则和它背后的算法</p>
+</li>
+<li><p>为什么是 1-2%，不是 5%、10%</p>
+</li>
+<li><p>不同账户阶段怎么选</p>
+</li>
+<li><p>怎么根据止损距离反推仓位：一个公式搞定</p>
+</li>
+<li><p>一个完整的例子</p>
+</li>
+<li><p>止损越远，仓位越小，这才是对的</p>
+</li>
+<li><p>为什么固定比例风险，比固定手数科学</p>
+</li>
+<li><p>问题一：它不随账户大小调整，风险忽大忽小</p>
+</li>
+<li><p>问题二：它不随止损距离调整，每笔风险不一致</p>
+</li>
+<li><p>固定比例风险好在哪</p>
+</li>
+<li><p>轻仓的好处：你以为是少赚，其实是多赚</p>
+</li>
+<li><p>好处一：扛得住浮亏，才拿得住单子</p>
+</li>
+<li><p>好处二：心态稳，判断不变形</p>
+</li>
+<li><p>好处三：留足子弹，机会来了能下手</p>
+</li>
+<li><p>一套能直接上手的仓位管理流程</p>
+</li>
+<li><p>写在最后：仓位失控是看不见的，除非你把它复盘出来</p>
+</li>
+</ul>
+<p>做交易的人，90%的精力都花在研究方向上：看图、找入场点、判断涨跌。但真正决定你能不能在这个市场活下来的，不是你看得准不准，是你每一笔押多大。同样一波行情，看对的人有的赚翻了，有的反而爆仓出局，区别就在仓位。今天我把仓位管理这件事从头讲透：重仓为什么会要你的命、单笔风险该控制在多少、怎么根据止损距离反推仓位、为什么固定比例风险比固定手数科学、轻仓到底好在哪。最后给你一套能直接套用的交易仓位计算方法。</p>
+<h2 id="引子：两个看对方向的人，一个赚翻一个出局"><a href="#引子：两个看对方向的人，一个赚翻一个出局" class="headerlink" title="引子：两个看对方向的人，一个赚翻一个出局"></a>引子：两个看对方向的人，一个赚翻一个出局</h2><p>我带过两个学员，姑且叫他们老 A 和老 B。</p>
+<p>那段时间他俩看的是同一个品种，方向判断也一模一样：都觉得要涨，都在差不多的位置进了多单。结果一个月后，老 A 账户翻了快一倍，老 B 爆仓离场。</p>
+<p>你猜区别在哪？不是入场点，不是消息，不是运气。</p>
+<p>是仓位。</p>
+<p>老 A 进场用了两成仓，中间价格回踩，浮亏了，他扛得住，最后吃到了整段行情。老 B 上来就满仓干，价格一回踩，账户瞬间浮亏 30%，心态崩了，在最低点割肉出局。然后行情转头就涨。</p>
+<p>同样看对方向，一个赚翻，一个出局。这种事我见得太多了，多到我现在敢下一句结论：</p>
+<p>新手输在不会看图，老手输在不会控仓。绝大多数账户归零，不是方向错，是押得太大。</p>
+<p>很多人把仓位管理当成高级话题，觉得是赚到钱以后才需要考虑的事。这个顺序完全反了。它不是锦上添花，是你进市场的第一道生死线。看错方向最多亏一笔，押错仓位能让你一笔出局，连翻盘的机会都不留给你。</p>
+<p>这篇文章不讲怎么看方向，只讲一件事：你手里这单，到底该押多大。</p>
+<p>方向决定你赚多赚少，仓位决定你能不能活到下一单。活下来，永远比看得准更重要。</p>
+<h2 id="重仓为什么是致命的：它从两个方向同时杀你"><a href="#重仓为什么是致命的：它从两个方向同时杀你" class="headerlink" title="重仓为什么是致命的：它从两个方向同时杀你"></a>重仓为什么是致命的：它从两个方向同时杀你</h2><p>重仓的危害不是”风险大一点”这么轻描淡写。它从两个方向同时下手，一个杀你的钱，一个杀你的心态。</p>
+<h3 id="第一个杀招：回撤被放大，一两笔就让你出局"><a href="#第一个杀招：回撤被放大，一两笔就让你出局" class="headerlink" title="第一个杀招：回撤被放大，一两笔就让你出局"></a>第一个杀招：回撤被放大，一两笔就让你出局</h3><p>算笔账。</p>
+<p>账户 10 万块，你每笔只押 10% 的仓位，碰上一波 20% 的反向波动，亏多少？10 万 × 10% × 20% &#x3D; 2000 块，账户回撤 2%。难受，但毫发无伤。</p>
+<p>换成满仓呢？10 万 × 100% × 20% &#x3D; 2 万，账户直接回撤 20%。</p>
+<p>更要命的是，亏损和回本是不对称的。你亏了 20%，需要涨 25% 才能回本；亏了 50%，需要翻倍（涨 100%）才能回本；亏了 80%，需要涨 400% 才能回本。</p>
+<p>重仓最阴险的地方，是它把一次失误变成了永久性损伤。轻仓亏 2%，下一单随手就赚回来；重仓亏 50%，你得连着做对好几笔、还得碰上翻倍行情，才能回到原点。很多人就是这样被一两笔重仓打进再也爬不起来的坑。</p>
+<p>市场不淘汰看错方向的人，它淘汰押注太大的人。 看错方向只是亏一笔，押注太大是直接出局。</p>
+<h3 id="第二个杀招：心态变形，拿不住单子"><a href="#第二个杀招：心态变形，拿不住单子" class="headerlink" title="第二个杀招：心态变形，拿不住单子"></a>第二个杀招：心态变形，拿不住单子</h3><p>钱的账好理解，这第二个杀招更隐蔽，杀伤力也更大。</p>
+<p>仓位太大，每一个价格的小跳动，换算成账户盈亏都是吓人的数字。价格往不利方向动一点点，你账面就是几千上万的浮亏，盯着屏幕手心冒汗，心跳加速。</p>
+<p>这种状态下，你根本拿不住单子。哪怕方向看对了，中间一个正常回踩，浮亏一放大，恐惧就压过判断，手一抖割了。很多人明明看对了却赚不到钱反而亏钱，不是行情的问题，是押得太大，大到扛不住正常波动。</p>
+<p>关于看对方向却拿不住、提前下车的问题，我专门写过一篇 拿不住盈利单，根子上很多都是仓位太重逼出来的。仓位一轻，心态就稳，你才能真正按计划做交易。</p>
+<p>重仓是个双重绞索：钱上让你回撤巨大难以翻身，心态上让你恐惧变形拿不住单。两条缠在一起，绝大多数账户就是这么没的。</p>
+<h2 id="单笔风险该控制在多少：1-2-规则和它背后的算法"><a href="#单笔风险该控制在多少：1-2-规则和它背后的算法" class="headerlink" title="单笔风险该控制在多少：1-2% 规则和它背后的算法"></a>单笔风险该控制在多少：1-2% 规则和它背后的算法</h2><p>知道了重仓的危害，问题就来了：到底该押多大才算合理？</p>
+<p>有个被无数职业交易者验证过的答案：单笔交易的最大亏损，控制在账户总资金的 1% 到 2%。</p>
+<p>注意这句话的重点。它说的不是”仓位占账户的 1-2%“，而是”这笔交易最多亏账户的 1-2%“。这是两码事，怎么换算后面第三段专门讲，这里先把原则说透。</p>
+<h3 id="为什么是-1-2-，不是-5-、10"><a href="#为什么是-1-2-，不是-5-、10" class="headerlink" title="为什么是 1-2%，不是 5%、10%"></a>为什么是 1-2%，不是 5%、10%</h3><p>用连亏来理解这个数字。</p>
+<p>任何交易系统都有连续亏损的时候，这是概率必然，再厉害的高手也躲不掉。问题是：连亏几次，你的账户还撑得住？</p>
+<p>假设你每笔风险定在 2%，那么：</p>
+<ul>
+<li><p>连亏 5 笔，账户回撤约 10%，小伤</p>
+</li>
+<li><p>连亏 10 笔，账户回撤约 18%，难受但没事</p>
+</li>
+<li><p>连亏 20 笔，账户回撤约 33%，伤筋动骨但还活着</p>
+</li>
+</ul>
+<p>如果你每笔风险定在 10% 呢？</p>
+<ul>
+<li><p>连亏 5 笔，账户回撤约 41%</p>
+</li>
+<li><p>连亏 10 笔，账户回撤约 65%</p>
+</li>
+<li><p>连亏 20 笔，账户基本归零</p>
+</li>
+</ul>
+<p>差距摆在这。同样连亏 10 笔，2% 的人只是难受一下，10% 的人基本被打死了。</p>
+<p>1-2% 规则的本质，是让你在连续犯错的情况下，依然能活在牌桌上。 它不保证你赚钱，保证的是你在赚钱之前不会先死掉。这是所有仓位管理的起点。</p>
+<h3 id="不同账户阶段怎么选"><a href="#不同账户阶段怎么选" class="headerlink" title="不同账户阶段怎么选"></a>不同账户阶段怎么选</h3><p>具体选 1% 还是 2%，看你自己的情况：</p>
+<ul>
+<li><p>新手、还在亏损期：用 1%，甚至 0.5%。你这个阶段的首要任务不是赚钱，是活下来、把系统磨出来。风险越小，犯错的成本越低，你能交易的次数越多，学得越快。</p>
+</li>
+<li><p>有稳定盈利系统的老手：可以用 2%，胜率高、盈亏比好的时候，2% 能让你的利润放大得更快。</p>
+</li>
+<li><p>任何时候都不要超过 2%：这是一条红线。超过 2%，连亏几把就能把你打残，再好的方法也救不回来。</p>
+</li>
+</ul>
+<p>这套思路和我之前讲的 止损方法 是配套的：先用百分比框定”这笔最多亏多少钱”，再用结构去找”止损放在哪个价位”。两者结合，才是完整的风控。</p>
+<h2 id="怎么根据止损距离反推仓位：一个公式搞定"><a href="#怎么根据止损距离反推仓位：一个公式搞定" class="headerlink" title="怎么根据止损距离反推仓位：一个公式搞定"></a>怎么根据止损距离反推仓位：一个公式搞定</h2><p>这一段最能直接上手。前面说”单笔最多亏 2%“，可具体到一笔交易，你该买多少手、多少张、多少个币？用止损距离反推。</p>
+<p>公式记下来：</p>
+<p>仓位 &#x3D; 账户可承受的最大亏损 ÷ 每单位的止损距离</p>
+<p>直接上数字。</p>
+<h3 id="一个完整的例子"><a href="#一个完整的例子" class="headerlink" title="一个完整的例子"></a>一个完整的例子</h3><p>假设你的情况是这样：</p>
+<ul>
+<li><p>账户总资金：10 万元</p>
+</li>
+<li><p>单笔风险：2%，也就是这笔最多亏 2000 元</p>
+</li>
+<li><p>你看好某个品种，打算在 100 元入场</p>
+</li>
+<li><p>根据图形结构，你的止损放在 95 元</p>
+</li>
+</ul>
+<p>那么：</p>
+<p>第一步，算出账户能承受的最大亏损：10 万 × 2% &#x3D; 2000 元。</p>
+<p>第二步，算出每单位的止损距离：100 - 95 &#x3D; 5 元。也就是说，每买 1 单位，如果止损被打到，你亏 5 元。</p>
+<p>第三步，反推仓位：2000 ÷ 5 &#x3D; 400 单位。</p>
+<p>所以这笔交易你该买 400 单位。这样一来，如果价格真跌到 95 触发止损，你正好亏 400 × 5 &#x3D; 2000 元，刚好是账户的 2%，分毫不差。</p>
+<h3 id="止损越远，仓位越小，这才是对的"><a href="#止损越远，仓位越小，这才是对的" class="headerlink" title="止损越远，仓位越小，这才是对的"></a>止损越远，仓位越小，这才是对的</h3><p>这个公式最妙的地方，是它会跟着止损距离自动调节仓位。</p>
+<p>换个例子。同样 10 万账户、2% 风险、入场价 100 元，这次结构要求止损放得更远，放在 90 元。</p>
+<p>止损距离变成 100 - 90 &#x3D; 10 元。仓位 &#x3D; 2000 ÷ 10 &#x3D; 200 单位。</p>
+<p>止损距离从 5 元拉到 10 元，仓位就从 400 单位自动砍到 200 单位。亏损金额始终锁死在 2000 元。</p>
+<p>这是专业和业余的分水岭。业余的人先决定买多少手，再看亏多少；专业的人先决定最多亏多少，再倒推买多少手。 前者仓位决定风险，后者风险决定仓位。顺序反一下，结果天差地别。</p>
+<p>把这个公式抄下来，贴在交易桌前。每次开仓前花十秒钟算一遍，能少走好几年弯路。</p>
+<p>不是先决定买多少，再看会亏多少；是先决定最多亏多少，再倒推能买多少。把这个顺序记反了，仓位管理就全是空话。</p>
+<h2 id="为什么固定比例风险，比固定手数科学"><a href="#为什么固定比例风险，比固定手数科学" class="headerlink" title="为什么固定比例风险，比固定手数科学"></a>为什么固定比例风险，比固定手数科学</h2><p>很多人开仓有个习惯：不管什么品种、什么行情、账户多少钱，永远买同样的手数，永远 2 手、永远 1 张。这叫固定手数，问题出在两个地方。</p>
+<h3 id="问题一：它不随账户大小调整，风险忽大忽小"><a href="#问题一：它不随账户大小调整，风险忽大忽小" class="headerlink" title="问题一：它不随账户大小调整，风险忽大忽小"></a>问题一：它不随账户大小调整，风险忽大忽小</h3><p>假设你固定每次买 2 手，止损 5 个点，每点 100 元，那么每笔的风险是固定的 1000 元。</p>
+<ul>
+<li><p>你账户有 10 万的时候，这 1000 元是 1% 风险，合理。</p>
+</li>
+<li><p>账户亏到 2 万的时候，这 1000 元变成了 5% 风险，太重了。</p>
+</li>
+<li><p>账户涨到 50 万的时候，这 1000 元只有 0.2% 风险，太轻了，钱没用起来。</p>
+</li>
+</ul>
+<p>问题就在这：账户在变，下注额不变，风险比例像过山车一样乱晃。账户越亏，承担的风险比例反而越高，等于在你最虚弱的时候让你押得最重。</p>
+<h3 id="问题二：它不随止损距离调整，每笔风险不一致"><a href="#问题二：它不随止损距离调整，每笔风险不一致" class="headerlink" title="问题二：它不随止损距离调整，每笔风险不一致"></a>问题二：它不随止损距离调整，每笔风险不一致</h3><p>不同交易的止损距离不一样，有的形态止损近，有的止损远。固定手数意味着止损远的那笔，实际亏的钱多得多，每笔风险根本不统一，整个账户的风险敞口一团乱麻。</p>
+<h3 id="固定比例风险好在哪"><a href="#固定比例风险好在哪" class="headerlink" title="固定比例风险好在哪"></a>固定比例风险好在哪</h3><p>固定比例风险（也就是前面讲的 1-2% 规则 + 反推仓位）完美解决了这两个问题：</p>
+<ul>
+<li><p>账户大，下注金额自动变大；账户小，下注金额自动缩小。 永远是总资金的固定比例，风险敞口始终恒定。</p>
+</li>
+<li><p>赚钱时复利放大，亏钱时自动减仓。 账户涨了，2% 对应的金额变大，下单变大，利润滚雪球；账户亏了，2% 对应的金额变小，下单变小，自动帮你刹车。这是一种内建的、不需要你动脑子的保护机制。</p>
+</li>
+</ul>
+<p>固定手数是把命运交给运气，固定比例风险是把命运握在规则里。 职业交易者和业余赌徒的区别，往往就藏在这个看似不起眼的选择里。</p>
+<p>顺便说一句，账户盈利、想顺势加大仓位的时候，加仓也有章法，不是随便往上堆。这部分我在 金字塔加仓法 里讲得很细：盈利的单子怎么分批加、加在哪个位置、怎么保证加仓后整体风险不失控。本篇讲单笔仓位的基础控制，那篇讲盈利后怎么科学放大，两篇配着看，仓位这块就完整了。</p>
+<h2 id="轻仓的好处：你以为是少赚，其实是多赚"><a href="#轻仓的好处：你以为是少赚，其实是多赚" class="headerlink" title="轻仓的好处：你以为是少赚，其实是多赚"></a>轻仓的好处：你以为是少赚，其实是多赚</h2><p>讲了这么多控制风险，可能有人心里在嘀咕：轻仓是不是太保守，钱赚得太慢？</p>
+<p>恰恰相反。轻仓表面是少赚，长期看反而多赚，好处藏在三个地方。</p>
+<h3 id="好处一：扛得住浮亏，才拿得住单子"><a href="#好处一：扛得住浮亏，才拿得住单子" class="headerlink" title="好处一：扛得住浮亏，才拿得住单子"></a>好处一：扛得住浮亏，才拿得住单子</h3><p>行情从来不是一条直线走到目标的，中间永远有反复、有回踩、有震荡。方向看对了，价格也不会立刻奖励你，它会先折磨你一段时间。</p>
+<p>轻仓的人浮亏在可承受范围内，心里不慌，扛过这段折磨，吃到最后整段利润。重仓的人，一个正常回踩浮亏就放大到睡不着觉，扛不住，提前割肉，然后眼睁睁看着行情按自己原来的判断走完。</p>
+<p>能不能拿住单子，本质不是意志力问题，是仓位问题。 仓位轻到让浮亏变得无所谓，你自然就拿得住，这比硬逼自己”要有耐心”管用一百倍。</p>
+<h3 id="好处二：心态稳，判断不变形"><a href="#好处二：心态稳，判断不变形" class="headerlink" title="好处二：心态稳，判断不变形"></a>好处二：心态稳，判断不变形</h3><p>重仓让心态变形，轻仓反过来让你心态平稳。单笔盈亏对账户的影响小，你不会因为一笔的波动患得患失，能用相对冷静的状态看盘、做决策。交易做到最后，拼的就是稳定心态下的持续正确决策。轻仓是实现它最便宜的方式。</p>
+<h3 id="好处三：留足子弹，机会来了能下手"><a href="#好处三：留足子弹，机会来了能下手" class="headerlink" title="好处三：留足子弹，机会来了能下手"></a>好处三：留足子弹，机会来了能下手</h3><p>重仓满仓的人一旦套住，全部资金都被占用、被套牢，后面再出现更好的机会，他没钱、也没心情去把握。轻仓的人手里永远留着子弹，既扛得住当前持仓，又能在真正的好机会出现时果断出手。</p>
+<p>这里要特别提醒一个反面案例：很多人轻仓进场后，价格一反向就忍不住去”摊平成本”，越亏越加。这是把轻仓的优势彻底毁掉的操作。 关于亏损加仓的坑，我专门写过 亏损加仓的陷阱，简单说就是：轻仓的子弹是用来抓新机会的，不是用来给亏损单子续命的。</p>
+<p>所以轻仓不是胆小。它用看起来赚得慢的代价，换来活得久、拿得住、心态稳、有余力这几样东西。在交易这个长期游戏里，它们加起来远比单笔重仓的快感值钱。</p>
+<p>轻仓不是赚得少，是亏得起。一个亏得起的人，才拿得住单、稳得住心、留得住子弹，最后反而赚得多。</p>
+<h2 id="一套能直接上手的仓位管理流程"><a href="#一套能直接上手的仓位管理流程" class="headerlink" title="一套能直接上手的仓位管理流程"></a>一套能直接上手的仓位管理流程</h2><p>道理讲完，给你一套可以立刻执行的流程。每次开仓前，按这四步走一遍，不超过一分钟。</p>
+<p>第一步：确定单笔风险比例。 根据你当前的阶段定死一个数字。新手或亏损期用 1%，有稳定系统的用 2%，绝不超过 2%。这个数字定下来就别天天改，改来改去就等于没有纪律。</p>
+<p>第二步：算出本笔最大亏损金额。 账户总资金 × 风险比例。比如 10 万账户、2% 风险，本笔最多亏 2000 元。</p>
+<p>第三步：根据图形结构定止损位，算出止损距离。 注意顺序，是先有合理的止损位（根据支撑阻力、形态结构来定，不是拍脑袋），再算入场价到止损价的距离。</p>
+<p>第四步：用公式反推仓位。 仓位 &#x3D; 最大亏损金额 ÷ 止损距离。算出来多少就下多少，一手不多，一手不少。</p>
+<p>就这四步，看起来简单，真正每一笔都坚持做到的人万里挑一。绝大多数人是知道却做不到，开仓时一冲动，公式全忘了，凭感觉就重仓干进去了。</p>
+<p>仓位失控，其实不是知识问题，是习惯问题。 你不是不懂 1-2% 规则，是控制不住自己的手。该轻仓的时候重仓了，该止损的时候加仓了，该等机会的时候追进去了，全是反复犯的坏习惯。</p>
+<p>关于这类”道理都懂、就是管不住手”的坏习惯，我在 管不住手的六个坏习惯 里做了系统的梳理，重仓和超额下单就是其中最致命的两个。而要真正改掉这些习惯，光靠”下次注意”是没用的，得让坏习惯在复盘里看得见、数得清。</p>
+<p>纪律这东西，也不是靠咬牙硬扛逼出来的。我在 纪律是练出来的，不是逼出来的 里讲过，靠意志力对抗本能注定失败，真正有效的是用机制、用复盘、用数据，让正确的行为变成自动反应。仓位管理也是同理。</p>
+<p>最后补一句关于盈亏比的事。仓位算好了，止损放好了，还得看这笔交易值不值得做，这就要算 盈亏比：你冒着亏 2000 元的风险，潜在能赚多少？如果潜在盈利还不到 2000 元，那这笔交易再怎么算仓位都不划算，根本不该开。仓位管理解决的是”押多大”，盈亏比解决的是”值不值得押”，两者一起，才构成完整的开仓决策。</p>
+<h2 id="写在最后：仓位失控是看不见的，除非你把它复盘出来"><a href="#写在最后：仓位失控是看不见的，除非你把它复盘出来" class="headerlink" title="写在最后：仓位失控是看不见的，除非你把它复盘出来"></a>写在最后：仓位失控是看不见的，除非你把它复盘出来</h2><p>回到开头那两个学员。老 A 和老 B 的差距，不是天赋，不是运气，就是一个会控仓、一个不会。更扎心的是，老 B 直到爆仓那天都没意识到问题出在仓位上，他一直以为是自己看错了行情。</p>
+<p>这就是仓位失控最可怕的地方：它是隐形的。 重仓一次没出事，你会觉得这次没问题；超额下单赚了钱，你会觉得自己有魄力。直到某一天一笔重仓把你打到出局，你才恍然大悟，可那时候已经晚了。</p>
+<p>光靠脑子记是记不住的。你以为自己每笔都控制在 2%，回头一笔笔复盘，会发现自己时不时就破例重仓、时不时就忍不住超额。这些”时不时”单看每一笔都不严重，攒到一起就是压垮账户的那根稻草。</p>
+<p>所以仓位管理的最后一环，不是知识，是让它在复盘里看得见。</p>
+<ul>
+<li><p>AI 坏习惯病历：自动扫描你的每一笔交易，揪出你重仓了几次、单笔风险超额了几次、有没有在亏损单上加仓。这些你自己记不住、不愿承认的事，它一笔笔列给你看，像一份诚实的体检报告。</p>
+</li>
+<li><p>纪律分：把你的仓位控制、止损执行、风险敞口量化成一个分数，让你的纪律水平变成看得见、可追踪的数字，而不是一句模糊的”我还行”。</p>
+</li>
+<li><p>复盘系统：每一笔交易自动归档，仓位、止损、盈亏一目了然，方便你回看自己到底是怎么把账户做亏的。</p>
+</li>
+<li><p>真人教练 + 复盘社区：有不懂的、改不动的，有真人教练带你看你的病历；还有一群同样在认真复盘的交易者，互相照着镜子进步。</p>
+</li>
+</ul>
+<p>我得说清楚，工具不能替你交易，也不能保证你赚钱。它能做的，是把你那些藏在感觉里、自己骗自己的坏习惯，变成黑纸白字的数据，让你想赖都赖不掉。改掉重仓和超额，你的账户存活率立刻就上一个台阶。</p>
+<p>免责声明：本文为交易教育与复盘方法分享，文中所有数据、案例和计算均为说明仓位管理原理所用，不构成任何投资建议。交易有风险，入市需谨慎。仓位管理能帮你控制风险、提高存活率，但不能保证盈利。请根据自身风险承受能力，独立做出交易决策，并对自己的账户负责。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="仓位计算实验室"><a href="#仓位计算实验室" class="headerlink" title="仓位计算实验室"></a>仓位计算实验室</h3><p>输入本金、止损距离和可承受亏损，直接算出这一笔该开多大</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="老恶魔资金管理怎么做的：5-到-10-份本金切分、3-倍强制提现与反归零数学"><a href="#老恶魔资金管理怎么做的：5-到-10-份本金切分、3-倍强制提现与反归零数学" class="headerlink" title="老恶魔资金管理怎么做的：5 到 10 份本金切分、3 倍强制提现与反归零数学"></a>老恶魔资金管理怎么做的：5 到 10 份本金切分、3 倍强制提现与反归零数学</h3><p>深度拆解《老恶魔谈合约》排在第一位的资金管理框架：精确测算 10 万元总本金一把梭哈（单轮归零率 50%）与切分 5 份（连败清零率 3.13%）及 10 份（0.10%）的生存概率落差，复盘 1 万做到 5 万强制提现 3 万、5 万攒到 20 万重划 8 份的抽水算术，并划清与传统 1% 风控线的适用边界。</p>
+<h3 id="亏完立刻想做下一单：单笔风险从-1-提到-2-，同样五连亏的账户损失从-4-9-变成-9-6"><a href="#亏完立刻想做下一单：单笔风险从-1-提到-2-，同样五连亏的账户损失从-4-9-变成-9-6" class="headerlink" title="亏完立刻想做下一单：单笔风险从 1% 提到 2%，同样五连亏的账户损失从 4.9% 变成 9.6%"></a>亏完立刻想做下一单：单笔风险从 1% 提到 2%，同样五连亏的账户损失从 4.9% 变成 9.6%</h3><p>刚止损出来，手就想立刻开下一单，而且往往还想开得更大一点，理由是快点把刚才那笔补回来。这个冲动的代价不需要用道理去劝，它可以直接算出来：把单笔风险从 1% 提到 2%，五连亏的账户损失从 4.9% 变成 9.6%，而胜率 40% 的系统在 50 笔样本里出现五连亏的概率是 83.5%，在 100 笔里是 97.6%。也就是说加倍是在一件大概率会发生的事情上把损失翻倍。这篇把这笔账逐步算完。</p>
+<h3 id="日亏损上限设多少：按本金比例的三档-1-、2-、3-，以及日内熔断为什么比月度更重要"><a href="#日亏损上限设多少：按本金比例的三档-1-、2-、3-，以及日内熔断为什么比月度更重要" class="headerlink" title="日亏损上限设多少：按本金比例的三档 1%、2%、3%，以及日内熔断为什么比月度更重要"></a>日亏损上限设多少：按本金比例的三档 1%、2%、3%，以及日内熔断为什么比月度更重要</h3><p>日亏损上限不该拍一个百分比，它由单笔风险反推：日上限等于单笔风险的两到三倍，意味着你一天最多允许自己错两三次。这篇给出三档数字和各自对应的单笔风险、上限基数该用哪个权益、触发之后的四个强制动作、三个最常见的绕过漏洞，以及日线闸门和月度闸门同时存在时哪条先到走哪条。</p>
+<h3 id="账户回撤到多少该停手：三档阈值-8-、15-、25-，各带恢复条件"><a href="#账户回撤到多少该停手：三档阈值-8-、15-、25-，各带恢复条件" class="headerlink" title="账户回撤到多少该停手：三档阈值 8%、15%、25%，各带恢复条件"></a>账户回撤到多少该停手：三档阈值 8%、15%、25%，各带恢复条件</h3><p>回撤 10% 还是 20% 该停手，这个问题的答案不该拍脑袋，它由三样东西反推出来：回本需要涨多少、按你的期望值需要多少笔才能涨回来、以及正常连亏在你的仓位下会造成多大回撤。回撤 20% 需要涨 25% 才回本，按胜率 40% 盈亏比 2 的系统计算需要约 125 笔交易。这篇给出三档阈值、每一档的强制动作和明确的恢复条件，并附完整的回本难度表。</p>
+<h3 id="月度最大回撤上限设多少：三档-4-、7-、8-，以及它为什么只有两个百分点的自由度"><a href="#月度最大回撤上限设多少：三档-4-、7-、8-，以及它为什么只有两个百分点的自由度" class="headerlink" title="月度最大回撤上限设多少：三档 4%、7%、8%，以及它为什么只有两个百分点的自由度"></a>月度最大回撤上限设多少：三档 4%、7%、8%，以及它为什么只有两个百分点的自由度</h3><p>月度回撤上限不是你挑一个顺眼的百分比，它被两条线夹在中间：往下不能低于一次正常连亏的成本，否则系统没坏你就被踢出场；往上不能超过账户回撤软线 8%，否则月度线永远不会先响，等于不存在。对单笔风险 1% 的标准配置来说，这个区间只有 6% 到 8% 两个百分点宽。这篇给出三档数字、月内回撤的准确口径、每档的恢复条件，以及日线、月线、账户线三条闸门谁先到走谁的判定规则。</p>
+<h3 id="交易十条铁律：想在市场活下来，请写下来贴在电脑旁"><a href="#交易十条铁律：想在市场活下来，请写下来贴在电脑旁" class="headerlink" title="交易十条铁律：想在市场活下来，请写下来贴在电脑旁"></a>交易十条铁律：想在市场活下来，请写下来贴在电脑旁</h3><p>散户和职业交易者的差距，很多时候不在方法，而在有没有一套写下来、贴在电脑旁、每天开盘前必看一遍的死规则。这十条铁律涵盖仓位、止损、行情判断、资金规模、亏损熔断，条条都是用真实亏损换来的底线。</p>
+<p>配套免费工具</p>
+<p>仓位计算实验室</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/%E8%B5%84%E9%87%91%E7%AE%A1%E7%90%86/" rel="tag"># 资金管理</a>
+              <a href="/tags/%E4%BB%93%E4%BD%8D%E7%AE%A1%E7%90%86/" rel="tag"># 仓位管理</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260621-recover-from-losing-streak/" rel="prev" title="连续亏损怎么走出来：交易低谷期的自救指南">
+                  <i class="fa fa-angle-left"></i> 连续亏损怎么走出来：交易低谷期的自救指南
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260621-loss-averaging-trap/" rel="next" title="亏损加仓摊平为什么致命：马丁补仓爆仓算例、对比与戒断方法">
+                  亏损加仓摊平为什么致命：马丁补仓爆仓算例、对比与戒断方法 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

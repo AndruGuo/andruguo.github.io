@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;rth-eth-trading-session-timing-filter&#x2F;   引子：系统没变，为什么这个月突然开始持续亏损  时段的本质：谁在主导价格，决定了这套系统好不好用  怎么判断你现在所处的是主要时段还是非主要时段  为什么波段交易者在非主要时段做单最痛苦  时间过滤不是玄学，是可以用数据验证的  各市">
+<meta property="og:type" content="article">
+<meta property="og:title" content="交易时间如果选错了，做什么都没意义：主要交易时段与非主要时段的选择逻辑">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260830-rth-eth-trading-session-timing-filter/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;rth-eth-trading-session-timing-filter&#x2F;   引子：系统没变，为什么这个月突然开始持续亏损  时段的本质：谁在主导价格，决定了这套系统好不好用  怎么判断你现在所处的是主要时段还是非主要时段  为什么波段交易者在非主要时段做单最痛苦  时间过滤不是玄学，是可以用数据验证的  各市">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-08-30T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.859Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="A股">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="期货">
+<meta property="article:tag" content="止损">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260830-rth-eth-trading-session-timing-filter/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260830-rth-eth-trading-session-timing-filter/","path":"交易/20260830-rth-eth-trading-session-timing-filter/","title":"交易时间如果选错了，做什么都没意义：主要交易时段与非主要时段的选择逻辑"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>交易时间如果选错了，做什么都没意义：主要交易时段与非主要时段的选择逻辑 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%95%E5%AD%90%EF%BC%9A%E7%B3%BB%E7%BB%9F%E6%B2%A1%E5%8F%98%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%99%E4%B8%AA%E6%9C%88%E7%AA%81%E7%84%B6%E5%BC%80%E5%A7%8B%E6%8C%81%E7%BB%AD%E4%BA%8F%E6%8D%9F"><span class="nav-number">1.</span> <span class="nav-text">引子：系统没变，为什么这个月突然开始持续亏损</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%97%B6%E6%AE%B5%E7%9A%84%E6%9C%AC%E8%B4%A8%EF%BC%9A%E8%B0%81%E5%9C%A8%E4%B8%BB%E5%AF%BC%E4%BB%B7%E6%A0%BC%EF%BC%8C%E5%86%B3%E5%AE%9A%E4%BA%86%E8%BF%99%E5%A5%97%E7%B3%BB%E7%BB%9F%E5%A5%BD%E4%B8%8D%E5%A5%BD%E7%94%A8"><span class="nav-number">2.</span> <span class="nav-text">时段的本质：谁在主导价格，决定了这套系统好不好用</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%8E%E4%B9%88%E5%88%A4%E6%96%AD%E4%BD%A0%E7%8E%B0%E5%9C%A8%E6%89%80%E5%A4%84%E7%9A%84%E6%98%AF%E4%B8%BB%E8%A6%81%E6%97%B6%E6%AE%B5%E8%BF%98%E6%98%AF%E9%9D%9E%E4%B8%BB%E8%A6%81%E6%97%B6%E6%AE%B5"><span class="nav-number">3.</span> <span class="nav-text">怎么判断你现在所处的是主要时段还是非主要时段</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%B3%A2%E6%AE%B5%E4%BA%A4%E6%98%93%E8%80%85%E5%9C%A8%E9%9D%9E%E4%B8%BB%E8%A6%81%E6%97%B6%E6%AE%B5%E5%81%9A%E5%8D%95%E6%9C%80%E7%97%9B%E8%8B%A6"><span class="nav-number">4.</span> <span class="nav-text">为什么波段交易者在非主要时段做单最痛苦</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%97%B6%E9%97%B4%E8%BF%87%E6%BB%A4%E4%B8%8D%E6%98%AF%E7%8E%84%E5%AD%A6%EF%BC%8C%E6%98%AF%E5%8F%AF%E4%BB%A5%E7%94%A8%E6%95%B0%E6%8D%AE%E9%AA%8C%E8%AF%81%E7%9A%84"><span class="nav-number">5.</span> <span class="nav-text">时间过滤不是玄学，是可以用数据验证的</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%84%E5%B8%82%E5%9C%BA%E6%B4%BB%E8%B7%83%E6%97%B6%E6%AE%B5%E4%B8%8E%E5%86%B7%E6%B8%85%E6%97%B6%E6%AE%B5%E7%9A%84%E5%85%B7%E4%BD%93%E5%AF%B9%E7%85%A7"><span class="nav-number">6.</span> <span class="nav-text">各市场活跃时段与冷清时段的具体对照</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8A%8A%E6%97%B6%E9%97%B4%E8%BF%87%E6%BB%A4%E5%8A%A0%E8%BF%9B%E4%BD%A0%E7%9A%84%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F%E9%87%8C"><span class="nav-number">7.</span> <span class="nav-text">把时间过滤加进你的交易系统里</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E8%AF%AF%E5%8C%BA%EF%BC%9A%E4%B8%8D%E8%A6%81%E6%8A%8A%E6%97%B6%E9%97%B4%E8%BF%87%E6%BB%A4%E5%81%9A%E6%88%90%E5%9B%A0%E5%99%8E%E5%BA%9F%E9%A3%9F"><span class="nav-number">8.</span> <span class="nav-text">常见误区：不要把时间过滤做成因噎废食</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">9.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E8%A7%84%E5%88%99%E5%8D%A1%E7%89%87"><span class="nav-number">9.1.</span> <span class="nav-text">交易规则卡片</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%E6%97%A5%E8%AE%B0"><span class="nav-number">9.2.</span> <span class="nav-text">交易复盘日记</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">9.3.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">10.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">11.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%9F%AD%E7%BA%BFvs%E6%97%A5%E5%86%85vs%E6%B3%A2%E6%AE%B5%EF%BC%9A%E9%80%89%E9%94%99%E8%B5%9B%E9%81%93%E6%98%AF%E4%BD%A0%E4%BA%8F%E6%8D%9F%E7%9A%84%E7%9C%9F%E6%AD%A3%E5%8E%9F%E5%9B%A0"><span class="nav-number">11.1.</span> <span class="nav-text">短线vs日内vs波段：选错赛道是你亏损的真正原因</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%97%A5%E5%86%85%E9%BB%84%E9%87%912%E5%B0%8F%E6%97%B6%E5%AE%9A%E5%BE%8B%EF%BC%9A%E4%BD%A0%E6%AF%8F%E5%A4%A9%E7%9B%AF%E7%9B%988%E5%B0%8F%E6%97%B6%EF%BC%8C6%E5%B0%8F%E6%97%B6%E5%9C%A8%E5%B8%AE%E5%B8%82%E5%9C%BA%E6%89%93%E5%B7%A5"><span class="nav-number">11.2.</span> <span class="nav-text">日内黄金2小时定律：你每天盯盘8小时，6小时在帮市场打工</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%97%A5%E5%86%85%E4%BA%A4%E6%98%93%E5%AE%8C%E6%95%B4%E6%A1%86%E6%9E%B6%EF%BC%9A9%E4%B8%AA%E7%A1%AC%E6%8A%80%E8%83%BD%E6%8B%86%E8%A7%A3%EF%BC%8C%E4%BB%8E%E5%BC%80%E7%9B%98%E5%87%86%E5%A4%87%E5%88%B0%E6%94%B6%E7%9B%98%E5%A4%8D%E7%9B%98"><span class="nav-number">11.3.</span> <span class="nav-text">日内交易完整框架：9个硬技能拆解，从开盘准备到收盘复盘</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BC%80%E7%9B%98%E5%8C%BA%E9%97%B4%E7%AA%81%E7%A0%B4%EF%BC%88ORB%EF%BC%89%E6%80%8E%E4%B9%88%E5%81%9A%EF%BC%9A%E6%97%A9%E7%9B%98%E5%89%8D-90-%E5%88%86%E9%92%9F%E7%9A%84-3-%E4%B8%AA%E7%BB%9F%E8%AE%A1%E8%A7%84%E5%BE%8B%E4%B8%8E%E5%85%A5%E5%9C%BA%E8%A7%84%E5%88%99"><span class="nav-number">11.4.</span> <span class="nav-text">开盘区间突破（ORB）怎么做：早盘前 90 分钟的 3 个统计规律与入场规则</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B3%A2%E6%AE%B5%E4%BA%A4%E6%98%93%E5%AE%8C%E6%95%B4%E6%A1%86%E6%9E%B6%EF%BC%9A3-7-%E5%A4%A9%E6%8C%81%E4%BB%93%E7%9A%84%E5%AE%9E%E6%88%98%E6%96%B9%E6%B3%95%E8%AE%BA"><span class="nav-number">11.5.</span> <span class="nav-text">波段交易完整框架：3-7 天持仓的实战方法论</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%BB%84%E9%87%91%E4%B8%AD%E7%BA%BF%E6%B3%A2%E6%AE%B5%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%EF%BC%9A3%E7%AC%94%E7%9C%9F%E5%AE%9E%E4%BA%A4%E6%98%93%E7%9A%84%E5%AE%8C%E6%95%B4%E8%AE%B0%E5%BD%95"><span class="nav-number">11.6.</span> <span class="nav-text">黄金中线波段交易复盘：3笔真实交易的完整记录</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260830-rth-eth-trading-session-timing-filter/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="交易时间如果选错了，做什么都没意义：主要交易时段与非主要时段的选择逻辑 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          交易时间如果选错了，做什么都没意义：主要交易时段与非主要时段的选择逻辑
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-08-30 12:00:00" itemprop="dateCreated datePublished" datetime="2026-08-30T12:00:00+08:00">2026-08-30</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>7.8k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>7 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/rth-eth-trading-session-timing-filter/">https://www.xtradingtime.com/articles/rth-eth-trading-session-timing-filter/</a></p>
+</blockquote>
+<ul>
+<li><p>引子：系统没变，为什么这个月突然开始持续亏损</p>
+</li>
+<li><p>时段的本质：谁在主导价格，决定了这套系统好不好用</p>
+</li>
+<li><p>怎么判断你现在所处的是主要时段还是非主要时段</p>
+</li>
+<li><p>为什么波段交易者在非主要时段做单最痛苦</p>
+</li>
+<li><p>时间过滤不是玄学，是可以用数据验证的</p>
+</li>
+<li><p>各市场活跃时段与冷清时段的具体对照</p>
+</li>
+<li><p>把时间过滤加进你的交易系统里</p>
+</li>
+<li><p>常见误区：不要把时间过滤做成因噎废食</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>做交易的时间如果选错了，做什么都是没有意义的。你可以自己统计一下，同一套系统在不同的时间段做，结果会天差地别。很多人把这个归结为系统失效，其实真正的原因是场合不对，是你在程序化主导的时段用人的逻辑硬做，被快速扫荡反复打止损，等你判断对方向的时候，成本已经被磨掉了一大截。今天把这个容易被忽视的过滤维度讲透，给出A股、期货、外汇、加密各个市场都能直接套用的判断方法。</p>
+<h2 id="引子：系统没变，为什么这个月突然开始持续亏损"><a href="#引子：系统没变，为什么这个月突然开始持续亏损" class="headerlink" title="引子：系统没变，为什么这个月突然开始持续亏损"></a>引子：系统没变，为什么这个月突然开始持续亏损</h2><p>这是一个我反复见过的场景。</p>
+<p>一个做波段的交易者，用同一套突破加回踩的系统做了小半年，前三个月月月盈利，回测数据也很扎实，胜率不低，盈亏比也说得过去。可是从某个月开始，账户开始持续失血，每天都在被扫损，方向判断对了三次，账户却越亏越多。</p>
+<p>他做的第一件事是怀疑系统。是不是参数需要重新优化，是不是市场结构变了，是不是这套逻辑已经失效了。他花了两周时间重新回测，把止损位置调宽，把入场条件收紧，结果实盘依然亏损，只是亏损速度慢了一点。</p>
+<p>后来我让他做一件很简单的事：把过去三个月的每一笔交易，按照下单的具体时间点标出来，再分别统计不同时间段的胜率和盈亏比。</p>
+<p>结果一目了然。他在开盘后一个半小时之内做的单子，胜率超过六成，盈亏比稳定在一点五以上。而他在午盘平淡期、隔夜时段、以及节假日前后的低流动性时间做的单子，胜率不到三成，而且经常是判断方向对了，却先被一根插针打掉止损，等价格真正按照预期方向走的时候，他已经出局了。</p>
+<p>问题从来不在系统，而在于他把一套只在人参与为主的时段才有效的逻辑，硬生生搬到了程序化主导、大资金调仓的时段去用。这不是系统失效，这是你选错了做交易的时间。</p>
+<p>你应该考虑的事情，从来不是要不要换一个更厉害的指标，而是交易系统失效的时候，你要考虑到的是一个动态的时间维度，而不是所谓的指标本身出了问题。</p>
+<h2 id="时段的本质：谁在主导价格，决定了这套系统好不好用"><a href="#时段的本质：谁在主导价格，决定了这套系统好不好用" class="headerlink" title="时段的本质：谁在主导价格，决定了这套系统好不好用"></a>时段的本质：谁在主导价格，决定了这套系统好不好用</h2><p>期货和外汇圈子里常说的RTH和ETH，全称是Regular Trading Hours和Extended Trading Hours，翻译过来就是常规交易时段和延长交易时段。这两个词听起来偏专业，背后的逻辑其实很朴素：一天之内，有一段时间是真实的买卖双方在自然撮合价格，也有一段时间是程序化交易和大资金在悄悄调仓、试探流动性。</p>
+<p>在人参与为主的主要时段，价格的形成过程更接近真实供需。散户在看盘、机构的交易员在盯屏、做市商在正常报价，每一次波动背后都有相对完整的逻辑链条，趋势一旦形成往往有延续性，回踩之后能反弹，突破之后能确认。</p>
+<p>而在程序化主导的时段，情况完全不同。这个时候真实参与者少，流动性薄，挂单深度不够，任何一笔稍大的委托单都可能直接把价格推穿好几个价位。程序化策略会利用这种薄弱流动性，主动扫掉挂在关键位置的止损单，制造出一根跳跃性的插针，等散户被震出局之后价格再回到原来的区间。这种走势对人的判断来说毫无逻辑可言，因为它本来就不是给人看的，是算法之间的博弈。</p>
+<p>同一套系统，放在这两种截然不同的价格形成机制里，表现自然会天差地别。你的突破策略在主要时段能吃到真实的趋势延续，在非主要时段却只会不断被插针打止损，即便你最终判断的大方向是对的，前面的止损成本也已经把利润吃掉了一大半。</p>
+<p>交易系统不存在放之四海皆准这回事。一套系统在人参与为主的主要时段可能是稳定盈利的，换到程序化主导的时段大概率就是亏钱的，这不是系统本身的问题，是你没有把时间这个变量纳入系统。</p>
+<h2 id="怎么判断你现在所处的是主要时段还是非主要时段"><a href="#怎么判断你现在所处的是主要时段还是非主要时段" class="headerlink" title="怎么判断你现在所处的是主要时段还是非主要时段"></a>怎么判断你现在所处的是主要时段还是非主要时段</h2><p>不同市场对主要时段和非主要时段的划分方式不一样，但判断逻辑是共通的，就看两个指标：这个时间段里真实参与者的密度够不够，成交量是不是稳定放大而不是脉冲式跳变。</p>
+<p>期货和外汇市场里，RTH通常对应交易所公开喊价或者主力机构集中活跃的时间窗口，比如美股期货的常规交易时段，或者外汇市场里伦敦盘和纽约盘重叠的那几个小时。ETH则对应亚盘早段、隔夜盘、以及主力时段之外的延长交易时间，这段时间挂单稀薄，经常出现跳空和插针，可以参考盘前盘后交易的执行陷阱里讲到的流动性稀薄和止损单形同虚设的问题，本质上就是这个道理的另一种表现。</p>
+<p>如果你做的是外汇，可以直接套用ICT体系里常提的亚盘积累、伦敦操纵、纽约反转这套框架，亚盘早段流动性薄，价格容易被引导到一个假的方向，伦敦盘开盘后资金开始试探真正的方向，纽约盘承接伦敦盘的动能完成反转或延续，具体的剧本可以参考AMD时间模型，里面把一天的流动性怎么被逐步消耗和释放讲得很细。</p>
+<p>如果你做的是A股，主要时段和非主要时段的划分方式又不一样。早盘开盘后的半小时到一小时，是全天信息密度最高、资金动作最集中的窗口，隔夜的消息、涨跌停的分歧、机构的调仓意图，都会在这段时间集中释放，这段时间可以参考开盘30分钟怎么读盘里讲的跳空和第一根K线判断方法。尾盘半小时同样是主要时段，因为这是当天资金最后表态的窗口，很多主力会在尾盘完成加仓或者出货的最后动作。而午盘之后到下午两点半左右这段区间，往往是全天最平淡的时候，量能萎缩，价格在窄幅区间里反复拉锯，这个时候硬做，止损成本会明显放大。</p>
+<p>如果你做的是加密货币，情况更复杂一些，因为加密市场没有明确的开收盘，但同样存在活跃度的周期性变化。亚盘时段成交量相对偏低，欧盘开盘后流动性明显放大，美盘开盘尤其是和欧盘重叠的那几个小时，是全天流动性和波动率都最高的窗口。而亚欧美盘交接的边界时刻，往往是流动性真空期，这个时候挂单深度骤降，程序化策略最喜欢在这种真空期制造插针，把散户的止损位精准扫掉。</p>
+<p>判断你当下所处的时段，不需要背记一堆时间表，只需要养成一个习惯：打开分时图，看成交量的分布形态。如果成交量是持续、平稳放大的，说明这是真实参与者在推动价格，属于主要时段。如果成交量是脉冲式、瞬间跳变然后迅速萎缩的，说明这更可能是程序化在做局，属于非主要时段。</p>
+<h2 id="为什么波段交易者在非主要时段做单最痛苦"><a href="#为什么波段交易者在非主要时段做单最痛苦" class="headerlink" title="为什么波段交易者在非主要时段做单最痛苦"></a>为什么波段交易者在非主要时段做单最痛苦</h2><p>日内交易者对时段的感知通常更敏感，很容易察觉某个时间段行情特别难做。但波段交易者恰恰是最容易忽略这个变量的群体，很多人理所当然地认为：既然拿的是几天到几周的仓位，具体哪个小时入场根本不重要。</p>
+<p>这忽略了一个关键事实：入场和加仓的那一刻，恰恰是最容易被非主要时段的插针影响的时刻。大方向判断可能正确，但如果选择在流动性真空期挂单入场或者设置止损，止损位很可能正好卡在程序化策略最容易扫到的价位上。</p>
+<p>具体的痛苦过程是这样的：波段交易者看到一个符合系统条件的信号，在非主要时段下单，价格短时间内被一根插针击穿止损位，止损被触发出局。几个小时之后，主要时段开始，真实资金入场，价格按照原本判断的方向运行，甚至走出了一波完整的趋势。交易者站在场外眼睁睁看着自己判断对的方向在没有自己参与的情况下兑现，这种挫败感比单纯的亏损更磨人，因为它会让人开始怀疑自己的判断能力，而问题根本不在判断上。</p>
+<p>统计意义上，这种模式如果持续发生，长期下来大概率是亏钱的。哪怕每一次的方向判断胜率不低，只要入场和止损的时间点系统性地落在非主要时段，磨损成本就会持续侵蚀账户，最终表现为一条缓慢下滑的权益曲线，看起来像是系统在失效，实际上是场合选错了。</p>
+<p>这也是为什么单纯优化止损宽度或者入场条件解决不了根本问题。止损放宽确实能减少一部分被插针打掉的情况，但代价是单笔风险敞口变大，长期下来对资金曲线的伤害更大。真正有效的做法是从源头上过滤掉非主要时段的信号，而不是在错误的时间里想办法忍受更大的波动。</p>
+<p>错过一笔交易的成本是零，你不会因为没有在非主要时段下单而亏钱。但在非主要时段做错一笔交易，代价可能是好几个百分点的账户回撤，这笔账怎么算都划不来。</p>
+<h2 id="时间过滤不是玄学，是可以用数据验证的"><a href="#时间过滤不是玄学，是可以用数据验证的" class="headerlink" title="时间过滤不是玄学，是可以用数据验证的"></a>时间过滤不是玄学，是可以用数据验证的</h2><p>很多人一听到时间过滤，第一反应是这属于玄学，觉得市场每天都不一样，哪有那么固定的规律。但实际上，时间过滤是所有过滤维度里最容易被统计验证的一个，因为它只需要你在已有的交易记录里多加一个字段。</p>
+<p>具体的判断方法分两步。</p>
+<p>第一步是看分时成交量分布。打开你交易品种过去一段时间的分时图，观察成交量在一天之内的分布规律，标出成交量持续放大的时间区间和成交量长期萎缩的时间区间。这一步的目的不是精确到分钟，而是先划出一个大致的活跃时段和冷清时段的边界。需要提醒的是，周期选择和时段选择是两个独立的变量，不要把它们混为一谈。</p>
+<p>第二步是回溯历史同一时段的胜率统计。把你过去至少三个月、最好是半年以上的交易记录拉出来，给每一笔交易标注下单的具体时间段，然后按时段分组，分别计算每个时段的胜率、平均盈亏比、以及净收益贡献。样本量不需要特别大，但至少要保证每个时段有二十笔以上的交易记录，否则统计意义不足。</p>
+<p>做完这两步之后，你会得到一张直观的表格：哪些时段是黄金窗口，哪些时段是持续拖累账户的重灾区。接下来很简单，把重灾区时段直接从系统里剔除，哪怕信号再完美，只要落在非主要时段就不下单。</p>
+<p>这个方法之所以有效，是因为它把模糊的感受变成了可以量化的规则。很多交易者能隐约感觉到某个时间段特别难做，却没有沉淀成具体规则，每次都要靠临场的意志力去克制冲动，而规则比意志力可靠得多。</p>
+<h2 id="各市场活跃时段与冷清时段的具体对照"><a href="#各市场活跃时段与冷清时段的具体对照" class="headerlink" title="各市场活跃时段与冷清时段的具体对照"></a>各市场活跃时段与冷清时段的具体对照</h2><p>把上面的方法论落到具体市场，可以整理出一份可以直接参考的时段对照表。</p>
+<p>A股的活跃时段集中在开盘后半小时到一小时，以及尾盘半小时。开盘阶段是隔夜信息和情绪的集中释放窗口，尾盘阶段是资金当日态度的最终表态窗口，成交量和波动率通常全天最高。冷清时段是午盘之后到下午两点半左右，量能萎缩，多空双方都在观望，价格容易陷入无意义的窄幅震荡，开盘后90分钟为什么决定全天里对这三个统计规律有更细的拆解。</p>
+<p>期货市场的活跃时段通常对应交易所主力合约的集中交易时间，以及夜盘开盘后与外盘联动最强的那一两个小时。冷清时段是夜盘后半段，尤其是凌晨时分，成交量极度萎缩，挂单深度不足，容易出现单边脉冲。</p>
+<p>外汇市场的活跃时段是伦敦盘和纽约盘重叠的那几个小时，全球最大的两个交易中心同时在线，流动性最充沛，趋势延续性也最强。冷清时段是亚盘早段，尤其是东京盘刚开盘的一到两个小时，价格容易被引导到假方向，等伦敦盘开盘再被打回原形。</p>
+<p>加密货币市场的活跃时段是欧盘和美盘重叠的窗口，机构资金和杠杆资金的活跃度处于全天高点。冷清时段是亚盘中段，以及欧美盘交接的过渡时刻，这个过渡时刻虽短，但恰恰是插针最容易出现的地方，因为两边的真实参与者还没有完全接力上来。</p>
+<p>这份对照表只是起点，不是绝对真理。每个品种的具体节奏都有细微差异，最终还是要回到第四部分讲的方法上，用自己的交易记录做一遍统计验证，才能得出真正适合自己系统的划分。</p>
+<h2 id="把时间过滤加进你的交易系统里"><a href="#把时间过滤加进你的交易系统里" class="headerlink" title="把时间过滤加进你的交易系统里"></a>把时间过滤加进你的交易系统里</h2><p>确认了黄金时段和重灾区时段之后，接下来要把这个判断固化成系统里的一个独立模块，而不是靠临场记忆去判断。</p>
+<p>最简单的做法是建立一份时段白名单和黑名单。白名单是经过统计验证胜率和盈亏比明显占优的区间，只有落在这些区间内的信号才允许执行。黑名单是统计上明显拖累账户的区间，哪怕信号再完美，也直接过滤掉不下单。</p>
+<p>如果不想一刀切，也可以用分时段仓位系数来做柔性过滤：黄金时段正常仓位执行，中性时段仓位打七折或五折，重灾区时段仓位打到很低甚至为零，这样既保留系统完整性，又把非主要时段的风险敞口压缩到可接受范围。</p>
+<p>程序化执行的交易者，只需要在信号生成和下单执行之间加一层时间判断逻辑。纯主观交易者，可以把黄金时段和重灾区时段打印出来贴在屏幕旁边，每次下单前看一眼当前时间落在哪个区间，这个动作花不了十秒钟，能省下大量不必要的止损成本。</p>
+<p>有一个容易被忽略的细节：时间过滤不只是过滤入场时机，也应该覆盖加仓和调整止损的时机。很多波段交易者入场时机选得很好，却在持仓过程中因为看到价格波动而临时调整止损位，而这个动作恰恰经常发生在非主要时段，调整出来的止损位往往正好落在插针最容易触及的地方。把时间过滤延伸到整个持仓管理流程，才算真正把这个维度纳入了系统。</p>
+<p>同时要提醒一点，时间过滤解决的是场合问题，不能替代对信号本身质量的判断，也不能替代如何过滤毛刺减少假止损里讲到的技术化方案，两者互补：一个解决什么时候不该做，一个解决止损怎么设置才不容易被正常波动扫到。</p>
+<h2 id="常见误区：不要把时间过滤做成因噎废食"><a href="#常见误区：不要把时间过滤做成因噎废食" class="headerlink" title="常见误区：不要把时间过滤做成因噎废食"></a>常见误区：不要把时间过滤做成因噎废食</h2><p>引入时间过滤之后，最容易出现的误区是矫枉过正，把交易窗口收得过窄，最后一天只剩下十几分钟可以做单，交易机会大幅减少，反而拖累了系统整体收益。</p>
+<p>时间过滤的目的不是让你只在最理想的那几分钟做交易，而是把明显不利的时间区间剔除掉。一天之内大部分时间处于中性状态，既不是黄金窗口也不是重灾区，这部分时间可以正常交易，只是用正常的风险控制去应对，不需要极端严格的标准。</p>
+<p>另一个误区是把某一次插针经历直接上升为对整个时段的否定。在某个时段被扫损一次，不代表这个时段永远不能做，判断依据永远是大样本的统计表现，而不是一次孤立的经历。</p>
+<p>还有一个误区是完全照搬别人总结的时段规律，不做自己的验证。不同交易品种、不同策略类型对时段的敏感程度不一样，突破系统喜欢波动率高的窗口，震荡系统反而更适合波动率平稳的窗口，本文给出的对照表只能当作参考起点，真正能用的规则必须经过自己的交易记录验证。</p>
+<p>最后，时间过滤不能替代对重大事件的关注。黄金窗口若恰好遇到重要数据公布，正常时段规律会被打破，此时应以事件影响优先，而不是机械套用平时统计出来的规律。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>回到最开始那个案例，那位波段交易者后来做的调整很简单：把交易记录按时段重新统计，划出黄金窗口和重灾区窗口，把重灾区窗口的信号全部过滤掉，其他条件一个没变。仅这一个改动，接下来三个月的账户曲线就从持续下滑变成了稳定上扬。</p>
+<p>系统没变得更聪明，唯一变化的是他终于承认了一件事：交易系统的表现从来不是孤立存在的，必须放在具体的时间场合里去衡量。同一套逻辑，在人参与为主的主要时段可能是一台稳定的印钞机，换到程序化主导的时段就可能变成一台粉碎机，差别不在系统本身，在于有没有把时间当作必须纳入系统的变量。</p>
+<p>如果你正在经历一段莫名其妙的亏损期，系统核心逻辑没变，账户曲线却不对劲，不妨先别急着推翻系统重新找方法，先把交易记录按时段拆开看一眼，答案可能比想象的简单得多。</p>
+<p>交易做不好的原因有很多种，但选错时间做交易这一条，是最容易被验证、也最容易被修正的一种。别的问题也许需要几年才能想明白，这一条只需要你老老实实统计一次自己的交易记录。</p>
+<p>以上内容仅代表个人观察与思考，不构成任何投资建议。交易有风险，入市需谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="交易规则卡片"><a href="#交易规则卡片" class="headerlink" title="交易规则卡片"></a>交易规则卡片</h3><p>把你的进场、止损、出场规则写成卡片，下单前过一遍，防止临盘改主意</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>配套复盘工具</p>
+<h3 id="交易复盘日记"><a href="#交易复盘日记" class="headerlink" title="交易复盘日记"></a>交易复盘日记</h3><p>道理看懂了，手还是不听话。把每一笔的理由和情绪记下来，一周之后你自己就能看出问题出在哪。</p>
+<p>免费注册即可开始记录</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>交易周期怎么选</p>
+<p>日内、波段、主要趋势。短线技术要求高，长线心理要求高，很多人选周期时只考虑了技术。锁定周期比选对周期更重要：进场用四小时、持仓盯十五分钟，结果是方向判断完全正确但拿不住。持仓时把小周期关掉。</p>
+<p>加密的时段节奏与周末效应</p>
+<p>市场不休息，但交易的人要睡觉，所以流动性跟着三个大洲的作息起伏。周末成交量掉到地量、插针频繁、形成的结构周一常被推翻。一个能直接用的节奏是：周末标出窄幅区间上下沿，周一等量能回来再看它往哪边突破。</p>
+<p>四个交易时段怎么用</p>
+<p>四个时段对应四批交易员，每一批进场时，上一批的止损就是他们的对手盘。所以时段交界处最容易出假突破。亚洲盘攒区间、伦敦盘取一侧、纽约上午走真行情，是最常见的一种节奏。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="短线vs日内vs波段：选错赛道是你亏损的真正原因"><a href="#短线vs日内vs波段：选错赛道是你亏损的真正原因" class="headerlink" title="短线vs日内vs波段：选错赛道是你亏损的真正原因"></a>短线vs日内vs波段：选错赛道是你亏损的真正原因</h3><p>明明长线更容易赚钱，为什么散户都执着于短线？这不是贪婪也不是无知，是用“持续操作”对抗内心焦虑的心理依赖。但更现实的问题是：你的人格类型、资金量、可用时间，根本不匹配你在做的赛道。本文用3个维度（人格&#x2F;资金&#x2F;时间）帮你判断哪种赛道才适合你。读完你会知道：散户90%的亏损不是因为“没找到好策略”，是因为“在错误的赛道上用了对的策略”。</p>
+<h3 id="日内黄金2小时定律：你每天盯盘8小时，6小时在帮市场打工"><a href="#日内黄金2小时定律：你每天盯盘8小时，6小时在帮市场打工" class="headerlink" title="日内黄金2小时定律：你每天盯盘8小时，6小时在帮市场打工"></a>日内黄金2小时定律：你每天盯盘8小时，6小时在帮市场打工</h3><p>做了20年的日内交易员告诉你一个反常识的事实：他每天只交易2小时，这2小时贡献了全年85%的利润，剩下6小时去打高尔夫了。市场不是均匀分布的，70-85%的有效波动集中在不到20%的时间窗口。本文拆透“黄金2小时”的底层流动性逻辑、各品种的最佳交易时段，以及一套可执行的“2小时交易日”框架。</p>
+<h3 id="日内交易完整框架：9个硬技能拆解，从开盘准备到收盘复盘"><a href="#日内交易完整框架：9个硬技能拆解，从开盘准备到收盘复盘" class="headerlink" title="日内交易完整框架：9个硬技能拆解，从开盘准备到收盘复盘"></a>日内交易完整框架：9个硬技能拆解，从开盘准备到收盘复盘</h3><p>看了很多交易书、听了很多道理，还是不知道每天该练什么、该看什么、该怎么判断自己有没有进步。这是因为多数交易内容讲的都是软技能（纪律、心态、控制情绪），软技能是放大器，但放大不了你没有的硬技能。本文拆透日内交易的9个可量化、可训练、可测试的硬技能：从开盘前的准备清单、实盘期间的执行规则、到收盘后的复盘框架。每个技能配“散户版误区 vs 高手版做法”对照，全部今天就能开始练。</p>
+<h3 id="开盘区间突破（ORB）怎么做：早盘前-90-分钟的-3-个统计规律与入场规则"><a href="#开盘区间突破（ORB）怎么做：早盘前-90-分钟的-3-个统计规律与入场规则" class="headerlink" title="开盘区间突破（ORB）怎么做：早盘前 90 分钟的 3 个统计规律与入场规则"></a>开盘区间突破（ORB）怎么做：早盘前 90 分钟的 3 个统计规律与入场规则</h3><p>开盘区间突破（ORB）的核心不是见突破就追，而是用早盘前15至30分钟箱体宽度对照日均波幅ATR，筛出尚未透支空间的高盈亏比单边日。本文精确测算不同开盘区间占比下的剩余拓展空间，拆解早盘前90分钟三大规律与标准入场止损规则。</p>
+<h3 id="波段交易完整框架：3-7-天持仓的实战方法论"><a href="#波段交易完整框架：3-7-天持仓的实战方法论" class="headerlink" title="波段交易完整框架：3-7 天持仓的实战方法论"></a>波段交易完整框架：3-7 天持仓的实战方法论</h3><p>波段交易（Swing Trading）是最适合兼职交易者的赛道：持仓 3-7 天，每天看盘 30 分钟，单笔盈亏比 1:3-1:5。但 90% 的“波段交易者”实际上在做“被套长线”，亏了改名叫“持有”，根本没有真正的波段方法论。本文给你一套完整波段框架：选股&#x2F;入场&#x2F;持仓&#x2F;出场，每个环节都有规则，不再靠“感觉”。</p>
+<h3 id="黄金中线波段交易复盘：3笔真实交易的完整记录"><a href="#黄金中线波段交易复盘：3笔真实交易的完整记录" class="headerlink" title="黄金中线波段交易复盘：3笔真实交易的完整记录"></a>黄金中线波段交易复盘：3笔真实交易的完整记录</h3><p>中线波段交易最难的不是找买点，而是在对的时候坐得住，在该走的时候真的走。这篇文章是2020年我做的3笔黄金交易的完整复盘，包括我当时怎么想的，怎么做的，哪里做对了，哪里差点犯错。 引子 2020年对黄金来说是一个特殊的年份。 那一年，黄金从年初的1550美元附近，先是在3月因流动性危机暴跌到1450以下，然后一路反弹，5月突破1700，7月突破1800，8月冲破2000美元</p>
+<p>配套免费工具</p>
+<p>交易规则卡片</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/%E6%9C%9F%E8%B4%A7/" rel="tag"># 期货</a>
+              <a href="/tags/A%E8%82%A1/" rel="tag"># A股</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260830-thousand-trades-statistical-validation/" rel="prev" title="交易系统过不过关不是靠感觉，是要用大样本统计说话">
+                  <i class="fa fa-angle-left"></i> 交易系统过不过关不是靠感觉，是要用大样本统计说话
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260830-identity-market-maker-vs-taker-mindset/" rel="next" title="身份决定思维：你是「打牌的」还是「发牌的」，决定了你能不能赚钱">
+                  身份决定思维：你是「打牌的」还是「发牌的」，决定了你能不能赚钱 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

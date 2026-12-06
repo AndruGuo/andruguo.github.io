@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;claude-code-video-factory&#x2F;   先说结论：这不是一篇 AI 安利文  一、我的系统长什么样  二、一条视频的完整旅程  第一步：选题发现（5分钟）  第二步：选题深化（10分钟）  第三步：配音生成（3分钟）  第四步：动画代码生成（5分钟）  第五步：渲染+编码（8分钟）  第六步：多平">
+<meta property="og:type" content="article">
+<meta property="og:title" content="一个人如何用 Claude Code 搭建完整视频工厂">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260309-claude-code-video-factory/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;claude-code-video-factory&#x2F;   先说结论：这不是一篇 AI 安利文  一、我的系统长什么样  二、一条视频的完整旅程  第一步：选题发现（5分钟）  第二步：选题深化（10分钟）  第三步：配音生成（3分钟）  第四步：动画代码生成（5分钟）  第五步：渲染+编码（8分钟）  第六步：多平">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-03-09T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.809Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="K线">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="杠杆">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260309-claude-code-video-factory/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260309-claude-code-video-factory/","path":"交易/20260309-claude-code-video-factory/","title":"一个人如何用 Claude Code 搭建完整视频工厂"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>一个人如何用 Claude Code 搭建完整视频工厂 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E8%AF%B4%E7%BB%93%E8%AE%BA%EF%BC%9A%E8%BF%99%E4%B8%8D%E6%98%AF%E4%B8%80%E7%AF%87-AI-%E5%AE%89%E5%88%A9%E6%96%87"><span class="nav-number">1.</span> <span class="nav-text">先说结论：这不是一篇 AI 安利文</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%88%91%E7%9A%84%E7%B3%BB%E7%BB%9F%E9%95%BF%E4%BB%80%E4%B9%88%E6%A0%B7"><span class="nav-number">2.</span> <span class="nav-text">一、我的系统长什么样</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%80%E6%9D%A1%E8%A7%86%E9%A2%91%E7%9A%84%E5%AE%8C%E6%95%B4%E6%97%85%E7%A8%8B"><span class="nav-number">3.</span> <span class="nav-text">二、一条视频的完整旅程</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E9%80%89%E9%A2%98%E5%8F%91%E7%8E%B0%EF%BC%885%E5%88%86%E9%92%9F%EF%BC%89"><span class="nav-number">3.1.</span> <span class="nav-text">第一步：选题发现（5分钟）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E9%80%89%E9%A2%98%E6%B7%B1%E5%8C%96%EF%BC%8810%E5%88%86%E9%92%9F%EF%BC%89"><span class="nav-number">3.2.</span> <span class="nav-text">第二步：选题深化（10分钟）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5%EF%BC%9A%E9%85%8D%E9%9F%B3%E7%94%9F%E6%88%90%EF%BC%883%E5%88%86%E9%92%9F%EF%BC%89"><span class="nav-number">3.3.</span> <span class="nav-text">第三步：配音生成（3分钟）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E5%9B%9B%E6%AD%A5%EF%BC%9A%E5%8A%A8%E7%94%BB%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90%EF%BC%885%E5%88%86%E9%92%9F%EF%BC%89"><span class="nav-number">3.4.</span> <span class="nav-text">第四步：动画代码生成（5分钟）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%94%E6%AD%A5%EF%BC%9A%E6%B8%B2%E6%9F%93-%E7%BC%96%E7%A0%81%EF%BC%888%E5%88%86%E9%92%9F%EF%BC%89"><span class="nav-number">3.5.</span> <span class="nav-text">第五步：渲染+编码（8分钟）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E5%85%AD%E6%AD%A5%EF%BC%9A%E5%A4%9A%E5%B9%B3%E5%8F%B0%E5%8F%91%E5%B8%83%EF%BC%885%E5%88%86%E9%92%9F-%E5%B9%B3%E5%8F%B0%EF%BC%89"><span class="nav-number">3.6.</span> <span class="nav-text">第六步：多平台发布（5分钟&#x2F;平台）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E7%9C%9F%E6%AD%A3%E7%9A%84%E6%9D%A0%E6%9D%86%E4%B8%8D%E6%98%AF%E2%80%9DAI-%E5%B8%AE%E6%88%91%E5%86%99%E6%96%87%E6%A1%88%E2%80%9D"><span class="nav-number">4.</span> <span class="nav-text">三、真正的杠杆不是”AI 帮我写文案”</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BE%8B1%EF%BC%9A153-%E4%B8%AA-Remotion-%E7%BB%84%E4%BB%B6"><span class="nav-number">4.1.</span> <span class="nav-text">例1：153 个 Remotion 组件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BE%8B2%EF%BC%9A64-%E4%B8%AA%E8%87%AA%E5%8A%A8%E5%8C%96%E8%84%9A%E6%9C%AC"><span class="nav-number">4.2.</span> <span class="nav-text">例2：64 个自动化脚本</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BE%8B3%EF%BC%9A22-%E4%B8%AA%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3"><span class="nav-number">4.3.</span> <span class="nav-text">例3：22 个设计文档</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BE%8B4%EF%BC%9A1315-%E4%B8%AA%E9%80%89%E9%A2%98%E5%BA%93"><span class="nav-number">4.4.</span> <span class="nav-text">例4：1315 个选题库</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%95%88%E7%8E%87%E6%8F%90%E5%8D%87%E5%88%B0%E5%BA%95%E6%9C%89%E5%A4%9A%E5%A4%A7%EF%BC%9F"><span class="nav-number">5.</span> <span class="nav-text">四、效率提升到底有多大？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E8%BF%99%E5%A5%97%E6%96%B9%E6%B3%95%E9%80%82%E5%90%88%E8%B0%81%EF%BC%9F"><span class="nav-number">6.</span> <span class="nav-text">五、这套方法适合谁？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%87%A0%E4%B8%AA%E5%AE%9E%E6%93%8D%E5%BB%BA%E8%AE%AE"><span class="nav-number">7.</span> <span class="nav-text">六、几个实操建议</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">8.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9A%8F%E6%9C%BA%E6%BC%AB%E6%AD%A5%E6%A8%A1%E6%8B%9F"><span class="nav-number">8.1.</span> <span class="nav-text">随机漫步模拟</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%E6%97%A5%E8%AE%B0"><span class="nav-number">8.2.</span> <span class="nav-text">交易复盘日记</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">8.3.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">9.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%99%AE%E9%80%9A%E6%95%A3%E6%88%B7%E8%AF%A5%E4%B8%8D%E8%AF%A5%E5%8F%82%E4%B8%8E%E6%95%B0%E5%AD%97%E8%B4%A7%E5%B8%81%E5%B8%82%E5%9C%BA%EF%BC%9A%E4%B8%80%E4%B8%AA%E8%AF%9A%E5%AE%9E%E7%9A%84%E7%AD%94%E6%A1%88"><span class="nav-number">9.1.</span> <span class="nav-text">普通散户该不该参与数字货币市场：一个诚实的答案</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%AC%E9%87%91%E5%A4%AA%E5%B0%91%E6%80%8E%E4%B9%88%E5%8A%9E%EF%BC%9F%E5%B0%8F%E8%B5%84%E9%87%91%E4%BB%A5%E5%B0%8F%E5%8D%9A%E5%A4%A7%E7%9A%84%E6%AD%A3%E7%A1%AE%E5%A7%BF%E5%8A%BF"><span class="nav-number">9.2.</span> <span class="nav-text">本金太少怎么办？小资金以小博大的正确姿势</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B7%B4%E8%8F%B2%E7%89%B9%E4%B8%80%E7%94%9F%E5%8F%AA%E5%81%9A12%E6%AC%A1%E5%86%B3%E5%AE%9A%EF%BC%9A%E5%A4%A7%E5%91%A8%E6%9C%9F%E5%86%B3%E7%AD%96%E7%9A%84%E5%BA%95%E5%B1%82%E9%80%BB%E8%BE%91"><span class="nav-number">9.3.</span> <span class="nav-text">巴菲特一生只做12次决定：大周期决策的底层逻辑</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0%E7%9A%84%E7%A7%98%E5%AF%86%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%89%E4%BA%9B%E5%B9%B3%E5%8F%B0%E6%80%BB%E8%AE%A9%E4%BD%A0%E4%BA%8F%E9%92%B1"><span class="nav-number">9.4.</span> <span class="nav-text">交易平台的秘密：为什么有些平台总让你亏钱</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E7%AD%96%E7%95%A5%E5%85%AC%E5%BC%80%E5%90%8E%E5%B0%B1%E4%BC%9A%E5%A4%B1%E6%95%88%E5%90%97%EF%BC%9F"><span class="nav-number">9.5.</span> <span class="nav-text">交易策略公开后就会失效吗？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%B0%8F%E8%B5%84%E9%87%91%E8%B6%8A%E5%BA%94%E8%AF%A5%E5%81%9A%E9%95%BF%E7%BA%BF"><span class="nav-number">9.6.</span> <span class="nav-text">为什么小资金越应该做长线</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260309-claude-code-video-factory/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="一个人如何用 Claude Code 搭建完整视频工厂 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          一个人如何用 Claude Code 搭建完整视频工厂
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-03-09 12:00:00" itemprop="dateCreated datePublished" datetime="2026-03-09T12:00:00+08:00">2026-03-09</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>5k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>5 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/claude-code-video-factory/">https://www.xtradingtime.com/articles/claude-code-video-factory/</a></p>
+</blockquote>
+<ul>
+<li><p>先说结论：这不是一篇 AI 安利文</p>
+</li>
+<li><p>一、我的系统长什么样</p>
+</li>
+<li><p>二、一条视频的完整旅程</p>
+</li>
+<li><p>第一步：选题发现（5分钟）</p>
+</li>
+<li><p>第二步：选题深化（10分钟）</p>
+</li>
+<li><p>第三步：配音生成（3分钟）</p>
+</li>
+<li><p>第四步：动画代码生成（5分钟）</p>
+</li>
+<li><p>第五步：渲染+编码（8分钟）</p>
+</li>
+<li><p>第六步：多平台发布（5分钟&#x2F;平台）</p>
+</li>
+<li><p>三、真正的杠杆不是”AI 帮我写文案”</p>
+</li>
+<li><p>例1：153 个 Remotion 组件</p>
+</li>
+<li><p>例2：64 个自动化脚本</p>
+</li>
+<li><p>例3：22 个设计文档</p>
+</li>
+<li><p>例4：1315 个选题库</p>
+</li>
+<li><p>四、效率提升到底有多大？</p>
+</li>
+<li><p>五、这套方法适合谁？</p>
+</li>
+<li><p>六、几个实操建议</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>9天，124个视频。一个人完成选题、文案、配音、动画代码、封面设计、六平台发布的全部流程。这不是吹牛，这是我过去两周的真实产出。背后只有一个工具：Claude Code。</p>
+<h2 id="先说结论：这不是一篇-AI-安利文"><a href="#先说结论：这不是一篇-AI-安利文" class="headerlink" title="先说结论：这不是一篇 AI 安利文"></a>先说结论：这不是一篇 AI 安利文</h2><p>市面上写 AI 工具的文章太多了，大部分是”我用 ChatGPT 写了一篇文章好厉害”这种程度。</p>
+<p>这篇文章不一样。我要讲的是：一个交易教育领域的内容创作者，如何用 Claude Code 搭建了一整套生产系统，从选题到发布全链路自动化，并且每天稳定产出 10+ 条视频。</p>
+<p>不是偶尔用一下，是每天 8-12 小时，Claude Code 就是我的整个团队。</p>
+<p>这个效率差异不是来自”AI 帮我写了文案”这种单点优化。是整个生产系统的重构。</p>
+<h2 id="一、我的系统长什么样"><a href="#一、我的系统长什么样" class="headerlink" title="一、我的系统长什么样"></a>一、我的系统长什么样</h2><p>先给一个全景数据，你感受一下规模：</p>
+<p>这些不是我手动写的。是我和 Claude Code 一起，在大约 5 周时间里从零搭建起来的。</p>
+<p>整个系统的核心思路只有一句话：把内容生产的每一个环节都变成可重复、可追踪、可自动化的流水线。</p>
+<h2 id="二、一条视频的完整旅程"><a href="#二、一条视频的完整旅程" class="headerlink" title="二、一条视频的完整旅程"></a>二、一条视频的完整旅程</h2><p>拿一条具体的视频举例：《你的大脑化学在让你亏钱》。</p>
+<h3 id="第一步：选题发现（5分钟）"><a href="#第一步：选题发现（5分钟）" class="headerlink" title="第一步：选题发现（5分钟）"></a>第一步：选题发现（5分钟）</h3><p>我有一个竞品巡航系统。每周自动采集 27 个同行账号的新内容，用 Whisper 转成文字稿，Claude 分析框架和亮点，自动提取选题建议写入数据库。</p>
+<p>我只需要每周花 10 分钟看一眼周报，从推荐列表里挑选题。</p>
+<h3 id="第二步：选题深化（10分钟）"><a href="#第二步：选题深化（10分钟）" class="headerlink" title="第二步：选题深化（10分钟）"></a>第二步：选题深化（10分钟）</h3><p>选好题之后，一句话触发：制作视频：多巴胺陷阱</p>
+<p>系统自动做五件事：</p>
+<ul>
+<li><p>从 597 条竞品文字稿中检索相关内容</p>
+</li>
+<li><p>从素材库中匹配可复用的框架和金句</p>
+</li>
+<li><p>用 P1-P7 七个模式给选题评分</p>
+</li>
+<li><p>生成完整的需求文档（旁白文稿+视觉方案+K线数据设计）</p>
+</li>
+<li><p>输出执行摘要，等我确认</p>
+</li>
+</ul>
+<p>我只需要看一眼方向对不对，点确认。</p>
+<h3 id="第三步：配音生成（3分钟）"><a href="#第三步：配音生成（3分钟）" class="headerlink" title="第三步：配音生成（3分钟）"></a>第三步：配音生成（3分钟）</h3><p>文稿确认后，自动调用 Fish Audio TTS，1.8倍速，生成配音文件。句间停顿 500ms，场景间停顿 1500ms，这些参数都是跑了几十条视频之后固定下来的最优值。</p>
+<h3 id="第四步：动画代码生成（5分钟）"><a href="#第四步：动画代码生成（5分钟）" class="headerlink" title="第四步：动画代码生成（5分钟）"></a>第四步：动画代码生成（5分钟）</h3><p>这一步是整个系统最核心的部分。</p>
+<p>我的视频不是用剪映做的，是用 Remotion，一个用 React 写视频的框架。每条视频就是一个 React 项目，包含 data.ts（数据）和 index.tsx（组件编排）。</p>
+<p>Claude Code 帮我建了 153 个标准化组件：K线图、数据面板、对比图、流程图、信息卡片、名言场景、搜索场景……16 套配方覆盖所有视频类型。</p>
+<p>代码生成时，Claude 会：</p>
+<ul>
+<li><p>根据文稿内容选择最匹配的配方</p>
+</li>
+<li><p>自动设计K线图的价格走势和标注</p>
+</li>
+<li><p>把旁白文稿拆分成场景，每个场景匹配组件</p>
+</li>
+<li><p>生成完整的 TypeScript 代码</p>
+</li>
+<li><p>自动跑 28 项质检（字幕溢出、颜色规范、组件参数、安全区……）</p>
+</li>
+</ul>
+<h3 id="第五步：渲染-编码（8分钟）"><a href="#第五步：渲染-编码（8分钟）" class="headerlink" title="第五步：渲染+编码（8分钟）"></a>第五步：渲染+编码（8分钟）</h3><p>一条命令渲染三个版本：</p>
+<ul>
+<li><p>竖版 1080×1920（抖音&#x2F;小红书）</p>
+</li>
+<li><p>横版 1920×1080（B站&#x2F;币安广场）</p>
+</li>
+<li><p>YouTube 版本</p>
+</li>
+</ul>
+<p>渲染完自动 ffmpeg 重编码（竖版 12Mbps，横版 20Mbps），自动生成 4 张封面图，自动创建发布清单，自动整理到发布文件夹。</p>
+<h3 id="第六步：多平台发布（5分钟-平台）"><a href="#第六步：多平台发布（5分钟-平台）" class="headerlink" title="第六步：多平台发布（5分钟&#x2F;平台）"></a>第六步：多平台发布（5分钟&#x2F;平台）</h3><p>这里更有意思。</p>
+<p>币安广场的发布完全自动化，Claude Code 通过 Chrome DevTools MCP 直接控制浏览器：打开发布页面、上传视频、填写标题和标签、点击发文。98% 自动化率，我只需要看一眼确认发布成功。</p>
+<p>一条视频从选题到六平台发布，总计 30-40 分钟。其中我的实际操作时间不超过 10 分钟。</p>
+<h2 id="三、真正的杠杆不是”AI-帮我写文案”"><a href="#三、真正的杠杆不是”AI-帮我写文案”" class="headerlink" title="三、真正的杠杆不是”AI 帮我写文案”"></a>三、真正的杠杆不是”AI 帮我写文案”</h2><p>很多人对 AI 辅助创作的理解停留在”让 AI 帮我写一篇文章”或者”让 AI 帮我改标题”。</p>
+<p>这是最低级的用法。</p>
+<p>Claude Code 的真正价值不在于它能帮你写东西，而在于它能帮你建系统。</p>
+<p>举几个例子：</p>
+<h3 id="例1：153-个-Remotion-组件"><a href="#例1：153-个-Remotion-组件" class="headerlink" title="例1：153 个 Remotion 组件"></a>例1：153 个 Remotion 组件</h3><p>这些组件不是我一个个手写的。我先做了 3-4 个视频，过程中和 Claude Code 一起总结出设计规范（颜色系统、字体层级、动画标准、安全区规则），然后 Claude 基于这些规范生成了整套组件库。</p>
+<p>每个组件都有标准化接口，可以通过参数控制内容、颜色、动画。之后做新视频就是排列组合，从 153 个组件中挑选合适的，填入数据。</p>
+<h3 id="例2：64-个自动化脚本"><a href="#例2：64-个自动化脚本" class="headerlink" title="例2：64 个自动化脚本"></a>例2：64 个自动化脚本</h3><p>竞品采集、Whisper 转写、标题评分、视频管道、质检系统、数据回填、批量渲染、发布清单生成……</p>
+<p>每遇到一个重复操作，我就告诉 Claude Code：“这个事情以后会经常做，写个脚本。“几分钟后脚本就写好了，以后再也不用手动操作。</p>
+<h3 id="例3：22-个设计文档"><a href="#例3：22-个设计文档" class="headerlink" title="例3：22 个设计文档"></a>例3：22 个设计文档</h3><p>每次做架构决策之前，Claude Code 会先写一份设计文档：背景、可选方案、各方案优缺点、最终决策、实施计划。</p>
+<p>这不是形式主义。5 周做了 275 个项目，如果没有设计文档记录决策脉络，一周前的代码为什么这么写，自己都会忘。</p>
+<h3 id="例4：1315-个选题库"><a href="#例4：1315-个选题库" class="headerlink" title="例4：1315 个选题库"></a>例4：1315 个选题库</h3><p>不是随便记的灵感，是结构化数据：评分、状态、骨架类型、竞品参考、标题候选。每个选题都经过 P1-P7 七种标题模式评分，60 分以下不做。</p>
+<p>这就是系统和灵感的区别。系统让你在没有灵感的时候也能稳定产出。</p>
+<h2 id="四、效率提升到底有多大？"><a href="#四、效率提升到底有多大？" class="headerlink" title="四、效率提升到底有多大？"></a>四、效率提升到底有多大？</h2><p>说具体数字：</p>
+<p>但更重要的不是单条效率，而是规模化能力。</p>
+<p>以前一天做 1-2 条是极限。现在日均产出 13.8 条（124条&#x2F;9天），峰值一天 26 条。</p>
+<p>一个人，干了一个 5-8 人团队的活。 不需要文案、不需要剪辑师、不需要设计师、不需要运营。</p>
+<h2 id="五、这套方法适合谁？"><a href="#五、这套方法适合谁？" class="headerlink" title="五、这套方法适合谁？"></a>五、这套方法适合谁？</h2><p>先说不适合谁：如果你只是偶尔写篇文章、发个朋友圈，不需要这么重的系统。</p>
+<p>适合的人有一个共同特征：你的工作有大量可标准化的重复环节。</p>
+<p>内容创作者、自媒体运营、在线教育、知识付费、技术文档写作，这些领域都有大量”每次都差不多但又不完全一样”的工作。这正是 Claude Code 最擅长的场景。</p>
+<p>关键心态转变是：不要把 AI 当助手，要把它当联合创始人。</p>
+<p>助手是你告诉它做什么，它做。联合创始人是你们一起讨论架构、一起写代码、一起debug、一起迭代。</p>
+<p>我和 Claude Code 每天工作 8-12 小时。不是我给它下命令，是我们一起搭建系统。我出方向和判断，它出执行力和代码能力。</p>
+<h2 id="六、几个实操建议"><a href="#六、几个实操建议" class="headerlink" title="六、几个实操建议"></a>六、几个实操建议</h2><p>如果你也想用 Claude Code 搭建自己的生产系统，这些是我踩坑之后总结的经验：</p>
+<ol>
+<li>先跑通一个完整流程，再谈自动化</li>
+</ol>
+<p>不要上来就想做”全自动化”。先手动做 5-10 次，搞清楚每个环节的输入输出和质量标准。然后再让 Claude Code 帮你把重复的部分脚本化。</p>
+<ol start="2">
+<li>每次解决问题都写下来</li>
+</ol>
+<p>我有一个 CLAUDE.md 文件，是整个系统的操作手册。每次踩坑、每次发现更好的做法，都立刻更新。Claude Code 每次开工都会读这个文件，所以它”记得”所有历史教训。</p>
+<ol start="3">
+<li>组件化思维</li>
+</ol>
+<p>不要每次都从零开始写代码。提取通用模式，建立组件库。我的 153 个视频组件就是这样一点点积累起来的。</p>
+<ol start="4">
+<li>用设计文档记录决策</li>
+</ol>
+<p>为什么选方案A不选方案B？当时的考量是什么？这些信息一周后就会忘，但如果写了文档，三个月后你还能理解自己为什么这么做。</p>
+<ol start="5">
+<li>数据库优于文件</li>
+</ol>
+<p>选题、发布记录、竞品数据，任何需要查询和统计的信息，都应该放数据库。我有 16 张表，随时可以回答”上个月哪类选题表现最好”这种问题。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>前两天看到一篇文章，讲安全行业的人为什么应该拥抱 AI。核心观点是：“涉猎甚广，无一能精”在 AI 时代反而是优势，因为你需要足够宽的视野来给 AI 指方向。</p>
+<p>深以为然。</p>
+<p>我不是程序员，不会 React，不会 TypeScript，不会 Python。但我知道我要什么：一套能稳定产出高质量交易教育内容的系统。</p>
+<p>Claude Code 写了 275 个 Remotion 项目的全部代码、64 个自动化脚本、16 张数据库表。我一行代码都没有亲手写。</p>
+<p>但这个系统是我设计的。选题方向是我定的。质量标准是我把关的。每一个设计决策都是我和 Claude Code 讨论后做出的。</p>
+<p>AI 不会取代人，但会取代不会用 AI 的人。</p>
+<p>这句话已经被说烂了。但当你真的用 Claude Code 每天工作 12 小时、搭建出一整套生产系统之后，你会理解这句话不是鸡汤，是现实。</p>
+<p>不需要会写代码，但需要知道要解决什么问题。不需要精通每个环节，但需要有全局视野。AI 放大的不是你的技术能力，是你的判断力和系统思维。</p>
+<p>如果这篇文章对你有帮助，点个「在看」让更多人看到。</p>
+<p>有问题欢迎在评论区交流，我会逐条回复。</p>
+<p>免责声明：本文内容仅供学习交流，不构成任何投资建议。交易有风险，入市需谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="随机漫步模拟"><a href="#随机漫步模拟" class="headerlink" title="随机漫步模拟"></a>随机漫步模拟</h3><p>看看纯随机的曲线能有多像”趋势”，这一眼能治好很多过度解读</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>配套复盘工具</p>
+<h3 id="交易复盘日记"><a href="#交易复盘日记" class="headerlink" title="交易复盘日记"></a>交易复盘日记</h3><p>道理看懂了，手还是不听话。把每一笔的理由和情绪记下来，一周之后你自己就能看出问题出在哪。</p>
+<p>免费注册即可开始记录</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="普通散户该不该参与数字货币市场：一个诚实的答案"><a href="#普通散户该不该参与数字货币市场：一个诚实的答案" class="headerlink" title="普通散户该不该参与数字货币市场：一个诚实的答案"></a>普通散户该不该参与数字货币市场：一个诚实的答案</h3><p>不废话，直接给答案：可以参与，但你必须先搞清楚自己在做什么，以及你是不是那种不应该参与的人。这两件事比你想参不参与更重要。 引子 我经常收到这样的问题： 老师，我有一笔闲钱，要不要投一点加密货币？ BTC涨那么多，我现在进去还来得及吗？ 我朋友做加密货币赚了很多，我是不是也可以做？ 这类问题背后，有一个共同的底层情绪：别人都在赚，我是不是错过了什么？</p>
+<h3 id="本金太少怎么办？小资金以小博大的正确姿势"><a href="#本金太少怎么办？小资金以小博大的正确姿势" class="headerlink" title="本金太少怎么办？小资金以小博大的正确姿势"></a>本金太少怎么办？小资金以小博大的正确姿势</h3><p>很多人做交易失败，不是因为本金太少，而是因为用错了方法。 引子：等有钱了再认真，这是最贵的借口 你有没有说过这句话： 等我有多一点本金，我就认真做交易。 这句话听起来很合理，但其实是个陷阱。 等你有了更多钱，你会发现那些钱更快没了。因为你还是用同一套思路去操作，只是数字变大了，亏的速度也跟着变大了。 Lester说过一个很直接的观点：小资金不是你的问题，用错方法才是</p>
+<h3 id="巴菲特一生只做12次决定：大周期决策的底层逻辑"><a href="#巴菲特一生只做12次决定：大周期决策的底层逻辑" class="headerlink" title="巴菲特一生只做12次决定：大周期决策的底层逻辑"></a>巴菲特一生只做12次决定：大周期决策的底层逻辑</h3><p>交易从来不是比谁做得多，而是比谁在关键时刻做对了。巴菲特曾经说过一个让所有交易者震撼的事实：一个人一生只需要做对12次重大决定，就足以从平凡走向财务自由。如果你还没看过我们关于顺大逆小的视频，建议先看完视频再来读这篇文章，理解会更深刻。 一、12次决定的数学真相 很多人听到一生只需12次决定这个说法时，第一反应是不可能。但当我们拿出计算器，一切就变得异常清晰。 假设你有1万元本</p>
+<h3 id="交易平台的秘密：为什么有些平台总让你亏钱"><a href="#交易平台的秘密：为什么有些平台总让你亏钱" class="headerlink" title="交易平台的秘密：为什么有些平台总让你亏钱"></a>交易平台的秘密：为什么有些平台总让你亏钱</h3><p>交易平台的秘密：为什么有些平台总让你亏钱 你有没有想过一个问题：你下的每一笔订单，到底去了哪里？ 你在MT4&#x2F;MT5上点了买入，然后看到成交了。但这个成交意味着什么？你的订单真的进入了市场吗？还是说，你的交易对手就是你的平台本身？ 如果你的平台就是你的交易对手，那它希望你赚钱还是亏钱？ 这个问题的答案，决定了你选择什么平台、用什么方式交易，甚至决定了你在这个市场上能不能活下来。</p>
+<h3 id="交易策略公开后就会失效吗？"><a href="#交易策略公开后就会失效吗？" class="headerlink" title="交易策略公开后就会失效吗？"></a>交易策略公开后就会失效吗？</h3><p>我这个方法千万不能告诉别人，说出去就不灵了。 你一定听过这种话。 在交易圈子里，这几乎是一种共识，好的交易策略必须保密，一旦公开，所有人都知道了，大家都按这个方法做，那买的时候谁来卖？卖的时候谁来买？对手方都消失了，策略自然就失效了。 听起来逻辑完美，对吧？ 但我告诉你，这个逻辑，有一个致命的前提假设，它假设了一个不存在的真空世界。 一、那些早已公开的秘密 在讨论策略</p>
+<h3 id="为什么小资金越应该做长线"><a href="#为什么小资金越应该做长线" class="headerlink" title="为什么小资金越应该做长线"></a>为什么小资金越应该做长线</h3><p>小资金最快的死法，就是天天盯盘、频繁交易、赚点小利。为什么1万元本金反而比10万、100万更适合做长线？掌握小资金的逆向打法：交易频率越低，存活率反而越高。看他如何用最笨的方法，在市场中活得最久、跑赢职业选手。</p>
+<p>配套免费工具</p>
+<p>随机漫步模拟</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/K%E7%BA%BF/" rel="tag"># K线</a>
+              <a href="/tags/%E6%9D%A0%E6%9D%86/" rel="tag"># 杠杆</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260309-complete-trading-system-framework/" rel="prev" title="我的交易系统整体框架（10年交易员完整版）">
+                  <i class="fa fa-angle-left"></i> 我的交易系统整体框架（10年交易员完整版）
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260309-choosing-forex-broker-regulation-guide/" rel="next" title="如何选择靠谱的外汇交易平台：监管那些事你必须搞清楚">
+                  如何选择靠谱的外汇交易平台：监管那些事你必须搞清楚 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

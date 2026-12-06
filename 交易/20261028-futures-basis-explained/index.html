@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;futures-basis-explained&#x2F;   基差怎么算：两组真实价格  升水和贴水是怎么来的  基差为什么最后会归零  基差交易是什么：买现货、卖期货，赚收敛那一段  套保之后还剩下的那块风险叫基差风险  常见问题  基差是什么？  基差交易是什么？  期货到期时基差为正值说明什么？  基差走强是什么意思">
+<meta property="og:type" content="article">
+<meta property="og:title" content="基差是什么：现货减期货，沪深300贴水和比特币升水实算，附基差交易怎么做">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20261028-futures-basis-explained/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;futures-basis-explained&#x2F;   基差怎么算：两组真实价格  升水和贴水是怎么来的  基差为什么最后会归零  基差交易是什么：买现货、卖期货，赚收敛那一段  套保之后还剩下的那块风险叫基差风险  常见问题  基差是什么？  基差交易是什么？  期货到期时基差为正值说明什么？  基差走强是什么意思">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-10-28T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.889Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="合约">
+<meta property="article:tag" content="期货">
+<meta property="article:tag" content="比特币">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20261028-futures-basis-explained/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20261028-futures-basis-explained/","path":"交易/20261028-futures-basis-explained/","title":"基差是什么：现货减期货，沪深300贴水和比特币升水实算，附基差交易怎么做"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>基差是什么：现货减期货，沪深300贴水和比特币升水实算，附基差交易怎么做 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9F%BA%E5%B7%AE%E6%80%8E%E4%B9%88%E7%AE%97%EF%BC%9A%E4%B8%A4%E7%BB%84%E7%9C%9F%E5%AE%9E%E4%BB%B7%E6%A0%BC"><span class="nav-number">1.</span> <span class="nav-text">基差怎么算：两组真实价格</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%87%E6%B0%B4%E5%92%8C%E8%B4%B4%E6%B0%B4%E6%98%AF%E6%80%8E%E4%B9%88%E6%9D%A5%E7%9A%84"><span class="nav-number">2.</span> <span class="nav-text">升水和贴水是怎么来的</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9F%BA%E5%B7%AE%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%80%E5%90%8E%E4%BC%9A%E5%BD%92%E9%9B%B6"><span class="nav-number">3.</span> <span class="nav-text">基差为什么最后会归零</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9F%BA%E5%B7%AE%E4%BA%A4%E6%98%93%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9A%E4%B9%B0%E7%8E%B0%E8%B4%A7%E3%80%81%E5%8D%96%E6%9C%9F%E8%B4%A7%EF%BC%8C%E8%B5%9A%E6%94%B6%E6%95%9B%E9%82%A3%E4%B8%80%E6%AE%B5"><span class="nav-number">4.</span> <span class="nav-text">基差交易是什么：买现货、卖期货，赚收敛那一段</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%A5%97%E4%BF%9D%E4%B9%8B%E5%90%8E%E8%BF%98%E5%89%A9%E4%B8%8B%E7%9A%84%E9%82%A3%E5%9D%97%E9%A3%8E%E9%99%A9%E5%8F%AB%E5%9F%BA%E5%B7%AE%E9%A3%8E%E9%99%A9"><span class="nav-number">5.</span> <span class="nav-text">套保之后还剩下的那块风险叫基差风险</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="nav-number">6.</span> <span class="nav-text">常见问题</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%BA%E5%B7%AE%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="nav-number">6.1.</span> <span class="nav-text">基差是什么？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%BA%E5%B7%AE%E4%BA%A4%E6%98%93%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="nav-number">6.2.</span> <span class="nav-text">基差交易是什么？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%9F%E8%B4%A7%E5%88%B0%E6%9C%9F%E6%97%B6%E5%9F%BA%E5%B7%AE%E4%B8%BA%E6%AD%A3%E5%80%BC%E8%AF%B4%E6%98%8E%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="nav-number">6.3.</span> <span class="nav-text">期货到期时基差为正值说明什么？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%BA%E5%B7%AE%E8%B5%B0%E5%BC%BA%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D%EF%BC%9F"><span class="nav-number">6.4.</span> <span class="nav-text">基差走强是什么意思？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%9F%E8%B4%A7%E4%BA%A4%E6%98%93%E5%92%8C%E7%8E%B0%E8%B4%A7%E4%BA%A4%E6%98%93%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%EF%BC%9F"><span class="nav-number">6.5.</span> <span class="nav-text">期货交易和现货交易有什么区别？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#K%E7%BA%BF%E6%A8%A1%E6%8B%9F%E5%A4%8D%E7%9B%98%E8%AE%AD%E7%BB%83"><span class="nav-number">6.6.</span> <span class="nav-text">K线模拟复盘训练</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">6.7.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">7.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A7%94%E6%AF%94%E6%80%8E%E4%B9%88%E7%9C%8B%EF%BC%9A%E5%A7%94%E6%AF%94%E5%A7%94%E5%B7%AE%E6%80%8E%E4%B9%88%E7%AE%97%EF%BC%8C%E6%AD%A3%E8%B4%9F%E5%A4%9A%E5%B0%91%E8%AF%B4%E6%98%8E%E4%BB%80%E4%B9%88%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%83%BD%E5%8D%95%E7%9C%8B"><span class="nav-number">7.1.</span> <span class="nav-text">委比怎么看：委比委差怎么算，正负多少说明什么，为什么不能单看</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%85%8D%E8%82%A1%E6%80%8E%E4%B9%88%E7%9C%8B%EF%BC%9A%E9%85%8D%E8%82%A1%E6%AF%94%E4%BE%8B%E3%80%81%E9%85%8D%E8%82%A1%E4%BB%B7%E5%92%8C%E9%99%A4%E6%9D%83%E4%BB%B7%E6%80%8E%E4%B9%88%E7%AE%97%EF%BC%8C%E4%B8%8D%E7%BC%B4%E6%AC%BE%E4%BC%9A%E4%BA%8F%E5%A4%9A%E5%B0%91"><span class="nav-number">7.2.</span> <span class="nav-text">配股怎么看：配股比例、配股价和除权价怎么算，不缴款会亏多少</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#ETF-%E6%8A%98%E6%BA%A2%E4%BB%B7%E6%80%8E%E4%B9%88%E7%9C%8B%EF%BC%9A%E6%BA%A2%E4%BB%B7%E7%8E%87%E6%80%8E%E4%B9%88%E7%AE%97%E3%80%81%E5%A4%9A%E5%B0%91%E7%AE%97%E9%AB%98%EF%BC%8C%E8%B7%A8%E5%A2%83-ETF-%E6%BA%A2%E4%BB%B7%E6%97%B6%E4%B8%BA%E4%BB%80%E4%B9%88%E5%88%AB%E8%BF%BD"><span class="nav-number">7.3.</span> <span class="nav-text">ETF 折溢价怎么看：溢价率怎么算、多少算高，跨境 ETF 溢价时为什么别追</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%8D%E6%9D%83%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D%EF%BC%9A%E5%89%8D%E5%A4%8D%E6%9D%83%E5%92%8C%E5%90%8E%E5%A4%8D%E6%9D%83%E7%9A%84%E5%8C%BA%E5%88%AB%EF%BC%8C%E7%9C%8B%E5%9B%BE%E3%80%81%E5%9B%9E%E6%B5%8B%E3%80%81%E6%8C%82%E5%8D%95%E5%90%84%E7%94%A8%E5%93%AA%E7%A7%8D"><span class="nav-number">7.4.</span> <span class="nav-text">复权是什么意思：前复权和后复权的区别，看图、回测、挂单各用哪种</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%9F%E8%B4%A7%E4%BF%9D%E8%AF%81%E9%87%91%E6%80%8E%E4%B9%88%E7%AE%97%EF%BC%9A%E8%9E%BA%E7%BA%B9%E9%92%A22701%E4%B8%80%E6%89%8B3631%E5%85%83%EF%BC%8C%E8%B7%8C%E5%A4%9A%E5%B0%91%E8%BF%BD%E4%BF%9D%E3%80%81%E8%B7%8C%E5%A4%9A%E5%B0%91%E4%BC%9A%E8%A2%AB%E5%B9%B3%E4%BB%93"><span class="nav-number">7.5.</span> <span class="nav-text">期货保证金怎么算：螺纹钢2701一手3631元，跌多少追保、跌多少会被平仓</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Gamma-Exposure-%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9AGEX-%E6%80%8E%E4%B9%88%E4%BB%8E%E6%9C%9F%E6%9D%83%E9%93%BE%E6%8E%A8%E7%AE%97%E5%87%BA%E6%9D%A5%EF%BC%8C%E6%AD%A3%E8%B4%9F%E6%80%8E%E4%B9%88%E8%AF%BB%EF%BC%8C%E9%9D%A0%E7%9A%84%E6%98%AF%E5%93%AA%E6%9D%A1%E5%81%87%E8%AE%BE"><span class="nav-number">7.6.</span> <span class="nav-text">Gamma Exposure 是什么：GEX 怎么从期权链推算出来，正负怎么读，靠的是哪条假设</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20261028-futures-basis-explained/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="基差是什么：现货减期货，沪深300贴水和比特币升水实算，附基差交易怎么做 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          基差是什么：现货减期货，沪深300贴水和比特币升水实算，附基差交易怎么做
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-10-28 12:00:00" itemprop="dateCreated datePublished" datetime="2026-10-28T12:00:00+08:00">2026-10-28</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4.5k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/futures-basis-explained/">https://www.xtradingtime.com/articles/futures-basis-explained/</a></p>
+</blockquote>
+<ul>
+<li><p>基差怎么算：两组真实价格</p>
+</li>
+<li><p>升水和贴水是怎么来的</p>
+</li>
+<li><p>基差为什么最后会归零</p>
+</li>
+<li><p>基差交易是什么：买现货、卖期货，赚收敛那一段</p>
+</li>
+<li><p>套保之后还剩下的那块风险叫基差风险</p>
+</li>
+<li><p>常见问题</p>
+</li>
+<li><p>基差是什么？</p>
+</li>
+<li><p>基差交易是什么？</p>
+</li>
+<li><p>期货到期时基差为正值说明什么？</p>
+</li>
+<li><p>基差走强是什么意思？</p>
+</li>
+<li><p>期货交易和现货交易有什么区别？</p>
+</li>
+</ul>
+<p>基差就是现货价格减期货价格。期货比现货便宜，叫贴水，基差是正数；期货比现货贵，叫升水，基差是负数。2026 年 10 月 27 日收盘，沪深300 指数 4049.55 点，11 月到期的 IF2611 收在 4021.0 点，基差 28.55 点，期货贴水。合约越靠近交割日，基差越往零靠，到交割那天期货价和现货价基本相等。</p>
+<p>基差有两个用处：一是看套保之后还剩多少风险没对冲掉，二是做基差交易，赚它往零收敛的那一段。下面先用两组真实价格把基差算出来，再讲这两件事。</p>
+<h2 id="基差怎么算：两组真实价格"><a href="#基差怎么算：两组真实价格" class="headerlink" title="基差怎么算：两组真实价格"></a>基差怎么算：两组真实价格</h2><p>先看国内的股指期货。现货就是指数本身，价格最好查，不会有「哪家报价」的争议。</p>
+<p>数据是 2026 年 10 月 27 日 15:00 的收盘价，取自新浪财经行情，到期日按中金所「合约到期月份第三个周五」推算。三个合约都比指数便宜，到期越远便宜得越多。1 点是 300 元，IF2703 的 133.75 点基差，一手就是 40,125 元。</p>
+<p>再看比特币。币安季度合约到期，按交割前最后 30 分钟（UTC 07:30 到 08:00）每秒指数价格的平均值结算，现货用 BTCUSDT 现货盘的价格。加密圈和英文资料习惯反过来写，用期货减现货当基差，下表照这个习惯写，读的时候注意符号：</p>
+<p>数据是币安日线，2026 年 10 月 26 日（UTC）收盘。这里期货比现货贵，按国内教材的写法基差是 −701.74，升水。</p>
+<p>同一个词，两边口径相反，看别人的数之前先问一句：他是拿现货减期货，还是期货减现货。国内期货公司研报、交易所教材按现货减期货；币安、CoinGlass 页面上的 basis，多数是期货减现货。</p>
+<h2 id="升水和贴水是怎么来的"><a href="#升水和贴水是怎么来的" class="headerlink" title="升水和贴水是怎么来的"></a>升水和贴水是怎么来的</h2><p>期货是「将来某一天按今天谈好的价格交货」。买期货的人不用今天掏全款，现货要今天掏钱、还要找地方放，所以正常情况下远期合约会贵一些，贵出来的部分大致是资金利息加仓储、保险。商品期货里这种远月比近月贵的排列叫正向市场。</p>
+<p>现货突然紧缺的时候反过来。手里有货的人能马上卖高价，期货只能等几个月后交货，现货反而更贵，远月更便宜，叫反向市场。</p>
+<p>股指期货长期贴水，常见的解释有两条：成分股每年分红，指数在除息时会往下掉，期货价格提前把这部分扣掉；机构手里有大量股票，用期货空单对冲的需求多，空方愿意让价。比特币季度合约多数时候升水，借钱买币的需求多，升水大致就是市场给的资金成本。</p>
+<p>基差变大叫基差走强，变小叫走弱，这里说的是「现货减期货」这个数本身变大变小。现货相对期货变强，基差就在走强，涨的时候现货涨得更多、跌的时候现货跌得更少，都算。</p>
+<h2 id="基差为什么最后会归零"><a href="#基差为什么最后会归零" class="headerlink" title="基差为什么最后会归零"></a>基差为什么最后会归零</h2><p>交割那天，期货必须按现货价了结。到期还差几块钱，就有人买现货卖期货，或者反过来，一交割就把差价拿走了，所以临近到期这个差价存不住。</p>
+<p>下面这张图是币安已经到期的 BTCUSDT 2026 年 9 月季度合约。3 月 27 日上市第一天收盘，它比现货贵 978.7 美元，占 1.47%；6 月 25 日剩 453.8 美元；9 月 8 日剩 131.4 美元；到期前一天 9 月 24 日收盘，期货反而比现货低 15.7 美元。这半年里比特币先涨到 8 万以上，6 月底收盘跌到 58,624.71，9 月又回到 8.4 万以上。基差中间也有反复，4 月 6 日还冲到过 1.52%，可整体是往零走的，价格大起大落，它没被带着跑。</p>
+<p>永续合约没有交割日，基差不会被强制拉到零，交易所靠定时收付资金费把它拴在现货附近，币安 BTCUSDT 永续是每 8 小时一次。永续合约怎么收资金费，见站内合约交易入门。</p>
+<h2 id="基差交易是什么：买现货、卖期货，赚收敛那一段"><a href="#基差交易是什么：买现货、卖期货，赚收敛那一段" class="headerlink" title="基差交易是什么：买现货、卖期货，赚收敛那一段"></a>基差交易是什么：买现货、卖期货，赚收敛那一段</h2><p>基差交易最常见的做法叫期现套利：现货买入，同时卖出同样数量的期货，拿到交割。价格涨跌两边抵消，最后赚的是开仓时那个基差。</p>
+<p>还是那个 9 月季度合约。3 月 27 日收盘买 1 个比特币现货，花 66,407.28 美元，同时空 1 个币的季度合约，成交在 67,386.0。拿到 9 月 25 日交割，期货按交割价结算，现货在同一时刻卖掉，两边价格基本一致，手里落下的就是开仓时的 978.7 美元，181 天赚 1.47%，折成一年不到 3%，手续费还没扣。</p>
+<p>账算着很稳，爆掉的往往是空单那条腿。这半年里季度合约最高涨到 87,435.8（9 月 21 日），空单最多浮亏 20,049.8 美元，是开仓价值的三成。现货放在现货账户里，不会自动给空单补保证金。空腿开 5 倍，保证金只有开仓价值的两成，等不到交割就被强平了；强平之后只剩一个裸着的现货多头，原来那笔「稳赚」的收益没了。</p>
+<p>所以做期现套利，空腿要按「价格涨三成也扛得住」备保证金，开仓前先算清楚自己愿意为这 1.47% 押多少钱在保证金账户里闲着。</p>
+<p>国内商品也是同一个思路，只是现货要找仓库、开发票、注册仓单，个人基本做不了，多是贸易商在做。美国国债市场的「基差交易」，是对冲基金买现券、卖国债期货，再用回购借钱放大几十倍去赚很小的价差。2020 年 3 月美债剧烈波动时，这类仓位被迫集中平仓，事后普遍认为加剧了当时的抛售。基差交易的收益薄，杠杆一大，风险就落在保证金上。</p>
+<h2 id="套保之后还剩下的那块风险叫基差风险"><a href="#套保之后还剩下的那块风险叫基差风险" class="headerlink" title="套保之后还剩下的那块风险叫基差风险"></a>套保之后还剩下的那块风险叫基差风险</h2><p>手里有现货，卖期货对冲，价格涨跌两边抵消掉了，剩下的盈亏就是基差的变化。这一块抵不掉，叫基差风险。在对冲是什么意思那篇里，用同一个季度合约算过一遍：持有比特币、空季度合约 45 天，现货亏了 21,951.65 美元，空单赚了 22,088.0 美元，多出来的 136.35 美元，就是这 45 天里基差缩小的那一截。</p>
+<p>这几种时候基差看不准：</p>
+<ul>
+<li><p>临近交割的最后几天，成交变少，期货可能被少数大单推着走，基差会跳。</p>
+</li>
+<li><p>国内商品的现货报价各地不一样，你用上海的报价算出来的基差，和期货交割的仓库所在地可能对不上。</p>
+</li>
+<li><p>换月时主力合约切换，「主力合约基差」这条线会突然跳一截，那是换了一个合约在算，行情本身未必有变化。换月怎么选合约见期货主力合约怎么看、怎么换月。</p>
+</li>
+</ul>
+<p>想看基差的标准定义和期限结构、期现收敛这几个相邻的词，1469学交易的术语词典里各有一条。</p>
+<h2 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h2><h3 id="基差是什么？"><a href="#基差是什么？" class="headerlink" title="基差是什么？"></a>基差是什么？</h3><p>基差是现货价格减期货价格。正数叫贴水，期货比现货便宜；负数叫升水，期货比现货贵。2026 年 10 月 27 日收盘，沪深300 指数 4049.55 点、IF2611 收 4021.0 点，基差是 28.55 点。</p>
+<h3 id="基差交易是什么？"><a href="#基差交易是什么？" class="headerlink" title="基差交易是什么？"></a>基差交易是什么？</h3><p>买入现货、同时卖出同样数量的期货，拿到交割，赚开仓时那个基差。币安 BTCUSDT 2026 年 9 月季度合约上市那天比现货贵 978.7 美元，拿到交割大约就赚这么多，181 天 1.47%。风险在空单那条腿：中途价格大涨，空单保证金不够会先被强平。</p>
+<h3 id="期货到期时基差为正值说明什么？"><a href="#期货到期时基差为正值说明什么？" class="headerlink" title="期货到期时基差为正值说明什么？"></a>期货到期时基差为正值说明什么？</h3><p>说明到期前期货还比现货便宜。交割那天期货按现货价了结，这个差价会被拉回零附近，到期前还留着的正基差，通常是交割前最后几天成交少、或者现货报价口径不一致造成的。</p>
+<h3 id="基差走强是什么意思？"><a href="#基差走强是什么意思？" class="headerlink" title="基差走强是什么意思？"></a>基差走强是什么意思？</h3><p>「现货减期货」这个数变大了。可能是现货涨得比期货多，也可能是现货跌得比期货少。手里有现货、卖期货套保的人，基差走强对他有利。</p>
+<h3 id="期货交易和现货交易有什么区别？"><a href="#期货交易和现货交易有什么区别？" class="headerlink" title="期货交易和现货交易有什么区别？"></a>期货交易和现货交易有什么区别？</h3><p>两者的价差叫基差。现货是一手交钱一手交货，买了就是你的；期货是约定将来按今天的价格交货，只交一部分保证金，每天按结算价算盈亏，到期要么平仓要么交割。</p>
+<p>本文只讲方法与机制，不构成任何投资建议。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="K线模拟复盘训练"><a href="#K线模拟复盘训练" class="headerlink" title="K线模拟复盘训练"></a>K线模拟复盘训练</h3><p>用历史行情逐根K线推演，练到你能在没有后视镜的情况下做决策</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="委比怎么看：委比委差怎么算，正负多少说明什么，为什么不能单看"><a href="#委比怎么看：委比委差怎么算，正负多少说明什么，为什么不能单看" class="headerlink" title="委比怎么看：委比委差怎么算，正负多少说明什么，为什么不能单看"></a>委比怎么看：委比委差怎么算，正负多少说明什么，为什么不能单看</h3><p>委比怎么看：委比等于五档委买手数减委卖手数，除以两者之和，在负100%到正100%之间。正数是买一到买五挂的单比卖一到卖五多，负数相反；正100%基本是涨停封死，负100%是跌停封死。除了这两头，委比只说明这一刻挂单的样子，挂单随时能撤，五档加起来常常只占当天成交的百分之一二，不能单独拿来判断涨跌。文中用2026年10月的真实盘口算给你看。</p>
+<h3 id="配股怎么看：配股比例、配股价和除权价怎么算，不缴款会亏多少"><a href="#配股怎么看：配股比例、配股价和除权价怎么算，不缴款会亏多少" class="headerlink" title="配股怎么看：配股比例、配股价和除权价怎么算，不缴款会亏多少"></a>配股怎么看：配股比例、配股价和除权价怎么算，不缴款会亏多少</h3><p>配股怎么看：A 股配股是公司按持股比例让老股东掏钱、按配股价买新股，公告里先找配售比例、配股价、股权登记日、缴款日期和配股代码五个数。除权参考价 &#x3D;（登记日收盘价 + 配股价 × 配股比例）÷（1 + 配股比例）。缴款期内不缴款，配股权作废，股价照样按公式往下调，等于白亏一截。文中用浙商银行 2023 年 10 配 3 的真实数据算了一遍，规则核对到 2026 年 10 月；台湾说的配股是不用掏钱的股票股利，文末另算。</p>
+<h3 id="ETF-折溢价怎么看：溢价率怎么算、多少算高，跨境-ETF-溢价时为什么别追"><a href="#ETF-折溢价怎么看：溢价率怎么算、多少算高，跨境-ETF-溢价时为什么别追" class="headerlink" title="ETF 折溢价怎么看：溢价率怎么算、多少算高，跨境 ETF 溢价时为什么别追"></a>ETF 折溢价怎么看：溢价率怎么算、多少算高，跨境 ETF 溢价时为什么别追</h3><p>ETF 折溢价怎么看：溢价率等于成交价减参考净值（IOPV），再除以参考净值，正的是溢价，负的是折价。能随时申赎的 ETF 偏离一般很小，0.5% 以内算正常，超过 2% 偏高，超过 5% 别买。跨境 ETF 受 QDII 额度限制，溢价能冲到 10% 以上，溢价买进等于先垫了一笔回落时会被抹掉的钱。本文给分档表、整数算例和 2023 到 2026 年日经 ETF 的三个真实案例，写明出处和日期。</p>
+<h3 id="复权是什么意思：前复权和后复权的区别，看图、回测、挂单各用哪种"><a href="#复权是什么意思：前复权和后复权的区别，看图、回测、挂单各用哪种" class="headerlink" title="复权是什么意思：前复权和后复权的区别，看图、回测、挂单各用哪种"></a>复权是什么意思：前复权和后复权的区别，看图、回测、挂单各用哪种</h3><p>复权是什么意思：公司分红、送股、配股以后，股价会按公式往下调一截，复权就是把这截补回来，让除权前后的价格能放在一起比。前复权以今天的价格为准改历史价，后复权以上市那天为准往后改，不复权是当天真实成交价。看图算涨幅用前复权，回测用后复权或存一份固定的前复权数据，挂单和算成本看不复权。文中用比亚迪 2025 年 7 月除权的真实数据把三种价格并排列出来。</p>
+<h3 id="期货保证金怎么算：螺纹钢2701一手3631元，跌多少追保、跌多少会被平仓"><a href="#期货保证金怎么算：螺纹钢2701一手3631元，跌多少追保、跌多少会被平仓" class="headerlink" title="期货保证金怎么算：螺纹钢2701一手3631元，跌多少追保、跌多少会被平仓"></a>期货保证金怎么算：螺纹钢2701一手3631元，跌多少追保、跌多少会被平仓</h3><p>期货保证金怎么算：一手保证金等于结算价乘合约乘数再乘保证金比例，比例是交易所标准加上期货公司加收。螺纹钢 2701 在 2026 年 10 月 27 日结算价 3026 元，交易所 7% 一手 2118.2 元，期货公司按 12% 收就是 3631.2 元。2 万元账户开 3 手，跌到约 2681 元收到追保，跌到约 2537 元权益低于交易所保证金，可能被盘中强平。文中一步一行算到这两条线，再讲追保怎么补、原始保证金和维持保证金怎么区分。</p>
+<h3 id="Gamma-Exposure-是什么：GEX-怎么从期权链推算出来，正负怎么读，靠的是哪条假设"><a href="#Gamma-Exposure-是什么：GEX-怎么从期权链推算出来，正负怎么读，靠的是哪条假设" class="headerlink" title="Gamma Exposure 是什么：GEX 怎么从期权链推算出来，正负怎么读，靠的是哪条假设"></a>Gamma Exposure 是什么：GEX 怎么从期权链推算出来，正负怎么读，靠的是哪条假设</h3><p>Gamma Exposure（GEX）是什么：用每个行权价的未平仓量和 Gamma，再假设做市商站在哪一边，推算出标的每动 1% 做市商要买卖多少来对冲。正值时对冲方向和行情相反，倾向压住波动；负值时顺着行情，倾向放大波动。它是推算量，不是交易所公布的数，换一条假设正负都会反过来，也不告诉你涨还是跌。本文用 2026-10-27 收盘的 SPY 期权链自己算一遍。</p>
+<p>配套免费工具</p>
+<p>K线模拟复盘训练</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%9C%9F%E8%B4%A7/" rel="tag"># 期货</a>
+              <a href="/tags/%E5%90%88%E7%BA%A6/" rel="tag"># 合约</a>
+              <a href="/tags/%E6%AF%94%E7%89%B9%E5%B8%81/" rel="tag"># 比特币</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20261028-futures-margin-calculation/" rel="prev" title="期货保证金怎么算：螺纹钢2701一手3631元，跌多少追保、跌多少会被平仓">
+                  <i class="fa fa-angle-left"></i> 期货保证金怎么算：螺纹钢2701一手3631元，跌多少追保、跌多少会被平仓
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20261028-forward-backward-adjusted-price/" rel="next" title="复权是什么意思：前复权和后复权的区别，看图、回测、挂单各用哪种">
+                  复权是什么意思：前复权和后复权的区别，看图、回测、挂单各用哪种 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

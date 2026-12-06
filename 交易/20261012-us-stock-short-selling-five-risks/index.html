@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;us-stock-short-selling-five-risks&#x2F;   引子：做多亏100%就停了，做空不会  先把机制说清楚：做空是先借后卖，再买回来还  第一种风险：轧空，亏损没有上限，而且发生得很快  第二种风险：借券费，每天都在吃你的利润  第三种风险：强制回补，你想继续拿，券商不让  第四种风险：保证金">
+<meta property="og:type" content="article">
+<meta property="og:title" content="做空美股的五种风险：轧空、借券费、强制回补、保证金追缴和分红跳空，用100股账户逐个算清">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20261012-us-stock-short-selling-five-risks/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;us-stock-short-selling-five-risks&#x2F;   引子：做多亏100%就停了，做空不会  先把机制说清楚：做空是先借后卖，再买回来还  第一种风险：轧空，亏损没有上限，而且发生得很快  第二种风险：借券费，每天都在吃你的利润  第三种风险：强制回补，你想继续拿，券商不让  第四种风险：保证金">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-10-12T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.886Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="新手入门">
+<meta property="article:tag" content="止损">
+<meta property="article:tag" content="美股">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20261012-us-stock-short-selling-five-risks/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20261012-us-stock-short-selling-five-risks/","path":"交易/20261012-us-stock-short-selling-five-risks/","title":"做空美股的五种风险：轧空、借券费、强制回补、保证金追缴和分红跳空，用100股账户逐个算清"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>做空美股的五种风险：轧空、借券费、强制回补、保证金追缴和分红跳空，用100股账户逐个算清 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%95%E5%AD%90%EF%BC%9A%E5%81%9A%E5%A4%9A%E4%BA%8F100-%E5%B0%B1%E5%81%9C%E4%BA%86%EF%BC%8C%E5%81%9A%E7%A9%BA%E4%B8%8D%E4%BC%9A"><span class="nav-number">1.</span> <span class="nav-text">引子：做多亏100%就停了，做空不会</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E6%8A%8A%E6%9C%BA%E5%88%B6%E8%AF%B4%E6%B8%85%E6%A5%9A%EF%BC%9A%E5%81%9A%E7%A9%BA%E6%98%AF%E5%85%88%E5%80%9F%E5%90%8E%E5%8D%96%EF%BC%8C%E5%86%8D%E4%B9%B0%E5%9B%9E%E6%9D%A5%E8%BF%98"><span class="nav-number">2.</span> <span class="nav-text">先把机制说清楚：做空是先借后卖，再买回来还</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E7%A7%8D%E9%A3%8E%E9%99%A9%EF%BC%9A%E8%BD%A7%E7%A9%BA%EF%BC%8C%E4%BA%8F%E6%8D%9F%E6%B2%A1%E6%9C%89%E4%B8%8A%E9%99%90%EF%BC%8C%E8%80%8C%E4%B8%94%E5%8F%91%E7%94%9F%E5%BE%97%E5%BE%88%E5%BF%AB"><span class="nav-number">3.</span> <span class="nav-text">第一种风险：轧空，亏损没有上限，而且发生得很快</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E7%A7%8D%E9%A3%8E%E9%99%A9%EF%BC%9A%E5%80%9F%E5%88%B8%E8%B4%B9%EF%BC%8C%E6%AF%8F%E5%A4%A9%E9%83%BD%E5%9C%A8%E5%90%83%E4%BD%A0%E7%9A%84%E5%88%A9%E6%B6%A6"><span class="nav-number">4.</span> <span class="nav-text">第二种风险：借券费，每天都在吃你的利润</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E7%A7%8D%E9%A3%8E%E9%99%A9%EF%BC%9A%E5%BC%BA%E5%88%B6%E5%9B%9E%E8%A1%A5%EF%BC%8C%E4%BD%A0%E6%83%B3%E7%BB%A7%E7%BB%AD%E6%8B%BF%EF%BC%8C%E5%88%B8%E5%95%86%E4%B8%8D%E8%AE%A9"><span class="nav-number">5.</span> <span class="nav-text">第三种风险：强制回补，你想继续拿，券商不让</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E5%9B%9B%E7%A7%8D%E9%A3%8E%E9%99%A9%EF%BC%9A%E4%BF%9D%E8%AF%81%E9%87%91%EF%BC%8C%E6%B6%A815-%E5%B7%A6%E5%8F%B3%E5%B0%B1%E6%94%B6%E5%88%B0%E8%BF%BD%E7%BC%B4%E9%80%9A%E7%9F%A5"><span class="nav-number">6.</span> <span class="nav-text">第四种风险：保证金，涨15%左右就收到追缴通知</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%BA%94%E7%A7%8D%E9%A3%8E%E9%99%A9%EF%BC%9A%E5%88%86%E7%BA%A2%E5%92%8C%E8%B7%B3%E7%A9%BA%EF%BC%8C%E8%B4%A6%E6%88%B7%E4%BC%9A%E8%A2%AB%E7%9B%B4%E6%8E%A5%E6%89%A3%E9%92%B1%E6%88%96%E7%9B%B4%E6%8E%A5%E8%B7%B3%E8%BF%87%E6%AD%A2%E6%8D%9F"><span class="nav-number">7.</span> <span class="nav-text">第五种风险：分红和跳空，账户会被直接扣钱或直接跳过止损</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A1%A5%E5%85%85%E8%A7%84%E5%88%99%EF%BC%88%E4%B8%8D%E8%AE%A1%E5%85%A5%E4%BA%94%E7%A7%8D%EF%BC%89%EF%BC%9A%E4%B8%8B%E8%B7%8C10-%E5%90%8E%EF%BC%8C%E5%8D%96%E7%A9%BA%E4%BC%9A%E8%A2%AB%E9%99%90%E5%88%B6"><span class="nav-number">8.</span> <span class="nav-text">补充规则（不计入五种）：下跌10%后，卖空会被限制</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%81%9A%E7%A9%BA%E5%89%8D%EF%BC%8C%E6%8A%8A%E8%BF%99%E4%B8%83%E9%A1%B9%E8%BF%87%E4%B8%80%E9%81%8D"><span class="nav-number">9.</span> <span class="nav-text">做空前，把这七项过一遍</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%8C%E6%95%B4%E8%B5%B0%E4%B8%80%E9%81%8D%EF%BC%9A%E5%90%8C%E4%B8%80%E7%AC%94%E5%81%9A%E7%A9%BA%EF%BC%8C%E4%B8%A4%E7%A7%8D%E7%BB%93%E5%B1%80"><span class="nav-number">10.</span> <span class="nav-text">完整走一遍：同一笔做空，两种结局</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%8D%E6%83%B3%E6%89%BF%E6%8B%85%E6%97%A0%E9%99%90%E4%BA%8F%E6%8D%9F%EF%BC%9A%E4%B8%89%E7%A7%8D%E6%9C%89%E4%B8%8A%E9%99%90%E7%9A%84%E6%9B%BF%E4%BB%A3%E6%96%B9%E5%BC%8F"><span class="nav-number">11.</span> <span class="nav-text">不想承担无限亏损：三种有上限的替代方式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%81%9A%E7%A9%BA%E8%80%85%E7%89%B9%E5%88%AB%E9%9A%BE%E8%AE%A4%E9%94%99"><span class="nav-number">12.</span> <span class="nav-text">为什么做空者特别难认错</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">13.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%93%E4%BD%8D%E8%AE%A1%E7%AE%97%E5%AE%9E%E9%AA%8C%E5%AE%A4"><span class="nav-number">13.1.</span> <span class="nav-text">仓位计算实验室</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">13.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">14.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">15.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%81%9A%E7%A9%BA%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D%E3%80%81%E6%80%8E%E4%B9%88%E6%93%8D%E4%BD%9C%EF%BC%9AA-%E8%82%A1%E8%9E%8D%E5%88%B8%E3%80%81%E7%BE%8E%E8%82%A1%E4%B8%8E%E6%9C%9F%E8%B4%A7%E5%81%9A%E7%A9%BA%E6%9C%BA%E5%88%B6%E5%8F%8A%E8%BD%A7%E7%A9%BA%E9%A3%8E%E6%8E%A7"><span class="nav-number">15.1.</span> <span class="nav-text">做空是什么意思、怎么操作：A 股融券、美股与期货做空机制及轧空风控</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B0%E6%89%8B%E5%81%9A%E6%9C%9F%E8%B4%A7%E7%94%A8%E5%87%A0%E5%80%8D%E6%9D%A0%E6%9D%86%E5%AE%89%E5%85%A8%EF%BC%9A%E6%8C%89%E6%B6%A8%E8%B7%8C%E5%81%9C%E6%9D%BF%E5%80%92%E6%8E%A8%E7%9C%9F%E5%AE%9E%E6%9D%A0%E6%9D%86%E4%B8%8A%E9%99%90%E5%85%AC%E5%BC%8F"><span class="nav-number">15.2.</span> <span class="nav-text">新手做期货用几倍杠杆安全：按涨跌停板倒推真实杠杆上限公式</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#222-47-%E5%9B%9E%E6%8A%A5%E7%8E%87%E7%9A%84%E5%88%86%E6%AF%8D%E9%99%B7%E9%98%B1%EF%BC%9A%E4%B8%89%E7%B1%BB%E6%94%B6%E7%9B%8A%E5%8F%A3%E5%BE%84%E6%8D%A2%E7%AE%97%E4%B8%8E%E3%80%8C%E5%88%A9%E5%A5%BD%E4%B8%8D%E6%B6%A8%E3%80%8D%E5%AE%8F%E8%A7%82%E5%88%A4%E6%8D%AE"><span class="nav-number">15.3.</span> <span class="nav-text">+222.47% 回报率的分母陷阱：三类收益口径换算与「利好不涨」宏观判据</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BF%BD%E4%BF%9D%E5%92%8C%E5%BC%BA%E5%B9%B3%E4%B8%8D%E6%98%AF%E5%90%8C%E4%B8%80%E4%BB%B6%E4%BA%8B%EF%BC%9A%E4%B8%80%E6%9D%A1%E9%A3%8E%E9%99%A9%E5%BA%A6%E5%85%AC%E5%BC%8F%E5%8A%A0%E4%B8%89%E7%A7%8D%E8%A7%A6%E5%8F%91%E6%83%85%E5%BD%A2%EF%BC%8C%E7%AE%97%E6%B8%85%E4%BD%A0%E7%A6%BB%E5%BC%BA%E5%B9%B3%E8%BF%98%E6%9C%89%E5%A4%9A%E8%BF%9C"><span class="nav-number">15.4.</span> <span class="nav-text">追保和强平不是同一件事：一条风险度公式加三种触发情形，算清你离强平还有多远</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9D%A0%E6%9D%86%E5%BC%80%E5%A4%9A%E5%B0%91%E5%80%8D%E7%AE%97%E5%AE%89%E5%85%A8%EF%BC%9A%E5%85%88%E7%AE%97%E7%88%86%E4%BB%93%E8%B7%9D%E7%A6%BB%EF%BC%8C%E5%86%8D%E5%AF%B9%E7%85%A7%E5%93%81%E7%A7%8D%E6%97%A5%E5%9D%87%E6%B3%A2%E5%B9%85%EF%BC%8C%E8%B6%85%E8%BF%87%E8%BF%99%E6%9D%A1%E7%BA%BF%E7%9A%84%E6%9D%A0%E6%9D%86%E6%B4%BB%E4%B8%8D%E8%BF%87%E4%B8%80%E5%A4%A9"><span class="nav-number">15.5.</span> <span class="nav-text">杠杆开多少倍算安全：先算爆仓距离，再对照品种日均波幅，超过这条线的杠杆活不过一天</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%88%86%E4%BB%93%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D%E3%80%81%E4%BC%9A%E5%80%92%E6%AC%A0%E5%B9%B3%E5%8F%B0%E9%92%B1%E5%90%97%EF%BC%9A%E5%BC%BA%E5%B9%B3%E4%BB%B7%E5%85%AC%E5%BC%8F%E7%B2%BE%E7%AE%97%E3%80%81%E7%A9%BF%E4%BB%93%E8%BF%BD%E4%BF%9D%E4%B8%8E%E8%B5%84%E9%87%91%E6%B5%81%E5%90%91"><span class="nav-number">15.6.</span> <span class="nav-text">爆仓是什么意思、会倒欠平台钱吗：强平价公式精算、穿仓追保与资金流向</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20261012-us-stock-short-selling-five-risks/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="做空美股的五种风险：轧空、借券费、强制回补、保证金追缴和分红跳空，用100股账户逐个算清 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          做空美股的五种风险：轧空、借券费、强制回补、保证金追缴和分红跳空，用100股账户逐个算清
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-10-12 12:00:00" itemprop="dateCreated datePublished" datetime="2026-10-12T12:00:00+08:00">2026-10-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>6k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>5 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/us-stock-short-selling-five-risks/">https://www.xtradingtime.com/articles/us-stock-short-selling-five-risks/</a></p>
+</blockquote>
+<ul>
+<li><p>引子：做多亏100%就停了，做空不会</p>
+</li>
+<li><p>先把机制说清楚：做空是先借后卖，再买回来还</p>
+</li>
+<li><p>第一种风险：轧空，亏损没有上限，而且发生得很快</p>
+</li>
+<li><p>第二种风险：借券费，每天都在吃你的利润</p>
+</li>
+<li><p>第三种风险：强制回补，你想继续拿，券商不让</p>
+</li>
+<li><p>第四种风险：保证金，涨15%左右就收到追缴通知</p>
+</li>
+<li><p>第五种风险：分红和跳空，账户会被直接扣钱或直接跳过止损</p>
+</li>
+<li><p>补充规则（不计入五种）：下跌10%后，卖空会被限制</p>
+</li>
+<li><p>做空前，把这七项过一遍</p>
+</li>
+<li><p>完整走一遍：同一笔做空，两种结局</p>
+</li>
+<li><p>不想承担无限亏损：三种有上限的替代方式</p>
+</li>
+<li><p>为什么做空者特别难认错</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>做空美股，很多人以为只是把买入换成卖出，方向反过来而已。实际上做多最坏只亏本金，做空最坏会亏到比本金还多。除了方向看错这个共同的风险，做空还有五种做多根本不存在的风险：轧空、借券费、强制回补、保证金追缴、分红和并购跳空。这篇文章先讲清楚做空是什么，再用一个100股的具体账户逐个算出这五种风险的数字，最后给出一张做空前必须过一遍的清单。</p>
+<h2 id="引子：做多亏100-就停了，做空不会"><a href="#引子：做多亏100-就停了，做空不会" class="headerlink" title="引子：做多亏100%就停了，做空不会"></a>引子：做多亏100%就停了，做空不会</h2><p>先看一个最基本的不对称。</p>
+<p>你以50美元买入100股，股价最坏跌到0，你亏5000美元，也就是本金的100%，到此为止。</p>
+<p>你以50美元做空100股，股价最坏会涨到多少？没有上限。涨到100美元，你亏5000美元。涨到200美元，你亏15000美元。账户里如果只有2500美元保证金，这笔亏损的大部分是别人的钱，券商会在这之前就把你强制平掉，但平掉的价格不由你决定。</p>
+<p>站内已经有一篇从零讲做空的文章：做空是什么，怎么做空，风险在哪，重点是概念和三大策略。本文不重复概念，只做一件事：把做空美股独有的五种风险拆开，每种给出可以核对的数字和触发条件。</p>
+<h2 id="先把机制说清楚：做空是先借后卖，再买回来还"><a href="#先把机制说清楚：做空是先借后卖，再买回来还" class="headerlink" title="先把机制说清楚：做空是先借后卖，再买回来还"></a>先把机制说清楚：做空是先借后卖，再买回来还</h2><p>做空的操作只有四步。</p>
+<ul>
+<li><p>向券商借入股票。</p>
+</li>
+<li><p>把借来的股票在市场上卖掉，得到现金。</p>
+</li>
+<li><p>等股价下跌，再用更低的价格买回同样数量的股票。</p>
+</li>
+<li><p>把买回的股票还给券商，差价扣掉成本就是利润。</p>
+</li>
+</ul>
+<p>用数字走一遍：你借了100股，以50美元卖出，账户进账5000美元。股价跌到40美元，你花4000美元买回100股还券，赚1000美元。股价涨到60美元，你要花6000美元买回，亏1000美元。</p>
+<p>整个过程里有三个角色：你、券商、把股票借给券商的持有人。你欠的不是钱，是100股股票。 股价涨一块，你欠的东西就贵一块，而且你不能选择不还，因为股数是固定的。这一点决定了后面所有风险的性质。</p>
+<p>最后一行是新手容易忽略的。做多时股市长期向上，时间站在你这边。做空时每天都在付借券费，市场长期的上行倾向也在对你不利，持仓越久越难熬。</p>
+<h2 id="第一种风险：轧空，亏损没有上限，而且发生得很快"><a href="#第一种风险：轧空，亏损没有上限，而且发生得很快" class="headerlink" title="第一种风险：轧空，亏损没有上限，而且发生得很快"></a>第一种风险：轧空，亏损没有上限，而且发生得很快</h2><p>轧空，指股价上涨迫使空头买回股票平仓，空头的买入又推动股价继续上涨，形成连锁。</p>
+<p>它的杀伤力来自一个结构：空头的止损买单，本身就是推高价格的买盘。</p>
+<p>最典型的例子是2021年1月的游戏驿站。这只股票当时被大量做空，股价在一个月内从十几美元涨到盘中接近480美元，空头在这个过程里被迫回补，回补又助推了上涨。站内对这件事的资金结构有专门分析：游戏驿站事件里的伽马挤压和人群交易。这里只取它给做空者的教训：极端轧空里，价格不是慢慢走到你的止损位的，是跳过去的。</p>
+<p>什么样的股票容易被轧空，可以用三个特征筛：</p>
+<p>这三条不是预测工具，只是帮你判断「如果我错了，会错得多快」。空头占比越高，你越不应该做空它。 这听起来反直觉，因为空头占比高往往意味着基本面确实差。但基本面差和股价下跌是两回事，在轧空面前，基本面不起作用。</p>
+<h2 id="第二种风险：借券费，每天都在吃你的利润"><a href="#第二种风险：借券费，每天都在吃你的利润" class="headerlink" title="第二种风险：借券费，每天都在吃你的利润"></a>第二种风险：借券费，每天都在吃你的利润</h2><p>做多持有股票不用交租金，做空要。借入股票需要向出借方支付借券费，按年化比例计算，按日累计。</p>
+<p>借券费分两档：</p>
+<p>具体费率每天变化，各券商也不同，下单前要在券商的借券页面查实时数字，这里的范围只用来建立数量级。</p>
+<p>用数字感受一下。你做空价值5000美元的股票：</p>
+<p>最后一列是关键：借券费高的股票，你不是跌了才开始赚，是要跌过一个门槛才开始赚。 年化100%的股票，你持仓一个月，股价要先跌超过8%你才能保本。</p>
+<p>这里还有一个更隐蔽的信号：借券费本身就是市场给出的拥挤程度。 费率很高，说明很多人在做空、可借的股票很少。这恰恰是第一种风险轧空最容易发生的条件。成本高和被轧空的风险高，往往是同一个股票的两面。</p>
+<h2 id="第三种风险：强制回补，你想继续拿，券商不让"><a href="#第三种风险：强制回补，你想继续拿，券商不让" class="headerlink" title="第三种风险：强制回补，你想继续拿，券商不让"></a>第三种风险：强制回补，你想继续拿，券商不让</h2><p>这是最让新手意外的一种：你没有止损，你没有爆仓，仓位却被平掉了。</p>
+<p>原因在于你借的是别人的股票。出借方想把股票卖掉，或者券商手里可借的存量不够，就可以向你召回。召回之后，券商要么帮你找到另一批可借的股票，要么直接在市场上买入替你平仓。</p>
+<p>美股的规则对这件事有硬约束。按照交易所和监管对做空的要求，做空前券商必须确认股票可以借到，也就是要有可借的依据，之后如果没能按时交付，要在规定时间内平掉头寸。你不需要背条文，只需要知道一个结论：做空的仓位，持仓权利不完全在你手里。</p>
+<p>强制回补通常在三种时候发生：</p>
+<p>强制回补有个叠加的坏处：它往往发生在股价最贵的时候。因为召回多半是股票变难借了，而股票难借，本身就是需求集中涌入、价格正在上涨的信号。</p>
+<h2 id="第四种风险：保证金，涨15-左右就收到追缴通知"><a href="#第四种风险：保证金，涨15-左右就收到追缴通知" class="headerlink" title="第四种风险：保证金，涨15%左右就收到追缴通知"></a>第四种风险：保证金，涨15%左右就收到追缴通知</h2><p>做空要用保证金账户。美联储的T规则规定，做空时初始保证金是卖空市值的150%，也就是卖出所得的100%加上你自己拿出的50%。FINRA对持仓之后的维持要求是：股价在5美元以上，通常是卖空市值的30%（券商常常设得更高）。以上为美联储Regulation T与FINRA Rule 4210的现行要求，截至2026年10月；FINRA在2026年6月4日起已对4210做过一轮修订，做空维持线未变，之后如有调整以券商公告为准。</p>
+<p>用前面的100股、50美元算一遍。</p>
+<ul>
+<li><p>卖出进账5000美元，你再存入2500美元保证金，账户里共7500美元。</p>
+</li>
+<li><p>你欠100股，股价每涨1美元，这笔负债多1美元乘100股。</p>
+</li>
+</ul>
+<p>账户净值 &#x3D; 7500 - 100 × 股价。维持要求 &#x3D; 30% × 100 × 股价。当净值等于维持要求时，触发追缴：</p>
+<p>7500 - 100P &#x3D; 30P，得P约等于57.7美元，股价只涨15.4%就会收到追缴通知。</p>
+<p>这张表的重点有两个。第一，你以为的「我能承受亏掉保证金的一半」，实际是涨不到16%就开始被催。 第二，做多的账户不会因为股价涨而被催，做空会，涨得越多，催得越急。</p>
+<p>追缴通知之后，你要么补钱，要么减仓。补的钱如果是为了「等它回头」，就是在加仓摊薄一个已经证明判断错了的仓位，这也是做空者最常见的亏钱路径：不认错，越补越深。</p>
+<h2 id="第五种风险：分红和跳空，账户会被直接扣钱或直接跳过止损"><a href="#第五种风险：分红和跳空，账户会被直接扣钱或直接跳过止损" class="headerlink" title="第五种风险：分红和跳空，账户会被直接扣钱或直接跳过止损"></a>第五种风险：分红和跳空，账户会被直接扣钱或直接跳过止损</h2><p>分红。 你借的股票，在分红登记日是别人的。出借方本来应该收到的股息，要由你补上。公司每股派0.5美元，你空了100股，派息日你的账户会被扣50美元，能不能被扣取决于你在登记日是否仍持有空头。分红率高的股票，做空的持仓成本里要把股息算进去，并且要在除息日之前想清楚。</p>
+<p>并购。 被收购的公司，股价通常在公告当天直接跳到收购价附近。如果你做空的是一只传闻中会被收购的小公司，传闻变成公告时，你面对的是开盘直接跳空，不会给你任何中间价格。</p>
+<p>财报与重大消息。 财报超预期、药物试验成功、重大合同落地，这些消息发布时股价可以跳空几十个百分点。止损单挂在10%上方，成交可能在30%上方。</p>
+<p>这一列「能不能靠止损避开」是整篇文章的核心提示：做空的很多风险是跳空，而止损单不能保证跳空时的成交价。 站内另有一篇讲盘前盘后的跳空风险，可以对着读：盘前盘后交易的跳空风险。</p>
+<h2 id="补充规则（不计入五种）：下跌10-后，卖空会被限制"><a href="#补充规则（不计入五种）：下跌10-后，卖空会被限制" class="headerlink" title="补充规则（不计入五种）：下跌10%后，卖空会被限制"></a>补充规则（不计入五种）：下跌10%后，卖空会被限制</h2><p>美股有一条专门管空头的规则，叫替代上行报价规则（Rule 201）。当一只股票较前一日收盘价下跌10%以上，当天剩余时间和次一个交易日，卖空委托不能在当前最优买价或以下成交，只能挂在更高的价位。</p>
+<p>这条规则的效果是：在一只股票暴跌的时候，空头想加仓会变得更难、更慢。 你以为你判断对了，股价已经跌了10%，想追着加空，系统拦着你。这条规则的目的是避免空头在恐慌里再推一把，对做空的人来说就是一个事实：最好赚的那一段，加仓是受限的。</p>
+<h2 id="做空前，把这七项过一遍"><a href="#做空前，把这七项过一遍" class="headerlink" title="做空前，把这七项过一遍"></a>做空前，把这七项过一遍</h2><p>不要把它当成流程，把它当成否决清单。只要有一项答不上来，就不要做。</p>
+<p>第5项和第6项是最重要的两条。绝大多数做空的灾难，不是方向看错，而是方向看错之后仓位大到没有退路。做空的仓位，应该比你做多同样标的时小得多。 一个简单的口径是：做空时的最大亏损按「股价上涨一半」算，如果这个亏损超过账户的某个你能接受的比例，仓位就是大了。</p>
+<h2 id="完整走一遍：同一笔做空，两种结局"><a href="#完整走一遍：同一笔做空，两种结局" class="headerlink" title="完整走一遍：同一笔做空，两种结局"></a>完整走一遍：同一笔做空，两种结局</h2><p>把前面五种风险串起来，用同一个账户走两遍。</p>
+<p>账户：保证金账户，存入2500美元，以50美元做空100股，进账5000美元，账户共7500美元。计划是股价跌到40美元平仓，止损放在55美元。借券费年化30%，预计持有20天。</p>
+<p>乙里最关键的是止损价。你把止损放在55美元，计划最多亏500美元，但财报跳空到64美元开盘，止损单只能在开盘后成交，实际亏损是计划的近3倍。做空的止损不是一条线，是一个带跳空的区间。 所以仓位要按跳空后的亏损来定，而不是按止损价算。</p>
+<p>而甲里的收益，要扣掉借券费才是净收益。同样赚一块钱的价差，做空比做多要多扣一层成本。</p>
+<h2 id="不想承担无限亏损：三种有上限的替代方式"><a href="#不想承担无限亏损：三种有上限的替代方式" class="headerlink" title="不想承担无限亏损：三种有上限的替代方式"></a>不想承担无限亏损：三种有上限的替代方式</h2><p>如果你的目的是表达看空，但不想接受亏损无上限，常见有三种替代，各有各的代价。</p>
+<p>这三种都不是免费的午餐。认沽期权用时间换了亏损上限，反向ETF用损耗换了亏损上限。看空的成本不会消失，只会换一种形式出现。 重要的是你清楚自己付的是哪一种，而不是以为有一种办法既没有风险又能赚钱。</p>
+<h2 id="为什么做空者特别难认错"><a href="#为什么做空者特别难认错" class="headerlink" title="为什么做空者特别难认错"></a>为什么做空者特别难认错</h2><p>做多的人亏了，可以说「我拿着，总会回来」，这句话至少在逻辑上成立：好公司的股价长期是向上的。做空的人亏了，没有这句话可说。涨得越多，离当初判断的世界越远，认错的代价也越大。</p>
+<p>于是出现一种很常见的循环：</p>
+<ul>
+<li><p>做空，股价涨了5%，觉得是正常波动。</p>
+</li>
+<li><p>涨到10%，开始想「这个涨幅不合理，应该会回来」。</p>
+</li>
+<li><p>涨到15%，收到追缴通知，补钱。</p>
+</li>
+<li><p>补完钱，股价继续涨，这时候认错意味着承认前面补进去的钱全亏了，于是继续扛。</p>
+</li>
+<li><p>最后被强制平仓，亏损比最初止损位大几倍。</p>
+</li>
+</ul>
+<p>这条路径里没有一个环节是技术问题，每一步都是人在处理亏损。这也是为什么我们反复强调，交易里决定生死的是亏损之后的行为，不是入场那一刻的判断。</p>
+<p>你可以用一个很小的测试查自己：当一笔亏损单正在扩大，你有没有过「再补一点保证金，扛过这一波」的念头？ 如果有，说明你的问题不在做空本身，而在处理亏损的方式。做空会把这个问题放大，因为它的亏损没有上限，而你的耐心有。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>做空本身不是坏东西，它让价格发现更充分，也是机构对冲风险的工具。但对个人账户来说，它是一个杠杆更重、容错更低、成本更高的玩法。</p>
+<p>做多输的是看错的钱，做空输的是看错之后还不肯认错的钱。</p>
+<p>五种风险回顾一遍：</p>
+<ul>
+<li><p>轧空：亏损没有上限，而且跳着走。</p>
+</li>
+<li><p>借券费：越拥挤的股票越贵，要跌过门槛才开始赚。</p>
+</li>
+<li><p>强制回补：持仓权不完全在你手里。</p>
+</li>
+<li><p>保证金：涨15%左右就要补钱。</p>
+</li>
+<li><p>分红和跳空：这些成本和冲击，止损单挡不住。</p>
+</li>
+</ul>
+<p>如果你还没有想清楚这五项，先不要碰。如果已经想清楚了，仓位小一点，止损写在纸上，认错的速度快一点。</p>
+<p>免责声明：本文仅为交易知识分享与风险提示，不构成任何投资建议。做空涉及高风险，可能造成超过本金的损失。相关规则和费率会调整，请以交易所、监管机构和你所在券商的最新公告为准。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="仓位计算实验室"><a href="#仓位计算实验室" class="headerlink" title="仓位计算实验室"></a>仓位计算实验室</h3><p>输入本金、止损距离和可承受亏损，直接算出这一笔该开多大</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>反抽做空完整流程</p>
+<p>确认破位 → 标原支撑 → 等反抽 → 看受阻信号 → 进场 → 目标。这是所有做空位置里性价比最高的一个，因为止损极近、支阻互换成立、还有止损盘助推。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="做空是什么意思、怎么操作：A-股融券、美股与期货做空机制及轧空风控"><a href="#做空是什么意思、怎么操作：A-股融券、美股与期货做空机制及轧空风控" class="headerlink" title="做空是什么意思、怎么操作：A 股融券、美股与期货做空机制及轧空风控"></a>做空是什么意思、怎么操作：A 股融券、美股与期货做空机制及轧空风控</h3><p>彻底讲清做空「先借后卖、低买还券」的底层机制与盈亏非对称真相：对比 1x 做多最大亏 -100% 与 1x 裸做空盈利封顶 +100% 但逆势涨 3 倍即亏 -200% 的轧空风险，核算 2x 到 50x 强平红线，并全景对照 A 股、美股、国内期货与境外永续做空门槛及 4 条空头保命铁律。</p>
+<h3 id="新手做期货用几倍杠杆安全：按涨跌停板倒推真实杠杆上限公式"><a href="#新手做期货用几倍杠杆安全：按涨跌停板倒推真实杠杆上限公式" class="headerlink" title="新手做期货用几倍杠杆安全：按涨跌停板倒推真实杠杆上限公式"></a>新手做期货用几倍杠杆安全：按涨跌停板倒推真实杠杆上限公式</h3><p>国内期货的名义杠杆由交易所保证金比例定死，新手根本选不了倍数，唯一能控制的是开几手和真实杠杆。本文按单日涨跌停板封死不打穿回撤软线，给出真实杠杆上限倒推公式、四大代表品种参数、安全做一手门槛与单笔风险双约束仓位流程。</p>
+<h3 id="222-47-回报率的分母陷阱：三类收益口径换算与「利好不涨」宏观判据"><a href="#222-47-回报率的分母陷阱：三类收益口径换算与「利好不涨」宏观判据" class="headerlink" title="+222.47% 回报率的分母陷阱：三类收益口径换算与「利好不涨」宏观判据"></a>+222.47% 回报率的分母陷阱：三类收益口径换算与「利好不涨」宏观判据</h3><p>一张合约持仓截图写着 +222.47%，标的其实只涨了 11.13%，靠 20 倍杠杆把保证金口径放大了 20 倍。本文先提炼 2025 年 4 月交易群聊实录中可复用的 4 个核心方法（利好不涨宏观两层判据、固定周期盯 1 到 3 品种、4H 均线利润垫成本差与箱体突破滚仓前提），再把账户、名义仓位与保证金三类回报率分母彻底拆清，并直白标注 20 倍全仓高波动山寨的风险红线。</p>
+<h3 id="追保和强平不是同一件事：一条风险度公式加三种触发情形，算清你离强平还有多远"><a href="#追保和强平不是同一件事：一条风险度公式加三种触发情形，算清你离强平还有多远" class="headerlink" title="追保和强平不是同一件事：一条风险度公式加三种触发情形，算清你离强平还有多远"></a>追保和强平不是同一件事：一条风险度公式加三种触发情形，算清你离强平还有多远</h3><p>追加保证金是期货公司通知你补钱，强行平仓是期货公司替你砍仓，两者是先后关系而不是同一件事，中间那段时间窗口决定了你还有没有主动权。这篇给出风险度的计算公式和完整算例，算出 10 万账户开不同手数时价格反向多少会触发追保，并拆开三种触发情形，其中有一种根本没有补钱的机会。</p>
+<h3 id="杠杆开多少倍算安全：先算爆仓距离，再对照品种日均波幅，超过这条线的杠杆活不过一天"><a href="#杠杆开多少倍算安全：先算爆仓距离，再对照品种日均波幅，超过这条线的杠杆活不过一天" class="headerlink" title="杠杆开多少倍算安全：先算爆仓距离，再对照品种日均波幅，超过这条线的杠杆活不过一天"></a>杠杆开多少倍算安全：先算爆仓距离，再对照品种日均波幅，超过这条线的杠杆活不过一天</h3><p>杠杆倍数本身不是风险，爆仓距离才是。L 倍杠杆对应的爆仓距离约等于 1 除以 L，100 倍杠杆的爆仓距离只有 1%，而比特币的日均波幅在 3% 上下，这个组合在数学上活不过一天。这篇给出爆仓距离的完整算法、5 到 100 倍的对照表、七个常见品种的日均波幅参照，以及一条从止损距离反推最大可用杠杆的公式，让你不再靠感觉挑倍数。</p>
+<h3 id="爆仓是什么意思、会倒欠平台钱吗：强平价公式精算、穿仓追保与资金流向"><a href="#爆仓是什么意思、会倒欠平台钱吗：强平价公式精算、穿仓追保与资金流向" class="headerlink" title="爆仓是什么意思、会倒欠平台钱吗：强平价公式精算、穿仓追保与资金流向"></a>爆仓是什么意思、会倒欠平台钱吗：强平价公式精算、穿仓追保与资金流向</h3><p>爆仓（强制平仓）指保证金跌破平台维持保证金红线时，系统强制平掉你的持仓。本文正面拆解三个最常被问却很少讲透的核心问题：爆仓亏掉的钱到底去了哪里、极端穿仓会不会倒欠平台钱、以及股票融资融券、期货与加密货币衍生品三类市场的强平机制差异，并用精确公式精算 2x 到 100x 杠杆的反向强平距离与逐仓防爆防线。</p>
+<p>配套免费工具</p>
+<p>仓位计算实验室</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/%E7%BE%8E%E8%82%A1/" rel="tag"># 美股</a>
+              <a href="/tags/%E6%96%B0%E6%89%8B%E5%85%A5%E9%97%A8/" rel="tag"># 新手入门</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20261009-rebar-iron-ore-crude-oil-volatility-compare/" rel="prev" title="螺纹钢、铁矿石、原油怎么选：用同一把尺子比波动，别只看谁涨得快">
+                  <i class="fa fa-angle-left"></i> 螺纹钢、铁矿石、原油怎么选：用同一把尺子比波动，别只看谁涨得快
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20261012-open-interest-vs-volume-what-is-it/" rel="next" title="什么是持仓量，和成交量有什么区别：一张四象限表读懂增仓减仓">
+                  什么是持仓量，和成交量有什么区别：一张四象限表读懂增仓减仓 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

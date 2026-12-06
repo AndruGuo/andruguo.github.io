@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;ma-as-trend-filter&#x2F;   一、为什么”均线 + PA”是最强组合  均线 vs PA：完美互补  为什么 Al Brooks 推荐这个组合  二、完整系统配置：3 根均线 + 1 个副图  主图配置  副图配置  推荐时间周期  为什么这么简洁  三、4 步决策流程：从看图到入场  步骤 1：MA">
+<meta property="og:type" content="article">
+<meta property="og:title" content="均线+PA融合系统：把均线降级为“环境过滤器”的正确姿势">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260507-ma-as-trend-filter/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;ma-as-trend-filter&#x2F;   一、为什么”均线 + PA”是最强组合  均线 vs PA：完美互补  为什么 Al Brooks 推荐这个组合  二、完整系统配置：3 根均线 + 1 个副图  主图配置  副图配置  推荐时间周期  为什么这么简洁  三、4 步决策流程：从看图到入场  步骤 1：MA">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-05-07T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.831Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="仓位管理">
+<meta property="article:tag" content="均线">
+<meta property="article:tag" content="止损">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260507-ma-as-trend-filter/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260507-ma-as-trend-filter/","path":"交易/20260507-ma-as-trend-filter/","title":"均线+PA融合系统：把均线降级为“环境过滤器”的正确姿势"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>均线+PA融合系统：把均线降级为“环境过滤器”的正确姿势 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E2%80%9D%E5%9D%87%E7%BA%BF-PA%E2%80%9D%E6%98%AF%E6%9C%80%E5%BC%BA%E7%BB%84%E5%90%88"><span class="nav-number">1.</span> <span class="nav-text">一、为什么”均线 + PA”是最强组合</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9D%87%E7%BA%BF-vs-PA%EF%BC%9A%E5%AE%8C%E7%BE%8E%E4%BA%92%E8%A1%A5"><span class="nav-number">1.1.</span> <span class="nav-text">均线 vs PA：完美互补</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88-Al-Brooks-%E6%8E%A8%E8%8D%90%E8%BF%99%E4%B8%AA%E7%BB%84%E5%90%88"><span class="nav-number">1.2.</span> <span class="nav-text">为什么 Al Brooks 推荐这个组合</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%AE%8C%E6%95%B4%E7%B3%BB%E7%BB%9F%E9%85%8D%E7%BD%AE%EF%BC%9A3-%E6%A0%B9%E5%9D%87%E7%BA%BF-1-%E4%B8%AA%E5%89%AF%E5%9B%BE"><span class="nav-number">2.</span> <span class="nav-text">二、完整系统配置：3 根均线 + 1 个副图</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BB%E5%9B%BE%E9%85%8D%E7%BD%AE"><span class="nav-number">2.1.</span> <span class="nav-text">主图配置</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%89%AF%E5%9B%BE%E9%85%8D%E7%BD%AE"><span class="nav-number">2.2.</span> <span class="nav-text">副图配置</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8E%A8%E8%8D%90%E6%97%B6%E9%97%B4%E5%91%A8%E6%9C%9F"><span class="nav-number">2.3.</span> <span class="nav-text">推荐时间周期</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%99%E4%B9%88%E7%AE%80%E6%B4%81"><span class="nav-number">2.4.</span> <span class="nav-text">为什么这么简洁</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%814-%E6%AD%A5%E5%86%B3%E7%AD%96%E6%B5%81%E7%A8%8B%EF%BC%9A%E4%BB%8E%E7%9C%8B%E5%9B%BE%E5%88%B0%E5%85%A5%E5%9C%BA"><span class="nav-number">3.</span> <span class="nav-text">三、4 步决策流程：从看图到入场</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%AA%A4-1%EF%BC%9AMA200-%E5%86%B3%E5%AE%9A%E6%96%B9%E5%90%91"><span class="nav-number">3.1.</span> <span class="nav-text">步骤 1：MA200 决定方向</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%AA%A4-2%EF%BC%9AMA50-%E5%86%B3%E5%AE%9A%E4%B8%AD%E6%9C%9F%E4%B8%80%E8%87%B4%E6%80%A7"><span class="nav-number">3.2.</span> <span class="nav-text">步骤 2：MA50 决定中期一致性</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%AA%A4-3%EF%BC%9AMA20-%E5%86%B3%E5%AE%9A%E5%85%A5%E5%9C%BA%E5%8C%BA"><span class="nav-number">3.3.</span> <span class="nav-text">步骤 3：MA20 决定入场区</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%AA%A4-4%EF%BC%9APA-%E4%BF%A1%E5%8F%B7%E5%86%B3%E5%AE%9A%E5%85%B7%E4%BD%93%E5%85%A5%E5%9C%BA"><span class="nav-number">3.4.</span> <span class="nav-text">步骤 4：PA 信号决定具体入场</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E6%AD%A5%E5%85%A8%E8%BF%87-%E6%9C%80%E9%AB%98%E8%B4%A8%E9%87%8F%E5%85%A5%E5%9C%BA"><span class="nav-number">3.5.</span> <span class="nav-text">4 步全过 &#x3D; 最高质量入场</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%B8%8D%E5%90%8C%E5%B8%82%E5%9C%BA%E7%8E%AF%E5%A2%83%E7%9A%84%E5%BA%94%E5%AF%B9%E7%AD%96%E7%95%A5"><span class="nav-number">4.</span> <span class="nav-text">四、不同市场环境的应对策略</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%8E%AF%E5%A2%83-1%EF%BC%9A%E5%BC%BA%E5%8A%BF%E4%B8%8A%E6%B6%A8%E8%B6%8B%E5%8A%BF%EF%BC%88%E5%A4%9A%E5%A4%B4%E6%8E%92%E5%88%97%EF%BC%89"><span class="nav-number">4.1.</span> <span class="nav-text">环境 1：强势上涨趋势（多头排列）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%8E%AF%E5%A2%83-2%EF%BC%9A%E5%BC%BA%E5%8A%BF%E4%B8%8B%E8%B7%8C%E8%B6%8B%E5%8A%BF%EF%BC%88%E7%A9%BA%E5%A4%B4%E6%8E%92%E5%88%97%EF%BC%89"><span class="nav-number">4.2.</span> <span class="nav-text">环境 2：强势下跌趋势（空头排列）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%8E%AF%E5%A2%83-3%EF%BC%9A%E9%9C%87%E8%8D%A1%E5%B8%82%EF%BC%88%E7%BC%A0%E7%BB%95%E7%8A%B6%E6%80%81%EF%BC%89"><span class="nav-number">4.3.</span> <span class="nav-text">环境 3：震荡市（缠绕状态）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%8E%AF%E5%A2%83-4%EF%BC%9A%E8%B6%8B%E5%8A%BF%E5%90%AF%E5%8A%A8%E5%88%9D%E6%9C%9F"><span class="nav-number">4.4.</span> <span class="nav-text">环境 4：趋势启动初期</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%8E%AF%E5%A2%83-5%EF%BC%9A%E8%B6%8B%E5%8A%BF%E8%A1%B0%E7%AB%AD"><span class="nav-number">4.5.</span> <span class="nav-text">环境 5：趋势衰竭</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%8A%A8%E6%80%81%E6%AD%A2%E6%8D%9F%EF%BC%9A%E7%94%A8-MA20-%E8%B7%9F%E8%B8%AA%E5%88%A9%E6%B6%A6"><span class="nav-number">5.</span> <span class="nav-text">五、动态止损：用 MA20 跟踪利润</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A0%87%E5%87%86%E5%8A%A8%E6%80%81%E6%AD%A2%E6%8D%9F%E6%B5%81%E7%A8%8B"><span class="nav-number">5.1.</span> <span class="nav-text">标准动态止损流程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9E%E6%88%98%E6%A1%88%E4%BE%8B"><span class="nav-number">5.2.</span> <span class="nav-text">实战案例</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%815-%E4%B8%AA%E5%AE%8C%E6%95%B4%E5%AE%9E%E6%88%98%E6%A1%88%E4%BE%8B"><span class="nav-number">6.</span> <span class="nav-text">六、5 个完整实战案例</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A1%88%E4%BE%8B-1%EF%BC%9A%E6%95%99%E7%A7%91%E4%B9%A6%E7%BA%A7%E5%A4%9A%E5%A4%B4%E6%8E%92%E5%88%97%E5%85%A5%E5%9C%BA"><span class="nav-number">6.1.</span> <span class="nav-text">案例 1：教科书级多头排列入场</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A1%88%E4%BE%8B-2%EF%BC%9A%E5%B0%8F%E4%BB%93%E4%BD%8D%E8%AF%95%E5%8D%95%EF%BC%88%E8%B6%8B%E5%8A%BF%E5%90%AF%E5%8A%A8%EF%BC%89"><span class="nav-number">6.2.</span> <span class="nav-text">案例 2：小仓位试单（趋势启动）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A1%88%E4%BE%8B-3%EF%BC%9A%E8%B7%B3%E8%BF%87%E5%81%87%E4%BF%A1%E5%8F%B7"><span class="nav-number">6.3.</span> <span class="nav-text">案例 3：跳过假信号</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A1%88%E4%BE%8B-4%EF%BC%9A%E5%8A%A8%E6%80%81%E6%AD%A2%E6%8D%9F%E4%BF%9D%E5%88%A9%E6%B6%A6"><span class="nav-number">6.4.</span> <span class="nav-text">案例 4：动态止损保利润</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A1%88%E4%BE%8B-5%EF%BC%9A%E7%BC%A0%E7%BB%95%E7%8A%B6%E6%80%81%E4%B8%8D%E4%BA%A4%E6%98%93"><span class="nav-number">6.5.</span> <span class="nav-text">案例 5：缠绕状态不交易</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E6%8A%8A%E5%9D%87%E7%BA%BF-PA-%E7%B3%BB%E7%BB%9F%E5%8A%A0%E5%85%A5%E4%BD%A0%E7%9A%84%E4%BA%A4%E6%98%93%EF%BC%9A30-%E5%A4%A9%E8%AE%A1%E5%88%92"><span class="nav-number">7.</span> <span class="nav-text">七、把均线 + PA 系统加入你的交易：30 天计划</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-1-%E5%91%A8%EF%BC%9A%E5%9B%BE%E8%A1%A8%E6%95%B4%E7%90%86"><span class="nav-number">7.1.</span> <span class="nav-text">第 1 周：图表整理</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-2-%E5%91%A8%EF%BC%9A%E5%88%A4%E6%96%AD%E7%BB%83%E4%B9%A0"><span class="nav-number">7.2.</span> <span class="nav-text">第 2 周：判断练习</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-3-%E5%91%A8%EF%BC%9A%E4%BF%A1%E5%8F%B7%E8%AF%86%E5%88%AB"><span class="nav-number">7.3.</span> <span class="nav-text">第 3 周：信号识别</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-4-%E5%91%A8%EF%BC%9A%E6%A8%A1%E6%8B%9F%E5%AE%9E%E7%9B%98"><span class="nav-number">7.4.</span> <span class="nav-text">第 4 周：模拟实盘</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">8.</span> <span class="nav-text">写在最后</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%8C%E6%95%B4%E5%9D%87%E7%BA%BF%E7%B3%BB%E5%88%97%E5%9B%9E%E9%A1%BE"><span class="nav-number">9.</span> <span class="nav-text">完整均线系列回顾</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E8%AF%86%E5%88%AB%E7%BB%83%E4%B9%A0"><span class="nav-number">9.1.</span> <span class="nav-text">支撑阻力识别练习</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">9.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">10.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">11.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9D%87%E7%BA%BF%E5%91%A8%E6%9C%9F%E6%80%8E%E4%B9%88%E9%80%89%EF%BC%9A5%E3%80%8110%E3%80%8120%E3%80%8160%E7%9A%84%E6%9D%A5%E5%8E%86%EF%BC%8C%E5%92%8C%E6%8C%89%E6%8C%81%E4%BB%93%E5%91%A8%E6%9C%9F%E5%8F%8D%E6%8E%A8%E7%9A%84%E4%B8%89%E6%AD%A5%E6%B3%95"><span class="nav-number">11.1.</span> <span class="nav-text">均线周期怎么选：5、10、20、60的来历，和按持仓周期反推的三步法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#SMC-%E4%B8%8E-PA-%E7%9A%84%E4%BA%92%E8%A1%A5%E4%BD%BF%E7%94%A8%EF%BC%9A%E8%AE%A2%E5%8D%95%E5%9D%97%E5%AE%9A%E4%BD%8D%E7%BD%AE%E3%80%81%E4%BB%B7%E6%A0%BC%E8%A1%8C%E4%B8%BA%E5%AE%9A%E5%85%A5%E5%9C%BA%E7%9A%84%E5%AE%9E%E6%88%98%E6%A1%86%E6%9E%B6"><span class="nav-number">11.2.</span> <span class="nav-text">SMC 与 PA 的互补使用：订单块定位置、价格行为定入场的实战框架</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BC%A0%E8%AE%BA-vs-PA-%E4%BB%B7%E6%A0%BC%E8%A1%8C%E4%B8%BA%EF%BC%9A%E6%AE%8A%E9%80%94%E5%90%8C%E5%BD%92%E7%9A%84%E4%B8%A4%E5%A5%97%E4%BD%93%E7%B3%BB"><span class="nav-number">11.3.</span> <span class="nav-text">缠论 vs PA 价格行为：殊途同归的两套体系</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A7%BB%E5%8A%A8%E5%B9%B3%E5%9D%87%E7%BA%BF%E5%AE%8C%E5%85%A8%E6%8C%87%E5%8D%97%EF%BC%9A%E4%BD%A0%E7%94%A8%E5%9D%87%E7%BA%BF%E4%BA%8F%E9%92%B1%E4%B8%8D%E6%98%AF%E5%9B%A0%E4%B8%BA%E6%B2%A1%E7%94%A8%EF%BC%8C%E6%98%AF%E7%94%A8%E5%8F%8D%E4%BA%86"><span class="nav-number">11.4.</span> <span class="nav-text">移动平均线完全指南：你用均线亏钱不是因为没用，是用反了</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%B7%E6%A0%BC%E8%A1%8C%E4%B8%BA%EF%BC%88PA%EF%BC%89%E6%80%8E%E4%B9%88%E5%85%A5%E9%97%A8%EF%BC%9A%E4%B8%8D%E9%9D%A0%E6%8C%87%E6%A0%87%E7%9C%8B%E6%87%82%E8%B6%8B%E5%8A%BF%E3%80%81%E6%94%AF%E6%92%91%E4%B8%8E-K-%E7%BA%BF%E7%9A%84-4-%E6%AD%A5%E6%A1%86%E6%9E%B6"><span class="nav-number">11.5.</span> <span class="nav-text">价格行为（PA）怎么入门：不靠指标看懂趋势、支撑与 K 线的 4 步框架</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#PA%E5%8C%BA%E9%97%B4%E4%BA%A4%E6%98%93%E5%AE%8C%E5%85%A8%E6%8C%87%E5%8D%97%EF%BC%9A%E9%9C%87%E8%8D%A1%E8%A1%8C%E6%83%85%E2%80%9C%E7%AC%AC%E4%BA%8C%E6%AE%B5%E9%99%B7%E9%98%B1%E2%80%9D%E5%AE%9E%E6%88%98"><span class="nav-number">11.6.</span> <span class="nav-text">PA区间交易完全指南：震荡行情“第二段陷阱”实战</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260507-ma-as-trend-filter/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="均线+PA融合系统：把均线降级为“环境过滤器”的正确姿势 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          均线+PA融合系统：把均线降级为“环境过滤器”的正确姿势
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-05-07 12:00:00" itemprop="dateCreated datePublished" datetime="2026-05-07T12:00:00+08:00">2026-05-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>6k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>5 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/ma-as-trend-filter/">https://www.xtradingtime.com/articles/ma-as-trend-filter/</a></p>
+</blockquote>
+<ul>
+<li><p>一、为什么”均线 + PA”是最强组合</p>
+</li>
+<li><p>均线 vs PA：完美互补</p>
+</li>
+<li><p>为什么 Al Brooks 推荐这个组合</p>
+</li>
+<li><p>二、完整系统配置：3 根均线 + 1 个副图</p>
+</li>
+<li><p>主图配置</p>
+</li>
+<li><p>副图配置</p>
+</li>
+<li><p>推荐时间周期</p>
+</li>
+<li><p>为什么这么简洁</p>
+</li>
+<li><p>三、4 步决策流程：从看图到入场</p>
+</li>
+<li><p>步骤 1：MA200 决定方向</p>
+</li>
+<li><p>步骤 2：MA50 决定中期一致性</p>
+</li>
+<li><p>步骤 3：MA20 决定入场区</p>
+</li>
+<li><p>步骤 4：PA 信号决定具体入场</p>
+</li>
+<li><p>4 步全过 &#x3D; 最高质量入场</p>
+</li>
+<li><p>四、不同市场环境的应对策略</p>
+</li>
+<li><p>环境 1：强势上涨趋势（多头排列）</p>
+</li>
+<li><p>环境 2：强势下跌趋势（空头排列）</p>
+</li>
+<li><p>环境 3：震荡市（缠绕状态）</p>
+</li>
+<li><p>环境 4：趋势启动初期</p>
+</li>
+<li><p>环境 5：趋势衰竭</p>
+</li>
+<li><p>五、动态止损：用 MA20 跟踪利润</p>
+</li>
+<li><p>标准动态止损流程</p>
+</li>
+<li><p>实战案例</p>
+</li>
+<li><p>六、5 个完整实战案例</p>
+</li>
+<li><p>案例 1：教科书级多头排列入场</p>
+</li>
+<li><p>案例 2：小仓位试单（趋势启动）</p>
+</li>
+<li><p>案例 3：跳过假信号</p>
+</li>
+<li><p>案例 4：动态止损保利润</p>
+</li>
+<li><p>案例 5：缠绕状态不交易</p>
+</li>
+<li><p>七、把均线 + PA 系统加入你的交易：30 天计划</p>
+</li>
+<li><p>第 1 周：图表整理</p>
+</li>
+<li><p>第 2 周：判断练习</p>
+</li>
+<li><p>第 3 周：信号识别</p>
+</li>
+<li><p>第 4 周：模拟实盘</p>
+</li>
+<li><p>写在最后</p>
+</li>
+<li><p>完整均线系列回顾</p>
+</li>
+</ul>
+<p>图表上挂 5 根均线 + 8 个指标的散户在亏钱，挂 3 根均线 + 看 K 线的高手在赚钱。差距不是技术，是理念：均线最强的用法不是”入场触发器”，是”环境过滤器”。今天给你一套完整的”均线 + PA 融合系统”：MA200 决定方向、MA50 决定中期一致性、MA20 决定入场区，所有具体决策交给 PA 价格行为。读完你会明白：少 &#x3D; 多，简单 &#x3D; 强大。</p>
+<h2 id="一、为什么”均线-PA”是最强组合"><a href="#一、为什么”均线-PA”是最强组合" class="headerlink" title="一、为什么”均线 + PA”是最强组合"></a>一、为什么”均线 + PA”是最强组合</h2><p>如果你已经读过本系列前 3 篇 移动平均线指南、EMA 20&#x2F;50&#x2F;200 系统、均线交叉陷阱，应该理解了：</p>
+<ul>
+<li><p>均线最强用法：趋势过滤</p>
+</li>
+<li><p>均线最弱用法：入场信号</p>
+</li>
+</ul>
+<p>自然的解决方案：</p>
+<ul>
+<li><p>用均线做”过滤”</p>
+</li>
+<li><p>用别的东西做”信号”</p>
+</li>
+</ul>
+<p>那”别的东西”是什么？答案：PA 价格行为。</p>
+<h3 id="均线-vs-PA：完美互补"><a href="#均线-vs-PA：完美互补" class="headerlink" title="均线 vs PA：完美互补"></a>均线 vs PA：完美互补</h3><p>两者完美互补：</p>
+<ul>
+<li><p>均线告诉你”在哪里看”</p>
+</li>
+<li><p>PA 告诉你”看到什么时做”</p>
+</li>
+</ul>
+<h3 id="为什么-Al-Brooks-推荐这个组合"><a href="#为什么-Al-Brooks-推荐这个组合" class="headerlink" title="为什么 Al Brooks 推荐这个组合"></a>为什么 Al Brooks 推荐这个组合</h3><p>Al Brooks 价格行为 体系是 PA 流派最完整的方法论。Al Brooks 自己也用 EMA20。</p>
+<p>他的解释：</p>
+<p>“我用 EMA20 是为了快速判断当前趋势状态。但所有具体的入场决策，都基于 K 线本身。”</p>
+<p>这就是”均线 + PA”组合的精髓：均线辅助判断，PA 决定操作。</p>
+<h2 id="二、完整系统配置：3-根均线-1-个副图"><a href="#二、完整系统配置：3-根均线-1-个副图" class="headerlink" title="二、完整系统配置：3 根均线 + 1 个副图"></a>二、完整系统配置：3 根均线 + 1 个副图</h2><p>来看一份完整的”均线 + PA”图表配置。</p>
+<h3 id="主图配置"><a href="#主图配置" class="headerlink" title="主图配置"></a>主图配置</h3><p>保留：</p>
+<ul>
+<li><p>K 线（核心，必须）</p>
+</li>
+<li><p>EMA20（黄色，敏感）</p>
+</li>
+<li><p>SMA50（橙色，平衡）</p>
+</li>
+<li><p>SMA200（白色，长期）</p>
+</li>
+</ul>
+<p>删除：</p>
+<ul>
+<li><p>MACD</p>
+</li>
+<li><p>RSI</p>
+</li>
+<li><p>KDJ</p>
+</li>
+<li><p>布林带</p>
+</li>
+<li><p>Stochastic</p>
+</li>
+<li><p>任何其他指标</p>
+</li>
+</ul>
+<p>只看 4 样东西：K 线 + 3 根均线。</p>
+<h3 id="副图配置"><a href="#副图配置" class="headerlink" title="副图配置"></a>副图配置</h3><p>保留：</p>
+<ul>
+<li>成交量柱状图（必须）</li>
+</ul>
+<p>可选：</p>
+<ul>
+<li>ATR（用来判断波动率）</li>
+</ul>
+<p>删除其他所有副图。</p>
+<h3 id="推荐时间周期"><a href="#推荐时间周期" class="headerlink" title="推荐时间周期"></a>推荐时间周期</h3><ul>
+<li><p>主决策周期：日线（趋势判断）</p>
+</li>
+<li><p>入场周期：4H 或 1H（找 PA 信号）</p>
+</li>
+<li><p>辅助周期：周线（更长视野，每周看 1 次）</p>
+</li>
+</ul>
+<p>多周期共振 &#x3D; 顶级交易员的标配。</p>
+<h3 id="为什么这么简洁"><a href="#为什么这么简洁" class="headerlink" title="为什么这么简洁"></a>为什么这么简洁</h3><p>信息越少，决策越快。</p>
+<ul>
+<li><p>散户图表 &#x3D; 50+ 条信息线</p>
+</li>
+<li><p>决策时间 &#x3D; 5-10 分钟</p>
+</li>
+<li><p>大脑被信息淹没</p>
+</li>
+</ul>
+<p>专业图表 &#x3D; 4-5 条信息线：</p>
+<ul>
+<li><p>决策时间 &#x3D; 30 秒</p>
+</li>
+<li><p>大脑专注于关键判断</p>
+</li>
+<li><p>看图不再是负担</p>
+</li>
+</ul>
+<h2 id="三、4-步决策流程：从看图到入场"><a href="#三、4-步决策流程：从看图到入场" class="headerlink" title="三、4 步决策流程：从看图到入场"></a>三、4 步决策流程：从看图到入场</h2><p>来看完整的 4 步决策流程。严格按顺序。</p>
+<h3 id="步骤-1：MA200-决定方向"><a href="#步骤-1：MA200-决定方向" class="headerlink" title="步骤 1：MA200 决定方向"></a>步骤 1：MA200 决定方向</h3><p>第一件事，看 MA200。</p>
+<p>判断：</p>
+<ul>
+<li><p>价格在 MA200 上方 → 进入”做多筛选”</p>
+</li>
+<li><p>价格在 MA200 下方 → 进入”做空筛选”</p>
+</li>
+<li><p>价格在 MA200 ±1% 内 → 跳过这次，不交易</p>
+</li>
+</ul>
+<p>这一步直接砍掉 50% 的低质量机会。</p>
+<h3 id="步骤-2：MA50-决定中期一致性"><a href="#步骤-2：MA50-决定中期一致性" class="headerlink" title="步骤 2：MA50 决定中期一致性"></a>步骤 2：MA50 决定中期一致性</h3><p>第二件事，看 MA50。</p>
+<p>判断（假设步骤 1 是做多）：</p>
+<ul>
+<li><p>MA50 也在 MA200 上方 + 向上 → 强势上涨（积极入场）</p>
+</li>
+<li><p>MA50 在 MA200 上方 + 横盘 → 趋势放缓（谨慎）</p>
+</li>
+<li><p>MA50 在 MA200 下方 → 复杂市场（跳过）</p>
+</li>
+</ul>
+<p>这一步进一步过滤，只保留”健康趋势”。</p>
+<h3 id="步骤-3：MA20-决定入场区"><a href="#步骤-3：MA20-决定入场区" class="headerlink" title="步骤 3：MA20 决定入场区"></a>步骤 3：MA20 决定入场区</h3><p>第三件事，看 MA20。</p>
+<p>判断：</p>
+<ul>
+<li><p>价格远离 MA20（&gt;2% 距离）→ 不在入场区（等回调）</p>
+</li>
+<li><p>价格回踩到 MA20 附近 → 进入入场观察</p>
+</li>
+<li><p>价格跌破 MA20 → 趋势可能改变（警惕）</p>
+</li>
+</ul>
+<p>只在 MA20 附近寻找入场信号。</p>
+<h3 id="步骤-4：PA-信号决定具体入场"><a href="#步骤-4：PA-信号决定具体入场" class="headerlink" title="步骤 4：PA 信号决定具体入场"></a>步骤 4：PA 信号决定具体入场</h3><p>第四件事，看 PA。</p>
+<p>寻找 PA 反转信号（在 MA20 附近）：</p>
+<ul>
+<li><p>Pin Bar（长下影 + 小实体）</p>
+</li>
+<li><p>H2&#x2F;L2 反转（双底&#x2F;双顶）</p>
+</li>
+<li><p>Outside Bar（吞没线）</p>
+</li>
+</ul>
+<p>入场条件：</p>
+<ul>
+<li><p>反转 K 线在 MA20 附近</p>
+</li>
+<li><p>反转 K 线收盘</p>
+</li>
+<li><p>等下一根 K 线突破反转 K 线高点 → 入场</p>
+</li>
+</ul>
+<h3 id="4-步全过-最高质量入场"><a href="#4-步全过-最高质量入场" class="headerlink" title="4 步全过 &#x3D; 最高质量入场"></a>4 步全过 &#x3D; 最高质量入场</h3><p>重点：4 个步骤全部满足才入场。</p>
+<ul>
+<li><p>MA200 方向对 ✓</p>
+</li>
+<li><p>MA50 中期一致 ✓</p>
+</li>
+<li><p>MA20 入场区 ✓</p>
+</li>
+<li><p>PA 信号确认 ✓</p>
+</li>
+</ul>
+<p>少 1 个 → 跳过。</p>
+<p>这种”4 步过滤”机制下：</p>
+<ul>
+<li><p>笔数：每月 5-10 笔（少）</p>
+</li>
+<li><p>胜率：65-70%</p>
+</li>
+<li><p>盈亏比：2-3:1</p>
+</li>
+<li><p>月度收益：+5% 到 +15%</p>
+</li>
+</ul>
+<h2 id="四、不同市场环境的应对策略"><a href="#四、不同市场环境的应对策略" class="headerlink" title="四、不同市场环境的应对策略"></a>四、不同市场环境的应对策略</h2><p>均线 + PA 系统在不同环境下表现不同。</p>
+<h3 id="环境-1：强势上涨趋势（多头排列）"><a href="#环境-1：强势上涨趋势（多头排列）" class="headerlink" title="环境 1：强势上涨趋势（多头排列）"></a>环境 1：强势上涨趋势（多头排列）</h3><p>特征：</p>
+<ul>
+<li><p>3 根均线多头排列（MA20 &gt; MA50 &gt; MA200，全向上）</p>
+</li>
+<li><p>价格反复回踩 MA20 后弹升</p>
+</li>
+<li><p>单边持续 1-3 个月</p>
+</li>
+</ul>
+<p>最佳策略：</p>
+<ul>
+<li><p>只做多</p>
+</li>
+<li><p>价格回踩 MA20 + Pin Bar &#x2F; H2 → 入场</p>
+</li>
+<li><p>持仓直到价格跌破 MA20 + 收盘</p>
+</li>
+<li><p>单笔盈利目标：3-8 倍止损距离</p>
+</li>
+</ul>
+<p>长期数据：在多头排列环境下，胜率 70-75%。</p>
+<h3 id="环境-2：强势下跌趋势（空头排列）"><a href="#环境-2：强势下跌趋势（空头排列）" class="headerlink" title="环境 2：强势下跌趋势（空头排列）"></a>环境 2：强势下跌趋势（空头排列）</h3><p>特征：</p>
+<ul>
+<li><p>3 根均线空头排列（MA20 &lt; MA50 &lt; MA200，全向下）</p>
+</li>
+<li><p>价格反复反弹到 MA20 后下跌</p>
+</li>
+<li><p>单边持续 1-3 个月</p>
+</li>
+</ul>
+<p>最佳策略：</p>
+<ul>
+<li><p>只做空</p>
+</li>
+<li><p>价格反弹到 MA20 + 反转 K 线 → 入场</p>
+</li>
+<li><p>持仓直到价格突破 MA20 + 收盘</p>
+</li>
+<li><p>单笔盈利目标：3-8 倍止损距离</p>
+</li>
+</ul>
+<p>镜像逻辑。</p>
+<h3 id="环境-3：震荡市（缠绕状态）"><a href="#环境-3：震荡市（缠绕状态）" class="headerlink" title="环境 3：震荡市（缠绕状态）"></a>环境 3：震荡市（缠绕状态）</h3><p>特征：</p>
+<ul>
+<li><p>3 根均线打架，互相穿越</p>
+</li>
+<li><p>价格在区间内来回</p>
+</li>
+<li><p>持续时间不定</p>
+</li>
+</ul>
+<p>最佳策略：完全不交易。</p>
+<p>为什么：</p>
+<ul>
+<li><p>均线策略在震荡市完全失效</p>
+</li>
+<li><p>即使加入 PA 信号，胜率也大幅下降</p>
+</li>
+<li><p>不交易 &#x3D; 保护本金</p>
+</li>
+</ul>
+<p>这就是”少做”哲学：宁可错过，不可被错。</p>
+<h3 id="环境-4：趋势启动初期"><a href="#环境-4：趋势启动初期" class="headerlink" title="环境 4：趋势启动初期"></a>环境 4：趋势启动初期</h3><p>特征：</p>
+<ul>
+<li><p>价格刚刚突破 MA200（或 MA50）</p>
+</li>
+<li><p>3 根均线尚未形成完整排列</p>
+</li>
+<li><p>但出现明显的趋势信号</p>
+</li>
+</ul>
+<p>最佳策略：小仓位试单。</p>
+<p>操作：</p>
+<ul>
+<li><p>等价格回测 MA50（或 MA200）</p>
+</li>
+<li><p>出现强势反转 K 线</p>
+</li>
+<li><p>单笔风险 0.5%（半仓试）</p>
+</li>
+<li><p>趋势确认后加仓</p>
+</li>
+</ul>
+<p>这是”早期入场”的高盈亏比机会。</p>
+<h3 id="环境-5：趋势衰竭"><a href="#环境-5：趋势衰竭" class="headerlink" title="环境 5：趋势衰竭"></a>环境 5：趋势衰竭</h3><p>特征：</p>
+<ul>
+<li><p>长期趋势后，价格反复触及 MA20 但不弹</p>
+</li>
+<li><p>MA20 角度变平</p>
+</li>
+<li><p>出现 PA 反转信号</p>
+</li>
+</ul>
+<p>最佳策略：减仓或离场。</p>
+<p>操作：</p>
+<ul>
+<li><p>已有持仓 → 平 50% 锁定利润</p>
+</li>
+<li><p>没有持仓 → 不要追入</p>
+</li>
+<li><p>等待新的趋势信号</p>
+</li>
+</ul>
+<h2 id="五、动态止损：用-MA20-跟踪利润"><a href="#五、动态止损：用-MA20-跟踪利润" class="headerlink" title="五、动态止损：用 MA20 跟踪利润"></a>五、动态止损：用 MA20 跟踪利润</h2><p>均线 + PA 系统的动态止损非常优雅。</p>
+<h3 id="标准动态止损流程"><a href="#标准动态止损流程" class="headerlink" title="标准动态止损流程"></a>标准动态止损流程</h3><p>入场后：</p>
+<ul>
+<li>初始止损：基于 PA 结构（Pin Bar 影线外）</li>
+</ul>
+<p>价格上涨过程中：</p>
+<ul>
+<li><p>每根 K 线收盘后，检查 MA20 位置</p>
+</li>
+<li><p>如果 MA20 高于初始止损位 → 止损上移到 MA20 下方 1 ATR</p>
+</li>
+<li><p>如果 MA20 低于初始止损位 → 不变</p>
+</li>
+</ul>
+<p>结果：</p>
+<ul>
+<li><p>价格持续上涨 → 止损不断上移</p>
+</li>
+<li><p>一旦跌破 MA20 → 止损触发，出场</p>
+</li>
+</ul>
+<h3 id="实战案例"><a href="#实战案例" class="headerlink" title="实战案例"></a>实战案例</h3><p>场景：黄金 4H</p>
+<p>入场：</p>
+<ul>
+<li><p>价格 1850（MA20 附近回踩）</p>
+</li>
+<li><p>出现看涨 Pin Bar</p>
+</li>
+<li><p>入场 1851</p>
+</li>
+<li><p>初始止损 1843（Pin Bar 影线之外）</p>
+</li>
+</ul>
+<p>价格涨到 1880（4 天后）：</p>
+<ul>
+<li><p>MA20 移动到 1865</p>
+</li>
+<li><p>止损上移到 1862（MA20 - 3）</p>
+</li>
+<li><p>已锁定利润 11 美元</p>
+</li>
+</ul>
+<p>价格涨到 1910（再 5 天）：</p>
+<ul>
+<li><p>MA20 移动到 1890</p>
+</li>
+<li><p>止损上移到 1887</p>
+</li>
+<li><p>已锁定利润 36 美元</p>
+</li>
+</ul>
+<p>价格涨到 1925 后回调：</p>
+<ul>
+<li><p>跌破 MA20（1900）</p>
+</li>
+<li><p>止损触发，出场 1885</p>
+</li>
+<li><p>总盈利 34 美元</p>
+</li>
+</ul>
+<p>对比静态止损：</p>
+<ul>
+<li><p>静态止损 1843 全程不动</p>
+</li>
+<li><p>价格回调时盈利全部还回去</p>
+</li>
+<li><p>实际盈利可能只有 20-30%</p>
+</li>
+</ul>
+<p>动态止损让你”既能让利润奔跑，又能保护已得利润”。</p>
+<h2 id="六、5-个完整实战案例"><a href="#六、5-个完整实战案例" class="headerlink" title="六、5 个完整实战案例"></a>六、5 个完整实战案例</h2><p>最后用 5 个案例展示完整系统的应用。</p>
+<h3 id="案例-1：教科书级多头排列入场"><a href="#案例-1：教科书级多头排列入场" class="headerlink" title="案例 1：教科书级多头排列入场"></a>案例 1：教科书级多头排列入场</h3><p>品种：BTC&#x2F;USD 日线 背景：3 根均线完美多头排列，BTC 处于上升通道</p>
+<p>入场：</p>
+<ul>
+<li><p>价格回调到 EMA20（45000）</p>
+</li>
+<li><p>出现 H2 反转</p>
+</li>
+<li><p>入场 45200</p>
+</li>
+<li><p>止损 44500（H2 K 线低点之外）</p>
+</li>
+</ul>
+<p>结果：</p>
+<ul>
+<li><p>价格 7 天涨到 52000</p>
+</li>
+<li><p>跌破 EMA20 出场 50500</p>
+</li>
+<li><p>盈利 5300（约 12%）</p>
+</li>
+<li><p>风险报酬比：1:7.6</p>
+</li>
+</ul>
+<h3 id="案例-2：小仓位试单（趋势启动）"><a href="#案例-2：小仓位试单（趋势启动）" class="headerlink" title="案例 2：小仓位试单（趋势启动）"></a>案例 2：小仓位试单（趋势启动）</h3><p>品种：黄金 4H 背景：价格刚突破 MA200，3 根均线尚未排列</p>
+<p>入场：</p>
+<ul>
+<li><p>价格回测 MA200 + 反弹</p>
+</li>
+<li><p>出现 Pin Bar</p>
+</li>
+<li><p>试单（账户 0.5% 风险）</p>
+</li>
+<li><p>入场 1830，止损 1822</p>
+</li>
+</ul>
+<p>价格涨到 1860 后：</p>
+<ul>
+<li><p>3 根均线形成多头排列</p>
+</li>
+<li><p>趋势确认</p>
+</li>
+<li><p>加仓到正常仓位（再 1% 风险）</p>
+</li>
+</ul>
+<p>最终结果：</p>
+<ul>
+<li><p>价格涨到 1920</p>
+</li>
+<li><p>总盈利 + 35%</p>
+</li>
+<li><p>早期试单 + 趋势确认加仓 &#x3D; 最佳盈亏比</p>
+</li>
+</ul>
+<h3 id="案例-3：跳过假信号"><a href="#案例-3：跳过假信号" class="headerlink" title="案例 3：跳过假信号"></a>案例 3：跳过假信号</h3><p>品种：EUR&#x2F;USD 1H 背景：MA20 金叉 MA50，但 MA200 向下</p>
+<p>判断：</p>
+<ul>
+<li><p>MA200 向下 → 跳过做多</p>
+</li>
+<li><p>不入场</p>
+</li>
+</ul>
+<p>后续：</p>
+<ul>
+<li><p>价格在金叉后涨了 3 天</p>
+</li>
+<li><p>然后反向，跌破 MA50</p>
+</li>
+<li><p>跌破 MA200</p>
+</li>
+<li><p>跳过 &#x3D; 避免亏损</p>
+</li>
+</ul>
+<p>这就是”环境过滤器”的价值。</p>
+<h3 id="案例-4：动态止损保利润"><a href="#案例-4：动态止损保利润" class="headerlink" title="案例 4：动态止损保利润"></a>案例 4：动态止损保利润</h3><p>品种：标普 500 期货 背景：上升趋势中</p>
+<p>入场：</p>
+<ul>
+<li><p>价格回踩 MA20 + 看涨吞没</p>
+</li>
+<li><p>入场 4500，止损 4480</p>
+</li>
+</ul>
+<p>持仓过程：</p>
+<ul>
+<li><p>价格涨到 4550，MA20 在 4520，止损上移到 4515</p>
+</li>
+<li><p>价格涨到 4600，MA20 在 4570，止损上移到 4565</p>
+</li>
+<li><p>价格突破 4620 后回调</p>
+</li>
+<li><p>跌破 MA20 出场 4555</p>
+</li>
+</ul>
+<p>结果：</p>
+<ul>
+<li><p>盈利 55 点（55 × $50 &#x3D; $2750）</p>
+</li>
+<li><p>动态止损让我赚了从 2750，而不是 50 点（追价）</p>
+</li>
+</ul>
+<h3 id="案例-5：缠绕状态不交易"><a href="#案例-5：缠绕状态不交易" class="headerlink" title="案例 5：缠绕状态不交易"></a>案例 5：缠绕状态不交易</h3><p>品种：A 股某指数 背景：3 根均线打架，价格反复穿越</p>
+<p>判断：</p>
+<ul>
+<li><p>均线缠绕 &#x3D; 震荡市</p>
+</li>
+<li><p>不交易</p>
+</li>
+</ul>
+<p>后续：</p>
+<ul>
+<li><p>区间持续 6 周</p>
+</li>
+<li><p>期间无数”金叉死叉”</p>
+</li>
+<li><p>任何均线交叉策略都会反复止损</p>
+</li>
+<li><p>不交易 &#x3D; 保护本金 + 等待真趋势</p>
+</li>
+</ul>
+<h2 id="七、把均线-PA-系统加入你的交易：30-天计划"><a href="#七、把均线-PA-系统加入你的交易：30-天计划" class="headerlink" title="七、把均线 + PA 系统加入你的交易：30 天计划"></a>七、把均线 + PA 系统加入你的交易：30 天计划</h2><p>读完前面六节，你已经掌握了完整的”均线 + PA 融合系统”。</p>
+<p>但理论 ≠ 实战。来看 30 天落地计划：</p>
+<h3 id="第-1-周：图表整理"><a href="#第-1-周：图表整理" class="headerlink" title="第 1 周：图表整理"></a>第 1 周：图表整理</h3><p>任务：</p>
+<ul>
+<li><p>删除所有不必要的指标</p>
+</li>
+<li><p>只保留 K 线 + 3 根均线 + 成交量</p>
+</li>
+<li><p>适应”简洁图表”</p>
+</li>
+</ul>
+<p>这一周不实盘，只看图。</p>
+<h3 id="第-2-周：判断练习"><a href="#第-2-周：判断练习" class="headerlink" title="第 2 周：判断练习"></a>第 2 周：判断练习</h3><p>任务：</p>
+<ul>
+<li><p>每天打开 5 张图</p>
+</li>
+<li><p>分别判断：MA200 方向？MA50 一致？MA20 区？</p>
+</li>
+<li><p>写下判断 → 验证</p>
+</li>
+</ul>
+<p>通过标准：判断准确率 &gt; 80%。</p>
+<h3 id="第-3-周：信号识别"><a href="#第-3-周：信号识别" class="headerlink" title="第 3 周：信号识别"></a>第 3 周：信号识别</h3><p>任务：</p>
+<ul>
+<li><p>在判断”健康趋势”的图上找 PA 信号</p>
+</li>
+<li><p>标注 Pin Bar &#x2F; H2 &#x2F; 吞没</p>
+</li>
+<li><p>评估”是否会做这笔”</p>
+</li>
+</ul>
+<p>通过标准：信号识别准确，决策清晰。</p>
+<h3 id="第-4-周：模拟实盘"><a href="#第-4-周：模拟实盘" class="headerlink" title="第 4 周：模拟实盘"></a>第 4 周：模拟实盘</h3><p>任务：</p>
+<ul>
+<li><p>用模拟盘按 4 步流程做单</p>
+</li>
+<li><p>严格执行：4 步全过才入场</p>
+</li>
+<li><p>记录每笔的”决策依据”</p>
+</li>
+</ul>
+<p>通过标准：连续 10 笔模拟盘，胜率 ≥ 60%。</p>
+<p>通过后才进入实盘。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>均线 + PA 融合系统是顶级交易员标配的工具组合。看似简单到不可思议，但 90% 的散户死活做不到”简洁”。这种执着于复杂工具的心态，本质上是对市场的不安全感。一旦你内心确信”少 &#x3D; 多”，简洁就会变成你的本能。</p>
+<p>他们总忍不住：</p>
+<ul>
+<li><p>多挂几个指标</p>
+</li>
+<li><p>多优化几个参数</p>
+</li>
+<li><p>多看几个信号</p>
+</li>
+</ul>
+<p>而高手在做相反的事：</p>
+<ul>
+<li><p>砍掉指标</p>
+</li>
+<li><p>固定参数</p>
+</li>
+<li><p>只看核心信号</p>
+</li>
+</ul>
+<p>这就是”少 &#x3D; 多，简单 &#x3D; 强大”。</p>
+<p>把你的图表精简到只剩 3 根均线 + K 线。把所有决策按 4 步流程走。3 个月后你会发现，你的胜率提升了，但用的工具反而少了。</p>
+<p>这就是均线 + PA 系统的真正价值。</p>
+<h2 id="完整均线系列回顾"><a href="#完整均线系列回顾" class="headerlink" title="完整均线系列回顾"></a>完整均线系列回顾</h2><p>到此 C015 均线系列 4 篇全部完成：</p>
+<ul>
+<li><p>移动平均线完全指南：用均线亏钱不是因为没用是用反了</p>
+</li>
+<li><p>EMA20&#x2F;50&#x2F;200：3 根均线打遍市场</p>
+</li>
+<li><p>均线交叉陷阱：金叉死叉为什么是散户专用亏钱法</p>
+</li>
+<li><p>均线 + PA 融合系统：环境过滤器的正确姿势（本篇）</p>
+</li>
+</ul>
+<p>按这个顺序读完，配合 30 天的实战训练，你会拥有最完整的”3 根均线 + PA 信号”交易系统。</p>
+<p>更进一步，把这套系统和 PA 价格行为 + ICT&#x2F;SMC + VWAP 结合，你已经站在了 95% 散户达不到的高度。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="支撑阻力识别练习"><a href="#支撑阻力识别练习" class="headerlink" title="支撑阻力识别练习"></a>支撑阻力识别练习</h3><p>随机给你一段真实行情，先画你的关键位，再看它后面到底怎么走</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>市场三态与推动均线</p>
+<p>趋势、震荡、无规则。第三种必须完全回避，认出它并走开本身就是一种能力。趋势启动后第一次回调触及的那根均线就是推动均线，它是市场自己给出的答案，比事先猜会回调到哪根线靠谱得多。跌破它的四倍均线，这段趋势可能就结束了。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="均线周期怎么选：5、10、20、60的来历，和按持仓周期反推的三步法"><a href="#均线周期怎么选：5、10、20、60的来历，和按持仓周期反推的三步法" class="headerlink" title="均线周期怎么选：5、10、20、60的来历，和按持仓周期反推的三步法"></a>均线周期怎么选：5、10、20、60的来历，和按持仓周期反推的三步法</h3><p>5、10、20、60这四个数字不是市场规律，是日历：一周五个交易日、两周十天、一个月约二十天、一个季度约六十天。它对一周交易五天的市场成立，对二十四小时不休市的品种就不成立。这篇讲清四个默认周期的来历，给出按自己平均持仓时间反推参数的三步法，以及三条用来验证参数没有被拟合过头的判据，附五种市场的起点参数表。</p>
+<h3 id="SMC-与-PA-的互补使用：订单块定位置、价格行为定入场的实战框架"><a href="#SMC-与-PA-的互补使用：订单块定位置、价格行为定入场的实战框架" class="headerlink" title="SMC 与 PA 的互补使用：订单块定位置、价格行为定入场的实战框架"></a>SMC 与 PA 的互补使用：订单块定位置、价格行为定入场的实战框架</h3><p>SMC（聪明钱概念）与 PA（价格行为）观察的是同一张 K 线图的不同维度，并非二选一的对立体系。本文拆透 SMC 与 PA 的 5 维分工、3 种实盘互补模式、多周期实战推演、信号冲突裁决规则以及先 PA 后 SMC 的学习路线。</p>
+<h3 id="缠论-vs-PA-价格行为：殊途同归的两套体系"><a href="#缠论-vs-PA-价格行为：殊途同归的两套体系" class="headerlink" title="缠论 vs PA 价格行为：殊途同归的两套体系"></a>缠论 vs PA 价格行为：殊途同归的两套体系</h3><p>缠论是中国本土的精确技术分析体系，PA 价格行为是西方 Al Brooks 流派的代表。两者都不依赖指标，都强调“读懂市场结构”。但具体方法又截然不同：缠论严格分类，PA 灵活解读。本文对比两大体系的本质、适用场景、互补性、以及散户应该选哪个或同时学。读完你会发现：殊途同归的两套体系，配合使用胜过任何单一流派。</p>
+<h3 id="移动平均线完全指南：你用均线亏钱不是因为没用，是用反了"><a href="#移动平均线完全指南：你用均线亏钱不是因为没用，是用反了" class="headerlink" title="移动平均线完全指南：你用均线亏钱不是因为没用，是用反了"></a>移动平均线完全指南：你用均线亏钱不是因为没用，是用反了</h3><p>看到均线金叉就进场，是散户最常见的亏钱姿势。MACD金叉、均线金叉、价格触碰均线反弹，这些“信号”听起来都对，但实盘频繁止损。问题不是均线没用，是你把“描述趋势的工具”当成了“预测价格的工具”用。本文拆透均线的本质：为什么均线是滞后指标、3 种用法的本质区分（趋势过滤&#x2F;入场信号&#x2F;均值回归）、以及把均线从“入场触发器”降级为“环境过滤器”的正确姿势。</p>
+<h3 id="价格行为（PA）怎么入门：不靠指标看懂趋势、支撑与-K-线的-4-步框架"><a href="#价格行为（PA）怎么入门：不靠指标看懂趋势、支撑与-K-线的-4-步框架" class="headerlink" title="价格行为（PA）怎么入门：不靠指标看懂趋势、支撑与 K 线的 4 步框架"></a>价格行为（PA）怎么入门：不靠指标看懂趋势、支撑与 K 线的 4 步框架</h3><p>所有技术指标都是价格的二次加工品，天生存在滞后与互相打架的问题。本文通过精确滞后测算对比裸K与均线、MACD的延迟差距，拆解价格行为（PA）从市场状态判别、关键位绘制、信号K线确认到结构止损的四步入门框架，并附12周刻意练习路径。</p>
+<h3 id="PA区间交易完全指南：震荡行情“第二段陷阱”实战"><a href="#PA区间交易完全指南：震荡行情“第二段陷阱”实战" class="headerlink" title="PA区间交易完全指南：震荡行情“第二段陷阱”实战"></a>PA区间交易完全指南：震荡行情“第二段陷阱”实战</h3><p>震荡行情最难做的不是技术，是心理。盯K线看了两周，上不去下不来，突然一根20点大阴线砸下来。99%的人会追空，但这正是“第二段陷阱”存在的原因。Al Brooks价格行为体系告诉你：震荡区间里，第二段下跌是概率最高的假突破。本文拆透PA区间交易的完整逻辑：什么是第二段陷阱、左侧挂单做多的入场公式、为什么追大阳线反而是错的、初始风险 vs 实际风险的盈亏比真相。</p>
+<p>配套免费工具</p>
+<p>支撑阻力识别练习</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/%E5%9D%87%E7%BA%BF/" rel="tag"># 均线</a>
+              <a href="/tags/%E4%BB%93%E4%BD%8D%E7%AE%A1%E7%90%86/" rel="tag"># 仓位管理</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260507-ma-crossover-trap/" rel="prev" title="均线交叉策略陷阱：金叉死叉为什么是散户专用亏钱法">
+                  <i class="fa fa-angle-left"></i> 均线交叉策略陷阱：金叉死叉为什么是散户专用亏钱法
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260507-liquidity-sweep-stop-hunt/" rel="next" title="流动性扫荡完全指南：机构如何精准猎杀你的止损单">
+                  流动性扫荡完全指南：机构如何精准猎杀你的止损单 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

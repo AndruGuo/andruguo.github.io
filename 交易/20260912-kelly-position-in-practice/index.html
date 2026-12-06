@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;kelly-position-in-practice&#x2F;   一、凯利公式的三个问题：能不能用、分几档、打几折  二、折扣的第一个依据：凯利值对胜率误差极度敏感  三、折扣的第二个依据：胜率本来就估不准  四、三档折扣规则  五、三个会让折扣也救不了你的情况  六、一个完整的落地流程  写在最后   「凯利公式实际用">
+<meta property="og:type" content="article">
+<meta property="og:title" content="凯利仓位实际要打几折：半凯利保住 75.7% 的增长率，全凯利八连亏就回撤 57%">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260912-kelly-position-in-practice/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;kelly-position-in-practice&#x2F;   一、凯利公式的三个问题：能不能用、分几档、打几折  二、折扣的第一个依据：凯利值对胜率误差极度敏感  三、折扣的第二个依据：胜率本来就估不准  四、三档折扣规则  五、三个会让折扣也救不了你的情况  六、一个完整的落地流程  写在最后   「凯利公式实际用">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-12T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.877Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="交易心理">
+<meta property="article:tag" content="仓位管理">
+<meta property="article:tag" content="趋势交易">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-kelly-position-in-practice/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260912-kelly-position-in-practice/","path":"交易/20260912-kelly-position-in-practice/","title":"凯利仓位实际要打几折：半凯利保住 75.7% 的增长率，全凯利八连亏就回撤 57%"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>凯利仓位实际要打几折：半凯利保住 75.7% 的增长率，全凯利八连亏就回撤 57% | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%87%AF%E5%88%A9%E5%85%AC%E5%BC%8F%E7%9A%84%E4%B8%89%E4%B8%AA%E9%97%AE%E9%A2%98%EF%BC%9A%E8%83%BD%E4%B8%8D%E8%83%BD%E7%94%A8%E3%80%81%E5%88%86%E5%87%A0%E6%A1%A3%E3%80%81%E6%89%93%E5%87%A0%E6%8A%98"><span class="nav-number">1.</span> <span class="nav-text">一、凯利公式的三个问题：能不能用、分几档、打几折</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%8A%98%E6%89%A3%E7%9A%84%E7%AC%AC%E4%B8%80%E4%B8%AA%E4%BE%9D%E6%8D%AE%EF%BC%9A%E5%87%AF%E5%88%A9%E5%80%BC%E5%AF%B9%E8%83%9C%E7%8E%87%E8%AF%AF%E5%B7%AE%E6%9E%81%E5%BA%A6%E6%95%8F%E6%84%9F"><span class="nav-number">2.</span> <span class="nav-text">二、折扣的第一个依据：凯利值对胜率误差极度敏感</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E6%8A%98%E6%89%A3%E7%9A%84%E7%AC%AC%E4%BA%8C%E4%B8%AA%E4%BE%9D%E6%8D%AE%EF%BC%9A%E8%83%9C%E7%8E%87%E6%9C%AC%E6%9D%A5%E5%B0%B1%E4%BC%B0%E4%B8%8D%E5%87%86"><span class="nav-number">3.</span> <span class="nav-text">三、折扣的第二个依据：胜率本来就估不准</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%B8%89%E6%A1%A3%E6%8A%98%E6%89%A3%E8%A7%84%E5%88%99"><span class="nav-number">4.</span> <span class="nav-text">四、三档折扣规则</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E4%B8%89%E4%B8%AA%E4%BC%9A%E8%AE%A9%E6%8A%98%E6%89%A3%E4%B9%9F%E6%95%91%E4%B8%8D%E4%BA%86%E4%BD%A0%E7%9A%84%E6%83%85%E5%86%B5"><span class="nav-number">5.</span> <span class="nav-text">五、三个会让折扣也救不了你的情况</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E4%B8%80%E4%B8%AA%E5%AE%8C%E6%95%B4%E7%9A%84%E8%90%BD%E5%9C%B0%E6%B5%81%E7%A8%8B"><span class="nav-number">6.</span> <span class="nav-text">六、一个完整的落地流程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">7.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%93%E4%BD%8D%E8%AE%A1%E7%AE%97%E5%AE%9E%E9%AA%8C%E5%AE%A4"><span class="nav-number">7.1.</span> <span class="nav-text">仓位计算实验室</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">7.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">8.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">9.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E7%AC%94%E4%BA%A4%E6%98%93%E8%AF%A5%E7%94%A8%E5%A4%9A%E5%B0%91%E4%BB%93%E4%BD%8D%EF%BC%9A%E4%B8%80%E4%B8%AA%E5%85%AC%E5%BC%8F%E5%8A%A0%E4%B8%89%E6%A1%A3%E9%A3%8E%E9%99%A9%E6%AF%94%E4%BE%8B%EF%BC%8C%E4%BA%94%E5%88%86%E9%92%9F%E7%AE%97%E5%AE%8C"><span class="nav-number">9.1.</span> <span class="nav-text">一笔交易该用多少仓位：一个公式加三档风险比例，五分钟算完</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8A%8A1%E4%B8%87%E5%88%86%E6%88%9020%E4%BB%BD%EF%BC%9A%E4%B8%80%E4%B8%AA%E4%BB%8E%E8%B4%9F%E5%80%BA%E7%88%AC%E5%87%BA%E6%9D%A5%E7%9A%84%E4%BA%A4%E6%98%93%E8%80%85%E7%9A%84%E8%B5%84%E9%87%91%E7%AE%A1%E7%90%86%E6%A1%86%E6%9E%B6"><span class="nav-number">9.2.</span> <span class="nav-text">把1万分成20份：一个从负债爬出来的交易者的资金管理框架</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B5%84%E9%87%91%E6%9B%B2%E7%BA%BF%E7%AE%A1%E7%90%86%E6%80%8E%E4%B9%88%E5%8A%A0%E8%BF%9B%E7%B3%BB%E7%BB%9F%EF%BC%9A%E5%9B%9E%E6%92%A4%E6%9C%9F%E8%87%AA%E5%8A%A8%E5%87%8F%E4%BB%93%E7%9A%84%E4%BB%A3%E4%BB%B7%E6%98%AF%E7%89%BA%E7%89%B2-22-5-%E7%9A%84%E6%9C%9F%E6%9C%9B"><span class="nav-number">9.3.</span> <span class="nav-text">资金曲线管理怎么加进系统：回撤期自动减仓的代价是牺牲 22.5% 的期望</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B4%A6%E6%88%B7%E5%9B%9E%E6%92%A4%E5%88%B0%E5%A4%9A%E5%B0%91%E8%AF%A5%E5%81%9C%E6%89%8B%EF%BC%9A%E4%B8%89%E6%A1%A3%E9%98%88%E5%80%BC-8-%E3%80%8115-%E3%80%8125-%EF%BC%8C%E5%90%84%E5%B8%A6%E6%81%A2%E5%A4%8D%E6%9D%A1%E4%BB%B6"><span class="nav-number">9.4.</span> <span class="nav-text">账户回撤到多少该停手：三档阈值 8%、15%、25%，各带恢复条件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%87%AF%E5%88%A9%E5%85%AC%E5%BC%8F%E6%80%8E%E4%B9%88%E7%AE%97%E4%BB%93%E4%BD%8D%EF%BC%9A%E5%AE%8C%E6%95%B4%E6%8E%A8%E5%AF%BC%E3%80%81%E6%BB%A1%E5%87%AF%E5%88%A9%E6%9A%B4%E8%B7%8C%E6%B5%8B%E7%AE%97%E4%B8%8E%E5%9B%9B%E5%88%86%E4%B9%8B%E4%B8%80%E5%87%AF%E5%88%A9%E5%AE%9E%E6%93%8D"><span class="nav-number">9.5.</span> <span class="nav-text">凯利公式怎么算仓位：完整推导、满凯利暴跌测算与四分之一凯利实操</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8C%89%E6%B3%A2%E5%8A%A8%E7%8E%87%E7%BC%A9%E6%94%BE%E4%BB%93%E4%BD%8D%EF%BC%9A%E4%B8%80%E4%B8%AA%E5%85%AC%E5%BC%8F%EF%BC%8C%E4%BA%94%E4%B8%AA%E5%93%81%E7%A7%8D%E5%AE%9E%E6%B5%8B%EF%BC%8C%E5%85%AD%E6%88%90%E6%97%B6%E9%97%B4%E4%B8%8D%E6%94%B9%E4%BB%93%E4%BD%8D"><span class="nav-number">9.6.</span> <span class="nav-text">按波动率缩放仓位：一个公式，五个品种实测，六成时间不改仓位</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-kelly-position-in-practice/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="凯利仓位实际要打几折：半凯利保住 75.7% 的增长率，全凯利八连亏就回撤 57% | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          凯利仓位实际要打几折：半凯利保住 75.7% 的增长率，全凯利八连亏就回撤 57%
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-12 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-12T12:00:00+08:00">2026-09-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4.2k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/kelly-position-in-practice/">https://www.xtradingtime.com/articles/kelly-position-in-practice/</a></p>
+</blockquote>
+<ul>
+<li><p>一、凯利公式的三个问题：能不能用、分几档、打几折</p>
+</li>
+<li><p>二、折扣的第一个依据：凯利值对胜率误差极度敏感</p>
+</li>
+<li><p>三、折扣的第二个依据：胜率本来就估不准</p>
+</li>
+<li><p>四、三档折扣规则</p>
+</li>
+<li><p>五、三个会让折扣也救不了你的情况</p>
+</li>
+<li><p>六、一个完整的落地流程</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>「凯利公式实际用的时候要打折」这句话到处都能看到，但几乎没人说清楚打几折、为什么打折。答案不是心理承受力，是估计误差：凯利值是胜率的敏感函数，胜率估高 5 个百分点，算出来的仓位就会大 75%，而长期增长率会掉掉一半以上。这篇把折扣的数学依据算出来，并给出三档可直接用的折扣规则。</p>
+<p>先给结论：日常使用取四分之一到二分之一凯利，样本不足 208 笔时取四分之一凯利的绝对值与 1% 单笔风险中的较小者。</p>
+<h2 id="一、凯利公式的三个问题：能不能用、分几档、打几折"><a href="#一、凯利公式的三个问题：能不能用、分几档、打几折" class="headerlink" title="一、凯利公式的三个问题：能不能用、分几档、打几折"></a>一、凯利公式的三个问题：能不能用、分几档、打几折</h2><p>凯利这个话题站内已有两篇，本篇只补第三块，不重复前两篇的内容。</p>
+<p>公式本身只写一行备查：f &#x3D; (pB 减 q) ÷ B，p 是胜率，q &#x3D; 1 − p，B 是盈亏比。</p>
+<h2 id="二、折扣的第一个依据：凯利值对胜率误差极度敏感"><a href="#二、折扣的第一个依据：凯利值对胜率误差极度敏感" class="headerlink" title="二、折扣的第一个依据：凯利值对胜率误差极度敏感"></a>二、折扣的第一个依据：凯利值对胜率误差极度敏感</h2><p>设真实胜率 p &#x3D; 40%、盈亏比 B &#x3D; 2，这是一套很典型的趋势跟随系统，真实最优仓位 f* &#x3D; (0.40 × 2 − 0.60) ÷ 2 &#x3D; 10.0%。</p>
+<p>现在假设你把胜率估错了，用估错的胜率算出 f，再拿这个 f 去真实市场里跑。长期增长率用对数增长率衡量：g(f) &#x3D; p × ln(1 + fB) + q × ln(1 − f)。</p>
+<p>这张表有三处值得盯住看：</p>
+<p>高估 5 个百分点（45%），算出的仓位 17.5%，是最优值的 1.75 倍，长期增长率只剩 47.6%。 换句话说，你用了近两倍的风险，换来不到一半的增长速度。</p>
+<p>高估 7.5 个百分点（47.5%），增长率转负。 这套系统本身是赚钱的，仓位用错就变成赔钱。</p>
+<p>曲线是不对称的。 低估 5 个百分点（35%）还能保住 44.5%，高估 5 个百分点只剩 47.6% 但风险敞口大了 7 倍。低估的代价是慢，高估的代价是死，两者不对等。所有的折扣规则都建立在这个不对称上。</p>
+<p>顺带一个经典结论：把仓位放到 2 倍凯利（20%），长期增长率降到 0.000703，几乎等于零；2.5 倍凯利（25%）直接转负。凯利值的 2 倍是长期增长率的归零线，不是警戒线，是终点线。</p>
+<h2 id="三、折扣的第二个依据：胜率本来就估不准"><a href="#三、折扣的第二个依据：胜率本来就估不准" class="headerlink" title="三、折扣的第二个依据：胜率本来就估不准"></a>三、折扣的第二个依据：胜率本来就估不准</h2><p>上一节假设你「估错了」。这一节说明的是：在可得的样本量下，你必然估不准。</p>
+<p>胜率是二项分布的比例估计，标准误 &#x3D; √(p(1−p)&#x2F;n)。代入 p &#x3D; 0.4：</p>
+<p>读这张表要读那一列凯利区间。即使做满 208 笔，也就是期望值达到统计显著的门槛，凯利值的 95% 区间仍然是 0% 到 20%，横跨从不该下注到两倍最优的整个范围。</p>
+<p>做满 500 笔，区间才收缩到 3.6% 到 16.4%，下限仍不到最优值的四成。</p>
+<p>结论只能是一个：点估计算出来的那个 10%，是一个区间的中点，不是一个可以直接下注的数字。 折扣的本质是在这个区间里往安全一侧取值，而不是在最优值上打个心理折扣。</p>
+<h2 id="四、三档折扣规则"><a href="#四、三档折扣规则" class="headerlink" title="四、三档折扣规则"></a>四、三档折扣规则</h2><p>把上面两节的结论换成可执行的三档。基线仍是真实 p &#x3D; 40%、B &#x3D; 2、f* &#x3D; 10%。</p>
+<p>半凯利这一行是整张表的重点：风险砍掉一半，增长率只损失 24.3%，8 连亏回撤从 57.0% 降到 33.7%。 这个交换在任何一个口径下都划算。</p>
+<p>四分之一凯利损失更多（增长率只剩 44.5%），但它把 13 连亏的回撤压到 28.0%，刚好卡在账户回撤三档阈值的红线 25% 附近，而全凯利在同样的连亏下已经打掉 74.6%，账户实质上已经报废。</p>
+<p>三档规则这样用：</p>
+<p>样本不足 208 笔：取四分之一凯利，且不超过 1% 单笔风险，两者取小。 这个阶段胜率区间的下限是 0%，凯利值本身没有可信度，仓位只是为了攒样本而存在。</p>
+<p>样本 208 笔到 500 笔：取半凯利，上限 2% 单笔风险。 区间已经收敛到能排除「系统无效」，但上界仍是最优值的两倍，半凯利正好覆盖这个不确定性。</p>
+<p>样本 500 笔以上且期望值稳定：可以到 3&#x2F;4 凯利，上限仍是 2% 单笔风险。 全凯利在任何阶段都不建议，因为它的前提是胜率已知，而胜率永远是估出来的。</p>
+<p>注意这三档里的「上限 2%」不是装饰。 8 连亏在胜率 40% 的系统里是常规事件，概率接近一半，完整概率表见一套正常系统最多连亏多少笔。半凯利的 5% 单笔风险配上 8 连亏，回撤 33.7%，已经超过停用线。所以实战中真正生效的往往不是凯利值，而是那个 2% 的硬上限。</p>
+<h2 id="五、三个会让折扣也救不了你的情况"><a href="#五、三个会让折扣也救不了你的情况" class="headerlink" title="五、三个会让折扣也救不了你的情况"></a>五、三个会让折扣也救不了你的情况</h2><p>折扣处理的是估计误差，处理不了下面三件事。</p>
+<p>情况一：样本里混着不同止损幅度的交易。 凯利公式的 B 是盈亏比，前提是每笔的 1R 大小一致。如果有些笔重仓有些笔轻仓，算出来的 B 是混合值，折扣多少都不对。先把样本按止损幅度分组。</p>
+<p>情况二：胜率在时间上不稳定。 公式假设 p 是常数。如果你的系统吃趋势，那么在震荡市里真实胜率可能已经掉到 25%，此时最优仓位是 0，任何正仓位都是负增长。判定方法是把样本按时间三等分，看三段的胜率是否落在同一个置信区间里。</p>
+<p>情况三：仓位是按凯利算的，但止损不执行。 凯利值的 q × ln(1 − f) 那一项假设亏损恰好是 f。止损不执行时实际亏损大于 f，那一项会迅速恶化。在执行率达到 80% 之前，讨论凯利折扣没有意义，因为公式的输入端已经不成立。</p>
+<h2 id="六、一个完整的落地流程"><a href="#六、一个完整的落地流程" class="headerlink" title="六、一个完整的落地流程"></a>六、一个完整的落地流程</h2><p>按顺序做，跳步就会回到「算出一个大数字然后不敢用」的老路。</p>
+<p>第一步：统计最近 100 笔以上的实际胜率和实际盈亏比。 两个都要用已实现数字，不用计划值。</p>
+<p>第二步：代公式算出 f*，同时用标准误算出 f 的 95% 区间。 标准误 &#x3D; √(p(1−p)&#x2F;n)，把区间的上下界都代一遍公式。</p>
+<p>第三步：按样本量选折扣档。 不足 208 笔用四分之一，208 到 500 笔用半凯利，500 笔以上可到 3&#x2F;4。</p>
+<p>第四步：和 2% 单笔风险上限取小。 这一步几乎总是生效，别跳过。</p>
+<p>第五步：把结果写成金额，不是百分比。 10 万账户、四分之一凯利 2.5%、与 1% 上限取小之后是 1%，写成「每笔最多亏 1000 元」，然后每笔用它反推股数。仓位换算的细节见一笔交易该用多少仓位。</p>
+<p>第六步：每 50 笔重算一次，只调一个方向。 样本增加会让区间收缩，折扣档可以往上挪一级，但一次只挪一级。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>凯利公式最容易被误读的地方，是它看起来像一个精确的答案。公式本身确实精确，问题在于喂给它的两个输入都是估计值，而它对其中一个输入的误差异常敏感。</p>
+<p>折扣不是对数学的不信任，折扣是把输入端的不确定性传导到输出端的正确做法。 一个 95% 区间横跨 0% 到 20% 的估计，输出一个 10% 的点值去执行，这在统计上才是不严谨的那一方。</p>
+<p>所以这篇的答案可以浓缩成一句：先看样本量，再定折扣档，最后被 2% 上限截断。 大多数人的凯利值最后都被那个上限截掉了，这不是浪费，这正是它该起的作用。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。文中增长率基于单笔收益独立同分布的假设计算，实际交易中相关性会使折扣需求进一步加大。交易有风险，入市须谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="仓位计算实验室"><a href="#仓位计算实验室" class="headerlink" title="仓位计算实验室"></a>仓位计算实验室</h3><p>输入本金、止损距离和可承受亏损，直接算出这一笔该开多大</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>仓位管理的三步与分批</p>
+<p>定风险金额 → 看止损距离 → 倒推仓位。这个顺序会自动奖励好的进场时机，因为止损近的位置自动分到更大的仓位。多笔持仓要按相关性分组算总风险。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="一笔交易该用多少仓位：一个公式加三档风险比例，五分钟算完"><a href="#一笔交易该用多少仓位：一个公式加三档风险比例，五分钟算完" class="headerlink" title="一笔交易该用多少仓位：一个公式加三档风险比例，五分钟算完"></a>一笔交易该用多少仓位：一个公式加三档风险比例，五分钟算完</h3><p>仓位不是拍脑袋定的百分比，是从止损距离反推出来的结果。这篇给出核心公式、三档风险比例的适用条件、四类品种的每点价值算法，以及连亏时该不该降仓位。附三个完整算例和一份可以直接抄的自查清单。</p>
+<h3 id="把1万分成20份：一个从负债爬出来的交易者的资金管理框架"><a href="#把1万分成20份：一个从负债爬出来的交易者的资金管理框架" class="headerlink" title="把1万分成20份：一个从负债爬出来的交易者的资金管理框架"></a>把1万分成20份：一个从负债爬出来的交易者的资金管理框架</h3><p>一位交易者曾经负债累累，靠一套朴素到近乎笨拙的资金管理方法重新站起来：把本金分成20份，每份固定金额，用最小单位控制单笔风险。这篇文章拆解他完整的交易体系框架：心态、资金管理、交易信号、持仓、出场五个环节，讲清楚为什么资金管理必须排在心态之后、信号之前，以及分20份这种最朴素的仓位控制法，为什么对小资金新手反而是最实用的选择。</p>
+<h3 id="资金曲线管理怎么加进系统：回撤期自动减仓的代价是牺牲-22-5-的期望"><a href="#资金曲线管理怎么加进系统：回撤期自动减仓的代价是牺牲-22-5-的期望" class="headerlink" title="资金曲线管理怎么加进系统：回撤期自动减仓的代价是牺牲 22.5% 的期望"></a>资金曲线管理怎么加进系统：回撤期自动减仓的代价是牺牲 22.5% 的期望</h3><p>资金曲线过滤器不是免费的保险。在单笔结果相互独立的前提下，它不改变期望值的正负，只降低敞口，所以它必然牺牲长期收益：一个在 30% 的时间里把仓位降到 1&#x2F;4 的过滤器，长期期望只剩 77.5%。换来的是回撤压缩，8 连亏回撤从 7.73% 降到 4.90%。这篇给出三档触发规则、代价与收益的完整换算表、以及判断你的系统值不值得装这个过滤器的两条前提。</p>
+<h3 id="账户回撤到多少该停手：三档阈值-8-、15-、25-，各带恢复条件"><a href="#账户回撤到多少该停手：三档阈值-8-、15-、25-，各带恢复条件" class="headerlink" title="账户回撤到多少该停手：三档阈值 8%、15%、25%，各带恢复条件"></a>账户回撤到多少该停手：三档阈值 8%、15%、25%，各带恢复条件</h3><p>回撤 10% 还是 20% 该停手，这个问题的答案不该拍脑袋，它由三样东西反推出来：回本需要涨多少、按你的期望值需要多少笔才能涨回来、以及正常连亏在你的仓位下会造成多大回撤。回撤 20% 需要涨 25% 才回本，按胜率 40% 盈亏比 2 的系统计算需要约 125 笔交易。这篇给出三档阈值、每一档的强制动作和明确的恢复条件，并附完整的回本难度表。</p>
+<h3 id="凯利公式怎么算仓位：完整推导、满凯利暴跌测算与四分之一凯利实操"><a href="#凯利公式怎么算仓位：完整推导、满凯利暴跌测算与四分之一凯利实操" class="headerlink" title="凯利公式怎么算仓位：完整推导、满凯利暴跌测算与四分之一凯利实操"></a>凯利公式怎么算仓位：完整推导、满凯利暴跌测算与四分之一凯利实操</h3><p>凯利公式是最大化长期复利增长率的数学上限工具，但直接照满凯利下注极易把实盘账户打穿。本文给出离散赔率凯利公式推导，以45%胜率配2倍盈亏比精确测算满凯利、半凯利、四分之一凯利与超凯利过下注的增长率与连亏暴跌幅度，给出一套安全实操仓位规则。</p>
+<h3 id="按波动率缩放仓位：一个公式，五个品种实测，六成时间不改仓位"><a href="#按波动率缩放仓位：一个公式，五个品种实测，六成时间不改仓位" class="headerlink" title="按波动率缩放仓位：一个公式，五个品种实测，六成时间不改仓位"></a>按波动率缩放仓位：一个公式，五个品种实测，六成时间不改仓位</h3><p>同样一句「每笔只 risk 2%」，在高波动期和低波动期实际承担的风险完全不同。这篇给出一个三行公式，把仓位按当前波动率相对自己历史波动率的位置自动缩放，并附上五个品种 2021 年到 2026 年的实测分布。最反直觉的一条是：这套规则六成左右的时间根本不动你的仓位，系数中位数就是 1.00，真正缩到一半以下只占 0.2% 到 2.1% 的时间。文中同时说清楚它必然慢半拍的失效场景。</p>
+<p>配套免费工具</p>
+<p>仓位计算实验室</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E4%BA%A4%E6%98%93%E5%BF%83%E7%90%86/" rel="tag"># 交易心理</a>
+              <a href="/tags/%E8%B6%8B%E5%8A%BF%E4%BA%A4%E6%98%93/" rel="tag"># 趋势交易</a>
+              <a href="/tags/%E4%BB%93%E4%BD%8D%E7%AE%A1%E7%90%86/" rel="tag"># 仓位管理</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260912-know-everything-do-nothing/" rel="prev" title="道理到动作要过四道转化，测出你卡在第几道：多数人卡在第一道">
+                  <i class="fa fa-angle-left"></i> 道理到动作要过四道转化，测出你卡在第几道：多数人卡在第一道
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260912-intraday-chart-timeframe/" rel="next" title="日内交易看几分钟的图：单根 K 线中位振幅要到往返成本的 5 倍以上">
+                  日内交易看几分钟的图：单根 K 线中位振幅要到往返成本的 5 倍以上 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;order-block-guide&#x2F;   一、订单块的本质：机构建仓的”地理位置”  订单块的精确定义  二、看涨订单块的识别和入场  识别看涨订单块的 5 步法  看涨订单块的入场规则  看涨订单块的关键铁律  三、看跌订单块（镜像逻辑）  四、破坏块（Breaker Block）：被套单的坟场  什么是破坏块">
+<meta property="og:type" content="article">
+<meta property="og:title" content="订单块完全指南：机构留下的建仓痕迹">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260507-order-block-guide/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;order-block-guide&#x2F;   一、订单块的本质：机构建仓的”地理位置”  订单块的精确定义  二、看涨订单块的识别和入场  识别看涨订单块的 5 步法  看涨订单块的入场规则  看涨订单块的关键铁律  三、看跌订单块（镜像逻辑）  四、破坏块（Breaker Block）：被套单的坟场  什么是破坏块">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-05-07T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.831Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="ICT">
+<meta property="article:tag" content="SMC">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="止损">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260507-order-block-guide/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260507-order-block-guide/","path":"交易/20260507-order-block-guide/","title":"订单块完全指南：机构留下的建仓痕迹"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>订单块完全指南：机构留下的建仓痕迹 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E8%AE%A2%E5%8D%95%E5%9D%97%E7%9A%84%E6%9C%AC%E8%B4%A8%EF%BC%9A%E6%9C%BA%E6%9E%84%E5%BB%BA%E4%BB%93%E7%9A%84%E2%80%9D%E5%9C%B0%E7%90%86%E4%BD%8D%E7%BD%AE%E2%80%9D"><span class="nav-number">1.</span> <span class="nav-text">一、订单块的本质：机构建仓的”地理位置”</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AE%A2%E5%8D%95%E5%9D%97%E7%9A%84%E7%B2%BE%E7%A1%AE%E5%AE%9A%E4%B9%89"><span class="nav-number">1.1.</span> <span class="nav-text">订单块的精确定义</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E7%9C%8B%E6%B6%A8%E8%AE%A2%E5%8D%95%E5%9D%97%E7%9A%84%E8%AF%86%E5%88%AB%E5%92%8C%E5%85%A5%E5%9C%BA"><span class="nav-number">2.</span> <span class="nav-text">二、看涨订单块的识别和入场</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%86%E5%88%AB%E7%9C%8B%E6%B6%A8%E8%AE%A2%E5%8D%95%E5%9D%97%E7%9A%84-5-%E6%AD%A5%E6%B3%95"><span class="nav-number">2.1.</span> <span class="nav-text">识别看涨订单块的 5 步法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%9C%8B%E6%B6%A8%E8%AE%A2%E5%8D%95%E5%9D%97%E7%9A%84%E5%85%A5%E5%9C%BA%E8%A7%84%E5%88%99"><span class="nav-number">2.2.</span> <span class="nav-text">看涨订单块的入场规则</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%9C%8B%E6%B6%A8%E8%AE%A2%E5%8D%95%E5%9D%97%E7%9A%84%E5%85%B3%E9%94%AE%E9%93%81%E5%BE%8B"><span class="nav-number">2.3.</span> <span class="nav-text">看涨订单块的关键铁律</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E7%9C%8B%E8%B7%8C%E8%AE%A2%E5%8D%95%E5%9D%97%EF%BC%88%E9%95%9C%E5%83%8F%E9%80%BB%E8%BE%91%EF%BC%89"><span class="nav-number">3.</span> <span class="nav-text">三、看跌订单块（镜像逻辑）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E7%A0%B4%E5%9D%8F%E5%9D%97%EF%BC%88Breaker-Block%EF%BC%89%EF%BC%9A%E8%A2%AB%E5%A5%97%E5%8D%95%E7%9A%84%E5%9D%9F%E5%9C%BA"><span class="nav-number">4.</span> <span class="nav-text">四、破坏块（Breaker Block）：被套单的坟场</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF%E7%A0%B4%E5%9D%8F%E5%9D%97"><span class="nav-number">4.1.</span> <span class="nav-text">什么是破坏块</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A0%B4%E5%9D%8F%E5%9D%97%E7%9A%84%E5%BD%A2%E6%88%90%E6%9C%BA%E5%88%B6"><span class="nav-number">4.2.</span> <span class="nav-text">破坏块的形成机制</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A0%B4%E5%9D%8F%E5%9D%97%E4%B8%BA%E4%BB%80%E4%B9%88%E5%BC%BA"><span class="nav-number">4.3.</span> <span class="nav-text">破坏块为什么强</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A0%B4%E5%9D%8F%E5%9D%97%E7%9A%84%E5%AE%9E%E6%88%98%E5%85%A5%E5%9C%BA"><span class="nav-number">4.4.</span> <span class="nav-text">破坏块的实战入场</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%95%A3%E6%88%B7%E5%9C%A8%E7%A0%B4%E5%9D%8F%E5%9D%97%E4%B8%8A%E6%9C%80%E5%B8%B8%E7%8A%AF%E7%9A%84%E9%94%99"><span class="nav-number">4.5.</span> <span class="nav-text">散户在破坏块上最常犯的错</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E7%A0%B4%E5%9D%8F%E5%9D%97-vs-%E7%BC%93%E8%A7%A3%E5%9D%97%EF%BC%88Mitigation-Block%EF%BC%89"><span class="nav-number">5.</span> <span class="nav-text">五、破坏块 vs 缓解块（Mitigation Block）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BC%93%E8%A7%A3%E5%9D%97%E7%9A%84%E5%AE%9A%E4%B9%89"><span class="nav-number">5.1.</span> <span class="nav-text">缓解块的定义</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%B3%E9%94%AE%E5%88%A4%E6%96%AD%EF%BC%9ASMS-vs-BMS"><span class="nav-number">5.2.</span> <span class="nav-text">关键判断：SMS vs BMS</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9E%E6%88%98%E5%88%A4%E6%96%AD%E5%8F%A3%E8%AF%80"><span class="nav-number">5.3.</span> <span class="nav-text">实战判断口诀</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E8%AE%A2%E5%8D%95%E5%9D%97%E7%9A%84-4-%E4%B8%AA%E5%B8%B8%E8%A7%81%E8%AF%AF%E7%94%A8"><span class="nav-number">6.</span> <span class="nav-text">六、订单块的 4 个常见误用</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%AF%E7%94%A8-1%EF%BC%9A%E8%AE%A2%E5%8D%95%E5%9D%97%E7%94%A8%E5%BE%97%E5%A4%AA%E5%AF%86%E9%9B%86"><span class="nav-number">6.1.</span> <span class="nav-text">误用 1：订单块用得太密集</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%AF%E7%94%A8-2%EF%BC%9A%E5%BF%98%E8%AE%B0%E9%AA%8C%E8%AF%81-BMS-SMS"><span class="nav-number">6.2.</span> <span class="nav-text">误用 2：忘记验证 BMS &#x2F; SMS</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%AF%E7%94%A8-3%EF%BC%9A%E5%9C%A8%E5%B7%B2%E8%A2%AB%E5%A4%9A%E6%AC%A1%E6%B5%8B%E8%AF%95%E7%9A%84%E8%AE%A2%E5%8D%95%E5%9D%97%E5%85%A5%E5%9C%BA"><span class="nav-number">6.3.</span> <span class="nav-text">误用 3：在已被多次测试的订单块入场</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%AF%E7%94%A8-4%EF%BC%9A%E6%AD%A2%E6%8D%9F%E6%94%BE%E5%BE%97%E5%A4%AA%E7%B4%A7"><span class="nav-number">6.4.</span> <span class="nav-text">误用 4：止损放得太紧</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E8%AE%A2%E5%8D%95%E5%9D%97%E5%92%8C%E5%85%B6%E4%BB%96-ICT-%E6%A6%82%E5%BF%B5%E7%9A%84%E7%BB%84%E5%90%88%E4%BD%BF%E7%94%A8"><span class="nav-number">7.</span> <span class="nav-text">七、订单块和其他 ICT 概念的组合使用</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BB%84%E5%90%88-1%EF%BC%9A%E8%AE%A2%E5%8D%95%E5%9D%97-%E6%B5%81%E5%8A%A8%E6%80%A7%E6%89%AB%E8%8D%A1"><span class="nav-number">7.1.</span> <span class="nav-text">组合 1：订单块 + 流动性扫荡</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BB%84%E5%90%88-2%EF%BC%9A%E8%AE%A2%E5%8D%95%E5%9D%97-FVG%EF%BC%88%E4%BB%B7%E5%80%BC%E7%BC%BA%E5%8F%A3%EF%BC%89"><span class="nav-number">7.2.</span> <span class="nav-text">组合 2：订单块 + FVG（价值缺口）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BB%84%E5%90%88-3%EF%BC%9A%E8%AE%A2%E5%8D%95%E5%9D%97-%E6%97%B6%E9%97%B4%E7%AA%97%E5%8F%A3"><span class="nav-number">7.3.</span> <span class="nav-text">组合 3：订单块 + 时间窗口</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">8.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E8%AF%86%E5%88%AB%E7%BB%83%E4%B9%A0"><span class="nav-number">8.1.</span> <span class="nav-text">支撑阻力识别练习</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">8.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">9.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#ICT-%E8%AE%A2%E5%8D%95%E5%9D%97%EF%BC%88Order-Block%EF%BC%89%E6%80%8E%E4%B9%88%E6%89%BE%EF%BC%9A4-%E4%B8%AA%E6%9C%89%E6%95%88%E7%AD%9B%E9%80%89%E6%9D%A1%E4%BB%B6%E4%B8%8E%E5%9B%9E%E8%B8%A9%E5%85%A5%E5%9C%BA%E5%9B%BE%E8%A7%A3"><span class="nav-number">9.1.</span> <span class="nav-text">ICT 订单块（Order Block）怎么找：4 个有效筛选条件与回踩入场图解</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#PA-%E4%BB%B7%E6%A0%BC%E8%A1%8C%E4%B8%BA-vs-SMC-ICT-%E8%81%AA%E6%98%8E%E9%92%B1%EF%BC%9A%E5%90%8C%E4%B8%80%E6%AE%B5%E8%A1%8C%E6%83%85%E6%80%8E%E4%B9%88%E7%BB%93%E5%90%88%E7%94%A8%E6%89%8D%E4%B8%8D%E6%89%93%E6%9E%B6%EF%BC%9F"><span class="nav-number">9.2.</span> <span class="nav-text">PA 价格行为 vs SMC&#x2F;ICT 聪明钱：同一段行情怎么结合用才不打架？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AE%A2%E5%8D%95%E5%9D%97%E6%80%8E%E4%B9%88%E5%88%A4%E5%AE%9A%E6%89%8D%E7%AE%97%E6%9C%89%E6%95%88%EF%BC%9A%E5%9B%9B%E6%9D%A1%E5%88%A4%E6%8D%AE%EF%BC%8C%E5%A4%96%E5%8A%A0%E4%B8%89%E4%B8%AA%E4%BD%9C%E5%BA%9F%E6%9D%A1%E4%BB%B6"><span class="nav-number">9.3.</span> <span class="nav-text">订单块怎么判定才算有效：四条判据，外加三个作废条件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#SMC-%E4%BA%A4%E6%98%93%E6%B3%95%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9ABOS%E3%80%81CHoCH%E3%80%81%E8%AE%A2%E5%8D%95%E5%9D%97%E4%B8%8E%E6%B5%81%E5%8A%A8%E6%80%A7%E6%89%AB%E8%8D%A1-4-%E5%A4%A7%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E5%85%A8%E5%9B%BE%E8%A7%A3"><span class="nav-number">9.4.</span> <span class="nav-text">SMC 交易法是什么：BOS、CHoCH、订单块与流动性扫荡 4 大核心概念全图解</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B5%81%E5%8A%A8%E6%80%A7%E6%89%AB%E8%8D%A1%E8%BF%9B%E9%98%B6%EF%BC%9A%E5%A4%9A%E6%97%B6%E9%97%B4%E6%A1%86%E6%9E%B6%E7%9A%84-6-%E4%B8%AA%E8%AF%86%E5%88%AB%E4%BF%A1%E5%8F%B7"><span class="nav-number">9.5.</span> <span class="nav-text">流动性扫荡进阶：多时间框架的 6 个识别信号</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#SMC-%E4%B8%8E-PA-%E7%9A%84%E4%BA%92%E8%A1%A5%E4%BD%BF%E7%94%A8%EF%BC%9A%E8%AE%A2%E5%8D%95%E5%9D%97%E5%AE%9A%E4%BD%8D%E7%BD%AE%E3%80%81%E4%BB%B7%E6%A0%BC%E8%A1%8C%E4%B8%BA%E5%AE%9A%E5%85%A5%E5%9C%BA%E7%9A%84%E5%AE%9E%E6%88%98%E6%A1%86%E6%9E%B6"><span class="nav-number">9.6.</span> <span class="nav-text">SMC 与 PA 的互补使用：订单块定位置、价格行为定入场的实战框架</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260507-order-block-guide/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="订单块完全指南：机构留下的建仓痕迹 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          订单块完全指南：机构留下的建仓痕迹
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-05-07 12:00:00" itemprop="dateCreated datePublished" datetime="2026-05-07T12:00:00+08:00">2026-05-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>5.2k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>5 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/order-block-guide/">https://www.xtradingtime.com/articles/order-block-guide/</a></p>
+</blockquote>
+<ul>
+<li><p>一、订单块的本质：机构建仓的”地理位置”</p>
+</li>
+<li><p>订单块的精确定义</p>
+</li>
+<li><p>二、看涨订单块的识别和入场</p>
+</li>
+<li><p>识别看涨订单块的 5 步法</p>
+</li>
+<li><p>看涨订单块的入场规则</p>
+</li>
+<li><p>看涨订单块的关键铁律</p>
+</li>
+<li><p>三、看跌订单块（镜像逻辑）</p>
+</li>
+<li><p>四、破坏块（Breaker Block）：被套单的坟场</p>
+</li>
+<li><p>什么是破坏块</p>
+</li>
+<li><p>破坏块的形成机制</p>
+</li>
+<li><p>破坏块为什么强</p>
+</li>
+<li><p>破坏块的实战入场</p>
+</li>
+<li><p>散户在破坏块上最常犯的错</p>
+</li>
+<li><p>五、破坏块 vs 缓解块（Mitigation Block）</p>
+</li>
+<li><p>缓解块的定义</p>
+</li>
+<li><p>关键判断：SMS vs BMS</p>
+</li>
+<li><p>实战判断口诀</p>
+</li>
+<li><p>六、订单块的 4 个常见误用</p>
+</li>
+<li><p>误用 1：订单块用得太密集</p>
+</li>
+<li><p>误用 2：忘记验证 BMS &#x2F; SMS</p>
+</li>
+<li><p>误用 3：在已被多次测试的订单块入场</p>
+</li>
+<li><p>误用 4：止损放得太紧</p>
+</li>
+<li><p>七、订单块和其他 ICT 概念的组合使用</p>
+</li>
+<li><p>组合 1：订单块 + 流动性扫荡</p>
+</li>
+<li><p>组合 2：订单块 + FVG（价值缺口）</p>
+</li>
+<li><p>组合 3：订单块 + 时间窗口</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>你有没有遇到过这种情况：价格突破前高，你等回踩，觉得这里是支撑，结果一入场，直接被砸穿止损？这不是你判断错了，是你根本不知道那个位置为什么会有价格。那里不是支撑，是一堆被套的多单在等着出逃。今天讲透 ICT&#x2F;SMC 体系里最核心的入场工具：订单块。理解了订单块，你就拥有了”机构离开后留下的痕迹”，可以精确定位机构未来回防的位置。</p>
+<h2 id="一、订单块的本质：机构建仓的”地理位置”"><a href="#一、订单块的本质：机构建仓的”地理位置”" class="headerlink" title="一、订单块的本质：机构建仓的”地理位置”"></a>一、订单块的本质：机构建仓的”地理位置”</h2><p>如果你已经读过本系列前两篇 ICT&#x2F;SMC入门 和 流动性扫荡完全指南，你已经理解了机构如何收割散户止损。</p>
+<p>下一个问题：机构在哪里建仓？</p>
+<p>答案：机构必须在有足够流动性的位置建仓。这个位置在 K 线图上会留下清晰的”痕迹”，这就是订单块。</p>
+<h3 id="订单块的精确定义"><a href="#订单块的精确定义" class="headerlink" title="订单块的精确定义"></a>订单块的精确定义</h3><p>订单块 &#x3D; 引发市场结构变化的最后一根反向 K 线</p>
+<p>具体来说：</p>
+<ul>
+<li><p>看涨订单块（Bullish OB）：在一段下跌趋势的最后一根阴线（最低点之前）</p>
+</li>
+<li><p>看跌订单块（Bearish OB）：在一段上涨趋势的最后一根阳线（最高点之前）</p>
+</li>
+</ul>
+<p>为什么是”最后一根反向 K 线”？</p>
+<p>因为这根 K 线的位置，正是机构反向接货的最后一次操作。在这根 K 线之后，价格立刻反转，意味着：</p>
+<ul>
+<li><p>机构在这根 K 线的位置完成了大量建仓</p>
+</li>
+<li><p>这些大单没有被完全消化（机构常分批吸货）</p>
+</li>
+<li><p>价格回到这个位置时，剩余订单会重新被激活</p>
+</li>
+</ul>
+<p>这就是订单块的本质：机构建仓不是一笔完成的，是分批的。“剩余未成交的订单”留在那个位置，等价格回来再次提供支撑&#x2F;阻力。</p>
+<h2 id="二、看涨订单块的识别和入场"><a href="#二、看涨订单块的识别和入场" class="headerlink" title="二、看涨订单块的识别和入场"></a>二、看涨订单块的识别和入场</h2><p>来看一个完整的看涨订单块案例。</p>
+<h3 id="识别看涨订单块的-5-步法"><a href="#识别看涨订单块的-5-步法" class="headerlink" title="识别看涨订单块的 5 步法"></a>识别看涨订单块的 5 步法</h3><p>第 1 步：找到一段明确的下跌走势（连续 3+ 根阴线）</p>
+<p>第 2 步：找到这段下跌的最后一根阴线</p>
+<ul>
+<li><p>这根阴线之后价格反转</p>
+</li>
+<li><p>之后出现强势上涨</p>
+</li>
+</ul>
+<p>第 3 步：标注这根阴线的实体范围</p>
+<ul>
+<li><p>上沿 &#x3D; 阴线开盘价</p>
+</li>
+<li><p>下沿 &#x3D; 阴线收盘价</p>
+</li>
+<li><p>这就是看涨订单块的”主体区域”</p>
+</li>
+</ul>
+<p>第 4 步：扩展到”50% 中位线”</p>
+<ul>
+<li><p>计算阴线实体的中点</p>
+</li>
+<li><p>50% 中位线是订单块的”核心入场位”</p>
+</li>
+</ul>
+<p>第 5 步：等待价格回访</p>
+<ul>
+<li><p>价格上涨后通常会回调</p>
+</li>
+<li><p>回调到订单块区域时，是入场机会</p>
+</li>
+</ul>
+<h3 id="看涨订单块的入场规则"><a href="#看涨订单块的入场规则" class="headerlink" title="看涨订单块的入场规则"></a>看涨订单块的入场规则</h3><h3 id="看涨订单块的关键铁律"><a href="#看涨订单块的关键铁律" class="headerlink" title="看涨订单块的关键铁律"></a>看涨订单块的关键铁律</h3><p>铁律 1：必须有结构变化</p>
+<p>订单块成立的前提是后续走势要突破前期高点（出现 BMS：Break of Market Structure）。</p>
+<p>如果价格反转但没突破前高 → 这只是普通回调，不是订单块。</p>
+<p>铁律 2：第一次回访胜率最高</p>
+<p>订单块的”剩余订单”是一次性消化的：</p>
+<ul>
+<li><p>第 1 次回访：胜率 70-75%</p>
+</li>
+<li><p>第 2 次回访：胜率 50-55%</p>
+</li>
+<li><p>第 3 次回访：基本失效</p>
+</li>
+</ul>
+<p>不要在订单块被反复测试 3+ 次之后还相信它。</p>
+<p>铁律 3：订单块必须”未被完全消化”</p>
+<p>如果价格回访订单块时穿透了下沿且没回升，订单块已经失效。这时候不要继续做多，等待新的订单块形成。</p>
+<h2 id="三、看跌订单块（镜像逻辑）"><a href="#三、看跌订单块（镜像逻辑）" class="headerlink" title="三、看跌订单块（镜像逻辑）"></a>三、看跌订单块（镜像逻辑）</h2><p>看跌订单块和看涨订单块是镜像关系：</p>
+<p>实战识别和入场逻辑完全镜像，不再赘述。重点是理解”最后一根反向 K 线 &#x3D; 机构最后建仓位置”这个核心逻辑。</p>
+<h2 id="四、破坏块（Breaker-Block）：被套单的坟场"><a href="#四、破坏块（Breaker-Block）：被套单的坟场" class="headerlink" title="四、破坏块（Breaker Block）：被套单的坟场"></a>四、破坏块（Breaker Block）：被套单的坟场</h2><p>破坏块是 ICT&#x2F;SMC 体系最强的反转信号之一。正确识别破坏块，能让你抓到趋势反转的最早入场点。</p>
+<h3 id="什么是破坏块"><a href="#什么是破坏块" class="headerlink" title="什么是破坏块"></a>什么是破坏块</h3><p>破坏块的形成需要 2 个连续动作：</p>
+<p>动作 1：先拿掉外部流动性（先扫一波散户止损） 动作 2：形成 SMS 结构突破（不是 BMS）</p>
+<p>SMS &#x3D; Shift in Market Structure（结构突破，方向变化） BMS &#x3D; Break of Market Structure（结构延续，方向不变）</p>
+<p>只有同时满足两个条件，才能叫破坏块。</p>
+<h3 id="破坏块的形成机制"><a href="#破坏块的形成机制" class="headerlink" title="破坏块的形成机制"></a>破坏块的形成机制</h3><p>来看一个上涨破坏块的形成过程：</p>
+<ul>
+<li><p>价格在区间内震荡：散户在前低附近做多，止损放在前低下方</p>
+</li>
+<li><p>价格下跌拿掉前低：散户的多单止损被打掉（外部流动性被吸收）</p>
+</li>
+<li><p>价格反弹：反弹幅度大，突破前高（SMS 结构）</p>
+</li>
+<li><p>形成破坏块：之前那个被突破的”看跌阳线”，原本是下跌结构的一部分，现在变成了看涨破坏块</p>
+</li>
+</ul>
+<h3 id="破坏块为什么强"><a href="#破坏块为什么强" class="headerlink" title="破坏块为什么强"></a>破坏块为什么强</h3><p>破坏块的位置同时聚集了 2 股被套力量：</p>
+<p>第一股：前期回调多单（顺势做多，没离场的） 第二股：突破多单（在前高位置追涨的）</p>
+<p>两股力量同时被套：</p>
+<ul>
+<li><p>第一股：浮亏，等机会减亏</p>
+</li>
+<li><p>第二股：被反向 SMS 打穿止损</p>
+</li>
+</ul>
+<p>当价格回到破坏块时，会发生什么？</p>
+<ul>
+<li><p>第一股套牢者会卖出止损（再次提供流动性）</p>
+</li>
+<li><p>第二股的剩余订单会重新激活</p>
+</li>
+<li><p>机构在这里第二次吸筹，建立新方向的仓位</p>
+</li>
+</ul>
+<p>破坏块的胜率显著高于普通订单块，因为它聚集了双倍的流动性。</p>
+<h3 id="破坏块的实战入场"><a href="#破坏块的实战入场" class="headerlink" title="破坏块的实战入场"></a>破坏块的实战入场</h3><h3 id="散户在破坏块上最常犯的错"><a href="#散户在破坏块上最常犯的错" class="headerlink" title="散户在破坏块上最常犯的错"></a>散户在破坏块上最常犯的错</h3><p>错误 1：把破坏块当成普通支撑</p>
+<ul>
+<li><p>不知道这是机构的”二次吸筹”位置</p>
+</li>
+<li><p>在破坏块附近被止损时惊慌出局</p>
+</li>
+<li><p>错过了破坏块兑现的最佳入场点</p>
+</li>
+</ul>
+<p>错误 2：在 BMS 结构上以为是破坏块</p>
+<ul>
+<li><p>BMS（结构延续）和 SMS（结构突破）是不同的</p>
+</li>
+<li><p>BMS 之后的”反向 K 线”是缓解块，不是破坏块</p>
+</li>
+<li><p>用错了概念，胜率会大幅下降</p>
+</li>
+</ul>
+<h2 id="五、破坏块-vs-缓解块（Mitigation-Block）"><a href="#五、破坏块-vs-缓解块（Mitigation-Block）" class="headerlink" title="五、破坏块 vs 缓解块（Mitigation Block）"></a>五、破坏块 vs 缓解块（Mitigation Block）</h2><p>很多 ICT&#x2F;SMC 学习者搞不清楚这两个概念。来看精确对比：</p>
+<h3 id="缓解块的定义"><a href="#缓解块的定义" class="headerlink" title="缓解块的定义"></a>缓解块的定义</h3><p>缓解块（Mitigation Block）和破坏块的差异：</p>
+<h3 id="关键判断：SMS-vs-BMS"><a href="#关键判断：SMS-vs-BMS" class="headerlink" title="关键判断：SMS vs BMS"></a>关键判断：SMS vs BMS</h3><p>SMS（Shift in Market Structure）：</p>
+<ul>
+<li><p>价格突破了与当前趋势相反的关键高&#x2F;低点</p>
+</li>
+<li><p>上升趋势中突破前低 &#x3D; SMS（看跌信号）</p>
+</li>
+<li><p>下降趋势中突破前高 &#x3D; SMS（看涨信号）</p>
+</li>
+<li><p>意味着结构性反转</p>
+</li>
+</ul>
+<p>BMS（Break of Market Structure）：</p>
+<ul>
+<li><p>价格突破了与当前趋势一致的关键高&#x2F;低点</p>
+</li>
+<li><p>上升趋势中突破前高 &#x3D; BMS（看涨信号延续）</p>
+</li>
+<li><p>下降趋势中突破前低 &#x3D; BMS（看跌信号延续）</p>
+</li>
+<li><p>意味着趋势延续</p>
+</li>
+</ul>
+<h3 id="实战判断口诀"><a href="#实战判断口诀" class="headerlink" title="实战判断口诀"></a>实战判断口诀</h3><p>SMS 之后的反向 K 线 &#x3D; 破坏块 → 高胜率反向入场 BMS 之后的反向 K 线 &#x3D; 缓解块 → 中等胜率顺势加仓</p>
+<p>记住这个口诀，你就能在大多数情况下区分这两个概念。</p>
+<h2 id="六、订单块的-4-个常见误用"><a href="#六、订单块的-4-个常见误用" class="headerlink" title="六、订单块的 4 个常见误用"></a>六、订单块的 4 个常见误用</h2><p>读完前面五节，理论上你已经懂了订单块。但实战中要避免 4 个常见误用：</p>
+<h3 id="误用-1：订单块用得太密集"><a href="#误用-1：订单块用得太密集" class="headerlink" title="误用 1：订单块用得太密集"></a>误用 1：订单块用得太密集</h3><p>很多 SMC 学习者图上画满了订单块（看涨 + 看跌 + 破坏 + 缓解），结果每个回调都看起来像入场机会。</p>
+<p>正确做法：图上同时存在的订单块不超过 3 个。优先选最近形成 + 最强结构的那一个。</p>
+<h3 id="误用-2：忘记验证-BMS-SMS"><a href="#误用-2：忘记验证-BMS-SMS" class="headerlink" title="误用 2：忘记验证 BMS &#x2F; SMS"></a>误用 2：忘记验证 BMS &#x2F; SMS</h3><p>不验证结构就当订单块用，是最常见的错误。</p>
+<p>正确做法：</p>
+<ul>
+<li><p>看涨订单块必须有后续 BMS（突破前高）</p>
+</li>
+<li><p>破坏块必须有 SMS（结构反转）</p>
+</li>
+<li><p>没有结构验证 → 不是订单块，是普通回调</p>
+</li>
+</ul>
+<h3 id="误用-3：在已被多次测试的订单块入场"><a href="#误用-3：在已被多次测试的订单块入场" class="headerlink" title="误用 3：在已被多次测试的订单块入场"></a>误用 3：在已被多次测试的订单块入场</h3><p>订单块的”剩余订单”是有限的。被测试 3+ 次后基本耗尽。</p>
+<p>正确做法：第 1 次回访入场胜率最高。第 3 次以后直接放弃这个订单块。</p>
+<h3 id="误用-4：止损放得太紧"><a href="#误用-4：止损放得太紧" class="headerlink" title="误用 4：止损放得太紧"></a>误用 4：止损放得太紧</h3><p>订单块是”区域”不是”点”。价格穿透订单块上沿&#x2F;下沿是常见现象。</p>
+<p>正确做法：止损放订单块外侧 + 1 个 ATR。给价格”呼吸空间”。</p>
+<h2 id="七、订单块和其他-ICT-概念的组合使用"><a href="#七、订单块和其他-ICT-概念的组合使用" class="headerlink" title="七、订单块和其他 ICT 概念的组合使用"></a>七、订单块和其他 ICT 概念的组合使用</h2><p>订单块单独使用胜率 55-65%。但和其他 ICT 概念组合后，胜率可以提升到 75%+。</p>
+<h3 id="组合-1：订单块-流动性扫荡"><a href="#组合-1：订单块-流动性扫荡" class="headerlink" title="组合 1：订单块 + 流动性扫荡"></a>组合 1：订单块 + 流动性扫荡</h3><p>最强组合。流程：</p>
+<ul>
+<li><p>识别等高&#x2F;等低点流动性池</p>
+</li>
+<li><p>等机构扫荡（长针 + 异常成交量）</p>
+</li>
+<li><p>扫荡后形成 SMS 结构</p>
+</li>
+<li><p>找扫荡前的”最后一根反向 K 线” &#x3D; 破坏块</p>
+</li>
+<li><p>等价格回到破坏块入场</p>
+</li>
+</ul>
+<p>这个组合是 ICT 体系最经典的”reversal setup”。胜率 70%+。</p>
+<h3 id="组合-2：订单块-FVG（价值缺口）"><a href="#组合-2：订单块-FVG（价值缺口）" class="headerlink" title="组合 2：订单块 + FVG（价值缺口）"></a>组合 2：订单块 + FVG（价值缺口）</h3><p>订单块所在区域如果伴随 FVG，胜率显著提升。</p>
+<p>为什么？ FVG 是价格被迫跳跃留下的”流动性空洞”，意味着这段区域有高密度的未成交订单。订单块和 FVG 重叠 &#x3D; 双重订单密度。</p>
+<p>详见 FVG 价值缺口完全指南</p>
+<h3 id="组合-3：订单块-时间窗口"><a href="#组合-3：订单块-时间窗口" class="headerlink" title="组合 3：订单块 + 时间窗口"></a>组合 3：订单块 + 时间窗口</h3><p>订单块的回访发生在纽约&#x2F;伦敦开盘前后时，胜率显著高于其他时段。</p>
+<p>为什么？ 这些时段流动性最强，机构有动力推动价格到订单块位置完成”二次建仓”。</p>
+<p>实战策略：</p>
+<ul>
+<li><p>提前标注好订单块位置</p>
+</li>
+<li><p>关注开盘前后 30 分钟价格是否回访</p>
+</li>
+<li><p>回访 + 反转 K 线 &#x3D; 高胜率入场</p>
+</li>
+</ul>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>订单块是 ICT&#x2F;SMC 体系里最实用的入场工具。它把抽象的”机构建仓”变成了具体的图上位置。</p>
+<p>记住三个核心：</p>
+<ul>
+<li><p>订单块 &#x3D; 最后一根反向 K 线（机构最后建仓的痕迹）</p>
+</li>
+<li><p>必须有结构验证（BMS &#x2F; SMS）</p>
+</li>
+<li><p>第一次回访胜率最高</p>
+</li>
+</ul>
+<p>把订单块的识别 + SMS&#x2F;BMS 判断 + 入场规则练到本能，你就拥有了 ICT&#x2F;SMC 体系里最强的”位置判断能力”。</p>
+<p>下次看图的时候，第一件事不是问”这里会不会反弹”，而是问：“这一段下跌的最后一根阴线在哪？我能用它做下一次入场吗？”</p>
+<p>ICT&#x2F;SMC 系列下一篇：FVG价值缺口完全指南：大阳线里的”流动性真相”。FVG 是 ICT 体系里最被误解的概念。这一篇用订单簿视角讲透”大阳线里没有卖单”为什么是错的，FVG 的真正成因是什么。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="支撑阻力识别练习"><a href="#支撑阻力识别练习" class="headerlink" title="支撑阻力识别练习"></a>支撑阻力识别练习</h3><p>随机给你一段真实行情，先画你的关键位，再看它后面到底怎么走</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="ICT-订单块（Order-Block）怎么找：4-个有效筛选条件与回踩入场图解"><a href="#ICT-订单块（Order-Block）怎么找：4-个有效筛选条件与回踩入场图解" class="headerlink" title="ICT 订单块（Order Block）怎么找：4 个有效筛选条件与回踩入场图解"></a>ICT 订单块（Order Block）怎么找：4 个有效筛选条件与回踩入场图解</h3><p>图表上随便一根大阳线前的阴线都不是机构订单块。本文以14根严格几何K线拆解看涨订单块完整结构，给出先扫流动性、强位移BOS、FVG失衡与未回测4大有效筛选条件，详解上沿与50%中轴两种回踩入场方案及3大作废排雷清单。</p>
+<h3 id="PA-价格行为-vs-SMC-ICT-聪明钱：同一段行情怎么结合用才不打架？"><a href="#PA-价格行为-vs-SMC-ICT-聪明钱：同一段行情怎么结合用才不打架？" class="headerlink" title="PA 价格行为 vs SMC&#x2F;ICT 聪明钱：同一段行情怎么结合用才不打架？"></a>PA 价格行为 vs SMC&#x2F;ICT 聪明钱：同一段行情怎么结合用才不打架？</h3><p>很多交易者同时学 PA（价格行为学）和 SMC&#x2F;ICT（聪明钱概念），结果盘面画满趋势线、OB、FVG 和 H2 信号，互相打架根本不敢下单。核心解法只有一句分工：用 SMC 定位流动性猎杀区与结构地图，用 PA 的信号 K 线与始终在场方向管触发与止损。附 6 组概念同源映射表、精确盈亏比算例与三大冲突裁决铁律。</p>
+<h3 id="订单块怎么判定才算有效：四条判据，外加三个作废条件"><a href="#订单块怎么判定才算有效：四条判据，外加三个作废条件" class="headerlink" title="订单块怎么判定才算有效：四条判据，外加三个作废条件"></a>订单块怎么判定才算有效：四条判据，外加三个作废条件</h3><p>订单块在中文交易圈至少有三套定义，宽松的那套几乎每根反向K线都能算订单块，画出来满屏都是。这篇采用 ICT 原始口径，给四条必须同时满足的判据：位移前的最后一根反向蜡烛、离开腿实体达到订单块实体的 2 倍以上、留下公允价值缺口、位移造成了结构破坏。另给三个作废条件，一个订单块被缓解过、被收盘穿透、或者超期未被触及，都不能再用。</p>
+<h3 id="SMC-交易法是什么：BOS、CHoCH、订单块与流动性扫荡-4-大核心概念全图解"><a href="#SMC-交易法是什么：BOS、CHoCH、订单块与流动性扫荡-4-大核心概念全图解" class="headerlink" title="SMC 交易法是什么：BOS、CHoCH、订单块与流动性扫荡 4 大核心概念全图解"></a>SMC 交易法是什么：BOS、CHoCH、订单块与流动性扫荡 4 大核心概念全图解</h3><p>SMC（Smart Money Concepts，聪明钱概念）是一套从机构流动性需求出发解读价格走势的框架，核心前提只有一句话：大资金买不到足额筹码，除非同一时刻有人卖给它。本文用 21 根教学几何 K 线完整拆解流动性扫荡、BOS 续势、CHoCH 变盘、FVG 失衡与订单块 OB 四步链条，精算回踩折价区 3.00:1 与突破追高 0.16:1 的盈亏比差距，并厘清 SMC 与 ICT 的血缘关系及 3 大常见误解。</p>
+<h3 id="流动性扫荡进阶：多时间框架的-6-个识别信号"><a href="#流动性扫荡进阶：多时间框架的-6-个识别信号" class="headerlink" title="流动性扫荡进阶：多时间框架的 6 个识别信号"></a>流动性扫荡进阶：多时间框架的 6 个识别信号</h3><p>ICT 流动性扫荡（Liquidity Grab）是机构最经典的“诱多&#x2F;诱空”行为。但散户做这种策略，胜率经常 &lt; 50%，不是因为概念不懂，是因为没有“多时间框架”思维。本文拆透流动性扫荡的 6 个识别信号、3 大类型（前高&#x2F;前低&#x2F;区间扫荡）、多时间框架的交叉验证方法、以及散户避坑的 5 个原则。读完你会知道：流动性扫荡不是一个信号，是一个“机构剧本”。</p>
+<h3 id="SMC-与-PA-的互补使用：订单块定位置、价格行为定入场的实战框架"><a href="#SMC-与-PA-的互补使用：订单块定位置、价格行为定入场的实战框架" class="headerlink" title="SMC 与 PA 的互补使用：订单块定位置、价格行为定入场的实战框架"></a>SMC 与 PA 的互补使用：订单块定位置、价格行为定入场的实战框架</h3><p>SMC（聪明钱概念）与 PA（价格行为）观察的是同一张 K 线图的不同维度，并非二选一的对立体系。本文拆透 SMC 与 PA 的 5 维分工、3 种实盘互补模式、多周期实战推演、信号冲突裁决规则以及先 PA 后 SMC 的学习路线。</p>
+<p>配套免费工具</p>
+<p>支撑阻力识别练习</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/ICT/" rel="tag"># ICT</a>
+              <a href="/tags/SMC/" rel="tag"># SMC</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260507-order-flow-tape-reading/" rel="prev" title="订单流怎么看：盘口、Footprint 与 Delta 读盘的 4 个核心信号">
+                  <i class="fa fa-angle-left"></i> 订单流怎么看：盘口、Footprint 与 Delta 读盘的 4 个核心信号
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260507-opening-session-strategy/" rel="next" title="开盘区间突破（ORB）怎么做：早盘前 90 分钟的 3 个统计规律与入场规则">
+                  开盘区间突破（ORB）怎么做：早盘前 90 分钟的 3 个统计规律与入场规则 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

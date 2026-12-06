@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;false-breakout-identification&#x2F;   引子：假突破为什么那么难规避  第一节：匹配度，突破之前的路走对了吗  第二节：动能，突破那一刻，力量够不够  第三节：两个常见的失误场景  第四节：识别训练，怎么真正练出来  总结    做突破交易最怕什么？不是止损，是那种”眼睁睁看着它突破、进">
+<meta property="og:type" content="article">
+<meta property="og:title" content="怎样规避假突破：弱势动能的识别训练">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260309-false-breakout-identification/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;false-breakout-identification&#x2F;   引子：假突破为什么那么难规避  第一节：匹配度，突破之前的路走对了吗  第二节：动能，突破那一刻，力量够不够  第三节：两个常见的失误场景  第四节：识别训练，怎么真正练出来  总结    做突破交易最怕什么？不是止损，是那种”眼睁睁看着它突破、进">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-03-09T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.811Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="K线">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="图表形态">
+<meta property="article:tag" content="止损">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260309-false-breakout-identification/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260309-false-breakout-identification/","path":"交易/20260309-false-breakout-identification/","title":"怎样规避假突破：弱势动能的识别训练"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>怎样规避假突破：弱势动能的识别训练 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%95%E5%AD%90%EF%BC%9A%E5%81%87%E7%AA%81%E7%A0%B4%E4%B8%BA%E4%BB%80%E4%B9%88%E9%82%A3%E4%B9%88%E9%9A%BE%E8%A7%84%E9%81%BF"><span class="nav-number">1.</span> <span class="nav-text">引子：假突破为什么那么难规避</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E8%8A%82%EF%BC%9A%E5%8C%B9%E9%85%8D%E5%BA%A6%EF%BC%8C%E7%AA%81%E7%A0%B4%E4%B9%8B%E5%89%8D%E7%9A%84%E8%B7%AF%E8%B5%B0%E5%AF%B9%E4%BA%86%E5%90%97"><span class="nav-number">2.</span> <span class="nav-text">第一节：匹配度，突破之前的路走对了吗</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E8%8A%82%EF%BC%9A%E5%8A%A8%E8%83%BD%EF%BC%8C%E7%AA%81%E7%A0%B4%E9%82%A3%E4%B8%80%E5%88%BB%EF%BC%8C%E5%8A%9B%E9%87%8F%E5%A4%9F%E4%B8%8D%E5%A4%9F"><span class="nav-number">3.</span> <span class="nav-text">第二节：动能，突破那一刻，力量够不够</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E8%8A%82%EF%BC%9A%E4%B8%A4%E4%B8%AA%E5%B8%B8%E8%A7%81%E7%9A%84%E5%A4%B1%E8%AF%AF%E5%9C%BA%E6%99%AF"><span class="nav-number">4.</span> <span class="nav-text">第三节：两个常见的失误场景</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E5%9B%9B%E8%8A%82%EF%BC%9A%E8%AF%86%E5%88%AB%E8%AE%AD%E7%BB%83%EF%BC%8C%E6%80%8E%E4%B9%88%E7%9C%9F%E6%AD%A3%E7%BB%83%E5%87%BA%E6%9D%A5"><span class="nav-number">5.</span> <span class="nav-text">第四节：识别训练，怎么真正练出来</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">6.</span> <span class="nav-text">总结</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#K%E7%BA%BF%E6%A8%A1%E6%8B%9F%E5%A4%8D%E7%9B%98%E8%AE%AD%E7%BB%83"><span class="nav-number">6.1.</span> <span class="nav-text">K线模拟复盘训练</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">6.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">7.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#90-%E4%BA%A4%E6%98%93%E8%80%85%E5%BF%BD%E7%95%A5%E7%9A%842%E4%B8%AA%E5%BC%80%E4%BB%93%E8%A6%81%E7%82%B9"><span class="nav-number">7.1.</span> <span class="nav-text">90%交易者忽略的2个开仓要点</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%A8%E8%81%8C%E4%BA%A4%E6%98%93%E5%A6%82%E4%BD%95%E8%B5%B0%E5%BE%97%E7%A8%B3%EF%BC%9A%E4%B8%8D%E6%98%AF%E6%8A%80%E6%9C%AF%E9%97%AE%E9%A2%98%EF%BC%8C%E6%98%AF%E7%94%9F%E5%AD%98%E8%AE%BE%E8%AE%A1%E9%97%AE%E9%A2%98"><span class="nav-number">7.2.</span> <span class="nav-text">全职交易如何走得稳：不是技术问题，是生存设计问题</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AD%95%E7%BA%BF%E7%9A%84%E6%9C%AC%E8%B4%A8%EF%BC%9A%E4%BB%B7%E6%A0%BC%E6%94%B6%E7%BC%A9%E8%83%8C%E5%90%8E%E7%9A%84%E7%A7%98%E5%AF%86"><span class="nav-number">7.3.</span> <span class="nav-text">孕线的本质：价格收缩背后的秘密</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%9A%E5%91%A8%E6%9C%9F%E5%88%86%E6%9E%90%E5%8E%9F%E7%90%86%EF%BC%9A%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9%E4%BD%A0%E7%9A%84%E4%BA%A4%E6%98%93%E5%86%B3%E7%AD%96%E5%91%A8%E6%9C%9F"><span class="nav-number">7.4.</span> <span class="nav-text">多周期分析原理：如何选择你的交易决策周期</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8C%81%E4%BB%93%E7%9B%88%E5%88%A9%E4%BA%86%E8%BF%98%E8%83%BD%E7%BB%A7%E7%BB%AD%E6%8B%BF%E5%90%97%EF%BC%9A%E4%B8%89%E7%AC%94%E7%9C%9F%E5%AE%9E%E6%A1%88%E4%BE%8B%E7%9A%84%E5%88%A4%E6%96%AD%E8%BF%87%E7%A8%8B"><span class="nav-number">7.5.</span> <span class="nav-text">持仓盈利了还能继续拿吗：三笔真实案例的判断过程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8C%81%E4%BB%93%E4%B8%AD%E6%9C%80%E9%87%8D%E8%A6%81%E7%9A%84%E4%BA%8B%EF%BC%9A%E4%B8%A4%E7%AF%87%E6%96%87%E5%AD%97%E7%A8%BF%E7%9A%84%E7%B2%BE%E5%8D%8E%E6%8F%90%E7%82%BC"><span class="nav-number">7.6.</span> <span class="nav-text">持仓中最重要的事：两篇文字稿的精华提炼</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260309-false-breakout-identification/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="怎样规避假突破：弱势动能的识别训练 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          怎样规避假突破：弱势动能的识别训练
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-03-09 12:00:00" itemprop="dateCreated datePublished" datetime="2026-03-09T12:00:00+08:00">2026-03-09</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4.6k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/false-breakout-identification/">https://www.xtradingtime.com/articles/false-breakout-identification/</a></p>
+</blockquote>
+<ul>
+<li><p>引子：假突破为什么那么难规避</p>
+</li>
+<li><p>第一节：匹配度，突破之前的路走对了吗</p>
+</li>
+<li><p>第二节：动能，突破那一刻，力量够不够</p>
+</li>
+<li><p>第三节：两个常见的失误场景</p>
+</li>
+<li><p>第四节：识别训练，怎么真正练出来</p>
+</li>
+<li><p>总结</p>
+</li>
+</ul>
+<p></p>
+<p>做突破交易最怕什么？不是止损，是那种”眼睁睁看着它突破、进场、然后打脸”的感觉。你不是不会止损，你是根本看不出来哪个突破是真的、哪个是假的。 本文专门讲这件事：弱势动能的识别。不是理论，是训练方法。</p>
+<h2 id="引子：假突破为什么那么难规避"><a href="#引子：假突破为什么那么难规避" class="headerlink" title="引子：假突破为什么那么难规避"></a>引子：假突破为什么那么难规避</h2><p>很多人对假突破的理解停留在”它破了又回来了，所以是假的”。这是事后诸葛亮，没有任何用。</p>
+<p>真正的问题是：在它突破的那一刻，你能不能判断出这个突破的动能是不是真实的？</p>
+<p>大多数散户的回答是不能，原因通常有两种：</p>
+<p>第一种是”我不知道怎么判断”。没有标准，全靠感觉，觉得它破了关键位就进，然后被打掉。</p>
+<p>第二种更危险：知道要看动能，但不知道什么叫”有动能”，什么叫”没动能”。知道这个概念，但没有视觉感知，实战中分不清。</p>
+<p>这篇文章要解决的就是第二个问题。动能的强弱，不是神秘的东西，是可以通过训练养成的视觉判断能力。</p>
+<p>有一个核心判断框架：做突破交易，要同时看两件事，匹配度（调整是否充沛） 和 动能（突破时的力度）。两者缺一不可。</p>
+<p>很多人只看位置，不看这两件事，所以频繁踩假突破。</p>
+<h2 id="第一节：匹配度，突破之前的路走对了吗"><a href="#第一节：匹配度，突破之前的路走对了吗" class="headerlink" title="第一节：匹配度，突破之前的路走对了吗"></a>第一节：匹配度，突破之前的路走对了吗</h2><p>在讲动能之前，先说匹配度，因为很多假突破在突破之前就已经”死了”。</p>
+<p>匹配度，说白了就是：前面的调整，配不配得上再走一段趋势？</p>
+<p>你见过这种情况：某个品种大幅下跌了一段，然后在关键位震荡了三五根K线，然后向下突破，你进空，然后它直接拉回去了。</p>
+<p>不是止损设错了，是这个位置本身就不该做：调整时间太短，调整程度太浅，“蓄力”不足，怎么可能走出流畅的趋势段？</p>
+<p>判断匹配度的核心逻辑：调整的时间和空间，要和前面趋势段的体量成正比。</p>
+<p>前面是一个大的宏观上涨或下跌，它需要的回调时间就长。如果只是缩成几根小K线就直接破位，这就是所谓的”提前破位”，时机不对，大概率是假突破。</p>
+<p>反过来，如果前面趋势体量不大，调整也不需要太长，匹配度的评估也要相应调整。</p>
+<p>调整充沛的视觉感知怎么养成？</p>
+<p>把调整区间和前面的趋势段放在一起看。如果调整段的时间和幅度，在视觉上”撑得起来”，有一种回调充分的感觉，那就是OK的。如果调整区间缩得很小，和前面大趋势放在一起比例很悬殊，那就是调整不充沛。</p>
+<p>这个判断不是精确的数学计算，而是视觉比例感，可以通过大量案例训练建立起来。看得多了，两三秒扫一眼就知道。</p>
+<p>还有一种特殊情况叫”反逻辑进场”，这种情况下调整时间本身就会短，属于另一种进场逻辑，匹配度的评估标准要相应放宽。这里先不展开，核心是你要知道：不同的进场逻辑，匹配度的判断标准不一样，不能一刀切。</p>
+<h2 id="第二节：动能，突破那一刻，力量够不够"><a href="#第二节：动能，突破那一刻，力量够不够" class="headerlink" title="第二节：动能，突破那一刻，力量够不够"></a>第二节：动能，突破那一刻，力量够不够</h2><p>匹配度是前提，动能是核心。很多行情调整充沛，但突破时动能不足，照样是假突破。</p>
+<p>动能强弱，看的是突破那根K线（或前几根K线）本身的状态。</p>
+<p>有力度的突破是什么样的？</p>
+<ul>
+<li><p>一根或两根K线直接干出来，收盘价扎实站在突破位外面</p>
+</li>
+<li><p>K线本身的实体大，影线短，方向明确</p>
+</li>
+<li><p>收完之后不往回缩，后续K线继续顺势</p>
+</li>
+</ul>
+<p>没有力度的突破是什么样的？</p>
+<ul>
+<li><p>突破之前就已经走了很多碎K线，磨磨蹭蹭地往突破位蹭</p>
+</li>
+<li><p>突破的那根K线本身很小，或者有很长的影线</p>
+</li>
+<li><p>收完之后当根或下一根就往回收，破了好像没破</p>
+</li>
+</ul>
+<p>有一个非常具体的对比训练方式：</p>
+<p>你找一个有力度的突破案例，把突破那根K线的形态记住。然后再找一个没有力度的突破案例，同样记住那根K线。两相对比，你会开始建立直觉：哪种K线在破位时代表真实力量，哪种K线代表虚晃一枪。</p>
+<p>举个实际的情景：</p>
+<p>有动能的情况：行情调整充沛之后，在突破关键位时，出了一根比较大的实体K线，收盘价明确站在突破位外侧，后续两三根继续往同方向走，整个节奏干净利落。</p>
+<p>没有动能的情况：在关键位附近，K线一根接一根，很小，在突破位附近摩擦了很多次，最终某一根略微突破了，但收盘价就在突破位边缘，甚至收回到突破位内侧。这个位置自始至终你都看不到动能，自然不能进。</p>
+<p>真正的突破，在它走出来的过程中，你就能感知到它的力量。没有力量感的突破，不用等它打脸，当时就该知道不做。</p>
+<h2 id="第三节：两个常见的失误场景"><a href="#第三节：两个常见的失误场景" class="headerlink" title="第三节：两个常见的失误场景"></a>第三节：两个常见的失误场景</h2><p>理论讲完了，说两个具体的失误场景，很多人踩过这些坑。</p>
+<p>场景一：调整不充沛就追破位</p>
+<p>行情走了一段，然后在高位或低位附近来了一个很短的调整，五六根K线，然后破位了。你觉得方向对，位置对，进了。</p>
+<p>结果呢？回来打止损。</p>
+<p>问题出在哪？调整时间太短，和前面的趋势段体量不匹配。前面是一段比较大的宏观行情，调整才五六根，匹配度远远不够。这种位置本身就不应该做，不管破位那根K线长什么样。</p>
+<p>这类行情不是不会走，但概率偏低，而且即使走了，盈亏比也不理想。你选择不做，是在降低踩雷概率，不是在排除所有可能性。</p>
+<p>场景二：动能不足还是进了</p>
+<p>调整看起来充沛了，位置也对，但突破那根K线很小，你觉得等等看，然后下一根也不大，你又觉得”开始动了”，进了。</p>
+<p>然后它就收回去了。</p>
+<p>问题在于：你在等一个从来没出现过的动能信号。从头到尾那个位置都没有显示出有力度的突破意图，你强行解读，最终被市场教育。</p>
+<p>有一个判断方法特别管用：如果你在等，等了好几根，还没有看到明确的动能信号，那就不要等了。真正有动能的突破，不需要你等很久，它冲出来的时候你是能感觉到的。</p>
+<p>如果破位后收盘价都收回了突破位，就更不要想了，当根就告诉你没有动能。</p>
+<h2 id="第四节：识别训练，怎么真正练出来"><a href="#第四节：识别训练，怎么真正练出来" class="headerlink" title="第四节：识别训练，怎么真正练出来"></a>第四节：识别训练，怎么真正练出来</h2><p>很多人问：我知道了这些标准，但实战中还是判断不准，怎么办？</p>
+<p>答案是：你需要的是训练，不是知道这些标准。</p>
+<p>第一步：建立有&#x2F;无动能的对比样本库。</p>
+<p>拿历史K线图，找10个有力度的真实突破，找10个无力度的假突破，截图保存，写上分析。这个样本库不需要很大，但你要能解释清楚：每个案例里，动能的有无体现在什么地方？是K线实体大小？是收盘位置？是之前的摩擦程度？</p>
+<p>把这20个案例反复看，在脑子里建立清晰的视觉模板。</p>
+<p>第二步：实时盘面的扫描练习。</p>
+<p>不是说每天复盘，是说在实时行情里养成扫盘习惯：在没有仓位压力的情况下，看到一个突破就评估一下，“这个有动能吗？匹配度够吗？“然后观察它后续走势，验证自己的判断。</p>
+<p>这个练习不需要你每次都判断对，重要的是建立判断-验证的反馈循环。</p>
+<p>第三步：失误交易的针对性复盘。</p>
+<p>每次踩假突破之后，不要只记”止损了”，要回答这几个问题：</p>
+<ul>
+<li><p>那次突破的调整充沛吗？当时为什么我觉得够？</p>
+</li>
+<li><p>突破那根K线有没有动能？我当时的判断是什么？</p>
+</li>
+<li><p>哪个环节出了问题？是匹配度没看清，还是动能判断偏了？</p>
+</li>
+</ul>
+<p>这种针对性复盘，比泛泛地”以后要注意”有效十倍。</p>
+<p>**判断速度会随着训练提升。**一开始你可能需要五分钟分析一个位置，做完训练之后，扫一眼两三秒就能有初步判断，然后再细看确认。这个速度感不是玄学，是模式识别能力的自然结果。</p>
+<p>**有一个特别需要警惕的心理：你找到一个你认为充沛、有动能的位置，但那个行情已经走了很远了。**这时候你的心态可能是”就差这一段了，进去也不亏”。但如果这段之前的走势已经是一个运行了很久的顺势行情，那么这个突破的性价比就很低，就算走出来，你的盈亏比也不好；走不出来，止损还很痛。这类行情，最好直接略过，不要参与。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>假突破打脸，根源通常就是两件事没做好：一是匹配度没看，调整不充沛就进；二是动能没看，突破无力就进。</p>
+<p>这两件事不需要等行情结束才能判断，在突破的当下就可以评估。难在于视觉判断能力的建立，而这个能力是可以通过训练积累起来的。</p>
+<p>方法很简单：建立对比样本、实时扫盘验证、失误后针对性复盘。做够了，你对动能强弱的感知就会越来越准，不是猜，是看出来的。</p>
+<p>规避假突破不是要你什么都不做，是要你在真正有优势的位置才做。</p>
+<p>如果这篇文章对你有帮助，点个「在看」让更多交易者看到。</p>
+<ul>
+<li><p>[往期文章占位1]</p>
+</li>
+<li><p>[往期文章占位2]</p>
+</li>
+<li><p>[往期文章占位3]</p>
+</li>
+</ul>
+<p>免责声明：本文内容仅供学习交流，不构成任何投资建议。交易有风险，入市需谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="K线模拟复盘训练"><a href="#K线模拟复盘训练" class="headerlink" title="K线模拟复盘训练"></a>K线模拟复盘训练</h3><p>用历史行情逐根K线推演，练到你能在没有后视镜的情况下做决策</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="90-交易者忽略的2个开仓要点"><a href="#90-交易者忽略的2个开仓要点" class="headerlink" title="90%交易者忽略的2个开仓要点"></a>90%交易者忽略的2个开仓要点</h3><p>你有没有遇到这种情况：信号出现，果断进场，结果行情直接朝反方向走，止损被扫；下次信号出现，你犹豫了一秒，它就直接拉走了，你没追上。 不管哪种结果，你都亏了。问题出在哪？不是信号，不是运气，是开仓前的那两步你根本没做。 引子 做了十几年交易，我发现一件很奇怪的事：大多数交易者把绝大部分时间花在分析上（学K线形态、研究指标、画支撑阻力线、看各种大师的课程），但在真正开仓的</p>
+<h3 id="全职交易如何走得稳：不是技术问题，是生存设计问题"><a href="#全职交易如何走得稳：不是技术问题，是生存设计问题" class="headerlink" title="全职交易如何走得稳：不是技术问题，是生存设计问题"></a>全职交易如何走得稳：不是技术问题，是生存设计问题</h3><p>大多数全职交易者不是死在技术上的。他们的入场逻辑没问题，仓位管理没问题，止损规则没问题，他们死在一件更底层的事上：他们没有为全职这种生存状态做过系统性设计。技术是武器，但生存设计决定你能不能活到把武器用出来的那一天。 引子 我见过一个交易者，系统完善，回测数据扎实，在副业状态下做了两年多，年化收益稳定在35%左右。2022年他辞职了，专职做交易。 按理说，条件比大多数人好太多</p>
+<h3 id="孕线的本质：价格收缩背后的秘密"><a href="#孕线的本质：价格收缩背后的秘密" class="headerlink" title="孕线的本质：价格收缩背后的秘密"></a>孕线的本质：价格收缩背后的秘密</h3><p>孕线（Inside Bar）是价格行为交易里最容易被滥用的形态之一。很多教材把它包装成反转信号、突破信号，然后教你一套固定套路：看到孕线就下单，止损放母线的另一端，等待价格爆发。听起来有逻辑，但这套路在实操中会让你持续出血。原因很简单：你只看到了形态，没看到形态背后的东西。孕线不是结论，它是一个问题，一个问市场接下来谁赢的问题。这篇文章带你搞清楚这个问题的本质。 先说清楚：什</p>
+<h3 id="多周期分析原理：如何选择你的交易决策周期"><a href="#多周期分析原理：如何选择你的交易决策周期" class="headerlink" title="多周期分析原理：如何选择你的交易决策周期"></a>多周期分析原理：如何选择你的交易决策周期</h3><p>你看日线涨，你买。日线还在涨，你亏了。你复盘日线，没问题，趋势没反转。那问题出在哪里？问题出在你根本不知道自己在用哪个周期做决策。你开仓用的是15分钟图的信号，止损等的是日线反转，持仓时间却只有几个小时，这三件事，来自三个不同的周期，拼凑在一起就是一锅烂粥。多周期分析学了很久，但大多数人从没认真想过一个最基础的问题：我的决策周期到底是哪个？ 引子 先说一个你很熟悉的场景。</p>
+<h3 id="持仓盈利了还能继续拿吗：三笔真实案例的判断过程"><a href="#持仓盈利了还能继续拿吗：三笔真实案例的判断过程" class="headerlink" title="持仓盈利了还能继续拿吗：三笔真实案例的判断过程"></a>持仓盈利了还能继续拿吗：三笔真实案例的判断过程</h3><p>已经有浮盈，是落袋还是继续拿？这篇用三笔真实交易拆解判断过程：什么情况下该按原目标走完、什么情况下该提前离场、什么情况下可以把止损跟上去继续持有。核心是同一个判据：让你进场的那个理由，现在还成立吗。</p>
+<h3 id="持仓中最重要的事：两篇文字稿的精华提炼"><a href="#持仓中最重要的事：两篇文字稿的精华提炼" class="headerlink" title="持仓中最重要的事：两篇文字稿的精华提炼"></a>持仓中最重要的事：两篇文字稿的精华提炼</h3><p>大多数交易者败在入场，但真正把账户打穿的，往往是持仓。进场之后的每一个多余动作，都是在主动制造亏损。 引子 我见过一类交易者，他们的入场逻辑其实没什么大问题：方向对、位置也合理、止损也放了。但是每次交易结束，不是小亏就是没赚多少。 原因不在进场，在持仓。 进场之后，他们没法安静待着。行情稍微往反方向走一点，就开始怀疑自己。浮盈出现一点回调，就想着赶紧落袋。行情走顺了，又</p>
+<p>配套免费工具</p>
+<p>K线模拟复盘训练</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/K%E7%BA%BF/" rel="tag"># K线</a>
+              <a href="/tags/%E5%9B%BE%E8%A1%A8%E5%BD%A2%E6%80%81/" rel="tag"># 图表形态</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260309-family-support-trading-conflict/" rel="prev" title="家人不支持做交易怎么办：这个问题背后的真实矛盾">
+                  <i class="fa fa-angle-left"></i> 家人不支持做交易怎么办：这个问题背后的真实矛盾
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260309-extreme-market-systemic-risk-strategies/" rel="next" title="极端行情下的系统性风险：3种有隐患的交易策略">
+                  极端行情下的系统性风险：3种有隐患的交易策略 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

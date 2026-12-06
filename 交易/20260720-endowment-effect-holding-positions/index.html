@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;endowment-effect-holding-positions&#x2F;   引子：那只你舍不得卖的杯子  马克杯实验：一个价格差，暴露了拥有权的力量  禀赋效应不是锚定，也不是心理账户  「拿了很久」为什么会扭曲客观判断  交易场景里禀赋效应的三种典型表现  归零测试：把情感从判断里剥离出来  写在最后  延伸阅读">
+<meta property="og:type" content="article">
+<meta property="og:title" content="禀赋效应：为什么「这是我的」会让你死扛亏损仓位">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260720-endowment-effect-holding-positions/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;endowment-effect-holding-positions&#x2F;   引子：那只你舍不得卖的杯子  马克杯实验：一个价格差，暴露了拥有权的力量  禀赋效应不是锚定，也不是心理账户  「拿了很久」为什么会扭曲客观判断  交易场景里禀赋效应的三种典型表现  归零测试：把情感从判断里剥离出来  写在最后  延伸阅读">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-07-20T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.845Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="交易心理">
+<meta property="article:tag" content="仓位管理">
+<meta property="article:tag" content="止损">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260720-endowment-effect-holding-positions/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260720-endowment-effect-holding-positions/","path":"交易/20260720-endowment-effect-holding-positions/","title":"禀赋效应：为什么「这是我的」会让你死扛亏损仓位"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>禀赋效应：为什么「这是我的」会让你死扛亏损仓位 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%95%E5%AD%90%EF%BC%9A%E9%82%A3%E5%8F%AA%E4%BD%A0%E8%88%8D%E4%B8%8D%E5%BE%97%E5%8D%96%E7%9A%84%E6%9D%AF%E5%AD%90"><span class="nav-number">1.</span> <span class="nav-text">引子：那只你舍不得卖的杯子</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%A9%AC%E5%85%8B%E6%9D%AF%E5%AE%9E%E9%AA%8C%EF%BC%9A%E4%B8%80%E4%B8%AA%E4%BB%B7%E6%A0%BC%E5%B7%AE%EF%BC%8C%E6%9A%B4%E9%9C%B2%E4%BA%86%E6%8B%A5%E6%9C%89%E6%9D%83%E7%9A%84%E5%8A%9B%E9%87%8F"><span class="nav-number">2.</span> <span class="nav-text">马克杯实验：一个价格差，暴露了拥有权的力量</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A6%80%E8%B5%8B%E6%95%88%E5%BA%94%E4%B8%8D%E6%98%AF%E9%94%9A%E5%AE%9A%EF%BC%8C%E4%B9%9F%E4%B8%8D%E6%98%AF%E5%BF%83%E7%90%86%E8%B4%A6%E6%88%B7"><span class="nav-number">3.</span> <span class="nav-text">禀赋效应不是锚定，也不是心理账户</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E3%80%8C%E6%8B%BF%E4%BA%86%E5%BE%88%E4%B9%85%E3%80%8D%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BC%9A%E6%89%AD%E6%9B%B2%E5%AE%A2%E8%A7%82%E5%88%A4%E6%96%AD"><span class="nav-number">4.</span> <span class="nav-text">「拿了很久」为什么会扭曲客观判断</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%9C%BA%E6%99%AF%E9%87%8C%E7%A6%80%E8%B5%8B%E6%95%88%E5%BA%94%E7%9A%84%E4%B8%89%E7%A7%8D%E5%85%B8%E5%9E%8B%E8%A1%A8%E7%8E%B0"><span class="nav-number">5.</span> <span class="nav-text">交易场景里禀赋效应的三种典型表现</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BD%92%E9%9B%B6%E6%B5%8B%E8%AF%95%EF%BC%9A%E6%8A%8A%E6%83%85%E6%84%9F%E4%BB%8E%E5%88%A4%E6%96%AD%E9%87%8C%E5%89%A5%E7%A6%BB%E5%87%BA%E6%9D%A5"><span class="nav-number">6.</span> <span class="nav-text">归零测试：把情感从判断里剥离出来</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">7.</span> <span class="nav-text">写在最后</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BB%B6%E4%BC%B8%E9%98%85%E8%AF%BB"><span class="nav-number">8.</span> <span class="nav-text">延伸阅读</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%BF%83%E7%90%86%E8%AF%8A%E6%96%AD"><span class="nav-number">8.1.</span> <span class="nav-text">交易心理诊断</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%E6%97%A5%E8%AE%B0"><span class="nav-number">8.2.</span> <span class="nav-text">交易复盘日记</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">8.3.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">9.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E4%B9%B0%E5%B0%B1%E8%B7%8C%EF%BC%8C%E4%B8%80%E5%8D%96%E5%B0%B1%E6%B6%A8%EF%BC%9F%E3%80%8C%E6%9C%89%E9%99%90%E6%B3%A8%E6%84%8F%E5%8A%9B%E3%80%8D%E7%90%86%E8%AE%BA%E5%91%8A%E8%AF%89%E4%BD%A0%E4%B8%BA%E4%BB%80%E4%B9%88"><span class="nav-number">9.1.</span> <span class="nav-text">一买就跌，一卖就涨？「有限注意力」理论告诉你为什么</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%A0%E6%B0%B8%E8%BF%9C%E7%AD%89%E4%B8%8D%E5%88%B0%E3%80%8C%E8%88%92%E6%9C%8D%E7%9A%84%E4%BB%B7%E6%A0%BC%E3%80%8D%EF%BC%9A%E9%94%9A%E5%AE%9A%E6%95%88%E5%BA%94%E6%AD%A3%E5%9C%A8%E6%93%8D%E6%8E%A7%E4%BD%A0%E7%9A%84%E4%BA%A4%E6%98%93%E5%86%B3%E7%AD%96"><span class="nav-number">9.2.</span> <span class="nav-text">为什么你永远等不到「舒服的价格」：锚定效应正在操控你的交易决策</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A1%AE%E8%AE%A4%E5%81%8F%E8%AF%AF%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9A%E5%8F%AA%E6%89%BE%E6%94%AF%E6%8C%81%E8%87%AA%E5%B7%B1%E7%9A%84%E8%AF%81%E6%8D%AE%EF%BC%8C%E4%BA%A4%E6%98%93%E9%87%8C%E4%BA%94%E4%B8%AA%E4%BE%8B%E5%AD%90%E5%92%8C%E4%B8%8B%E5%8D%95%E5%89%8D%E7%9A%84%E5%8F%8D%E8%AF%81%E6%B8%85%E5%8D%95"><span class="nav-number">9.3.</span> <span class="nav-text">确认偏误是什么：只找支持自己的证据，交易里五个例子和下单前的反证清单</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%AC%E8%83%BD%E4%B8%8E%E7%90%86%E6%80%A7%E7%9A%84%E6%8B%89%E9%94%AF%E6%88%98%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%A0%E8%B6%8A%E6%83%B3%E6%8E%A7%E5%88%B6%E8%87%AA%E5%B7%B1%EF%BC%8C%E8%B6%8A%E5%AE%B9%E6%98%93%E5%81%9A%E9%94%99"><span class="nav-number">9.4.</span> <span class="nav-text">本能与理性的拉锯战：为什么你越想控制自己，越容易做错</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BD%A0%E4%B8%BA%E4%BB%80%E4%B9%88%E5%A4%A9%E7%94%9F%E5%8E%8C%E6%81%B6%E8%BF%BD%E6%B6%A8%E6%9D%80%E8%B7%8C%EF%BC%9A%E4%B8%80%E4%B8%AA%E5%8F%82%E7%85%A7%E7%82%B9%E6%95%88%E5%BA%94%E7%9A%84%E9%99%B7%E9%98%B1"><span class="nav-number">9.5.</span> <span class="nav-text">你为什么天生厌恶追涨杀跌：一个参照点效应的陷阱</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%83%B3%E6%88%90%E4%B8%BA%E7%9B%88%E5%88%A9%E7%9A%8420-%EF%BC%8C%E5%85%88%E8%8A%B12%E4%B8%AA%E6%9C%88%E8%A7%82%E5%AF%9F80-%E7%9A%84%E4%BA%BA%E5%9C%A8%E5%81%9A%E4%BB%80%E4%B9%88"><span class="nav-number">9.6.</span> <span class="nav-text">想成为盈利的20%，先花2个月观察80%的人在做什么</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260720-endowment-effect-holding-positions/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="禀赋效应：为什么「这是我的」会让你死扛亏损仓位 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          禀赋效应：为什么「这是我的」会让你死扛亏损仓位
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-07-20 12:00:00" itemprop="dateCreated datePublished" datetime="2026-07-20T12:00:00+08:00">2026-07-20</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>6.9k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>6 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/endowment-effect-holding-positions/">https://www.xtradingtime.com/articles/endowment-effect-holding-positions/</a></p>
+</blockquote>
+<ul>
+<li><p>引子：那只你舍不得卖的杯子</p>
+</li>
+<li><p>马克杯实验：一个价格差，暴露了拥有权的力量</p>
+</li>
+<li><p>禀赋效应不是锚定，也不是心理账户</p>
+</li>
+<li><p>「拿了很久」为什么会扭曲客观判断</p>
+</li>
+<li><p>交易场景里禀赋效应的三种典型表现</p>
+</li>
+<li><p>归零测试：把情感从判断里剥离出来</p>
+</li>
+<li><p>写在最后</p>
+</li>
+<li><p>延伸阅读</p>
+</li>
+</ul>
+<p>你有没有说过这句话：这只票我拿了很久了，再等等。或者这句：这个仓位跟了我大半年，不能就这么砍了。这两句话背后藏着同一个心理机制：只要一样东西是你的，你就会不自觉地觉得它比客观事实更值钱。行为金融学把这个现象叫做禀赋效应，它不是锚定效应，也不是心理账户，而是一个独立的、由拥有权本身触发的估值扭曲。今天把这个效应从心理学实验源头讲到交易实战，再给你一套具体的对抗方法。</p>
+<h2 id="引子：那只你舍不得卖的杯子"><a href="#引子：那只你舍不得卖的杯子" class="headerlink" title="引子：那只你舍不得卖的杯子"></a>引子：那只你舍不得卖的杯子</h2><p>设想一个很普通的场景。</p>
+<p>你手里有一只仓位，浮盈百分之三十。按照你自己写在交易计划里的规则，到了这个盈利幅度就应该分批止盈。可是你没有动。</p>
+<p>你心里冒出来的第一个念头不是「结构还成立吗」，也不是「风险回报比还划算吗」，而是：这只票我拿了大半年了，好不容易熬到今天，现在卖了太可惜。</p>
+<p>再设想另一个场景。</p>
+<p>你手里有一只仓位，浮亏百分之二十。按照客观信息，基本面已经变化，技术结构也已经破位，理性的做法是止损离场。可是你还是没有动。</p>
+<p>你心里冒出来的念头是：都亏这么久了，卖了就真的没有翻本的机会了，再等等看。</p>
+<p>这两个场景表面看起来一个是舍不得赚的钱，一个是舍不得认的亏，方向完全相反，但驱动它们的是同一种心理力量：因为这个仓位是我的，而且是我拿了很久的，它在我心里的分量已经超过了它在市场上的真实分量。</p>
+<p>这不是意志力问题，也不是知识不够。这是一个刻在人类判断机制里的系统性偏差，行为金融学给它起了一个名字：禀赋效应。</p>
+<h2 id="马克杯实验：一个价格差，暴露了拥有权的力量"><a href="#马克杯实验：一个价格差，暴露了拥有权的力量" class="headerlink" title="马克杯实验：一个价格差，暴露了拥有权的力量"></a>马克杯实验：一个价格差，暴露了拥有权的力量</h2><p>上世纪八十年代，行为经济学家丹尼尔·卡尼曼和他的合作者理查德·塞勒、杰克·柯尼特做过一个后来被反复验证的经典实验。</p>
+<p>实验设计很简单。研究者把一群参与者随机分成两组。第一组每人发一只印着学校校徽的马克杯，告诉他们：这只杯子归你了，如果愿意，你可以把它卖掉，请报一个你愿意接受的最低出售价格。第二组人手里没有杯子，研究者让他们看同一款杯子，问他们：如果你想买一只，你愿意出多少钱。</p>
+<p>按照传统经济学的假设，同一件商品，同一个市场，买卖双方对它的估值应该大致接近，顶多因为个人偏好有一点点浮动。</p>
+<p>但实验结果完全不是这样。拿到杯子的卖家群体，平均报价几乎是没拿到杯子的买家群体平均报价的两倍以上。 同一只杯子，同一个时刻，仅仅因为「杯子在不在我手里」这一个变量的差异，人对它的估值就出现了成倍的落差。</p>
+<p>这个实验后来被不同的研究团队用不同的商品重复过很多次，用巧克力、用彩票、用门票，结果高度一致：一旦某样东西被贴上「这是我的」的标签，人对它的主观价值判断会立刻上浮，而且这个上浮幅度往往和商品本身值多少钱没有关系，只和「拥有」这个动作本身有关系。</p>
+<p>研究者把这个现象命名为禀赋效应，英文是 Endowment Effect，字面意思就是「被赋予之物的效应」。它揭示的核心结论是：人类的价值判断系统里，存在一个天然的偏置，拥有权本身就是一种估值放大器。</p>
+<p>这个实验之所以重要，是因为它把「拥有权」这一个变量从一大堆干扰因素里干干净净地剥离了出来。参与者对杯子的了解程度一样，接触时间一样，唯一的差别就是「是不是我的」，而这一个差别就足以造成价格判断上的巨大落差。这说明禀赋效应不是知识不足导致的，也不是信息不对称导致的，它是一种更底层的心理机制，和你懂不懂这件商品没有关系。</p>
+<h2 id="禀赋效应不是锚定，也不是心理账户"><a href="#禀赋效应不是锚定，也不是心理账户" class="headerlink" title="禀赋效应不是锚定，也不是心理账户"></a>禀赋效应不是锚定，也不是心理账户</h2><p>很多人第一次听到禀赋效应，会下意识把它和另外两个更常见的概念搞混：锚定效应和心理账户。这三个概念确实都属于行为金融学里的认知偏差家族，但它们的触发机制完全不同，搞混了会导致你用错药方。</p>
+<p>锚定效应，扭曲的是参考点。 你第一次看到某个价格，这个价格就会像锚一样钉在你脑子里，之后不管市场怎么变化，你都会不自觉地拿这个历史价格当标尺去衡量现在的价格，觉得现在「太贵」或者「太便宜」。锚定效应的问题出在信息处理上，你用了一个过时的参照系去评估当下。</p>
+<p>心理账户，扭曲的是分类方式。 你会把同样面值的钱，按照来源或者用途分成不同的抽屉，赚来的钱当成「可以拿去冒险的闲钱」，本金当成「必须保住的钱」，同样是一万块，你对待它们的谨慎程度天差地别。心理账户的问题出在钱的归类上，你没有把钱当成完全等价、可以自由互换的同一种东西。</p>
+<p>而禀赋效应，扭曲的是拥有关系本身。 它不需要一个历史参照价格，也不需要给资金分类，它只需要一个条件：这东西是我的。哪怕你对这只票的基本面判断没有任何锚定偏差，哪怕你的账户里也没有做资金分类，只要你已经持有它，而且持有了一段时间，你对它的估值就会自动往上偏移。这是一种因为「所有权」而产生的独立扭曲，和心理账户里对资金来源的区别对待是两回事。</p>
+<p>打一个比方更容易理解三者的区别。锚定效应像是你戴着一副老花镜看新东西，看出来的度数是错的。心理账户像是你把同一笔钱放进了贴着不同标签的信封，虽然钱本身没变，但你对每个信封里钱的态度不一样。禀赋效应则像是，你手上戴着一枚戒指，这枚戒指本身可能只值几百块，但因为它戴在你手上，你会不自觉地觉得它比同款没戴过的戒指更珍贵，哪怕材质、工艺完全一样。</p>
+<p>理解这个区别很重要，因为如果你把持仓死扛的原因错误地归结为锚定效应，你去做的功课可能是研究「参考价格是不是过时了」，但真正卡住你的其实是「这是我拿了很久的东西」这个纯粹的拥有感，两个药方对不上号，吃了也没用。</p>
+<h2 id="「拿了很久」为什么会扭曲客观判断"><a href="#「拿了很久」为什么会扭曲客观判断" class="headerlink" title="「拿了很久」为什么会扭曲客观判断"></a>「拿了很久」为什么会扭曲客观判断</h2><p>禀赋效应在交易场景里最容易被激活的一个条件，是持有时间的长度。持有的时间越长，拥有权带来的估值放大效应就越强，这背后有几层原因。</p>
+<p>第一层原因，是情感投入的累积。 你在这只票上花的时间越多，盯盘的次数越多，跟朋友聊起它的次数越多，你投入进去的不只是资金，还有大量的注意力和情绪。这些投入本身不会体现在任何一份财务报表里，但它们会实实在在地黏在你对这只票的判断上。你潜意识里会觉得，如果现在割掉这个仓位，不只是亏了钱，还等于宣告过去这段时间的投入和等待都白费了。</p>
+<p>第二层原因，是身份认同的绑定。 拿得越久，这只票越容易从一个普通的资产标的，变成你自我叙事的一部分。你可能已经跟身边的人说过好几次「我一直在拿着这只票，我看好它」，一旦你说出口，这个仓位就不只是仓位了，它变成了你判断力的一个证明。这时候止损不再只是财务决策，它变成了一次对自己过去判断的否定，这种心理成本远比账面上的数字亏损要重。</p>
+<p>第三层原因，是禀赋效应和损失厌恶的叠加。 人对损失的痛感天生比对等量收益的快感更强烈，这是另一个独立的心理规律。当一个仓位拿得越久，你把「卖出这个仓位」在心里已经默认框定成了一种「损失」，哪怕客观上继续持有的预期回报已经变差，你的大脑依然把「卖出」标记为要极力回避的痛苦事件。禀赋效应负责把这只票的主观价值垫高，损失厌恶负责让「离开它」这个动作显得格外难受，两者叠加在一起，就是「拿了很久舍不得动」这句话背后完整的心理链条。</p>
+<p>这也是为什么长期持有本身不该被神化，持有时间长短从来不是判断该不该继续持有的依据，但很多交易者会不自觉地把「拿得久」本身当成一种应该继续拿下去的理由，这正是禀赋效应在悄悄替你做决定，而不是市场结构在替你做决定。关于长期持仓该如何建立客观的判断标准，可以参考持仓纪律的具体做法。</p>
+<h2 id="交易场景里禀赋效应的三种典型表现"><a href="#交易场景里禀赋效应的三种典型表现" class="headerlink" title="交易场景里禀赋效应的三种典型表现"></a>交易场景里禀赋效应的三种典型表现</h2><p>禀赋效应落到具体的交易行为里，通常有三种最常见的表现形式。</p>
+<p>第一种，浮盈仓位不愿意按计划止盈。 明明账户已经浮盈超过了自己设定的目标，交易计划里也白纸黑字写着到了这个幅度要分批锁定利润，但你就是迟迟不动手。理由往往不是「结构还在继续走强」，而是「已经赚了这么多，再拿一拿说不定还能多赚一点」。这种心态的本质是，浮盈已经在你心里变成了「已经属于我的钱」，你对这笔还没有真正落袋的利润，产生了和真实现金一样的拥有感，而放弃继续持有，在你心里被等同为「主动放弃已经到手的东西」。关于这种舍不得放手的心理，更多细节可以看拿不住盈利仓位的深层原因。</p>
+<p>第二种，长期持仓产生过度眷恋。 有些仓位你已经拿了几个月甚至几年，基本面早就发生了变化，但你依然习惯性地把它归类为「核心持仓」，不去重新审视它现在是否还值得占用你的资金和风险敞口。这时候起作用的往往不是理性的价值判断，而是一种类似「老朋友」的情感联结，你舍不得的不是这笔钱本身，而是这段陪伴关系。</p>
+<p>第三种，也是杀伤力最大的一种，亏损仓位因为拿得久而拒绝止损。 逻辑链条是这样的：这只票已经跌了很久，你已经在里面耗了很久的时间和心力，如果现在割掉，前面所有的等待都变成了白白浪费，所以宁可继续等，哪怕客观信息已经明确显示应该离场。这是禀赋效应和沉没成本谬误合谋之后最危险的产物，持仓时间越长，主观上越难割舍，而越难割舍，持仓时间就越长，形成一个自我强化的死循环。</p>
+<p>这三种表现看起来场景不同，但底层机制完全一样：只要这个仓位是「我的」，而且拿得够久，你对它的估值判断就已经不再纯粹来自市场，而是掺杂进了大量与市场无关的主观情感。</p>
+<p>市场不知道你拿这只票拿了多久，也不关心你在它身上花了多少时间和心力。价格的下一步走势，只由现在的供需和结构决定，和你的持有时长没有任何关系。</p>
+<h2 id="归零测试：把情感从判断里剥离出来"><a href="#归零测试：把情感从判断里剥离出来" class="headerlink" title="归零测试：把情感从判断里剥离出来"></a>归零测试：把情感从判断里剥离出来</h2><p>既然禀赋效应的核心是「因为拥有而高估」，那么对抗它最直接的办法，就是想办法在判断的那一刻，人为地把「拥有权」这个变量从思考过程里拿掉。这里介绍一个简单但有效的工具，交易圈里常把它叫做归零测试。</p>
+<p>归零测试的问法很简单：如果我现在没有这个仓位，手里拿着等值的现金，我还会不会用这笔钱在当前价位买入同样的标的？</p>
+<p>注意这个问题的关键设计。它不是问「我该不该卖」，因为「卖」这个动作本身已经默认了你正处在拥有者的立场上，依然会被禀赋效应干扰。它问的是一个假设性的、抽离了你当前身份的问题：假设你是一个第一次看到这个标的的、手里只有现金的普通投资者，面对现在的价格、现在的结构、现在的基本面信息，你会不会主动买入。</p>
+<p>如果答案是会，那说明你继续持有这个仓位，是基于当下的客观判断，而不是因为舍不得，这时候继续拿着没有问题。</p>
+<p>如果答案是不会，或者你需要犹豫很久才能给出一个勉强的会，那就说明你现在继续持有的真正原因，不是这个标的还值得买，而是你已经拥有它了，禀赋效应正在替你做决定。这时候，不管你已经拿了多久，不管浮盈浮亏是多少，理性的选择都是按照「不会买入」的判断行动，该止盈止盈，该止损止损。</p>
+<p>归零测试有效的地方在于，它强迫你从「持有者」的立场切换到「潜在买家」的立场，而这两种立场对同一个标的的估值，恰恰就是马克杯实验里那两组人的估值，一个是已经拥有的卖家报价，一个是没有拥有的买家报价。做归零测试，本质上就是逼自己去模拟那个「没拿到杯子的买家」会怎么看待这只杯子。</p>
+<p>实操的时候有几个细节值得注意。第一，归零测试要在固定的时间点做，不能只在你想继续拿着的时候才做。 建议把它做成一个固定的复盘动作，比如每周固定一个时间，对所有持仓都问一遍这个问题，而不是等到亏损扩大到让你难受了才临时想起来问。只在情绪已经很强烈的时候才做测试，测试结果本身也会被情绪污染。</p>
+<p>第二，回答问题时要尽量具体，不要用模糊的感觉替代分析。 不要只是在心里想一下「应该还行吧」就算完成了测试，而是要真正把当前的技术结构、基本面变化、风险回报比列出来，像评估一个全新标的一样重新走一遍你的入场逻辑。如果你的入场逻辑现在已经站不住脚，那答案自然就清楚了。</p>
+<p>第三，归零测试问的是「现在」，不是「当初」。 有人做测试的时候会不自觉地代入「我当初买的时候逻辑是对的」，这其实偷换了问题。归零测试问的是站在此刻，面对此刻的信息，你会不会买入，而不是回头去验证当初的买入决定有没有道理。当初对不代表现在依然值得持有，这是两件事。</p>
+<p>判断一个仓位该不该继续拿着，唯一有效的问题是「现在值不值得买」，而不是「我已经拿了多久」。时间只是你付出的成本，它不是这个标的未来是否有价值的证据。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>禀赋效应之所以顽固，是因为它不需要你犯任何逻辑错误就能悄悄生效。你可以对基本面研究得很透彻，对技术结构判断得很准确，但只要你已经拥有一样东西，而且拥有的时间够长，你对它的估值天然就会往上偏移一截。这不是智商问题，是每个人共有的心理构造。</p>
+<p>马克杯实验告诉我们的道理很朴素：拥有权本身，就是一种会扭曲判断的力量。 它和锚定效应不一样，不是因为你参照了一个错误的历史价格；它和心理账户也不一样，不是因为你把钱分门别类地对待。它只关心一件事：这东西是不是你的。</p>
+<p>对交易者来说，认清这一点最大的价值，是可以把「我拿了很久」这句话，从你决策的理由清单里彻底划掉。持仓时间从来不该是继续持有或者卖出的依据，唯一该看的，永远是这个标的现在是否还值得你用真金白银去买。归零测试就是把这个标准变成一个可以随时执行的具体动作，让你在每一次面对持仓的时候，都能重新站回一个没有拥有权包袱的位置上，做出更接近客观事实的判断。</p>
+<p>以上内容仅代表个人观察与思考，不构成任何投资建议。交易有风险，入市需谨慎。</p>
+<h2 id="延伸阅读"><a href="#延伸阅读" class="headerlink" title="延伸阅读"></a>延伸阅读</h2><p>禀赋效应和损失厌恶是同一组研究的产物，作者丹尼尔·卡尼曼因此获得 2002 年诺贝尔经济学奖。 他把这些研究写成了**《思考，快与慢》**（繁体版《快思慢想》）， 其中的前景理论那几章，直接解释了为什么人在亏损区间会变得偏好风险。 书评见《思考，快与慢》。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="交易心理诊断"><a href="#交易心理诊断" class="headerlink" title="交易心理诊断"></a>交易心理诊断</h3><p>测一测你的亏损是技术问题还是情绪问题，答完就知道该先补哪块</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>配套复盘工具</p>
+<h3 id="交易复盘日记"><a href="#交易复盘日记" class="headerlink" title="交易复盘日记"></a>交易复盘日记</h3><p>道理看懂了，手还是不听话。把每一笔的理由和情绪记下来，一周之后你自己就能看出问题出在哪。</p>
+<p>免费注册即可开始记录</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="一买就跌，一卖就涨？「有限注意力」理论告诉你为什么"><a href="#一买就跌，一卖就涨？「有限注意力」理论告诉你为什么" class="headerlink" title="一买就跌，一卖就涨？「有限注意力」理论告诉你为什么"></a>一买就跌，一卖就涨？「有限注意力」理论告诉你为什么</h3><p>很多交易者都有过这种错觉：自己一买就跌，一卖就涨，好像全世界都在针对自己的仓位。行为金融学里的「有限注意力」理论给出了一个完全不同的解释：这不是运气问题，也不是被针对，而是群体注意力堆积和破圈的必然结果。看懂这个机制，你会发现自己为什么总是后知后觉地追在顶部。</p>
+<h3 id="为什么你永远等不到「舒服的价格」：锚定效应正在操控你的交易决策"><a href="#为什么你永远等不到「舒服的价格」：锚定效应正在操控你的交易决策" class="headerlink" title="为什么你永远等不到「舒服的价格」：锚定效应正在操控你的交易决策"></a>为什么你永远等不到「舒服的价格」：锚定效应正在操控你的交易决策</h3><p>你有没有发现，自己总在等一个「更便宜」的价位入场，结果一等就是踏空一整段行情？这不是运气问题，而是行为金融学里的锚定效应在起作用：大脑会把第一次接触的价格钉死成参照点，之后无论市场怎么变化都不愿意松手。这篇文章拆解锚定效应在交易心理中的三种典型表现，包括死等便宜价、误判「太贵了」、死扛套牢仓位，并给出一套用当下结构代替历史价格做决策的具体方法，帮你把这个隐藏在潜意识里的认知偏差揪出来。</p>
+<h3 id="确认偏误是什么：只找支持自己的证据，交易里五个例子和下单前的反证清单"><a href="#确认偏误是什么：只找支持自己的证据，交易里五个例子和下单前的反证清单" class="headerlink" title="确认偏误是什么：只找支持自己的证据，交易里五个例子和下单前的反证清单"></a>确认偏误是什么：只找支持自己的证据，交易里五个例子和下单前的反证清单</h3><p>确认偏误是什么：先有了看法，再去找、去解读、去记住支持它的信息，相反的证据看不见，或者被解释掉。心理学家 Nickerson 1998 年的综述把它定义为以偏向既有信念、预期或假设的方式寻找或解读证据。交易里最常见的样子是：多单一亏就去搜利好、跌到止损翻出另一个周期的图把止损往下挪。文中用比特币 2026 年 9 月 15 日到 10 月 26 日的真实日线，列出多空两边各自挑得出的证据，再给下单前、持仓中、复盘时各一套具体做法。</p>
+<h3 id="本能与理性的拉锯战：为什么你越想控制自己，越容易做错"><a href="#本能与理性的拉锯战：为什么你越想控制自己，越容易做错" class="headerlink" title="本能与理性的拉锯战：为什么你越想控制自己，越容易做错"></a>本能与理性的拉锯战：为什么你越想控制自己，越容易做错</h3><p>很多交易失误的表面原因是技术判断错了，真正的原因是本能在关键时刻抢过了方向盘。人性里有两套系统，一套是先天的、强大的本能，一套是后天磨炼出来的、脆弱的理性。压力越大，本能越容易占上风。这篇文章拆开这套双系统框架，讲清楚本能是怎么一步步把追涨杀跌、重仓冲动这些交易失误具体制造出来的，以及为什么临场硬扛没用，真正有效的解法是把理性提前写进规则里。</p>
+<h3 id="你为什么天生厌恶追涨杀跌：一个参照点效应的陷阱"><a href="#你为什么天生厌恶追涨杀跌：一个参照点效应的陷阱" class="headerlink" title="你为什么天生厌恶追涨杀跌：一个参照点效应的陷阱"></a>你为什么天生厌恶追涨杀跌：一个参照点效应的陷阱</h3><p>股票从5元涨到10元时几乎没人敢追，但从10元涨到40元再回落到30元时，反而很多人敢在30元买入。这不是巧合，是一个叫参照点效应的心理机制在作祟。拆解这个机制如何让大多数人天生偏好高抛低吸、厌恶追涨杀跌，以及想要真正做到顺势而为，需要把参照系切换成什么。</p>
+<h3 id="想成为盈利的20-，先花2个月观察80-的人在做什么"><a href="#想成为盈利的20-，先花2个月观察80-的人在做什么" class="headerlink" title="想成为盈利的20%，先花2个月观察80%的人在做什么"></a>想成为盈利的20%，先花2个月观察80%的人在做什么</h3><p>查理·芒格有句话：如果我知道会在哪里死去，我一定不会去那里。这篇文章从这句反向思维出发，给出一个具体可执行的方法：花两到三个月系统性观察交易社区、评论区里群体行为的一致性，找到那些应该被主动规避的共性动作，从而更大概率脱离容易亏钱的80%群体。</p>
+<p>配套免费工具</p>
+<p>交易心理诊断</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/%E4%BA%A4%E6%98%93%E5%BF%83%E7%90%86/" rel="tag"># 交易心理</a>
+              <a href="/tags/%E4%BB%93%E4%BD%8D%E7%AE%A1%E7%90%86/" rel="tag"># 仓位管理</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260720-gamestop-gamma-squeeze-crowd-trading/" rel="prev" title="GameStop逼空事件复盘：伽玛挤压的机制原理，与加密圈挤空叙事的照妖镜">
+                  <i class="fa fa-angle-left"></i> GameStop逼空事件复盘：伽玛挤压的机制原理，与加密圈挤空叙事的照妖镜
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260720-crypto-valuation-without-pe-ratio/" rel="next" title="没有市盈率，加密货币到底该怎么估值">
+                  没有市盈率，加密货币到底该怎么估值 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

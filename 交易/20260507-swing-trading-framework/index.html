@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;swing-trading-framework&#x2F;   一、什么是真正的波段交易  波段交易者的”理想画像”  波段 vs 长线的本质区别  二、波段交易的 4 阶段框架  阶段 1：选股 &#x2F; 选品种（周末做）  阶段 2：入场（工作日找时机）  阶段 3：持仓（最难的环节）  阶段 4：出场（按规则执行）">
+<meta property="og:type" content="article">
+<meta property="og:title" content="波段交易完整框架：3-7 天持仓的实战方法论">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260507-swing-trading-framework/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;swing-trading-framework&#x2F;   一、什么是真正的波段交易  波段交易者的”理想画像”  波段 vs 长线的本质区别  二、波段交易的 4 阶段框架  阶段 1：选股 &#x2F; 选品种（周末做）  阶段 2：入场（工作日找时机）  阶段 3：持仓（最难的环节）  阶段 4：出场（按规则执行）">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-05-07T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.832Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="仓位管理">
+<meta property="article:tag" content="均线">
+<meta property="article:tag" content="止损">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260507-swing-trading-framework/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260507-swing-trading-framework/","path":"交易/20260507-swing-trading-framework/","title":"波段交易完整框架：3-7 天持仓的实战方法论"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>波段交易完整框架：3-7 天持仓的实战方法论 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%BB%80%E4%B9%88%E6%98%AF%E7%9C%9F%E6%AD%A3%E7%9A%84%E6%B3%A2%E6%AE%B5%E4%BA%A4%E6%98%93"><span class="nav-number">1.</span> <span class="nav-text">一、什么是真正的波段交易</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B3%A2%E6%AE%B5%E4%BA%A4%E6%98%93%E8%80%85%E7%9A%84%E2%80%9D%E7%90%86%E6%83%B3%E7%94%BB%E5%83%8F%E2%80%9D"><span class="nav-number">1.1.</span> <span class="nav-text">波段交易者的”理想画像”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B3%A2%E6%AE%B5-vs-%E9%95%BF%E7%BA%BF%E7%9A%84%E6%9C%AC%E8%B4%A8%E5%8C%BA%E5%88%AB"><span class="nav-number">1.2.</span> <span class="nav-text">波段 vs 长线的本质区别</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%B3%A2%E6%AE%B5%E4%BA%A4%E6%98%93%E7%9A%84-4-%E9%98%B6%E6%AE%B5%E6%A1%86%E6%9E%B6"><span class="nav-number">2.</span> <span class="nav-text">二、波段交易的 4 阶段框架</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%98%B6%E6%AE%B5-1%EF%BC%9A%E9%80%89%E8%82%A1-%E9%80%89%E5%93%81%E7%A7%8D%EF%BC%88%E5%91%A8%E6%9C%AB%E5%81%9A%EF%BC%89"><span class="nav-number">2.1.</span> <span class="nav-text">阶段 1：选股 &#x2F; 选品种（周末做）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%98%B6%E6%AE%B5-2%EF%BC%9A%E5%85%A5%E5%9C%BA%EF%BC%88%E5%B7%A5%E4%BD%9C%E6%97%A5%E6%89%BE%E6%97%B6%E6%9C%BA%EF%BC%89"><span class="nav-number">2.2.</span> <span class="nav-text">阶段 2：入场（工作日找时机）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%98%B6%E6%AE%B5-3%EF%BC%9A%E6%8C%81%E4%BB%93%EF%BC%88%E6%9C%80%E9%9A%BE%E7%9A%84%E7%8E%AF%E8%8A%82%EF%BC%89"><span class="nav-number">2.3.</span> <span class="nav-text">阶段 3：持仓（最难的环节）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%98%B6%E6%AE%B5-4%EF%BC%9A%E5%87%BA%E5%9C%BA%EF%BC%88%E6%8C%89%E8%A7%84%E5%88%99%E6%89%A7%E8%A1%8C%EF%BC%89"><span class="nav-number">2.4.</span> <span class="nav-text">阶段 4：出场（按规则执行）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E6%B3%A2%E6%AE%B5%E4%BA%A4%E6%98%93%E7%9A%84%E5%85%B3%E9%94%AE%E9%93%81%E5%BE%8B"><span class="nav-number">3.</span> <span class="nav-text">三、波段交易的关键铁律</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%93%81%E5%BE%8B-1%EF%BC%9A%E5%8D%95%E7%AC%94%E9%A3%8E%E9%99%A9-%E2%89%A4-1-5"><span class="nav-number">3.1.</span> <span class="nav-text">铁律 1：单笔风险 ≤ 1.5%</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%93%81%E5%BE%8B-2%EF%BC%9A%E6%AD%A2%E6%8D%9F%E4%BD%8D%E6%94%BE%E7%BB%93%E6%9E%84%E5%A4%96"><span class="nav-number">3.2.</span> <span class="nav-text">铁律 2：止损位放结构外</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%93%81%E5%BE%8B-3%EF%BC%9A%E5%91%A8%E4%B8%80%E4%B8%8D%E5%BC%80%E4%BB%93"><span class="nav-number">3.3.</span> <span class="nav-text">铁律 3：周一不开仓</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%93%81%E5%BE%8B-4%EF%BC%9A%E9%87%8D%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%89%8D%E5%87%8F%E4%BB%93"><span class="nav-number">3.4.</span> <span class="nav-text">铁律 4：重大数据前减仓</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">4.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E8%A7%84%E5%88%99%E5%8D%A1%E7%89%87"><span class="nav-number">4.1.</span> <span class="nav-text">交易规则卡片</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%E6%97%A5%E8%AE%B0"><span class="nav-number">4.2.</span> <span class="nav-text">交易复盘日记</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">4.3.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">5.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E6%97%B6%E9%97%B4%E5%A6%82%E6%9E%9C%E9%80%89%E9%94%99%E4%BA%86%EF%BC%8C%E5%81%9A%E4%BB%80%E4%B9%88%E9%83%BD%E6%B2%A1%E6%84%8F%E4%B9%89%EF%BC%9A%E4%B8%BB%E8%A6%81%E4%BA%A4%E6%98%93%E6%97%B6%E6%AE%B5%E4%B8%8E%E9%9D%9E%E4%B8%BB%E8%A6%81%E6%97%B6%E6%AE%B5%E7%9A%84%E9%80%89%E6%8B%A9%E9%80%BB%E8%BE%91"><span class="nav-number">5.1.</span> <span class="nav-text">交易时间如果选错了，做什么都没意义：主要交易时段与非主要时段的选择逻辑</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%9F%AD%E7%BA%BFvs%E6%97%A5%E5%86%85vs%E6%B3%A2%E6%AE%B5%EF%BC%9A%E9%80%89%E9%94%99%E8%B5%9B%E9%81%93%E6%98%AF%E4%BD%A0%E4%BA%8F%E6%8D%9F%E7%9A%84%E7%9C%9F%E6%AD%A3%E5%8E%9F%E5%9B%A0"><span class="nav-number">5.2.</span> <span class="nav-text">短线vs日内vs波段：选错赛道是你亏损的真正原因</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%BB%84%E9%87%91%E4%B8%AD%E7%BA%BF%E6%B3%A2%E6%AE%B5%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%EF%BC%9A3%E7%AC%94%E7%9C%9F%E5%AE%9E%E4%BA%A4%E6%98%93%E7%9A%84%E5%AE%8C%E6%95%B4%E8%AE%B0%E5%BD%95"><span class="nav-number">5.3.</span> <span class="nav-text">黄金中线波段交易复盘：3笔真实交易的完整记录</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B3%A2%E6%AE%B5%E4%BA%A4%E6%98%93%E5%AE%9E%E6%88%98%EF%BC%9A%E5%A6%82%E4%BD%95%E7%94%A8%E4%B8%AD%E7%BA%BF%E6%B3%A2%E6%AE%B5%E5%90%83%E5%88%B0%E5%AE%8C%E6%95%B4%E8%A1%8C%E6%83%85"><span class="nav-number">5.4.</span> <span class="nav-text">波段交易实战：如何用中线波段吃到完整行情</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B3%A2%E6%AE%B5%E6%8C%81%E4%BB%93%E6%8A%80%E5%B7%A7%EF%BC%9A%E6%89%9B%E5%BE%97%E4%BD%8F%E6%B5%AE%E4%BA%8F-%E4%B8%8D%E6%8F%90%E5%89%8D%E6%AD%A2%E7%9B%88%E7%9A%84-5-%E6%9D%A1%E9%93%81%E5%BE%8B"><span class="nav-number">5.5.</span> <span class="nav-text">波段持仓技巧：扛得住浮亏 + 不提前止盈的 5 条铁律</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Bit%E6%B5%AA%E6%B5%AA-4808-%E5%BC%A0%E4%BA%A4%E5%89%B2%E5%8D%95%E6%B7%B1%E5%BA%A6%E6%8B%86%E8%A7%A3%EF%BC%9A96-7-%E7%9A%84%E5%8D%95%E5%AD%90%E9%83%BD%E5%9C%A8%E6%89%93%E5%B9%B3%E5%BE%AE%E4%BA%8F%EF%BC%8C553-%E4%B8%87-U-%E5%88%A9%E6%B6%A6%E5%88%B0%E5%BA%95%E6%80%8E%E4%B9%88%E8%B5%9A%E5%87%BA%E6%9D%A5%E7%9A%84%EF%BC%9F"><span class="nav-number">5.6.</span> <span class="nav-text">Bit浪浪 4808 张交割单深度拆解：96.7% 的单子都在打平微亏，553 万 U 利润到底怎么赚出来的？</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260507-swing-trading-framework/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="波段交易完整框架：3-7 天持仓的实战方法论 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          波段交易完整框架：3-7 天持仓的实战方法论
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-05-07 12:00:00" itemprop="dateCreated datePublished" datetime="2026-05-07T12:00:00+08:00">2026-05-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>2.9k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>3 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/swing-trading-framework/">https://www.xtradingtime.com/articles/swing-trading-framework/</a></p>
+</blockquote>
+<ul>
+<li><p>一、什么是真正的波段交易</p>
+</li>
+<li><p>波段交易者的”理想画像”</p>
+</li>
+<li><p>波段 vs 长线的本质区别</p>
+</li>
+<li><p>二、波段交易的 4 阶段框架</p>
+</li>
+<li><p>阶段 1：选股 &#x2F; 选品种（周末做）</p>
+</li>
+<li><p>阶段 2：入场（工作日找时机）</p>
+</li>
+<li><p>阶段 3：持仓（最难的环节）</p>
+</li>
+<li><p>阶段 4：出场（按规则执行）</p>
+</li>
+<li><p>三、波段交易的关键铁律</p>
+</li>
+<li><p>铁律 1：单笔风险 ≤ 1.5%</p>
+</li>
+<li><p>铁律 2：止损位放结构外</p>
+</li>
+<li><p>铁律 3：周一不开仓</p>
+</li>
+<li><p>铁律 4：重大数据前减仓</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>波段交易（Swing Trading）是最适合兼职交易者的赛道：持仓 3-7 天，每天看盘 30 分钟，单笔盈亏比 1:3-1:5。但 90% 的”波段交易者”实际上在做”被套长线”，亏了改名叫”持有”，根本没有真正的波段方法论。今天给你一套完整波段框架：选股&#x2F;入场&#x2F;持仓&#x2F;出场，每个环节都有规则。</p>
+<h2 id="一、什么是真正的波段交易"><a href="#一、什么是真正的波段交易" class="headerlink" title="一、什么是真正的波段交易"></a>一、什么是真正的波段交易</h2><p>如果你已经读过 短线 vs 日内 vs 波段，应该理解了波段的定位：</p>
+<ul>
+<li><p>持仓 3-7 天</p>
+</li>
+<li><p>单笔目标 5-15%</p>
+</li>
+<li><p>单笔风险 ≤ 1.5%</p>
+</li>
+<li><p>每周 1-2 笔</p>
+</li>
+</ul>
+<p>波段不是”长线”，也不是”日内”。它是一个独立的赛道。</p>
+<h3 id="波段交易者的”理想画像”"><a href="#波段交易者的”理想画像”" class="headerlink" title="波段交易者的”理想画像”"></a>波段交易者的”理想画像”</h3><p>适合波段的人：</p>
+<ul>
+<li><p>有正职工作，每天 1-2 小时可看盘</p>
+</li>
+<li><p>中等焦虑（能忍受 3-7 天持仓）</p>
+</li>
+<li><p>资金 $5,000-$50,000</p>
+</li>
+<li><p>喜欢”分析 + 等待”的节奏</p>
+</li>
+</ul>
+<p>不适合波段的人：</p>
+<ul>
+<li><p>高焦虑（拿不住 3 天）</p>
+</li>
+<li><p>全职交易者（应该做日内）</p>
+</li>
+<li><p>资金 &lt; $1,000（频次低，回报有限）</p>
+</li>
+</ul>
+<h3 id="波段-vs-长线的本质区别"><a href="#波段-vs-长线的本质区别" class="headerlink" title="波段 vs 长线的本质区别"></a>波段 vs 长线的本质区别</h3><p>长线：</p>
+<ul>
+<li><p>持仓数月到数年</p>
+</li>
+<li><p>基本面驱动</p>
+</li>
+<li><p>技术分析次要</p>
+</li>
+</ul>
+<p>波段：</p>
+<ul>
+<li><p>持仓数天到数周</p>
+</li>
+<li><p>技术分析主导</p>
+</li>
+<li><p>基本面是过滤器</p>
+</li>
+</ul>
+<p>90% 的”长线交易者”实际上是被套的波段交易者。这是最大的误区。</p>
+<h2 id="二、波段交易的-4-阶段框架"><a href="#二、波段交易的-4-阶段框架" class="headerlink" title="二、波段交易的 4 阶段框架"></a>二、波段交易的 4 阶段框架</h2><h3 id="阶段-1：选股-选品种（周末做）"><a href="#阶段-1：选股-选品种（周末做）" class="headerlink" title="阶段 1：选股 &#x2F; 选品种（周末做）"></a>阶段 1：选股 &#x2F; 选品种（周末做）</h3><p>任务：找出本周的”候选机会”。</p>
+<p>操作：</p>
+<ul>
+<li><p>周末花 1-2 小时</p>
+</li>
+<li><p>看主要品种的周线和日线</p>
+</li>
+<li><p>用 均线 + PA 筛选趋势对的品种</p>
+</li>
+<li><p>列出 5-10 个”候选 watchlist”</p>
+</li>
+</ul>
+<p>通过标准：</p>
+<ul>
+<li><p>周线趋势清晰</p>
+</li>
+<li><p>日线接近关键支撑&#x2F;阻力</p>
+</li>
+<li><p>流动性足够</p>
+</li>
+</ul>
+<h3 id="阶段-2：入场（工作日找时机）"><a href="#阶段-2：入场（工作日找时机）" class="headerlink" title="阶段 2：入场（工作日找时机）"></a>阶段 2：入场（工作日找时机）</h3><p>任务：在候选品种里找精确入场点。</p>
+<p>操作：</p>
+<ul>
+<li><p>每天打开候选 watchlist 看 30 分钟</p>
+</li>
+<li><p>等 4H 或 1H 出现 PA 反转信号</p>
+</li>
+<li><p>配合关键支撑&#x2F;阻力 + 量能</p>
+</li>
+<li><p>双确认后入场</p>
+</li>
+</ul>
+<p>铁律：周一选股，周二之后才入场。不要周末就挂单。</p>
+<h3 id="阶段-3：持仓（最难的环节）"><a href="#阶段-3：持仓（最难的环节）" class="headerlink" title="阶段 3：持仓（最难的环节）"></a>阶段 3：持仓（最难的环节）</h3><p>任务：拿住 3-7 天，不被噪音干扰。</p>
+<p>操作：</p>
+<ul>
+<li><p>入场即挂止损单（OCO）</p>
+</li>
+<li><p>持仓期间减少看盘（避免情绪干扰）</p>
+</li>
+<li><p>只看收盘价，不看盘中</p>
+</li>
+<li><p>每天检查 1 次（早晚各 5 分钟）</p>
+</li>
+</ul>
+<p>铁律：不在浮盈 +2% 时止盈（那是日内策略）。波段需要让利润奔跑。</p>
+<h3 id="阶段-4：出场（按规则执行）"><a href="#阶段-4：出场（按规则执行）" class="headerlink" title="阶段 4：出场（按规则执行）"></a>阶段 4：出场（按规则执行）</h3><p>3 种出场方式：</p>
+<p>方式 1：触发止损</p>
+<ul>
+<li><p>价格反向到止损位</p>
+</li>
+<li><p>立即出场，不商量</p>
+</li>
+</ul>
+<p>方式 2：触发止盈</p>
+<ul>
+<li><p>第一目标（30% 仓位）：5%</p>
+</li>
+<li><p>第二目标（30% 仓位）：10%</p>
+</li>
+<li><p>第三目标（40% 仓位）：移动止损</p>
+</li>
+</ul>
+<p>方式 3：时间止损</p>
+<ul>
+<li><p>持仓 7 天还没达到第一目标</p>
+</li>
+<li><p>分析是否仍有效</p>
+</li>
+<li><p>不再有效 → 主动出场</p>
+</li>
+</ul>
+<h2 id="三、波段交易的关键铁律"><a href="#三、波段交易的关键铁律" class="headerlink" title="三、波段交易的关键铁律"></a>三、波段交易的关键铁律</h2><h3 id="铁律-1：单笔风险-≤-1-5"><a href="#铁律-1：单笔风险-≤-1-5" class="headerlink" title="铁律 1：单笔风险 ≤ 1.5%"></a>铁律 1：单笔风险 ≤ 1.5%</h3><p>波段持仓时间长，必须留出”喘气空间”。</p>
+<ul>
+<li><p>单笔风险 1.5%</p>
+</li>
+<li><p>同时持仓 ≤ 3 笔</p>
+</li>
+<li><p>总风险 ≤ 4.5%</p>
+</li>
+</ul>
+<h3 id="铁律-2：止损位放结构外"><a href="#铁律-2：止损位放结构外" class="headerlink" title="铁律 2：止损位放结构外"></a>铁律 2：止损位放结构外</h3><p>正确止损位：</p>
+<ul>
+<li><p>入场结构的反向极值之外</p>
+</li>
+<li><p>加 1-2 个 ATR 缓冲</p>
+</li>
+</ul>
+<p>错误：固定 50 点止损（太紧或太松）。</p>
+<h3 id="铁律-3：周一不开仓"><a href="#铁律-3：周一不开仓" class="headerlink" title="铁律 3：周一不开仓"></a>铁律 3：周一不开仓</h3><p>理由：</p>
+<ul>
+<li><p>周末有突发新闻可能</p>
+</li>
+<li><p>周一开盘有跳空风险</p>
+</li>
+<li><p>等周一收盘后再判断</p>
+</li>
+</ul>
+<h3 id="铁律-4：重大数据前减仓"><a href="#铁律-4：重大数据前减仓" class="headerlink" title="铁律 4：重大数据前减仓"></a>铁律 4：重大数据前减仓</h3><p>重大数据：非农、CPI、利率决议、央行讲话。</p>
+<p>操作：</p>
+<ul>
+<li><p>数据前一天减 50% 仓位</p>
+</li>
+<li><p>数据后视情况加回</p>
+</li>
+</ul>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>波段交易是最适合大多数散户的赛道。</p>
+<p>核心要点：</p>
+<ul>
+<li><p>4 阶段框架：选股&#x2F;入场&#x2F;持仓&#x2F;出场</p>
+</li>
+<li><p>单笔风险 1.5%，让利润奔跑</p>
+</li>
+<li><p>不要把波段做成被套长线</p>
+</li>
+</ul>
+<p>把这套框架做成本能，你会发现波段是最优雅、最高效的交易方式。</p>
+<p>波段系列下一篇：波段持仓技巧：扛得住浮亏 + 不提前止盈。波段最难的不是入场，是持仓。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="交易规则卡片"><a href="#交易规则卡片" class="headerlink" title="交易规则卡片"></a>交易规则卡片</h3><p>把你的进场、止损、出场规则写成卡片，下单前过一遍，防止临盘改主意</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>配套复盘工具</p>
+<h3 id="交易复盘日记"><a href="#交易复盘日记" class="headerlink" title="交易复盘日记"></a>交易复盘日记</h3><p>道理看懂了，手还是不听话。把每一笔的理由和情绪记下来，一周之后你自己就能看出问题出在哪。</p>
+<p>免费注册即可开始记录</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="交易时间如果选错了，做什么都没意义：主要交易时段与非主要时段的选择逻辑"><a href="#交易时间如果选错了，做什么都没意义：主要交易时段与非主要时段的选择逻辑" class="headerlink" title="交易时间如果选错了，做什么都没意义：主要交易时段与非主要时段的选择逻辑"></a>交易时间如果选错了，做什么都没意义：主要交易时段与非主要时段的选择逻辑</h3><p>同一套交易系统，回测好看实盘却持续亏损，很多时候问题不在策略本身，而在做单的时间点。拆解人参与主导的主要时段与程序化主导的非主要时段，给出A股期货外汇加密各市场可执行的时间过滤方法。</p>
+<h3 id="短线vs日内vs波段：选错赛道是你亏损的真正原因"><a href="#短线vs日内vs波段：选错赛道是你亏损的真正原因" class="headerlink" title="短线vs日内vs波段：选错赛道是你亏损的真正原因"></a>短线vs日内vs波段：选错赛道是你亏损的真正原因</h3><p>明明长线更容易赚钱，为什么散户都执着于短线？这不是贪婪也不是无知，是用“持续操作”对抗内心焦虑的心理依赖。但更现实的问题是：你的人格类型、资金量、可用时间，根本不匹配你在做的赛道。本文用3个维度（人格&#x2F;资金&#x2F;时间）帮你判断哪种赛道才适合你。读完你会知道：散户90%的亏损不是因为“没找到好策略”，是因为“在错误的赛道上用了对的策略”。</p>
+<h3 id="黄金中线波段交易复盘：3笔真实交易的完整记录"><a href="#黄金中线波段交易复盘：3笔真实交易的完整记录" class="headerlink" title="黄金中线波段交易复盘：3笔真实交易的完整记录"></a>黄金中线波段交易复盘：3笔真实交易的完整记录</h3><p>中线波段交易最难的不是找买点，而是在对的时候坐得住，在该走的时候真的走。这篇文章是2020年我做的3笔黄金交易的完整复盘，包括我当时怎么想的，怎么做的，哪里做对了，哪里差点犯错。 引子 2020年对黄金来说是一个特殊的年份。 那一年，黄金从年初的1550美元附近，先是在3月因流动性危机暴跌到1450以下，然后一路反弹，5月突破1700，7月突破1800，8月冲破2000美元</p>
+<h3 id="波段交易实战：如何用中线波段吃到完整行情"><a href="#波段交易实战：如何用中线波段吃到完整行情" class="headerlink" title="波段交易实战：如何用中线波段吃到完整行情"></a>波段交易实战：如何用中线波段吃到完整行情</h3><p>一笔黄金多头交易。进场50个点的止损，最终拿到了400个点的利润。盈亏比8:1。 听起来是不是像爽文？一周获利4700美金，账户曲线完美上扬。 但如果我告诉你，这笔交易的中间过程是这样的：进场之后价格没有马上上涨，在进场位附近横盘整理了整整一个周末。浮盈时涨时跌，最终只吃到了主升段而放弃了后面更大的一段行情，你还觉得是爽文吗？ 这就是中线波段交易的真实面貌。 不够刺激，不够性感，甚至有点无</p>
+<h3 id="波段持仓技巧：扛得住浮亏-不提前止盈的-5-条铁律"><a href="#波段持仓技巧：扛得住浮亏-不提前止盈的-5-条铁律" class="headerlink" title="波段持仓技巧：扛得住浮亏 + 不提前止盈的 5 条铁律"></a>波段持仓技巧：扛得住浮亏 + 不提前止盈的 5 条铁律</h3><p>波段交易最难的不是入场，是持仓。3-7 天的持仓周期里你会经历 2-3 次浮亏波动、1-2 次“提前止盈”诱惑、1 次重大事件冲击。每一次都是心态测试。本文给你 5 条波段持仓铁律：扛浮亏的 3 个标准、止盈纪律的 2 个铁律、以及为什么“少看盘”反而能让你拿得更稳。</p>
+<h3 id="Bit浪浪-4808-张交割单深度拆解：96-7-的单子都在打平微亏，553-万-U-利润到底怎么赚出来的？"><a href="#Bit浪浪-4808-张交割单深度拆解：96-7-的单子都在打平微亏，553-万-U-利润到底怎么赚出来的？" class="headerlink" title="Bit浪浪 4808 张交割单深度拆解：96.7% 的单子都在打平微亏，553 万 U 利润到底怎么赚出来的？"></a>Bit浪浪 4808 张交割单深度拆解：96.7% 的单子都在打平微亏，553 万 U 利润到底怎么赚出来的？</h3><p>全网少见的实盘大样本量化解剖：基于 Bit浪浪 2022 年 5 月至 2024 年 6 月连续 26 个月、共 4,808 张交割单统计数据，逐层拆解其盈亏振幅分布、持仓时间、74.8 万 U 手续费结构与三阶段仓位跃迁。揭示 3.14% 趋势单赚走 517.7 万 U 净利、44% 单子 5 分钟内秒砍、0 次超 10% 扛单背后的 5 条普通人真正能照搬的硬核铁律。</p>
+<p>配套免费工具</p>
+<p>交易规则卡片</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/%E5%9D%87%E7%BA%BF/" rel="tag"># 均线</a>
+              <a href="/tags/%E4%BB%93%E4%BD%8D%E7%AE%A1%E7%90%86/" rel="tag"># 仓位管理</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260507-tick-trading-high-frequency/" rel="prev" title="高频与 Tick 交易完全指南：散户为什么打不过算法">
+                  <i class="fa fa-angle-left"></i> 高频与 Tick 交易完全指南：散户为什么打不过算法
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260507-swing-position-management/" rel="next" title="波段持仓技巧：扛得住浮亏 + 不提前止盈的 5 条铁律">
+                  波段持仓技巧：扛得住浮亏 + 不提前止盈的 5 条铁律 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

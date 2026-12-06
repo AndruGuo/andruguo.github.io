@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;chanlun-trend-segments&#x2F;   一、笔和段的本质区别  笔的本质  段的本质  为什么需要”段”  二、走势段的 3 步划分法  步骤 1：先标注所有笔  步骤 2：找”特征序列”  步骤 3：判断段是否成立  简化版（散户实战）  三、笔段嵌套关系  多级别嵌套  实战意义  中枢和段的关系">
+<meta property="og:type" content="article">
+<meta property="og:title" content="缠论走势段：从笔到段的精确划分">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260507-chanlun-trend-segments/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;chanlun-trend-segments&#x2F;   一、笔和段的本质区别  笔的本质  段的本质  为什么需要”段”  二、走势段的 3 步划分法  步骤 1：先标注所有笔  步骤 2：找”特征序列”  步骤 3：判断段是否成立  简化版（散户实战）  三、笔段嵌套关系  多级别嵌套  实战意义  中枢和段的关系">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-05-07T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.829Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="止损">
+<meta property="article:tag" content="突破">
+<meta property="article:tag" content="趋势交易">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260507-chanlun-trend-segments/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260507-chanlun-trend-segments/","path":"交易/20260507-chanlun-trend-segments/","title":"缠论走势段：从笔到段的精确划分"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>缠论走势段：从笔到段的精确划分 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E7%AC%94%E5%92%8C%E6%AE%B5%E7%9A%84%E6%9C%AC%E8%B4%A8%E5%8C%BA%E5%88%AB"><span class="nav-number">1.</span> <span class="nav-text">一、笔和段的本质区别</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%94%E7%9A%84%E6%9C%AC%E8%B4%A8"><span class="nav-number">1.1.</span> <span class="nav-text">笔的本质</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AE%B5%E7%9A%84%E6%9C%AC%E8%B4%A8"><span class="nav-number">1.2.</span> <span class="nav-text">段的本质</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E2%80%9D%E6%AE%B5%E2%80%9D"><span class="nav-number">1.3.</span> <span class="nav-text">为什么需要”段”</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E8%B5%B0%E5%8A%BF%E6%AE%B5%E7%9A%84-3-%E6%AD%A5%E5%88%92%E5%88%86%E6%B3%95"><span class="nav-number">2.</span> <span class="nav-text">二、走势段的 3 步划分法</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%AA%A4-1%EF%BC%9A%E5%85%88%E6%A0%87%E6%B3%A8%E6%89%80%E6%9C%89%E7%AC%94"><span class="nav-number">2.1.</span> <span class="nav-text">步骤 1：先标注所有笔</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%AA%A4-2%EF%BC%9A%E6%89%BE%E2%80%9D%E7%89%B9%E5%BE%81%E5%BA%8F%E5%88%97%E2%80%9D"><span class="nav-number">2.2.</span> <span class="nav-text">步骤 2：找”特征序列”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%AA%A4-3%EF%BC%9A%E5%88%A4%E6%96%AD%E6%AE%B5%E6%98%AF%E5%90%A6%E6%88%90%E7%AB%8B"><span class="nav-number">2.3.</span> <span class="nav-text">步骤 3：判断段是否成立</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AE%80%E5%8C%96%E7%89%88%EF%BC%88%E6%95%A3%E6%88%B7%E5%AE%9E%E6%88%98%EF%BC%89"><span class="nav-number">2.4.</span> <span class="nav-text">简化版（散户实战）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E7%AC%94%E6%AE%B5%E5%B5%8C%E5%A5%97%E5%85%B3%E7%B3%BB"><span class="nav-number">3.</span> <span class="nav-text">三、笔段嵌套关系</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%9A%E7%BA%A7%E5%88%AB%E5%B5%8C%E5%A5%97"><span class="nav-number">3.1.</span> <span class="nav-text">多级别嵌套</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9E%E6%88%98%E6%84%8F%E4%B9%89"><span class="nav-number">3.2.</span> <span class="nav-text">实战意义</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%AD%E6%9E%A2%E5%92%8C%E6%AE%B5%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="nav-number">3.3.</span> <span class="nav-text">中枢和段的关系</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E8%B5%B0%E5%8A%BF%E6%AE%B5%E4%BD%BF%E7%94%A8%E7%9A%84-3-%E4%B8%AA%E5%B8%B8%E8%A7%81%E5%9D%91"><span class="nav-number">4.</span> <span class="nav-text">四、走势段使用的 3 个常见坑</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9D%91-1%EF%BC%9A%E6%8A%8A%E7%AC%94%E5%BD%93%E6%AE%B5"><span class="nav-number">4.1.</span> <span class="nav-text">坑 1：把笔当段</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9D%91-2%EF%BC%9A%E6%AE%B5%E5%88%92%E5%88%86%E4%B8%BB%E8%A7%82%E5%8C%96"><span class="nav-number">4.2.</span> <span class="nav-text">坑 2：段划分主观化</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9D%91-3%EF%BC%9A%E5%BF%BD%E7%95%A5%E7%BA%A7%E5%88%AB"><span class="nav-number">4.3.</span> <span class="nav-text">坑 3：忽略级别</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E8%B5%B0%E5%8A%BF%E6%AE%B5%E7%9A%84%E5%AE%9E%E6%88%98%E5%BA%94%E7%94%A8"><span class="nav-number">5.</span> <span class="nav-text">五、走势段的实战应用</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BA%94%E7%94%A8-1%EF%BC%9A%E5%88%A4%E6%96%AD%E8%B6%8B%E5%8A%BF"><span class="nav-number">5.1.</span> <span class="nav-text">应用 1：判断趋势</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BA%94%E7%94%A8-2%EF%BC%9A%E5%AF%BB%E6%89%BE%E5%85%A5%E5%9C%BA%E7%82%B9"><span class="nav-number">5.2.</span> <span class="nav-text">应用 2：寻找入场点</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BA%94%E7%94%A8-3%EF%BC%9A%E5%88%A4%E6%96%AD%E6%AD%A2%E6%8D%9F"><span class="nav-number">5.3.</span> <span class="nav-text">应用 3：判断止损</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E8%B5%B0%E5%8A%BF%E6%AE%B5-vs-%E8%A5%BF%E6%96%B9%E2%80%9D%E6%B3%A2%E6%AE%B5%E2%80%9D"><span class="nav-number">6.</span> <span class="nav-text">六、走势段 vs 西方”波段”</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">7.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E8%AF%86%E5%88%AB%E7%BB%83%E4%B9%A0"><span class="nav-number">7.1.</span> <span class="nav-text">支撑阻力识别练习</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">7.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">8.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BC%A0%E8%AE%BA%E5%85%A5%E9%97%A8%EF%BC%9A%E7%90%86%E8%A7%A3%E2%80%9C%E8%B5%B0%E5%8A%BF%E5%BF%85%E5%AE%8C%E7%BE%8E%E2%80%9D%E7%9A%84%E6%A0%B8%E5%BF%83%E9%80%BB%E8%BE%91"><span class="nav-number">8.1.</span> <span class="nav-text">缠论入门：理解“走势必完美”的核心逻辑</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BC%A0%E8%AE%BA-vs-PA-%E4%BB%B7%E6%A0%BC%E8%A1%8C%E4%B8%BA%EF%BC%9A%E6%AE%8A%E9%80%94%E5%90%8C%E5%BD%92%E7%9A%84%E4%B8%A4%E5%A5%97%E4%BD%93%E7%B3%BB"><span class="nav-number">8.2.</span> <span class="nav-text">缠论 vs PA 价格行为：殊途同归的两套体系</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BC%A0%E8%AE%BA%E4%B8%80%E4%B9%B0%E4%BA%8C%E4%B9%B0%E4%B8%89%E4%B9%B0%E6%80%8E%E4%B9%88%E5%88%A4%E5%AE%9A%EF%BC%9A%E4%B8%AD%E6%9E%A2%E8%83%8C%E9%A9%B0%E7%BB%93%E6%9E%84%E3%80%81%E5%85%A5%E5%9C%BA%E4%BD%8D%E4%B8%8E%E6%AD%A2%E6%8D%9F%E5%9B%BE%E8%A7%A3"><span class="nav-number">8.3.</span> <span class="nav-text">缠论一买二买三买怎么判定：中枢背驰结构、入场位与止损图解</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B5%B0%E5%8A%BF%E7%BB%88%E7%A9%B6%E5%AE%8C%E7%BE%8E%E7%9A%84%E9%99%B7%E9%98%B1%EF%BC%9A%E5%86%8D%E7%B2%BE%E5%AF%86%E7%9A%84%E4%BA%A4%E6%98%93%E7%90%86%E8%AE%BA%E4%B9%9F%E9%9C%80%E8%A6%81%E4%B8%80%E4%B8%AA%E6%B4%BB%E4%BA%BA%E5%9C%A8%E5%9C%BA%E8%A7%A3%E9%87%8A"><span class="nav-number">8.4.</span> <span class="nav-text">走势终究完美的陷阱：再精密的交易理论也需要一个活人在场解释</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%8E%E6%93%8D%E7%9B%98%E6%89%8B%E5%88%B0%E7%90%86%E8%AE%BA%E5%AE%B6%EF%BC%9A%E5%A6%82%E4%BD%95%E6%8A%8A%E5%8D%81%E5%87%A0%E5%B9%B4%E5%AE%9E%E6%88%98%E7%9B%B4%E8%A7%89%EF%BC%8C%E6%8F%90%E7%82%BC%E6%88%90%E4%B8%80%E5%A5%97%E5%8F%AF%E4%BC%A0%E6%8E%88%E7%9A%84%E7%B3%BB%E7%BB%9F"><span class="nav-number">8.5.</span> <span class="nav-text">从操盘手到理论家：如何把十几年实战直觉，提炼成一套可传授的系统</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#PA-%E4%BB%B7%E6%A0%BC%E8%A1%8C%E4%B8%BA-vs-SMC-ICT-%E8%81%AA%E6%98%8E%E9%92%B1%EF%BC%9A%E5%90%8C%E4%B8%80%E6%AE%B5%E8%A1%8C%E6%83%85%E6%80%8E%E4%B9%88%E7%BB%93%E5%90%88%E7%94%A8%E6%89%8D%E4%B8%8D%E6%89%93%E6%9E%B6%EF%BC%9F"><span class="nav-number">8.6.</span> <span class="nav-text">PA 价格行为 vs SMC&#x2F;ICT 聪明钱：同一段行情怎么结合用才不打架？</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260507-chanlun-trend-segments/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="缠论走势段：从笔到段的精确划分 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          缠论走势段：从笔到段的精确划分
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-05-07 12:00:00" itemprop="dateCreated datePublished" datetime="2026-05-07T12:00:00+08:00">2026-05-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>3.2k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>3 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/chanlun-trend-segments/">https://www.xtradingtime.com/articles/chanlun-trend-segments/</a></p>
+</blockquote>
+<ul>
+<li><p>一、笔和段的本质区别</p>
+</li>
+<li><p>笔的本质</p>
+</li>
+<li><p>段的本质</p>
+</li>
+<li><p>为什么需要”段”</p>
+</li>
+<li><p>二、走势段的 3 步划分法</p>
+</li>
+<li><p>步骤 1：先标注所有笔</p>
+</li>
+<li><p>步骤 2：找”特征序列”</p>
+</li>
+<li><p>步骤 3：判断段是否成立</p>
+</li>
+<li><p>简化版（散户实战）</p>
+</li>
+<li><p>三、笔段嵌套关系</p>
+</li>
+<li><p>多级别嵌套</p>
+</li>
+<li><p>实战意义</p>
+</li>
+<li><p>中枢和段的关系</p>
+</li>
+<li><p>四、走势段使用的 3 个常见坑</p>
+</li>
+<li><p>坑 1：把笔当段</p>
+</li>
+<li><p>坑 2：段划分主观化</p>
+</li>
+<li><p>坑 3：忽略级别</p>
+</li>
+<li><p>五、走势段的实战应用</p>
+</li>
+<li><p>应用 1：判断趋势</p>
+</li>
+<li><p>应用 2：寻找入场点</p>
+</li>
+<li><p>应用 3：判断止损</p>
+</li>
+<li><p>六、走势段 vs 西方”波段”</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>笔是缠论最小的走势单位，段是更高一级的走势单位。但 90% 的散户搞不清”笔”和”段”的精确划分，以致整个缠论分析全错。今天从 0 到 1 拆透走势段的精确定义、3 步划分法、笔段嵌套关系、以及散户使用走势段必踩的 3 个坑。读完你会拥有”看懂级别”的能力。</p>
+<h2 id="一、笔和段的本质区别"><a href="#一、笔和段的本质区别" class="headerlink" title="一、笔和段的本质区别"></a>一、笔和段的本质区别</h2><p>如果你已经读过 缠论入门，应该懂了”笔”的概念。</p>
+<p>但很多人对”段”的理解模糊。段不是简单的”几笔合起来”。</p>
+<h3 id="笔的本质"><a href="#笔的本质" class="headerlink" title="笔的本质"></a>笔的本质</h3><p>笔 &#x3D; 相邻两个分型之间的连线</p>
+<ul>
+<li><p>5 根 K 线起步</p>
+</li>
+<li><p>不重叠</p>
+</li>
+<li><p>是最小走势单位</p>
+</li>
+</ul>
+<h3 id="段的本质"><a href="#段的本质" class="headerlink" title="段的本质"></a>段的本质</h3><p>段 &#x3D; 至少 3 笔组成的、有明确方向的走势</p>
+<ul>
+<li><p>不是任意 3 笔都是一段</p>
+</li>
+<li><p>必须满足”段的成立规则”</p>
+</li>
+<li><p>比笔级别高一级</p>
+</li>
+</ul>
+<h3 id="为什么需要”段”"><a href="#为什么需要”段”" class="headerlink" title="为什么需要”段”"></a>为什么需要”段”</h3><p>关键问题：单根笔太小，单看笔分析容易被噪音干扰。</p>
+<p>段的作用：</p>
+<ul>
+<li><p>过滤小级别噪音</p>
+</li>
+<li><p>体现真正的趋势方向</p>
+</li>
+<li><p>是判断更高级别走势的基础</p>
+</li>
+</ul>
+<p>实战：</p>
+<ul>
+<li><p>笔级别 → 看小级别震荡</p>
+</li>
+<li><p>段级别 → 看中级别趋势</p>
+</li>
+<li><p>段嵌套段 → 看高级别走势</p>
+</li>
+</ul>
+<h2 id="二、走势段的-3-步划分法"><a href="#二、走势段的-3-步划分法" class="headerlink" title="二、走势段的 3 步划分法"></a>二、走势段的 3 步划分法</h2><h3 id="步骤-1：先标注所有笔"><a href="#步骤-1：先标注所有笔" class="headerlink" title="步骤 1：先标注所有笔"></a>步骤 1：先标注所有笔</h3><p>前提：把走势所有的笔标注清楚。</p>
+<p>关键要求：</p>
+<ul>
+<li><p>至少 5 根 K 线一笔</p>
+</li>
+<li><p>顶分型 + 底分型严格判定</p>
+</li>
+<li><p>不重叠</p>
+</li>
+</ul>
+<h3 id="步骤-2：找”特征序列”"><a href="#步骤-2：找”特征序列”" class="headerlink" title="步骤 2：找”特征序列”"></a>步骤 2：找”特征序列”</h3><p>特征序列 &#x3D; 段中反向笔的高低点序列。</p>
+<p>例如（向上段）：</p>
+<ul>
+<li><p>段方向：向上</p>
+</li>
+<li><p>反向笔 &#x3D; 向下笔</p>
+</li>
+<li><p>反向笔的低点序列 &#x3D; 特征序列</p>
+</li>
+</ul>
+<p>判断段成立的方法：</p>
+<ul>
+<li><p>看特征序列是否构成顶分型</p>
+</li>
+<li><p>顶分型 &#x3D; 段成立 + 段结束</p>
+</li>
+</ul>
+<h3 id="步骤-3：判断段是否成立"><a href="#步骤-3：判断段是否成立" class="headerlink" title="步骤 3：判断段是否成立"></a>步骤 3：判断段是否成立</h3><p>向上段成立的条件：</p>
+<ul>
+<li><p>至少 3 笔向上</p>
+</li>
+<li><p>这 3 笔构成”上升结构”</p>
+</li>
+<li><p>反向笔（向下笔）的特征序列不形成底分型</p>
+</li>
+<li><p>直到反向笔形成顶分型 → 段结束</p>
+</li>
+</ul>
+<p>这是缠论里最严格的”段划分规则”。</p>
+<h3 id="简化版（散户实战）"><a href="#简化版（散户实战）" class="headerlink" title="简化版（散户实战）"></a>简化版（散户实战）</h3><p>新手可以用简化版：</p>
+<ul>
+<li><p>找方向明确的 3+ 笔</p>
+</li>
+<li><p>突破前期高点（向上段）&#x2F; 前期低点（向下段）</p>
+</li>
+<li><p>不被反向笔完全回吞</p>
+</li>
+</ul>
+<p>简化版胜率：85%（接近精确版）。</p>
+<h2 id="三、笔段嵌套关系"><a href="#三、笔段嵌套关系" class="headerlink" title="三、笔段嵌套关系"></a>三、笔段嵌套关系</h2><h3 id="多级别嵌套"><a href="#多级别嵌套" class="headerlink" title="多级别嵌套"></a>多级别嵌套</h3><p>核心规律：</p>
+<ul>
+<li><p>5 分钟笔 → 30 分钟段</p>
+</li>
+<li><p>30 分钟笔 → 日线段</p>
+</li>
+<li><p>日线笔 → 周线段</p>
+</li>
+</ul>
+<p>这是缠论”级别嵌套”的精髓。</p>
+<h3 id="实战意义"><a href="#实战意义" class="headerlink" title="实战意义"></a>实战意义</h3><p>判断当前所在级别：</p>
+<ul>
+<li><p>如果 5 分钟有完整段 + 30 分钟才一笔 → 30 分钟级别没完</p>
+</li>
+<li><p>如果 30 分钟段完成 → 日线级别在变化</p>
+</li>
+</ul>
+<p>多级别共振：</p>
+<ul>
+<li><p>5 分钟段 + 30 分钟段 + 日线段 同向 → 极强信号</p>
+</li>
+<li><p>任一级别背离 → 信号变弱</p>
+</li>
+</ul>
+<h3 id="中枢和段的关系"><a href="#中枢和段的关系" class="headerlink" title="中枢和段的关系"></a>中枢和段的关系</h3><p>中枢的定义（再回顾）：3 段以上重叠的区间。</p>
+<p>关键：中枢是由”段”构成的，不是由”笔”构成的。</p>
+<p>实战流程：</p>
+<ul>
+<li><p>标注笔</p>
+</li>
+<li><p>划分段</p>
+</li>
+<li><p>找出 3+ 段重叠的区间 &#x3D; 中枢</p>
+</li>
+</ul>
+<h2 id="四、走势段使用的-3-个常见坑"><a href="#四、走势段使用的-3-个常见坑" class="headerlink" title="四、走势段使用的 3 个常见坑"></a>四、走势段使用的 3 个常见坑</h2><h3 id="坑-1：把笔当段"><a href="#坑-1：把笔当段" class="headerlink" title="坑 1：把笔当段"></a>坑 1：把笔当段</h3><p>典型错误：</p>
+<ul>
+<li><p>看到 1 个笔就当段</p>
+</li>
+<li><p>用单笔做交易决策</p>
+</li>
+<li><p>频繁假信号</p>
+</li>
+</ul>
+<p>为什么错：</p>
+<ul>
+<li><p>笔级别太小，噪音多</p>
+</li>
+<li><p>单笔不构成趋势</p>
+</li>
+<li><p>必须要”段”才有意义</p>
+</li>
+</ul>
+<p>正确做法：至少 3 笔形成段后再交易决策。</p>
+<h3 id="坑-2：段划分主观化"><a href="#坑-2：段划分主观化" class="headerlink" title="坑 2：段划分主观化"></a>坑 2：段划分主观化</h3><p>典型错误：</p>
+<ul>
+<li><p>不严格按规则划段</p>
+</li>
+<li><p>凭”感觉”画段</p>
+</li>
+<li><p>不同人画法不同</p>
+</li>
+</ul>
+<p>为什么错：</p>
+<ul>
+<li><p>段的精确划分有规则</p>
+</li>
+<li><p>主观划分 &#x3D; 想做多就画多段，想做空就画空段</p>
+</li>
+<li><p>完全失去客观性</p>
+</li>
+</ul>
+<p>正确做法：</p>
+<ul>
+<li><p>严格按”特征序列”判定</p>
+</li>
+<li><p>多次练习形成本能</p>
+</li>
+<li><p>用工具辅助（部分缠论软件可以自动画段）</p>
+</li>
+</ul>
+<h3 id="坑-3：忽略级别"><a href="#坑-3：忽略级别" class="headerlink" title="坑 3：忽略级别"></a>坑 3：忽略级别</h3><p>典型错误：</p>
+<ul>
+<li><p>只看一个级别</p>
+</li>
+<li><p>5 分钟段成立就重仓</p>
+</li>
+<li><p>但日线趋势反向</p>
+</li>
+</ul>
+<p>为什么错：</p>
+<ul>
+<li><p>小级别段对大级别影响有限</p>
+</li>
+<li><p>大级别趋势主导</p>
+</li>
+</ul>
+<p>正确做法：</p>
+<ul>
+<li><p>看 3 个级别（小级别 + 当前级别 + 大级别）</p>
+</li>
+<li><p>至少 2 个级别同向才入场</p>
+</li>
+</ul>
+<h2 id="五、走势段的实战应用"><a href="#五、走势段的实战应用" class="headerlink" title="五、走势段的实战应用"></a>五、走势段的实战应用</h2><h3 id="应用-1：判断趋势"><a href="#应用-1：判断趋势" class="headerlink" title="应用 1：判断趋势"></a>应用 1：判断趋势</h3><p>简单判断：</p>
+<ul>
+<li><p>连续 2+ 个上升段 → 上升趋势</p>
+</li>
+<li><p>连续 2+ 个下降段 → 下降趋势</p>
+</li>
+<li><p>段不连续 → 震荡</p>
+</li>
+</ul>
+<h3 id="应用-2：寻找入场点"><a href="#应用-2：寻找入场点" class="headerlink" title="应用 2：寻找入场点"></a>应用 2：寻找入场点</h3><p>结合三类买卖点：</p>
+<ul>
+<li><p>段结束 &#x3D; 第一类买卖点机会</p>
+</li>
+<li><p>段后回测 &#x3D; 第二类买卖点机会</p>
+</li>
+<li><p>段确认延续 &#x3D; 第三类买卖点机会</p>
+</li>
+</ul>
+<h3 id="应用-3：判断止损"><a href="#应用-3：判断止损" class="headerlink" title="应用 3：判断止损"></a>应用 3：判断止损</h3><p>止损位精确化：</p>
+<ul>
+<li><p>入场后的反向 &#x3D; “未完成段”</p>
+</li>
+<li><p>反向段成立 → 止损</p>
+</li>
+<li><p>反向段未成立 → 持仓</p>
+</li>
+</ul>
+<p>这种止损方式比”固定点数”科学得多。</p>
+<h2 id="六、走势段-vs-西方”波段”"><a href="#六、走势段-vs-西方”波段”" class="headerlink" title="六、走势段 vs 西方”波段”"></a>六、走势段 vs 西方”波段”</h2><p>相同点：都是”中级别趋势单位”。</p>
+<p>不同点：缠论严格，西方灵活。</p>
+<p>实战：缠论的段 + 西方的支撑阻力 &#x3D; 完美结合。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>走势段是缠论里比笔更稳定、比中枢更基础的关键单位。</p>
+<p>核心要点：</p>
+<ul>
+<li><p>笔 vs 段：层级不同</p>
+</li>
+<li><p>3 步划分法（标笔&#x2F;找特征序列&#x2F;判断成立）</p>
+</li>
+<li><p>笔段嵌套是”多级别分析”的核心</p>
+</li>
+<li><p>3 个常见坑要避开</p>
+</li>
+</ul>
+<p>把段的划分练到本能，你能看到大多数散户看不到的”级别”。</p>
+<p>缠论系列下一篇：缠论 vs PA 价格行为：殊途同归的两套体系。两套体系的核心思想其实高度相通。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="支撑阻力识别练习"><a href="#支撑阻力识别练习" class="headerlink" title="支撑阻力识别练习"></a>支撑阻力识别练习</h3><p>随机给你一段真实行情，先画你的关键位，再看它后面到底怎么走</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="缠论入门：理解“走势必完美”的核心逻辑"><a href="#缠论入门：理解“走势必完美”的核心逻辑" class="headerlink" title="缠论入门：理解“走势必完美”的核心逻辑"></a>缠论入门：理解“走势必完美”的核心逻辑</h3><p>缠论（缠中说禅）是中国本土最有影响力的技术分析体系之一。它的核心思想是“走势必完美”和“走势分类”。但 90% 的散户学缠论 3 年还在迷茫，因为他们没搞清楚最基础的概念。本文从 0 到 1 拆透缠论的 5 个核心概念（笔&#x2F;段&#x2F;中枢&#x2F;级别&#x2F;走势类型）、缠论 vs 西方技术分析的本质差异、以及散户能用的 3 个实战起点。</p>
+<h3 id="缠论-vs-PA-价格行为：殊途同归的两套体系"><a href="#缠论-vs-PA-价格行为：殊途同归的两套体系" class="headerlink" title="缠论 vs PA 价格行为：殊途同归的两套体系"></a>缠论 vs PA 价格行为：殊途同归的两套体系</h3><p>缠论是中国本土的精确技术分析体系，PA 价格行为是西方 Al Brooks 流派的代表。两者都不依赖指标，都强调“读懂市场结构”。但具体方法又截然不同：缠论严格分类，PA 灵活解读。本文对比两大体系的本质、适用场景、互补性、以及散户应该选哪个或同时学。读完你会发现：殊途同归的两套体系，配合使用胜过任何单一流派。</p>
+<h3 id="缠论一买二买三买怎么判定：中枢背驰结构、入场位与止损图解"><a href="#缠论一买二买三买怎么判定：中枢背驰结构、入场位与止损图解" class="headerlink" title="缠论一买二买三买怎么判定：中枢背驰结构、入场位与止损图解"></a>缠论一买二买三买怎么判定：中枢背驰结构、入场位与止损图解</h3><p>缠论一买二买三买不是凭感觉画线的玄学，而是严格锚定走势中枢区间[ZD, ZG]与力度背驰的三类结构入场点。本文以双中枢下跌坐标精确拆解一买背驰反转、二买右侧确认与三买中枢不回抽突破的判定条件、精确止损位，并揭示4个实战必避误区。</p>
+<h3 id="走势终究完美的陷阱：再精密的交易理论也需要一个活人在场解释"><a href="#走势终究完美的陷阱：再精密的交易理论也需要一个活人在场解释" class="headerlink" title="走势终究完美的陷阱：再精密的交易理论也需要一个活人在场解释"></a>走势终究完美的陷阱：再精密的交易理论也需要一个活人在场解释</h3><p>缠中说禅生命最后阶段反复强调自己的理论是数学推理上构筑的绝对操作理论，这句话背后藏着一个值得每个交易者警惕的心理机制：理论越自称绝对，就越可能在脱离创造者本人解释之后走样。本文不讲笔、线段、中枢这些缠论技术定义，只讲一个更底层的问题，形式化程度和实际适用边界，从来不是一回事。</p>
+<h3 id="从操盘手到理论家：如何把十几年实战直觉，提炼成一套可传授的系统"><a href="#从操盘手到理论家：如何把十几年实战直觉，提炼成一套可传授的系统" class="headerlink" title="从操盘手到理论家：如何把十几年实战直觉，提炼成一套可传授的系统"></a>从操盘手到理论家：如何把十几年实战直觉，提炼成一套可传授的系统</h3><p>缠中说禅本名李彪，早年是职业操盘手，凭盘感和实战经验形成对市场结构的直觉理解，生命最后两年，把这种血肉模糊、一股一股算出来的经验，提炼成了一套用数学语言描述的抽象结构。本文不是缠论入门教程，不讲笔、线段、中枢这些技术定义，只拆解「从我凭感觉知道，到我能写下一套别人也能学的规则」中间那道最难的抽象化步骤，给普通交易者一套把自己隐性经验系统化的具体方法。</p>
+<h3 id="PA-价格行为-vs-SMC-ICT-聪明钱：同一段行情怎么结合用才不打架？"><a href="#PA-价格行为-vs-SMC-ICT-聪明钱：同一段行情怎么结合用才不打架？" class="headerlink" title="PA 价格行为 vs SMC&#x2F;ICT 聪明钱：同一段行情怎么结合用才不打架？"></a>PA 价格行为 vs SMC&#x2F;ICT 聪明钱：同一段行情怎么结合用才不打架？</h3><p>很多交易者同时学 PA（价格行为学）和 SMC&#x2F;ICT（聪明钱概念），结果盘面画满趋势线、OB、FVG 和 H2 信号，互相打架根本不敢下单。核心解法只有一句分工：用 SMC 定位流动性猎杀区与结构地图，用 PA 的信号 K 线与始终在场方向管触发与止损。附 6 组概念同源映射表、精确盈亏比算例与三大冲突裁决铁律。</p>
+<p>配套免费工具</p>
+<p>支撑阻力识别练习</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/%E8%B6%8B%E5%8A%BF%E4%BA%A4%E6%98%93/" rel="tag"># 趋势交易</a>
+              <a href="/tags/%E7%AA%81%E7%A0%B4/" rel="tag"># 突破</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260507-chanlun-vs-pa-comparison/" rel="prev" title="缠论 vs PA 价格行为：殊途同归的两套体系">
+                  <i class="fa fa-angle-left"></i> 缠论 vs PA 价格行为：殊途同归的两套体系
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260507-chanlun-three-buy-sell-points/" rel="next" title="缠论一买二买三买怎么判定：中枢背驰结构、入场位与止损图解">
+                  缠论一买二买三买怎么判定：中枢背驰结构、入场位与止损图解 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

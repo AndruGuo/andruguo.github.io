@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;false-breakout-time-window&#x2F;   一、三档时间窗口  二、回来这个动作怎么判定  三、为什么第一档定在 3 根  四、三档为什么要分开：动作完全不同  五、三种不算假突破的情形  第一种：回踩不破  第二种：跳空回补造成的回落  第三种：消息驱动的反向  六、跨周期怎么换算根数  七、四个">
+<meta property="og:type" content="article">
+<meta property="og:title" content="什么算假突破：突破后多久回来才算，三档时间窗口">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260911-false-breakout-time-window/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;false-breakout-time-window&#x2F;   一、三档时间窗口  二、回来这个动作怎么判定  三、为什么第一档定在 3 根  四、三档为什么要分开：动作完全不同  五、三种不算假突破的情形  第一种：回踩不破  第二种：跳空回补造成的回落  第三种：消息驱动的反向  六、跨周期怎么换算根数  七、四个">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-11T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.872Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="K线">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="图表形态">
+<meta property="article:tag" content="止损">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260911-false-breakout-time-window/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260911-false-breakout-time-window/","path":"交易/20260911-false-breakout-time-window/","title":"什么算假突破：突破后多久回来才算，三档时间窗口"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>什么算假突破：突破后多久回来才算，三档时间窗口 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%B8%89%E6%A1%A3%E6%97%B6%E9%97%B4%E7%AA%97%E5%8F%A3"><span class="nav-number">1.</span> <span class="nav-text">一、三档时间窗口</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%9B%9E%E6%9D%A5%E8%BF%99%E4%B8%AA%E5%8A%A8%E4%BD%9C%E6%80%8E%E4%B9%88%E5%88%A4%E5%AE%9A"><span class="nav-number">2.</span> <span class="nav-text">二、回来这个动作怎么判定</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E7%AC%AC%E4%B8%80%E6%A1%A3%E5%AE%9A%E5%9C%A8-3-%E6%A0%B9"><span class="nav-number">3.</span> <span class="nav-text">三、为什么第一档定在 3 根</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%B8%89%E6%A1%A3%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E5%88%86%E5%BC%80%EF%BC%9A%E5%8A%A8%E4%BD%9C%E5%AE%8C%E5%85%A8%E4%B8%8D%E5%90%8C"><span class="nav-number">4.</span> <span class="nav-text">四、三档为什么要分开：动作完全不同</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E4%B8%89%E7%A7%8D%E4%B8%8D%E7%AE%97%E5%81%87%E7%AA%81%E7%A0%B4%E7%9A%84%E6%83%85%E5%BD%A2"><span class="nav-number">5.</span> <span class="nav-text">五、三种不算假突破的情形</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E7%A7%8D%EF%BC%9A%E5%9B%9E%E8%B8%A9%E4%B8%8D%E7%A0%B4"><span class="nav-number">5.1.</span> <span class="nav-text">第一种：回踩不破</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E7%A7%8D%EF%BC%9A%E8%B7%B3%E7%A9%BA%E5%9B%9E%E8%A1%A5%E9%80%A0%E6%88%90%E7%9A%84%E5%9B%9E%E8%90%BD"><span class="nav-number">5.2.</span> <span class="nav-text">第二种：跳空回补造成的回落</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E7%A7%8D%EF%BC%9A%E6%B6%88%E6%81%AF%E9%A9%B1%E5%8A%A8%E7%9A%84%E5%8F%8D%E5%90%91"><span class="nav-number">5.3.</span> <span class="nav-text">第三种：消息驱动的反向</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E8%B7%A8%E5%91%A8%E6%9C%9F%E6%80%8E%E4%B9%88%E6%8D%A2%E7%AE%97%E6%A0%B9%E6%95%B0"><span class="nav-number">6.</span> <span class="nav-text">六、跨周期怎么换算根数</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E5%9B%9B%E4%B8%AA%E5%A4%B1%E6%95%88%E5%9C%BA%E6%99%AF"><span class="nav-number">7.</span> <span class="nav-text">七、四个失效场景</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E3%80%81%E5%AE%9E%E9%99%85%E6%80%8E%E4%B9%88%E7%94%A8"><span class="nav-number">8.</span> <span class="nav-text">八、实际怎么用</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">9.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E8%AF%86%E5%88%AB%E7%BB%83%E4%B9%A0"><span class="nav-number">9.1.</span> <span class="nav-text">支撑阻力识别练习</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">9.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">10.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">11.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%9C%9F%E7%AA%81%E7%A0%B4%E8%A6%81%E5%90%8C%E6%97%B6%E6%BB%A1%E8%B6%B3%E4%BA%94%E4%B8%AA%E6%9D%A1%E4%BB%B6%EF%BC%9A%E5%B0%91%E4%B8%80%E4%B8%AA%E5%B0%B1%E5%BD%93%E5%AE%83%E6%B2%A1%E7%AA%81%E7%A0%B4%E8%BF%87"><span class="nav-number">11.1.</span> <span class="nav-text">真突破要同时满足五个条件：少一个就当它没突破过</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AA%81%E7%A0%B4%E5%A4%9A%E5%B0%91%E6%89%8D%E8%BF%9B%E5%9C%BA%EF%BC%9A1-%E5%AF%B9%E5%A4%9A%E6%95%B0A%E8%82%A1%E4%B8%AA%E8%82%A1%E5%81%8F%E5%B0%8F%EF%BC%8C%E9%98%88%E5%80%BC%E8%A6%81%E7%94%A875%E5%88%86%E4%BD%8D%E7%AE%97"><span class="nav-number">11.2.</span> <span class="nav-text">突破多少才进场：1%对多数A股个股偏小，阈值要用75分位算</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B5%81%E5%8A%A8%E6%80%A7%E6%89%AB%E8%8D%A1%E5%92%8C%E7%9C%9F%E7%AA%81%E7%A0%B4%E6%80%8E%E4%B9%88%E5%88%86%EF%BC%9A%E5%9B%9B%E6%9D%A1%E5%88%A4%E6%8D%AE%EF%BC%8C%E5%85%B3%E9%94%AE%E5%9C%A8%E6%94%B6%E5%9B%9E%E7%9A%84%E9%80%9F%E5%BA%A6"><span class="nav-number">11.3.</span> <span class="nav-text">流动性扫荡和真突破怎么分：四条判据，关键在收回的速度</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%80%8E%E4%B9%88%E5%88%A4%E6%96%AD%E4%B8%80%E6%AE%B5%E8%A1%8C%E6%83%85%E6%98%AF%E4%B8%BB%E5%8D%87%E6%B5%AA%EF%BC%9A%E5%85%AD%E6%9D%A1%E5%88%A4%E6%8D%AE%EF%BC%8C%E4%BB%A5%E5%8F%8A%E4%B8%BB%E5%8D%87%E6%B5%AA%E7%BB%93%E6%9D%9F%E7%9A%84%E4%B8%89%E4%B8%AA%E4%BF%A1%E5%8F%B7"><span class="nav-number">11.4.</span> <span class="nav-text">怎么判断一段行情是主升浪：六条判据，以及主升浪结束的三个信号</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AE%A2%E5%8D%95%E5%9D%97%E6%80%8E%E4%B9%88%E5%88%A4%E5%AE%9A%E6%89%8D%E7%AE%97%E6%9C%89%E6%95%88%EF%BC%9A%E5%9B%9B%E6%9D%A1%E5%88%A4%E6%8D%AE%EF%BC%8C%E5%A4%96%E5%8A%A0%E4%B8%89%E4%B8%AA%E4%BD%9C%E5%BA%9F%E6%9D%A1%E4%BB%B6"><span class="nav-number">11.5.</span> <span class="nav-text">订单块怎么判定才算有效：四条判据，外加三个作废条件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%80%8E%E4%B9%88%E5%88%A4%E6%96%AD%E4%B8%80%E5%8F%AA%E8%82%A1%E7%A5%A8%E5%9C%A8%E4%B8%8D%E5%9C%A8%E5%BA%95%E9%83%A8%EF%BC%9A%E5%85%AD%E4%B8%AA%E5%8F%AF%E6%B5%8B%E7%89%B9%E5%BE%81%EF%BC%8C%E5%B0%91%E4%B8%80%E4%B8%AA%E9%83%BD%E5%8F%AA%E8%83%BD%E7%AE%97%E8%B6%85%E8%B7%8C"><span class="nav-number">11.6.</span> <span class="nav-text">怎么判断一只股票在不在底部：六个可测特征，少一个都只能算超跌</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260911-false-breakout-time-window/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="什么算假突破：突破后多久回来才算，三档时间窗口 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          什么算假突破：突破后多久回来才算，三档时间窗口
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-11 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-11T12:00:00+08:00">2026-09-11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4.6k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/false-breakout-time-window/">https://www.xtradingtime.com/articles/false-breakout-time-window/</a></p>
+</blockquote>
+<ul>
+<li><p>一、三档时间窗口</p>
+</li>
+<li><p>二、回来这个动作怎么判定</p>
+</li>
+<li><p>三、为什么第一档定在 3 根</p>
+</li>
+<li><p>四、三档为什么要分开：动作完全不同</p>
+</li>
+<li><p>五、三种不算假突破的情形</p>
+</li>
+<li><p>第一种：回踩不破</p>
+</li>
+<li><p>第二种：跳空回补造成的回落</p>
+</li>
+<li><p>第三种：消息驱动的反向</p>
+</li>
+<li><p>六、跨周期怎么换算根数</p>
+</li>
+<li><p>七、四个失效场景</p>
+</li>
+<li><p>八、实际怎么用</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>「它突破了又跌回来了，所以是假突破」这句话漏掉了最关键的信息：跌回来花了多久。当天就跌回来和十五天之后跌回来，是两件性质完全不同的事，对应的动作也完全不同。这篇只做时间这一个维度，把假突破、突破失败、正常回撤三种性质用根数分开。</p>
+<p>站内已经有一整组突破类文章，各自解决不同的问题。真突破要同时满足五个条件给的是正面定义，五个条件包括收盘确认、幅度、量能、回踩和时间维持。假突破不是随机的讲的是在突破发生之前怎么提前识别。识破假突破讲的是主力制造假突破的四步机制。</p>
+<p>这三篇都不回答一个具体问题：突破之后价格回来了，回来得多快才算假突破。 本文只补这一个维度，所以篇幅里不会重复五个条件和两个前置信号，需要那些内容直接看上面三篇。</p>
+<h2 id="一、三档时间窗口"><a href="#一、三档时间窗口" class="headerlink" title="一、三档时间窗口"></a>一、三档时间窗口</h2><p>三档的划分标准只有一个变量：根数。但在数根数之前，必须先统一「回来」这个动作怎么算。</p>
+<h2 id="二、回来这个动作怎么判定"><a href="#二、回来这个动作怎么判定" class="headerlink" title="二、回来这个动作怎么判定"></a>二、回来这个动作怎么判定</h2><p>一个向上突破，突破位是那条被越过的水平线。价格回落的时候，三种情况必须分开。</p>
+<p>盘中触及突破位：最低价碰到那条线但收盘价仍在上方。这不算回来，这是正常的回踩测试。</p>
+<p>收盘价落到突破位下方：算回来。这是本文统一采用的口径。</p>
+<p>跌破整个突破幅度：价格不但回到线下方，还跌穿了突破当根的最低价。这是回来的加强版，通常伴随后续的反向行情。</p>
+<p>统一用第二档做口径的理由：用盘中触及会把大量正常回踩误判成假突破，用第三档又太滞后，等确认的时候已经跌了一大截。</p>
+<p>只认收盘价这条规矩贯穿所有判定，跌破支撑多少才算有效破位的第二条用的也是这一套。</p>
+<h2 id="三、为什么第一档定在-3-根"><a href="#三、为什么第一档定在-3-根" class="headerlink" title="三、为什么第一档定在 3 根"></a>三、为什么第一档定在 3 根</h2><p>这个数有两个来源。</p>
+<p>第一个来源是站内已有的口径统一。 真突破的五个条件里，第五条是「时间维持 2 到 3 根 K 线」，也就是突破之后要在突破位外侧站住 2 到 3 根才算数。本文的第一档正好是它的反面：3 根之内就掉下来，说明那个条件从来没被满足过，所以这次突破从头到尾就没有成立过。</p>
+<p>第二个来源是机制上的。 一次真实的突破意味着在那个价位上，挡在前面的卖单已经被吃光了。吃光之后，价格没有理由在三天之内又回到那个卖单原本所在的位置。三天之内就回去，最合理的解释是那些卖单根本没被吃掉，被推上去的是一小批主动买单，推完就没了。</p>
+<p>想要更严可以缩到 2 根，代价是一部分真突破会被误杀。想更松可以放到 5 根，代价是假突破和突破失败的界限变模糊。</p>
+<p>校准方法：把你交易品种最近 250 根K线里所有的突破案例挑出来，按「回到突破位所用根数」分档，统计每档之后价格反向走出 2 倍风险的比例。哪一档的比例明显更高，那一档的边界就是你的第一档上限。样本不足 50 个不作数。</p>
+<h2 id="四、三档为什么要分开：动作完全不同"><a href="#四、三档为什么要分开：动作完全不同" class="headerlink" title="四、三档为什么要分开：动作完全不同"></a>四、三档为什么要分开：动作完全不同</h2><p>这才是分档的实际意义。</p>
+<p>第一档，假突破，可以考虑反向。</p>
+<p>3 根之内快速回落，说明突破那一下是被制造出来的，上方挂着的止损单被扫走了。这种形态之后经常跟着一段反向行情，因为追多的人被套在上面，他们的止损会变成下跌的燃料。</p>
+<p>反向的具体做法和入场条件，前面提到的那篇 2B 形态文章讲了完整的识别方法，那是这一档最典型的用法。</p>
+<p>第二档，突破失败，只离场不反向。</p>
+<p>在突破位外侧站了四到十根K线才掉下来，说明上方确实有过真实的买盘，只是没能持续。这种情况下的下跌通常是获利回吐而不是反向力量，做反向的胜率明显低于第一档。</p>
+<p>这一档最常见的错误就是用第一档的做法去做反向。 形态上很像，但前面那段停留期的存在说明多空双方是真的交换过筹码。</p>
+<p>第三档，超过 10 根才回来，根本不是突破问题。</p>
+<p>突破之后走了十根以上K线才回落到突破位，中间可能已经涨了一大段。这时候价格回到突破位，是趋势内部的一次回撤，或者是趋势的转折，要用趋势的规则去判断。</p>
+<p>用假突破的框架去分析这一档，会得出「这次突破是假的」这种荒唐结论，明明中间已经赚了一段。回调到什么位置算反转那篇给了四道阈值，那才是这一档该用的工具。</p>
+<h2 id="五、三种不算假突破的情形"><a href="#五、三种不算假突破的情形" class="headerlink" title="五、三种不算假突破的情形"></a>五、三种不算假突破的情形</h2><h3 id="第一种：回踩不破"><a href="#第一种：回踩不破" class="headerlink" title="第一种：回踩不破"></a>第一种：回踩不破</h3><p>价格突破后回落，盘中触及突破位甚至刺穿一点，但收盘价始终守在上方。</p>
+<p>这是最标准的回踩确认形态，不是假突破，而且往往是最好的入场点。 把它误判成假突破而离场，是突破交易里最常见的浪费。</p>
+<p>回踩入场的完整框架在突破是诱饵，回踩才是买点里。</p>
+<h3 id="第二种：跳空回补造成的回落"><a href="#第二种：跳空回补造成的回落" class="headerlink" title="第二种：跳空回补造成的回落"></a>第二种：跳空回补造成的回落</h3><p>突破是通过跳空实现的，随后价格回补缺口，正好落回突破位下方。</p>
+<p>这种情况要先按缺口分类再下结论。 如果是普通缺口，回补是它的常态，和突破真假无关。如果是突破缺口，被回补确实意味着突破失败。四类缺口的分类判据在缺口什么情况下会回补里。</p>
+<h3 id="第三种：消息驱动的反向"><a href="#第三种：消息驱动的反向" class="headerlink" title="第三种：消息驱动的反向"></a>第三种：消息驱动的反向</h3><p>突破之后出现重大利空，价格在两天内跌回原位。</p>
+<p>这不是假突破，这是新信息造成的重定价。 技术层面的突破判定建立在「没有新增信息」的隐含前提上。有重大公告的情况下，应该按新的基准重新评估，而不是回头质疑那次突破的真假。</p>
+<h2 id="六、跨周期怎么换算根数"><a href="#六、跨周期怎么换算根数" class="headerlink" title="六、跨周期怎么换算根数"></a>六、跨周期怎么换算根数</h2><p>三档的根数是按周期算的，不是按自然时间算的，换周期直接换根数就行。</p>
+<p>日线：1 到 3 根、4 到 10 根、超过 10 根。</p>
+<p>60 分钟：同样是 1 到 3 根、4 到 10 根、超过 10 根，也就是 1 到 3 小时、4 到 10 小时。</p>
+<p>15 分钟以下不建议使用。根数虽然可以照搬，但小周期上的突破噪音极大，三档的区分度会显著下降。</p>
+<p>这里有一个多数人会犯的错：用日线找突破位，然后用 60 分钟图数根数。这样数出来的 3 根只有 3 小时，远远达不到日线上 3 天的含义。突破位在哪个周期上画，就在哪个周期上数根数。</p>
+<h2 id="七、四个失效场景"><a href="#七、四个失效场景" class="headerlink" title="七、四个失效场景"></a>七、四个失效场景</h2><p>A股涨跌停板行情不适用。一字板期间价格被规则锁住，无法形成有意义的突破和回落。</p>
+<p>期货换月日不适用。合约切换造成的价格断层会制造一次假的突破和回落。</p>
+<p>上市不满 60 个交易日的新股不适用。缺乏有效的历史突破位。</p>
+<p>流动性极差的品种不适用。日均成交额低于 3000 万的股票，价格可以在没有成交的情况下大幅跳动，根数统计失去意义。</p>
+<h2 id="八、实际怎么用"><a href="#八、实际怎么用" class="headerlink" title="八、实际怎么用"></a>八、实际怎么用</h2><p>突破进场的那一刻，就把三档的根数写进交易计划。 具体写法：第 3 根K线收盘时检查一次，如果收在突破位下方，立刻离场并评估反向机会；第 10 根K线收盘时再检查一次，如果这时才跌破，只离场不反向。</p>
+<p>用闹钟或者软件提醒代替盯盘。 这三档的检查点是固定的，不需要一直盯着。</p>
+<p>每一次都记录根数。这是把三档校准成自己数字的唯一办法。记录格式很简单：突破位、突破日期、回落日期、间隔根数、后续最大反向幅度。攒够 50 笔，分档统计就有意义了。</p>
+<p>仓位规则不变。无论落在哪一档，单笔风险仍然是账户的 1%，上限 2%。第一档的反向机会看起来很诱人，但它仍然是一笔独立的交易，不因为「刚亏了一笔」而加倍。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>假突破这个词被用得太宽了，宽到任何一次「突破后又跌回来」都被塞进这个筐里。筐里装着三种不同的东西，它们的成因不同，后续走势不同，该做的动作也不同。</p>
+<p>区分它们只需要一个变量：时间。 这个变量在图上是免费的，数一下根数就有，但绝大多数人从来不数。</p>
+<p>三档里，第一档和第二档的分界最值钱，因为它决定了你该不该反手。快速跌回来的是别人做出来的，慢慢跌回来的是市场自己走的，前者有反向机会，后者只有离场。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。交易有风险，入市须谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="支撑阻力识别练习"><a href="#支撑阻力识别练习" class="headerlink" title="支撑阻力识别练习"></a>支撑阻力识别练习</h3><p>随机给你一段真实行情，先画你的关键位，再看它后面到底怎么走</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>突破、回调、再突破</p>
+<p>急速突破看起来最强但往往走不远，因为短时间消耗了太多动能而且止损没地方放。回调这一步既清理了浮躁资金，又检验了边界是否已经变成支撑。代价是会错过最强的那一波，这个成本要认。</p>
+<p>失败的突破怎么反手</p>
+<p>三股力量叠在一起：追突破的人被套、做空的人加仓、观望的人转空。所以形态失败之后往往比形态成功时走得更快。而且止损位极其明确，就是假突破的最高点。</p>
+<p>假突破的本质是流动性猎杀</p>
+<p>关键位下方堆积着大量止损单和挂单，形成流动性池。价格被吸引过去把它们吃掉，再回到原来的位置。识别假突破的核心是收盘价和量能，不是影线走到了哪里。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="真突破要同时满足五个条件：少一个就当它没突破过"><a href="#真突破要同时满足五个条件：少一个就当它没突破过" class="headerlink" title="真突破要同时满足五个条件：少一个就当它没突破过"></a>真突破要同时满足五个条件：少一个就当它没突破过</h3><p>多数人判断突破只看一件事：价格有没有越过那条线。这是假突破扫止损的根本原因。这篇不讲怎么识别假突破，讲正面定义：一次可以下单的真突破，必须同时满足收盘价确认、突破幅度超过噪音、量能放大到位、回踩不破、以及时间维持这五个条件。每条都给出具体阈值和阈值的来历，另附五种最常见的伪突破，以及五个条件在不同周期上怎么换算。</p>
+<h3 id="突破多少才进场：1-对多数A股个股偏小，阈值要用75分位算"><a href="#突破多少才进场：1-对多数A股个股偏小，阈值要用75分位算" class="headerlink" title="突破多少才进场：1%对多数A股个股偏小，阈值要用75分位算"></a>突破多少才进场：1%对多数A股个股偏小，阈值要用75分位算</h3><p>突破1%就进还是等收盘确认？这两个不是并列选项，是同一件事的两种度量方式，选一个为主就够，两个都加到最严只会让你错过绝大多数机会。这篇讲清楚幅度阈值必须由噪音量级决定而不是由整数百分比决定，给出用100次触及记录取75分位反解阈值的完整算法，以及判断收盘确认对你这个周期贵不贵的可算判据：确认成本超过止损距离的30%就不该等收盘。</p>
+<h3 id="流动性扫荡和真突破怎么分：四条判据，关键在收回的速度"><a href="#流动性扫荡和真突破怎么分：四条判据，关键在收回的速度" class="headerlink" title="流动性扫荡和真突破怎么分：四条判据，关键在收回的速度"></a>流动性扫荡和真突破怎么分：四条判据，关键在收回的速度</h3><p>同样是刺穿前高，一个是机构在扫止损，一个是行情真的要走。分开它们不靠感觉，靠四条可测判据：刺穿部分的影线实体比、收回到原区间的K线根数、突破后三根的量能延续、以及随后有没有出现反向位移。这篇采用 ICT 口径并给出它和威科夫弹簧的术语对应，重点讲那条最有分辨力的判据，收回速度分成四档，每档对应完全不同的处理方式。</p>
+<h3 id="怎么判断一段行情是主升浪：六条判据，以及主升浪结束的三个信号"><a href="#怎么判断一段行情是主升浪：六条判据，以及主升浪结束的三个信号" class="headerlink" title="怎么判断一段行情是主升浪：六条判据，以及主升浪结束的三个信号"></a>怎么判断一段行情是主升浪：六条判据，以及主升浪结束的三个信号</h3><p>主升浪这个词在中文交易圈没有统一定义，有人指波浪理论的第三浪，有人指涨幅最大的那一段。定义不统一就没法讨论判据，这篇先把口径定死，再给六条可测条件：启动量能达到 60 日均量 2 倍、20 日涨幅超过 20%、均线多头排列且全部向上、回调不跌破 20 日线收盘、持续至少 15 个交易日、每次回调的量能萎缩到上涨段的 60% 以下。</p>
+<h3 id="订单块怎么判定才算有效：四条判据，外加三个作废条件"><a href="#订单块怎么判定才算有效：四条判据，外加三个作废条件" class="headerlink" title="订单块怎么判定才算有效：四条判据，外加三个作废条件"></a>订单块怎么判定才算有效：四条判据，外加三个作废条件</h3><p>订单块在中文交易圈至少有三套定义，宽松的那套几乎每根反向K线都能算订单块，画出来满屏都是。这篇采用 ICT 原始口径，给四条必须同时满足的判据：位移前的最后一根反向蜡烛、离开腿实体达到订单块实体的 2 倍以上、留下公允价值缺口、位移造成了结构破坏。另给三个作废条件，一个订单块被缓解过、被收盘穿透、或者超期未被触及，都不能再用。</p>
+<h3 id="怎么判断一只股票在不在底部：六个可测特征，少一个都只能算超跌"><a href="#怎么判断一只股票在不在底部：六个可测特征，少一个都只能算超跌" class="headerlink" title="怎么判断一只股票在不在底部：六个可测特征，少一个都只能算超跌"></a>怎么判断一只股票在不在底部：六个可测特征，少一个都只能算超跌</h3><p>底部不是一个点位，是一段可以用数字框出来的区域。判断一只股票是不是进了底部区域，有六个能在行情软件上直接量出来的特征：下跌时间、累计跌幅、地量水平、波幅收敛程度、利空钝化次数、以及第一个更高低点的出现。这篇把六条逐一给出测法和阈值来历，再列三种长得最像底部的非底部，以及这套判据在哪四类股票上直接失效。</p>
+<p>配套免费工具</p>
+<p>支撑阻力识别练习</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/K%E7%BA%BF/" rel="tag"># K线</a>
+              <a href="/tags/%E5%9B%BE%E8%A1%A8%E5%BD%A2%E6%80%81/" rel="tag"># 图表形态</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260911-first-board-vs-second-board/" rel="prev" title="首板和二板哪个更安全：三个板位的风险量化，加龙头的三个识别条件">
+                  <i class="fa fa-angle-left"></i> 首板和二板哪个更安全：三个板位的风险量化，加龙头的三个识别条件
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260911-do-t-to-lower-cost/" rel="next" title="做T降成本能降多少：一笔算给你看，以及为什么多数人越做越套">
+                  做T降成本能降多少：一笔算给你看，以及为什么多数人越做越套 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

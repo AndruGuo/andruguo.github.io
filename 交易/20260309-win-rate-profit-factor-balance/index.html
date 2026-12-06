@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;win-rate-profit-factor-balance&#x2F;   一、期望值：统一胜率和盈亏比的公式  二、高胜率低盈亏比：你喜欢频繁赢的感觉  三、低胜率高盈亏比：你能承受长时间的等待和亏损吗  四、如何找到适合自己的平衡点  五、两种组合的实际取舍清单  总结    “我到底该追求高胜率，还是高盈亏比？”">
+<meta property="og:type" content="article">
+<meta property="og:title" content="胜率和盈亏比的平衡与取舍：你真的必须二选一吗">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260309-win-rate-profit-factor-balance/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;win-rate-profit-factor-balance&#x2F;   一、期望值：统一胜率和盈亏比的公式  二、高胜率低盈亏比：你喜欢频繁赢的感觉  三、低胜率高盈亏比：你能承受长时间的等待和亏损吗  四、如何找到适合自己的平衡点  五、两种组合的实际取舍清单  总结    “我到底该追求高胜率，还是高盈亏比？”">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-03-09T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.828Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="交易心理">
+<meta property="article:tag" content="新手入门">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260309-win-rate-profit-factor-balance/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260309-win-rate-profit-factor-balance/","path":"交易/20260309-win-rate-profit-factor-balance/","title":"胜率和盈亏比的平衡与取舍：你真的必须二选一吗"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>胜率和盈亏比的平衡与取舍：你真的必须二选一吗 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%9C%9F%E6%9C%9B%E5%80%BC%EF%BC%9A%E7%BB%9F%E4%B8%80%E8%83%9C%E7%8E%87%E5%92%8C%E7%9B%88%E4%BA%8F%E6%AF%94%E7%9A%84%E5%85%AC%E5%BC%8F"><span class="nav-number">1.</span> <span class="nav-text">一、期望值：统一胜率和盈亏比的公式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E9%AB%98%E8%83%9C%E7%8E%87%E4%BD%8E%E7%9B%88%E4%BA%8F%E6%AF%94%EF%BC%9A%E4%BD%A0%E5%96%9C%E6%AC%A2%E9%A2%91%E7%B9%81%E8%B5%A2%E7%9A%84%E6%84%9F%E8%A7%89"><span class="nav-number">2.</span> <span class="nav-text">二、高胜率低盈亏比：你喜欢频繁赢的感觉</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E4%BD%8E%E8%83%9C%E7%8E%87%E9%AB%98%E7%9B%88%E4%BA%8F%E6%AF%94%EF%BC%9A%E4%BD%A0%E8%83%BD%E6%89%BF%E5%8F%97%E9%95%BF%E6%97%B6%E9%97%B4%E7%9A%84%E7%AD%89%E5%BE%85%E5%92%8C%E4%BA%8F%E6%8D%9F%E5%90%97"><span class="nav-number">3.</span> <span class="nav-text">三、低胜率高盈亏比：你能承受长时间的等待和亏损吗</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E5%A6%82%E4%BD%95%E6%89%BE%E5%88%B0%E9%80%82%E5%90%88%E8%87%AA%E5%B7%B1%E7%9A%84%E5%B9%B3%E8%A1%A1%E7%82%B9"><span class="nav-number">4.</span> <span class="nav-text">四、如何找到适合自己的平衡点</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E4%B8%A4%E7%A7%8D%E7%BB%84%E5%90%88%E7%9A%84%E5%AE%9E%E9%99%85%E5%8F%96%E8%88%8D%E6%B8%85%E5%8D%95"><span class="nav-number">5.</span> <span class="nav-text">五、两种组合的实际取舍清单</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">6.</span> <span class="nav-text">总结</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#K%E7%BA%BF%E6%A8%A1%E6%8B%9F%E5%A4%8D%E7%9B%98%E8%AE%AD%E7%BB%83"><span class="nav-number">6.1.</span> <span class="nav-text">K线模拟复盘训练</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">6.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">7.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF%E8%B4%A2%E5%8A%A1%E8%87%AA%E7%94%B1%E5%92%8C%E8%A2%AB%E5%8A%A8%E6%94%B6%E5%85%A5%EF%BC%9A%E4%B8%8D%E8%A2%AB%E8%B4%A2%E5%AF%8C%E7%A5%9E%E8%AF%9D%E9%AA%97%E7%9A%84%E6%B8%85%E9%86%92%E8%AE%A4%E7%9F%A5"><span class="nav-number">7.1.</span> <span class="nav-text">什么是财务自由和被动收入：不被财富神话骗的清醒认知</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%BB%E5%AE%8C%E8%BF%99%E6%9C%AC%E4%B9%A6%E6%AF%9490-%E7%9A%84%E4%BA%BA%E6%9B%B4%E6%87%82%E4%BA%A4%E6%98%93%EF%BC%9A%E3%80%8A%E9%80%9A%E5%90%91%E9%87%91%E8%9E%8D%E7%8E%8B%E5%9B%BD%E7%9A%84%E8%87%AA%E7%94%B1%E4%B9%8B%E8%B7%AF%E3%80%8B%E6%B7%B1%E5%BA%A6%E4%B9%A6%E8%AF%84"><span class="nav-number">7.2.</span> <span class="nav-text">读完这本书比90%的人更懂交易：《通向金融王国的自由之路》深度书评</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%81%90%E6%80%96%E7%9A%84%E4%BA%A4%E6%98%93%E6%88%90%E6%9C%AC%EF%BC%9A80-%E7%9A%84%E4%BA%A4%E6%98%93%E8%80%85%E9%83%BD%E4%BA%8F%E5%9C%A8%E8%BF%99%E9%87%8C%EF%BC%8C%E4%BD%86%E4%BB%8E%E6%9D%A5%E6%B2%A1%E6%84%8F%E8%AF%86%E5%88%B0"><span class="nav-number">7.3.</span> <span class="nav-text">恐怖的交易成本：80%的交易者都亏在这里，但从来没意识到</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%88%90%E7%86%9F%E4%BA%A4%E6%98%93%E8%80%85%E7%9A%84%E9%97%A8%E6%A7%9B%EF%BC%9A%E4%BF%9D%E6%8C%81%E8%80%90%E5%BF%83%EF%BC%8C%E6%98%AF%E6%9C%80%E9%9A%BE%E5%AD%A6%E4%BC%9A%E7%9A%84%E4%BA%A4%E6%98%93%E6%8A%80%E8%83%BD"><span class="nav-number">7.4.</span> <span class="nav-text">成熟交易者的门槛：保持耐心，是最难学会的交易技能</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%9C%8B%E5%87%86%E8%A1%8C%E6%83%85%E8%83%BD%E4%B8%8D%E8%83%BD%E9%87%8D%E4%BB%93%EF%BC%9F%E4%B8%80%E4%B8%AA%E6%A6%82%E7%8E%87%E5%AE%9E%E9%AA%8C%E5%91%8A%E8%AF%89%E4%BD%A0%E7%AD%94%E6%A1%88"><span class="nav-number">7.5.</span> <span class="nav-text">看准行情能不能重仓？一个概率实验告诉你答案</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E4%B8%96%E7%95%8C%E4%B8%AD%E7%9A%84%E6%A6%82%E7%8E%87%E4%B8%8E%E5%9B%A0%E6%9E%9C%EF%BC%9A%E4%BD%A0%E4%BB%A5%E4%B8%BA%E4%BD%A0%E5%9C%A8%E6%89%BE%E5%8E%9F%E5%9B%A0%EF%BC%8C%E5%85%B6%E5%AE%9E%E5%9C%A8%E5%81%9A%E6%A6%82%E7%8E%87%E8%B5%8C%E6%B3%A8"><span class="nav-number">7.6.</span> <span class="nav-text">交易世界中的概率与因果：你以为你在找原因，其实在做概率赌注</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260309-win-rate-profit-factor-balance/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="胜率和盈亏比的平衡与取舍：你真的必须二选一吗 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          胜率和盈亏比的平衡与取舍：你真的必须二选一吗
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-03-09 12:00:00" itemprop="dateCreated datePublished" datetime="2026-03-09T12:00:00+08:00">2026-03-09</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>6.2k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>6 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/win-rate-profit-factor-balance/">https://www.xtradingtime.com/articles/win-rate-profit-factor-balance/</a></p>
+</blockquote>
+<ul>
+<li><p>一、期望值：统一胜率和盈亏比的公式</p>
+</li>
+<li><p>二、高胜率低盈亏比：你喜欢频繁赢的感觉</p>
+</li>
+<li><p>三、低胜率高盈亏比：你能承受长时间的等待和亏损吗</p>
+</li>
+<li><p>四、如何找到适合自己的平衡点</p>
+</li>
+<li><p>五、两种组合的实际取舍清单</p>
+</li>
+<li><p>总结</p>
+</li>
+</ul>
+<p></p>
+<p>“我到底该追求高胜率，还是高盈亏比？”</p>
+<p>这是交易新手问得最多的问题之一。也是一个设错了框架的问题。</p>
+<p>你被这个问题困住，是因为它隐含了一个前提：胜率和盈亏比是对立的，你必须二选一，而且其中一个比另一个更好。</p>
+<p>这两个假设都是错的。</p>
+<p>胜率和盈亏比不是对立的，它们是可以互换的。它们背后有一个统一的标准：期望值。只要你的期望值是正的，你的系统就是盈利系统，不管你的胜率是30%还是70%。</p>
+<p>没有哪种组合绝对更好。有的只是哪种组合更适合你。</p>
+<p>这篇文章要做的，是帮你真正理解胜率和盈亏比的关系，以及如何找到适合你心理的平衡点。</p>
+<h2 id="一、期望值：统一胜率和盈亏比的公式"><a href="#一、期望值：统一胜率和盈亏比的公式" class="headerlink" title="一、期望值：统一胜率和盈亏比的公式"></a>一、期望值：统一胜率和盈亏比的公式</h2><p>先把公式摆出来，后面的一切讨论都建立在这上面。</p>
+<p>期望值 &#x3D; 胜率 × 平均盈利 - 败率 × 平均亏损</p>
+<p>或者更直观的表达：</p>
+<p>期望值 &#x3D; 胜率 × 盈亏比 - 败率</p>
+<p>（这里盈亏比 &#x3D; 平均盈利 &#x2F; 平均亏损，败率 &#x3D; 1 - 胜率）</p>
+<p>用几个例子来看：</p>
+<p>组合A：胜率60%，盈亏比1:1 期望值 &#x3D; 0.6 × 1 - 0.4 × 1 &#x3D; 0.2</p>
+<p>每承担1单位风险，期望赚0.2单位。</p>
+<p>组合B：胜率40%，盈亏比2:1 期望值 &#x3D; 0.4 × 2 - 0.6 × 1 &#x3D; 0.8 - 0.6 &#x3D; 0.2</p>
+<p>一样的期望值。</p>
+<p>组合C：胜率30%，盈亏比3:1 期望值 &#x3D; 0.3 × 3 - 0.7 × 1 &#x3D; 0.9 - 0.7 &#x3D; 0.2</p>
+<p>还是一样。</p>
+<p>组合D：胜率20%，盈亏比5:1 期望值 &#x3D; 0.2 × 5 - 0.8 × 1 &#x3D; 1.0 - 0.8 &#x3D; 0.2</p>
+<p>依然一样。</p>
+<p>胜率30%盈亏比3:1，和胜率60%盈亏比1:1，在数学上是等价的系统。</p>
+<p>这意味着什么？</p>
+<p>意味着当你在问”该选高胜率还是高盈亏比”的时候，你其实是在问一个没有数学答案的问题，只要期望值相同，它们的长期结果是等价的。</p>
+<p>你真正需要问的问题是：在期望值相同的前提下，哪种组合我能长期坚持下去？</p>
+<p>因为一个你坚持不了的好系统，比一个你能坚持的差系统更危险，你会在错误的时机放弃它，主动制造损失。</p>
+<h2 id="二、高胜率低盈亏比：你喜欢频繁赢的感觉"><a href="#二、高胜率低盈亏比：你喜欢频繁赢的感觉" class="headerlink" title="二、高胜率低盈亏比：你喜欢频繁赢的感觉"></a>二、高胜率低盈亏比：你喜欢频繁赢的感觉</h2><p>先讲高胜率低盈亏比。</p>
+<p>典型的参数：胜率65%-75%，盈亏比0.8:1到1.5:1。</p>
+<p>这意味着大多数交易你都赢，但每次赢的金额和亏的金额相差不大。</p>
+<p>它的心理优势</p>
+<p>高胜率系统最大的优点是：它和你的心理预期是一致的。</p>
+<p>人天生喜欢赢，讨厌输。10笔里赢7笔，这种胜率让你每天大部分时间处于”赢了”的状态。这不只是情绪上的满足感，它还有一个实际的好处：你更容易坚持。</p>
+<p>当你的系统连续几天都在盈利，你不会怀疑它，你不会放弃它，你会有信心继续执行。</p>
+<p>这种坚持本身就有价值。</p>
+<p>另一个优点是：高胜率系统的连亏区间通常比较短。你的连亏期可能是3-5笔，而不是10-15笔。对很多人来说，短暂的亏损更容易心理消化。</p>
+<p>它的实际问题</p>
+<p>但高胜率低盈亏比有一个很实际的问题：交易成本的侵蚀。</p>
+<p>如果你的盈亏比是1:1，也就是说每次赢50点，每次亏50点。你的点差和手续费假设是2-3点，那每笔交易你都要额外支付这3点。</p>
+<p>在胜率60%、盈亏比1:1的系统里，期望值是0.2。但扣掉每笔3点的成本（相对于50点的盈亏，成本占6%），你的实际期望值被压缩得很厉害。</p>
+<p>盈亏比越小，成本的相对比例越大。</p>
+<p>如果你的止盈只有10点，止损也是10点，那每笔3点的成本就占了30%的盈利空间，你需要极高的胜率才能覆盖这个成本。</p>
+<p>高胜率低盈亏比的交易者，往往对成本非常敏感。选择低成本的经纪商、低点差的品种，对他们的结果影响显著。</p>
+<p>另一个隐患：止盈过早的心理压力</p>
+<p>高胜率系统通常需要相对早止盈，盈亏比小，意味着止盈目标不能太远。</p>
+<p>但市场走势有时候会继续往有利方向走很远，而你已经在浅止盈处下车了。</p>
+<p>这会产生一种特别难受的感觉：行情继续走，你却不在。这种感觉会让很多人开始移动止盈，或者在止盈位附近犹豫要不要继续持有。</p>
+<p>一旦开始根据感觉调整止盈，你的系统就被破坏了。实际胜率和盈亏比都会偏离你测试时的数据，期望值变得不可预测。</p>
+<p>高胜率的代价，是你必须接受更小的单笔盈利，以及行情继续走而你已经下车的遗憾。</p>
+<h2 id="三、低胜率高盈亏比：你能承受长时间的等待和亏损吗"><a href="#三、低胜率高盈亏比：你能承受长时间的等待和亏损吗" class="headerlink" title="三、低胜率高盈亏比：你能承受长时间的等待和亏损吗"></a>三、低胜率高盈亏比：你能承受长时间的等待和亏损吗</h2><p>再来看低胜率高盈亏比。</p>
+<p>典型参数：胜率25%-40%，盈亏比3:1到10:1。</p>
+<p>这意味着你大多数交易都是亏的，但偶尔赢的一笔能覆盖很多笔亏损。</p>
+<p>趋势跟踪系统经常是这种结构。你设置一个很小的止损，然后等待行情做一个大波动，如果行情按你预期的方向走，你能赚很多；如果没有，止损出场，损失很小。</p>
+<p>它的心理难关</p>
+<p>低胜率高盈亏比最大的挑战，不是数学，是心理。</p>
+<p>你的系统胜率30%，意味着你10笔里有7笔是亏的。连续亏损7笔之后，你会对自己产生严重的怀疑：是我的分析有问题？是市场变了？是系统失效了？</p>
+<p>这种怀疑是正常的，但如果你在这个时候放弃系统，你会错过接下来可能出现的大赢利。</p>
+<p>低胜率系统需要一种很特殊的心理能力：你要能在亏损的状态下保持平静，相信数学，等待大行情出现。</p>
+<p>很多人做不到。他们会在连亏之后降低止盈目标，“先赚回来再说”。但一旦降低止盈，盈亏比从3:1变成了1:1，原本正期望的系统变成了负期望。</p>
+<p>还有人会在连亏之后扩大止损，“让价格有更多空间”。但这同样破坏了盈亏比。</p>
+<p>低胜率系统的执行难度，在于你要在绝大多数时间都处于亏损状态时，仍然保持一致的执行。</p>
+<p>连亏期的实际压力</p>
+<p>数学上，低胜率高盈亏比和高胜率低盈亏比的期望值可以相同。但它们的连亏期长度差别很大。</p>
+<p>胜率60%的系统，连亏10笔的概率是 0.4^10 ≈ 0.01%，基本不会发生。</p>
+<p>胜率30%的系统，连亏10笔的概率是 0.7^10 ≈ 2.8%，比较低但是现实中完全可能出现。</p>
+<p>如果你做了1000笔交易，连亏10笔大概会出现28次。</p>
+<p>每次经历这28次连亏，你都需要告诉自己”这是正常的方差，不是系统失效”。</p>
+<p>这需要真正理解数学，以及对系统有来自历史数据的深度信任。</p>
+<p>低胜率高盈亏比系统的核心考验，不是你能不能找到好的入场，是你能不能在连亏15笔后还继续执行系统。</p>
+<p>它的真正优势</p>
+<p>低胜率高盈亏比系统有一个被低估的优势：对成本不敏感。</p>
+<p>如果你的止盈目标是500点，止损是100点，点差和手续费是3点，成本占你止盈的0.6%，影响微乎其微。</p>
+<p>同样，这类系统对入场精度的要求也相对低，因为你的止盈很大，即使你的入场稍微早了或者晚了，行情波动的空间足够你的盈利保持正向。</p>
+<p>这就是为什么很多专业趋势跟踪基金选择低胜率高盈亏比的策略，它稳定，可规模化，对执行细节的敏感度低。</p>
+<h2 id="四、如何找到适合自己的平衡点"><a href="#四、如何找到适合自己的平衡点" class="headerlink" title="四、如何找到适合自己的平衡点"></a>四、如何找到适合自己的平衡点</h2><p>现在你知道两种路各自的特点了。问题来了：你该选哪个？</p>
+<p>这个问题的答案不在市场里，在你自己身上。</p>
+<p>有几个问题可以帮你找到答案：</p>
+<p>问题一：你能接受多少连续亏损？</p>
+<p>不是理论上的”我能接受”，是你上次连亏5笔的时候，实际上是什么感受。</p>
+<p>你当时：</p>
+<ul>
+<li><p>是调整了仓位吗？</p>
+</li>
+<li><p>是改变了止损设置吗？</p>
+</li>
+<li><p>是怀疑并开始乱操作吗？</p>
+</li>
+<li><p>还是按部就班地继续执行了系统？</p>
+</li>
+</ul>
+<p>如果连亏3笔就让你开始有很强的情绪压力，那你可能不适合胜率30%的系统，因为那种系统的连亏5-10笔才是常态，你一定会在正常的亏损区间内崩溃。</p>
+<p>如果你能接受连亏5-7笔而不改变行为，那你有机会执行低胜率高盈亏比的系统。</p>
+<p>问题二：你最大能接受的回撤是多少？</p>
+<p>这是一个具体的数字问题。</p>
+<p>假设你账户10万，你最多能承受多少浮亏而不影响你的心理状态和执行？</p>
+<ul>
+<li><p>如果是5000（5%），那你的系统参数需要设计成，即使在最差的连亏区间，最大回撤也不超过5%。</p>
+</li>
+<li><p>如果是2万（20%），你有更大的弹性。</p>
+</li>
+</ul>
+<p>最大回撤和你的胜率&#x2F;盈亏比组合有关。胜率越低，单笔连亏期越长，潜在最大回撤越大。</p>
+<p>你需要用历史数据或者模拟测试，看你的系统参数对应的历史最大回撤是多少，然后对比你自己的心理承受阈值。</p>
+<p>问题三：你的交易频率是多少？</p>
+<p>高胜率系统通常需要更频繁的交易来维持稳定的期望值兑现（因为每笔的期望很小）。</p>
+<p>低胜率高盈亏比系统则可以很低频，等待大行情，一个月可能只有几笔交易，但一笔赢的覆盖很多笔亏的。</p>
+<p>如果你每天能在电脑前待很长时间，高频高胜率系统可能适合你。</p>
+<p>如果你只能偶尔看盘，等大行情的低频系统可能更现实。</p>
+<p>问题四：你的账户规模和交易成本是多少？</p>
+<p>这不是心理问题，是数学问题。</p>
+<p>如果你账户规模小，交易成本（点差+手续费）占你单笔交易金额的比例很高，那高盈亏比系统对你更友好，因为大止盈目标会稀释掉成本的影响。</p>
+<p>如果你账户规模大，成本相对可以忽略，两种方向都可以考虑。</p>
+<p>你的最优系统，是期望值正向的、你实际能执行的、最大回撤在你能承受范围内的那个组合。</p>
+<p>一个实用的设计流程</p>
+<p>如果你想系统地设计适合自己的参数组合，可以这样做：</p>
+<p>第一步：先确定你能接受的连续亏损笔数（比如：最多7笔连亏不崩溃）。</p>
+<p>第二步：根据连亏笔数反推胜率下限。连亏7笔的概率是 (1-胜率)^7，你希望这个概率低于5%，就可以算出胜率需要达到什么水平。</p>
+<p>第三步：确定最大可接受回撤（比如：15%）。基于胜率和连亏期，估算一次最差连亏对账户的冲击。</p>
+<p>第四步：根据期望值正向的要求，倒推盈亏比的下限。</p>
+<p>第五步：在实盘或者模拟盘上，用100笔交易验证这套参数。</p>
+<p>这个流程会让你从”凭感觉选胜率还是盈亏比”变成”用数学设计适合自己的参数组合”。</p>
+<h2 id="五、两种组合的实际取舍清单"><a href="#五、两种组合的实际取舍清单" class="headerlink" title="五、两种组合的实际取舍清单"></a>五、两种组合的实际取舍清单</h2><p>为了让你有更直观的参考，我把两种路的核心取舍总结成清单：</p>
+<p>如果你选高胜率低盈亏比（60%+胜率，1-2:1盈亏比）：</p>
+<p>你能得到：</p>
+<ul>
+<li><p>频繁的小胜利，心理正反馈多</p>
+</li>
+<li><p>较短的连亏期（通常5笔以内）</p>
+</li>
+<li><p>每天&#x2F;每周都有盈利的可能性，资金曲线相对平滑</p>
+</li>
+</ul>
+<p>你需要接受：</p>
+<ul>
+<li><p>每笔盈利金额小，对交易成本非常敏感</p>
+</li>
+<li><p>止盈位置必须纪律性执行，不能随意上移</p>
+</li>
+<li><p>可能经历行情继续走而你已经止盈出场的遗憾</p>
+</li>
+<li><p>需要更高的交易频率才能积累显著盈利</p>
+</li>
+</ul>
+<p>如果你选低胜率高盈亏比（30%-40%胜率，3:1以上盈亏比）：</p>
+<p>你能得到：</p>
+<ul>
+<li><p>单笔大盈利，一笔覆盖多笔亏损</p>
+</li>
+<li><p>对交易成本不敏感</p>
+</li>
+<li><p>对入场精度要求相对低（止盈空间大）</p>
+</li>
+<li><p>可以低频操作，不需要天天盯盘</p>
+</li>
+</ul>
+<p>你需要接受：</p>
+<ul>
+<li><p>大多数交易都是亏损的（连亏10+笔是正常状态）</p>
+</li>
+<li><p>需要对系统有极度的信任和纪律性</p>
+</li>
+<li><p>更长时间才能看到期望值兑现</p>
+</li>
+<li><p>心理压力主要来自长时间处于亏损状态</p>
+</li>
+</ul>
+<p>没有哪一种更好。只有哪一种更适合你当下的心理状态、交易时间和账户规模。</p>
+<p>而且，随着你的经验积累和心理成熟，你对连亏的承受能力可能会提升，你可能会从高胜率低盈亏比逐渐迁移到低胜率高盈亏比。这是很多交易者自然演化的路径。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>回到最开始的问题：“我到底该追求高胜率，还是高盈亏比？”</p>
+<p>现在你知道正确的答案了：</p>
+<ul>
+<li><p>胜率和盈亏比不是对立的，它们通过期望值统一起来，只要期望值为正，两种方向都能盈利</p>
+</li>
+<li><p>高胜率低盈亏比：心理舒适，容易坚持，但对成本敏感，止盈小，资金曲线平滑</p>
+</li>
+<li><p>低胜率高盈亏比：单笔盈利大，对成本不敏感，但需要极强的纪律和心理承受力，连亏期长</p>
+</li>
+<li><p>选哪个，取决于你能接受多少连亏、你的最大可承受回撤是多少、以及你的交易时间和账户规模</p>
+</li>
+<li><p>没有完美的组合，只有适合你的组合</p>
+</li>
+</ul>
+<p>交易系统设计的终点，不是找到胜率最高或盈亏比最高的参数，而是找到你能在任何市场环境下都坚持执行的参数。</p>
+<p>一个80%胜率但你执行时总是偏离的系统，不如一个55%胜率你能严格执行的系统。</p>
+<p>因为期望值的兑现，需要足够多的样本。而足够多的样本，需要你持续地、一致地执行。</p>
+<p>你能长期执行的，才是你真正的系统。</p>
+<p>如果这篇文章对你有帮助，点个「在看」让更多交易者看到。 有问题欢迎在评论区交流，我会逐条回复。</p>
+<p>免责声明：本文内容仅供学习交流，不构成任何投资建议。交易有风险，入市需谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="K线模拟复盘训练"><a href="#K线模拟复盘训练" class="headerlink" title="K线模拟复盘训练"></a>K线模拟复盘训练</h3><p>用历史行情逐根K线推演，练到你能在没有后视镜的情况下做决策</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="什么是财务自由和被动收入：不被财富神话骗的清醒认知"><a href="#什么是财务自由和被动收入：不被财富神话骗的清醒认知" class="headerlink" title="什么是财务自由和被动收入：不被财富神话骗的清醒认知"></a>什么是财务自由和被动收入：不被财富神话骗的清醒认知</h3><p>很多人说自己在追求财务自由，但如果你问他财务自由是什么，他大概率给你讲一个故事：不上班、躺平、钱自己流进来。这是目标描述，不是定义。没有精确定义，就没有可执行的路径。 我见过两种人。 第一种，每天刷财富博主的视频，看到别人说我靠副业实现了财务自由就心跳加速，收藏了几百篇攻略，但三年后还在原地，甚至多了一堆课程账单。 第二种，安静地算了一笔账，知道自己需要多少钱、靠什么方式积累、大概</p>
+<h3 id="读完这本书比90-的人更懂交易：《通向金融王国的自由之路》深度书评"><a href="#读完这本书比90-的人更懂交易：《通向金融王国的自由之路》深度书评" class="headerlink" title="读完这本书比90%的人更懂交易：《通向金融王国的自由之路》深度书评"></a>读完这本书比90%的人更懂交易：《通向金融王国的自由之路》深度书评</h3><p>大多数交易书教你怎么看图，这本书教你怎么思考。读完它，你会发现自己过去纠结的那些问题（胜率够不够高、止损是不是太大、仓位该不该重一点）都问错了方向。 引子 我见过很多人列书单。进入交易市场第一年，先看《日本蜡烛图》，再看《股票作手回忆录》，然后是《以交易为生》，接着是各种技术分析经典。书架上放了一排，账户里的曲线还是向右下方倾斜。 问题不是书没读，是读了没用。 但《通</p>
+<h3 id="恐怖的交易成本：80-的交易者都亏在这里，但从来没意识到"><a href="#恐怖的交易成本：80-的交易者都亏在这里，但从来没意识到" class="headerlink" title="恐怖的交易成本：80%的交易者都亏在这里，但从来没意识到"></a>恐怖的交易成本：80%的交易者都亏在这里，但从来没意识到</h3><p>大部分交易者死于一个他们从来没认真统计过的数字，交易成本。 引子：你以为是技术问题，其实是成本问题 很多人跟我讲，他们的系统回测是正期望的，胜率也不低，但实盘就是赚不到钱。 问他成本多少，他说不知道。问他每年交易多少次，他也说没算过。 这就是问题所在。 你把所有精力放在研究入场信号、止损位、止盈目标上，却从来没认真坐下来算一笔账：你每年到底在给平台、给市场、给滑点交了多少</p>
+<h3 id="成熟交易者的门槛：保持耐心，是最难学会的交易技能"><a href="#成熟交易者的门槛：保持耐心，是最难学会的交易技能" class="headerlink" title="成熟交易者的门槛：保持耐心，是最难学会的交易技能"></a>成熟交易者的门槛：保持耐心，是最难学会的交易技能</h3><p>如果你问一个刚亏损了的交易者你觉得你最缺什么，他大概率会说：缺一个好的策略、缺更准的信号、缺更好的行情判断能力。很少有人会回答：缺耐心。 但耐心，恰恰是职业交易者和业余交易者之间最深的那道沟。 引子：那个被忽视的答案 我见过很多交易者复盘自己的亏损月，翻来覆去分析指标用错了、止损设宽了、仓位控制没做好。这些都是真实的问题，但往往不是根本问题。 真正的根本问题藏在交易记录的另</p>
+<h3 id="看准行情能不能重仓？一个概率实验告诉你答案"><a href="#看准行情能不能重仓？一个概率实验告诉你答案" class="headerlink" title="看准行情能不能重仓？一个概率实验告诉你答案"></a>看准行情能不能重仓？一个概率实验告诉你答案</h3><p>今天要说的这个话题，可能会让你不舒服，因为它直接戳穿了很多散户心里最后一个借口。 引子：那个让无数人亏完的念头 做过交易的人，几乎都有过这种时刻： 行情走得很清晰，信号非常明确，你看着K线，心里有一种很确定的感觉，这次我真的看准了。 然后你做了一件事：加仓，重仓，甚至满仓。 结果呢？我不需要问你，你自己心里有数。 但问题不在于那一次的输赢。问题在于这背后有一个信念，</p>
+<h3 id="交易世界中的概率与因果：你以为你在找原因，其实在做概率赌注"><a href="#交易世界中的概率与因果：你以为你在找原因，其实在做概率赌注" class="headerlink" title="交易世界中的概率与因果：你以为你在找原因，其实在做概率赌注"></a>交易世界中的概率与因果：你以为你在找原因，其实在做概率赌注</h3><p>交易者有一个根深蒂固的习惯：给市场的每一次波动找一个原因。这个习惯看起来很专业，实际上是一个巨大的认知陷阱，让人不断高估自己对市场的理解，不断在错误的地方建立错误的自信。 引子：那些原因真的是原因吗 2024年某一天，美股大跌3%。 当天下午，财经媒体的标题铺天盖地： 美联储放鹰引发市场恐慌 地缘政治升温，避险情绪急剧升温 技术面关键支撑位破位，抛售压力</p>
+<p>配套免费工具</p>
+<p>K线模拟复盘训练</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E4%BA%A4%E6%98%93%E5%BF%83%E7%90%86/" rel="tag"># 交易心理</a>
+              <a href="/tags/%E6%96%B0%E6%89%8B%E5%85%A5%E9%97%A8/" rel="tag"># 新手入门</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260305-60-day-moving-average-system/" rel="prev" title="一年只做10次，胜率70%：顺和博士的60日均线系统">
+                  <i class="fa fa-angle-left"></i> 一年只做10次，胜率70%：顺和博士的60日均线系统
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260309-why-trading-plans-fail-execution-gaps/" rel="next" title="你的交易计划为什么总是制定了执行不了，拆解3个执行断层">
+                  你的交易计划为什么总是制定了执行不了，拆解3个执行断层 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

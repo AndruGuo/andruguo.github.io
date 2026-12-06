@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;trend-or-range-mechanical-rule&#x2F;   一、三个读数，全部是是非题  读数一：均线排列，取值 +1 &#x2F; 0 &#x2F; -1  读数二：高低点结构，取值 +1 &#x2F; 0 &#x2F; -1  读数三：ADX 强度，取值 1 &#x2F; 0  二、穷举表：三个读数决定">
+<meta property="og:type" content="article">
+<meta property="og:title" content="上涨、下跌还是震荡：一套三步机械规则，两个人套出的答案必须一样">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260910-trend-or-range-mechanical-rule/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;trend-or-range-mechanical-rule&#x2F;   一、三个读数，全部是是非题  读数一：均线排列，取值 +1 &#x2F; 0 &#x2F; -1  读数二：高低点结构，取值 +1 &#x2F; 0 &#x2F; -1  读数三：ADX 强度，取值 1 &#x2F; 0  二、穷举表：三个读数决定">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-10T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.871Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="K线">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="均线">
+<meta property="article:tag" content="趋势交易">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-trend-or-range-mechanical-rule/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260910-trend-or-range-mechanical-rule/","path":"交易/20260910-trend-or-range-mechanical-rule/","title":"上涨、下跌还是震荡：一套三步机械规则，两个人套出的答案必须一样"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>上涨、下跌还是震荡：一套三步机械规则，两个人套出的答案必须一样 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%B8%89%E4%B8%AA%E8%AF%BB%E6%95%B0%EF%BC%8C%E5%85%A8%E9%83%A8%E6%98%AF%E6%98%AF%E9%9D%9E%E9%A2%98"><span class="nav-number">1.</span> <span class="nav-text">一、三个读数，全部是是非题</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%BB%E6%95%B0%E4%B8%80%EF%BC%9A%E5%9D%87%E7%BA%BF%E6%8E%92%E5%88%97%EF%BC%8C%E5%8F%96%E5%80%BC-1-0-1"><span class="nav-number">1.1.</span> <span class="nav-text">读数一：均线排列，取值 +1 &#x2F; 0 &#x2F; -1</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%BB%E6%95%B0%E4%BA%8C%EF%BC%9A%E9%AB%98%E4%BD%8E%E7%82%B9%E7%BB%93%E6%9E%84%EF%BC%8C%E5%8F%96%E5%80%BC-1-0-1"><span class="nav-number">1.2.</span> <span class="nav-text">读数二：高低点结构，取值 +1 &#x2F; 0 &#x2F; -1</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%BB%E6%95%B0%E4%B8%89%EF%BC%9AADX-%E5%BC%BA%E5%BA%A6%EF%BC%8C%E5%8F%96%E5%80%BC-1-0"><span class="nav-number">1.3.</span> <span class="nav-text">读数三：ADX 强度，取值 1 &#x2F; 0</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E7%A9%B7%E4%B8%BE%E8%A1%A8%EF%BC%9A%E4%B8%89%E4%B8%AA%E8%AF%BB%E6%95%B0%E5%86%B3%E5%AE%9A%E5%94%AF%E4%B8%80%E7%AD%94%E6%A1%88"><span class="nav-number">2.</span> <span class="nav-text">二、穷举表：三个读数决定唯一答案</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E4%B8%89%E4%B8%AA%E5%AE%8C%E6%95%B4%E7%AE%97%E4%BE%8B"><span class="nav-number">3.</span> <span class="nav-text">三、三个完整算例</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AE%97%E4%BE%8B%E4%B8%80%EF%BC%9A%E8%AF%BB%E6%95%B0%E5%85%A8%E9%83%A8%E4%B8%80%E8%87%B4"><span class="nav-number">3.1.</span> <span class="nav-text">算例一：读数全部一致</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AE%97%E4%BE%8B%E4%BA%8C%EF%BC%9A%E5%9D%87%E7%BA%BF%E5%AF%B9%E4%BA%86%E7%BB%93%E6%9E%84%E6%B2%A1%E5%AF%B9"><span class="nav-number">3.2.</span> <span class="nav-text">算例二：均线对了结构没对</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AE%97%E4%BE%8B%E4%B8%89%EF%BC%9A%E5%8D%A1%E5%9C%A8%E9%98%88%E5%80%BC%E4%B8%8A"><span class="nav-number">3.3.</span> <span class="nav-text">算例三：卡在阈值上</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E8%BF%99%E5%A5%97%E8%A7%84%E5%88%99%E4%BC%9A%E5%9C%A8%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E5%A4%B1%E6%95%88"><span class="nav-number">4.</span> <span class="nav-text">四、这套规则会在什么时候失效</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%AF%8F%E5%A4%A9%E4%B8%89%E5%88%86%E9%92%9F%E7%9A%84%E6%89%A7%E8%A1%8C%E6%B8%85%E5%8D%95"><span class="nav-number">5.</span> <span class="nav-text">五、每天三分钟的执行清单</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E7%94%A8%E9%82%A3%E4%B8%89%E7%A7%8D%E6%9B%B4%E5%B8%B8%E8%A7%81%E7%9A%84%E5%81%9A%E6%B3%95"><span class="nav-number">6.</span> <span class="nav-text">六、为什么不用那三种更常见的做法</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">7.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E8%AF%86%E5%88%AB%E7%BB%83%E4%B9%A0"><span class="nav-number">7.1.</span> <span class="nav-text">支撑阻力识别练习</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">7.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">8.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">9.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%94%A8%E9%AB%98%E4%BD%8E%E7%82%B9%E7%BB%93%E6%9E%84%E5%88%A4%E6%96%AD%E8%B6%8B%E5%8A%BF%EF%BC%9A%E4%B8%89%E5%8F%A5%E8%AF%9D%E8%AE%B2%E6%B8%85%E5%A4%9A%E7%A9%BA%E5%92%8C%E9%9C%87%E8%8D%A1"><span class="nav-number">9.1.</span> <span class="nav-text">用高低点结构判断趋势：三句话讲清多空和震荡</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%80%8E%E4%B9%88%E5%88%A4%E6%96%AD%E8%B6%8B%E5%8A%BF%E7%BB%93%E6%9D%9F%E4%BA%86%EF%BC%9A%E5%9B%9B%E4%B8%AA%E4%BF%A1%E5%8F%B7%EF%BC%8C%E5%87%BA%E7%8E%B0%E4%B8%A4%E4%B8%AA%E5%B0%B1%E8%AF%A5%E5%87%8F%E4%BB%93"><span class="nav-number">9.2.</span> <span class="nav-text">怎么判断趋势结束了：四个信号，出现两个就该减仓</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Always-In-%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9AAl-Brooks-%E5%88%A4%E6%96%AD%E5%A4%9A%E7%A9%BA%E6%96%B9%E5%90%91%E7%9A%84-1-%E4%B8%AA%E9%97%AE%E9%A2%98%E5%92%8C-4-%E4%B8%AA%E7%BF%BB%E8%BD%AC%E4%BF%A1%E5%8F%B7"><span class="nav-number">9.3.</span> <span class="nav-text">Always In 是什么：Al Brooks 判断多空方向的 1 个问题和 4 个翻转信号</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%80%8E%E4%B9%88%E5%88%A4%E6%96%AD%E4%B8%80%E6%AE%B5%E8%A1%8C%E6%83%85%E6%98%AF%E4%B8%BB%E5%8D%87%E6%B5%AA%EF%BC%9A%E5%85%AD%E6%9D%A1%E5%88%A4%E6%8D%AE%EF%BC%8C%E4%BB%A5%E5%8F%8A%E4%B8%BB%E5%8D%87%E6%B5%AA%E7%BB%93%E6%9D%9F%E7%9A%84%E4%B8%89%E4%B8%AA%E4%BF%A1%E5%8F%B7"><span class="nav-number">9.4.</span> <span class="nav-text">怎么判断一段行情是主升浪：六条判据，以及主升浪结束的三个信号</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%80%8E%E4%B9%88%E5%88%A4%E6%96%AD%E4%B8%80%E5%8F%AA%E8%82%A1%E7%A5%A8%E5%9C%A8%E4%B8%8D%E5%9C%A8%E5%BA%95%E9%83%A8%EF%BC%9A%E5%85%AD%E4%B8%AA%E5%8F%AF%E6%B5%8B%E7%89%B9%E5%BE%81%EF%BC%8C%E5%B0%91%E4%B8%80%E4%B8%AA%E9%83%BD%E5%8F%AA%E8%83%BD%E7%AE%97%E8%B6%85%E8%B7%8C"><span class="nav-number">9.5.</span> <span class="nav-text">怎么判断一只股票在不在底部：六个可测特征，少一个都只能算超跌</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9D%87%E7%BA%BF%E5%91%A8%E6%9C%9F%E6%80%8E%E4%B9%88%E9%80%89%EF%BC%9A5%E3%80%8110%E3%80%8120%E3%80%8160%E7%9A%84%E6%9D%A5%E5%8E%86%EF%BC%8C%E5%92%8C%E6%8C%89%E6%8C%81%E4%BB%93%E5%91%A8%E6%9C%9F%E5%8F%8D%E6%8E%A8%E7%9A%84%E4%B8%89%E6%AD%A5%E6%B3%95"><span class="nav-number">9.6.</span> <span class="nav-text">均线周期怎么选：5、10、20、60的来历，和按持仓周期反推的三步法</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-trend-or-range-mechanical-rule/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="上涨、下跌还是震荡：一套三步机械规则，两个人套出的答案必须一样 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          上涨、下跌还是震荡：一套三步机械规则，两个人套出的答案必须一样
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-10 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-10T12:00:00+08:00">2026-09-10</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>5.3k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>5 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/trend-or-range-mechanical-rule/">https://www.xtradingtime.com/articles/trend-or-range-mechanical-rule/</a></p>
+</blockquote>
+<ul>
+<li><p>一、三个读数，全部是是非题</p>
+</li>
+<li><p>读数一：均线排列，取值 +1 &#x2F; 0 &#x2F; -1</p>
+</li>
+<li><p>读数二：高低点结构，取值 +1 &#x2F; 0 &#x2F; -1</p>
+</li>
+<li><p>读数三：ADX 强度，取值 1 &#x2F; 0</p>
+</li>
+<li><p>二、穷举表：三个读数决定唯一答案</p>
+</li>
+<li><p>三、三个完整算例</p>
+</li>
+<li><p>算例一：读数全部一致</p>
+</li>
+<li><p>算例二：均线对了结构没对</p>
+</li>
+<li><p>算例三：卡在阈值上</p>
+</li>
+<li><p>四、这套规则会在什么时候失效</p>
+</li>
+<li><p>五、每天三分钟的执行清单</p>
+</li>
+<li><p>六、为什么不用那三种更常见的做法</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>判断趋势这件事，绝大多数教学停在「均线向上就是上涨」这个层面。问题是均线向上到什么程度算向上，价格在均线附近来回穿算什么，谁也说不清。于是同一张图，两个人能看出两个方向，各自都觉得自己有道理。这篇给一套完全机械的规则：三个读数，一张穷举表，答案唯一。你和另一个人分别套一遍，结果必须一模一样，否则就是规则没写死。</p>
+<p>先说清楚这套规则的用途：它不预测涨跌，它只回答「现在处于哪种状态」。状态决定你允许自己做什么，不决定你必然赚钱。</p>
+<h2 id="一、三个读数，全部是是非题"><a href="#一、三个读数，全部是是非题" class="headerlink" title="一、三个读数，全部是是非题"></a>一、三个读数，全部是是非题</h2><p>整套规则只需要三个数字，都可以从行情软件上直接读出来，不需要任何判断。</p>
+<h3 id="读数一：均线排列，取值-1-0-1"><a href="#读数一：均线排列，取值-1-0-1" class="headerlink" title="读数一：均线排列，取值 +1 &#x2F; 0 &#x2F; -1"></a>读数一：均线排列，取值 +1 &#x2F; 0 &#x2F; -1</h3><p>固定用日线的 MA20 和 MA60，都是收盘价简单移动平均。</p>
+<ul>
+<li><p>当日收盘价 &gt; MA20 并且 MA20 &gt; MA60 → 记 +1</p>
+</li>
+<li><p>当日收盘价 &lt; MA20 并且 MA20 &lt; MA60 → 记 -1</p>
+</li>
+<li><p>其余所有情况 → 记 0</p>
+</li>
+</ul>
+<p>这里没有「接近」「差不多」「基本上」。收盘 3120.0 对 MA20 3119.8 就是大于，就是满足条件。规则里一旦出现模糊词，机械化就失败了。</p>
+<p>为什么选 20 和 60：20 根日线约等于一个月的交易日，60 根约等于一个季度。换成 10&#x2F;30 或者 50&#x2F;200 这套规则同样成立，因为规则的价值在于「写死」而不在于参数本身有多神。选定之后就不许再换，这个月用 20&#x2F;60 下个月用 5&#x2F;20，等于没有规则。</p>
+<h3 id="读数二：高低点结构，取值-1-0-1"><a href="#读数二：高低点结构，取值-1-0-1" class="headerlink" title="读数二：高低点结构，取值 +1 &#x2F; 0 &#x2F; -1"></a>读数二：高低点结构，取值 +1 &#x2F; 0 &#x2F; -1</h3><p>先给摆动点的严格定义，这是整套规则里最容易被含糊过去的地方。</p>
+<p>摆动高点：某根K线的最高价，严格高于它左边两根和右边两根的最高价（四根全部要低于它）。 摆动低点：某根K线的最低价，严格低于它左边两根和右边两根的最低价。</p>
+<p>相等不算。持平的情况直接跳过，往前找下一个。</p>
+<p>取最近已确认的两个摆动高点，近的记作 H1、远的记作 H2；最近已确认的两个摆动低点，近的记作 L1、远的记作 L2。</p>
+<ul>
+<li><p>H1 &gt; H2 并且 L1 &gt; L2 → 记 +1</p>
+</li>
+<li><p>H1 &lt; H2 并且 L1 &lt; L2 → 记 -1</p>
+</li>
+<li><p>其余（高点升低点降、高点降低点升、或出现相等）→ 记 0</p>
+</li>
+</ul>
+<p>这条规则的代价必须讲明白：摆动点要等右边两根K线收盘之后才能确认，所以结构读数天生滞后两根K线。你不可能既要机械化又要零延迟。愿意用滞后换确定性，才用得下去这套规则。</p>
+<h3 id="读数三：ADX-强度，取值-1-0"><a href="#读数三：ADX-强度，取值-1-0" class="headerlink" title="读数三：ADX 强度，取值 1 &#x2F; 0"></a>读数三：ADX 强度，取值 1 &#x2F; 0</h3><p>用 ADX 指标，参数 14，日线。</p>
+<ul>
+<li><p>ADX ≥ 25 → 记 1</p>
+</li>
+<li><p>ADX &lt; 25 → 记 0</p>
+</li>
+</ul>
+<p>读到 24.98 就记 0。不许写「接近 25 了应该算」，那一句话就把机械规则打回原形。</p>
+<p>ADX 只回答一件事：有没有方向性动能。它不告诉你方向，方向由前两个读数决定。</p>
+<h2 id="二、穷举表：三个读数决定唯一答案"><a href="#二、穷举表：三个读数决定唯一答案" class="headerlink" title="二、穷举表：三个读数决定唯一答案"></a>二、穷举表：三个读数决定唯一答案</h2><p>均线三个取值乘以结构三个取值等于九种组合，ADX 只在两种组合里起作用。全部列出来如下。</p>
+<p>这张表覆盖了全部十八种可能，没有留白，没有「视情况而定」。任何一天你都能查到一格，而且只有一格。</p>
+<h2 id="三、三个完整算例"><a href="#三、三个完整算例" class="headerlink" title="三、三个完整算例"></a>三、三个完整算例</h2><h3 id="算例一：读数全部一致"><a href="#算例一：读数全部一致" class="headerlink" title="算例一：读数全部一致"></a>算例一：读数全部一致</h3><p>某标的日线，当日收盘 3120，MA20 为 3080，MA60 为 3005。最近确认的两个摆动高点：H1 &#x3D; 3150、H2 &#x3D; 3090。最近确认的两个摆动低点：L1 &#x3D; 3010、L2 &#x3D; 2960。ADX 读数 27.3。</p>
+<p>均线：3120 &gt; 3080 且 3080 &gt; 3005 → +1 结构：3150 &gt; 3090 且 3010 &gt; 2960 → +1 ADX：27.3 ≥ 25 → 1</p>
+<p>查表第一行：上涨趋势。允许回调买入。</p>
+<h3 id="算例二：均线对了结构没对"><a href="#算例二：均线对了结构没对" class="headerlink" title="算例二：均线对了结构没对"></a>算例二：均线对了结构没对</h3><p>收盘 3120，MA20 为 3115，MA60 为 3105。H1 &#x3D; 3150、H2 &#x3D; 3160。L1 &#x3D; 3060、L2 &#x3D; 3040。ADX 读数 18.2。</p>
+<p>均线：3120 &gt; 3115 且 3115 &gt; 3105 → +1 结构：H1 3150 &lt; H2 3160，高点在降；L1 3060 &gt; L2 3040，低点在升 → 一升一降 → 0 ADX：18.2 &lt; 25 → 0（这一行 ADX 不参与判定）</p>
+<p>查表第三行：震荡偏多。只允许在区间下沿小仓位买入，不允许追高。</p>
+<p>注意这个例子里均线是完美的多头排列，但价格和两条均线挤在 15 个点以内，高点还在往下压。凭感觉看多数人会说「这是上涨」，机械规则说这是震荡偏多。这就是规则存在的意义：它挡住了你在收敛三角形里追多的手。</p>
+<h3 id="算例三：卡在阈值上"><a href="#算例三：卡在阈值上" class="headerlink" title="算例三：卡在阈值上"></a>算例三：卡在阈值上</h3><p>收盘 3120，MA20 为 3080，MA60 为 3005，H1 &#x3D; 3150 &gt; H2 &#x3D; 3090，L1 &#x3D; 3010 &gt; L2 &#x3D; 2960，其他全部同算例一，只有 ADX 读数是 24.6。</p>
+<p>均线 +1，结构 +1，ADX：24.6 &lt; 25 → 0</p>
+<p>查表第二行：上涨中的整理。已有多单可以继续持有，但不允许新开仓。</p>
+<p>差 0.4 就是差 0.4。你要是在这里说「都 24.6 了跟 25 有什么区别」，那明天你就会在 22 的时候说同样的话，后天在 18 的时候还是这句话。阈值一旦可以商量，它就不存在了。</p>
+<h2 id="四、这套规则会在什么时候失效"><a href="#四、这套规则会在什么时候失效" class="headerlink" title="四、这套规则会在什么时候失效"></a>四、这套规则会在什么时候失效</h2><p>任何判据都有不适用的场景，写出来比假装万能可信。</p>
+<p>跳空频繁的品种。摆动点的定义建立在相邻K线的最高最低价对比上，一次隔夜大跳空会凭空造出一个不代表任何换手的摆动点。A股个股遇到涨跌停板连续板时尤其明显。处理办法：连续两天以上涨跌停的区间内不确认摆动点，等恢复正常波动后重新开始计数。</p>
+<p>财报日和重大事件日。所有读数都是历史数据算出来的，而事件当天价格已经跳到新位置。处理办法：事件公布后的三个交易日内不查表，直接按「不新开仓」处理。</p>
+<p>周期混用。同一标的日线可能是上涨趋势而周线是震荡，两个答案都对，因为它们回答的是不同问题。处理办法：开仓前写死你只在哪个周期上执行这套规则，写在交易计划的第一行。想参考更大周期就把它作为过滤条件单独写规则，不要临场切换。</p>
+<p>极低流动性标的。日成交额太小的品种，摆动点被几笔散单就能改写。处理办法：给自己定一个成交额下限，低于这个数的标的不套用本规则。</p>
+<h2 id="五、每天三分钟的执行清单"><a href="#五、每天三分钟的执行清单" class="headerlink" title="五、每天三分钟的执行清单"></a>五、每天三分钟的执行清单</h2><p>收盘后按顺序做，不许跳步：</p>
+<ul>
+<li><p>打开日线图，读收盘价、MA20、MA60，写下均线读数（+1 &#x2F; 0 &#x2F; -1）</p>
+</li>
+<li><p>往回找最近四个已确认的摆动点，写下 H1、H2、L1、L2 四个数字，得出结构读数</p>
+</li>
+<li><p>读 ADX 数值，写下 1 或 0</p>
+</li>
+<li><p>查表，写下判定结果和允许的操作</p>
+</li>
+<li><p>第二天开盘只做第 4 步允许的事</p>
+</li>
+</ul>
+<p>把这五步写在一张纸上，前两周照着填。填满二十天你会发现自己不再需要「感觉一下」。</p>
+<p>想要更快的目测版本可以看如何30秒判断当前趋势方向那篇，那篇是给盘中扫一眼用的，本篇是给写进交易计划、可以被复核的版本。两者结论不一致时以本篇为准，因为它可以被别人验证。</p>
+<p>至于要不要在这三个读数之外再加指标，新手最少要掌握哪几个指标里给了一套删减标准，简单说就是加不进新信息的一律不留。震荡状态什么时候结束，判据在横盘整理什么时候算结束；判定里用到的成交量确认标准见放量到底放多少才算放量。</p>
+<h2 id="六、为什么不用那三种更常见的做法"><a href="#六、为什么不用那三种更常见的做法" class="headerlink" title="六、为什么不用那三种更常见的做法"></a>六、为什么不用那三种更常见的做法</h2><p>画趋势线。趋势线的起点和终点是人选的，同一段行情三个人能画出三条不同的线，判定结果自然不同。它不是不能用，是不能用来做状态判定，只能在状态确定之后用来找具体价位。趋势线怎么画才算数是另一个话题，趋势线画在哪才算有效那篇给了画法上的约束。</p>
+<p>只看一条均线的方向。均线向上还是向下，需要比较今天和几天前的均线值，「几天前」这个数又要人来定，等于把主观判断挪了个位置。而且单均线在价格反复穿越时会给出连续的方向翻转，一周内翻五次，没法执行。</p>
+<p>用布林带开口大小。开口宽窄是个连续量，多宽算宽仍然要人定阈值，本质上和 ADX 是同一类工具，但布林带宽度没有公认的绝对刻度，不同品种不同价格量级下的数值不可比。ADX 的取值被归一到 0 到 100，25 这个阈值在所有品种上含义一致，这是它被选中的唯一理由。</p>
+<p>关于三个读数为什么是这三个：均线回答「相对于近期成本区在什么位置」，结构回答「多空双方谁在推进」，ADX 回答「推进有没有力度」。三者分别来自价格的绝对位置、相对位置和波动统计，信息来源不重叠。再加第四个指标，大概率只是把已有的信息换个形式再说一遍，冲突时你会挑自己想要的那个信号，规则就废了。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>这套规则不会让你赚更多钱，它做的是另一件事：让你每天的判断可以被复核。</p>
+<p>三个月之后你回看记录，能清楚地看到「2 月 14 号那天我判定是震荡偏多，但我开了满仓多单」。这句话是可以被写下来的错误，而「那天我感觉要涨」是没法复盘的。</p>
+<p>能被复核的错误才会被改掉。这是机械规则真正的价值，不是它比你的直觉准，是它留下了证据。</p>
+<p>读数二用的高低点结构，完整的原理和 HH&#x2F;HL 的判读方法在高点低点结构那篇。本篇是把它机械化，让两个人看同一段行情能得出同一个结论。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。文中参数与阈值为可执行的起点，需结合具体品种和周期调整。交易有风险，入市须谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="支撑阻力识别练习"><a href="#支撑阻力识别练习" class="headerlink" title="支撑阻力识别练习"></a>支撑阻力识别练习</h3><p>随机给你一段真实行情，先画你的关键位，再看它后面到底怎么走</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>市场三态与推动均线</p>
+<p>趋势、震荡、无规则。第三种必须完全回避，认出它并走开本身就是一种能力。趋势启动后第一次回调触及的那根均线就是推动均线，它是市场自己给出的答案，比事先猜会回调到哪根线靠谱得多。跌破它的四倍均线，这段趋势可能就结束了。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="用高低点结构判断趋势：三句话讲清多空和震荡"><a href="#用高低点结构判断趋势：三句话讲清多空和震荡" class="headerlink" title="用高低点结构判断趋势：三句话讲清多空和震荡"></a>用高低点结构判断趋势：三句话讲清多空和震荡</h3><p>指标打架，均线金叉死叉来回骗你，你却始终判断不出现在到底是多头、空头还是震荡。真正稳定的趋势判断方法，不在任何指标里，而在价格本身的高低点结构中。这篇文章讲清楚HH&#x2F;HL&#x2F;LH&#x2F;LL三种结构状态，以及最容易被忽略的一点：一次反弹不等于趋势反转，’真正转多’需要同时满足突破关键均线、回踩确认支撑、形成更高低点这三个条件。</p>
+<h3 id="怎么判断趋势结束了：四个信号，出现两个就该减仓"><a href="#怎么判断趋势结束了：四个信号，出现两个就该减仓" class="headerlink" title="怎么判断趋势结束了：四个信号，出现两个就该减仓"></a>怎么判断趋势结束了：四个信号，出现两个就该减仓</h3><p>趋势结束不是某一根K线的事，它是一个有先后顺序的过程。这篇给出四个可以逐条打勾的信号：高低点结构被破坏、均线由多头排列转为走平下弯、量价出现背离、以及关键位置失守。每个信号都配有明确的量化门槛，并给出一套按信号个数分级减仓的处理规则。同时说清楚这四个信号在震荡市里为什么会天天出现，以及那种情况下该怎么办。</p>
+<h3 id="Always-In-是什么：Al-Brooks-判断多空方向的-1-个问题和-4-个翻转信号"><a href="#Always-In-是什么：Al-Brooks-判断多空方向的-1-个问题和-4-个翻转信号" class="headerlink" title="Always In 是什么：Al Brooks 判断多空方向的 1 个问题和 4 个翻转信号"></a>Always In 是什么：Al Brooks 判断多空方向的 1 个问题和 4 个翻转信号</h3><p>Always In 是 Al Brooks 价格行为体系里判断方向的核心问题：如果你此刻必须持仓、只能选多或空，你该拿哪一边。拿多叫 Always In Long，拿空叫 Always In Short。它描述局面，不负责告诉你在哪下单。本文按 Brooks 原书术语表的定义讲清它是什么、不是什么，方向翻转前要核对的 4 个信号，拿不准时为什么多半是区间，以及它和 H2、20 均线这些工具怎么接。</p>
+<h3 id="怎么判断一段行情是主升浪：六条判据，以及主升浪结束的三个信号"><a href="#怎么判断一段行情是主升浪：六条判据，以及主升浪结束的三个信号" class="headerlink" title="怎么判断一段行情是主升浪：六条判据，以及主升浪结束的三个信号"></a>怎么判断一段行情是主升浪：六条判据，以及主升浪结束的三个信号</h3><p>主升浪这个词在中文交易圈没有统一定义，有人指波浪理论的第三浪，有人指涨幅最大的那一段。定义不统一就没法讨论判据，这篇先把口径定死，再给六条可测条件：启动量能达到 60 日均量 2 倍、20 日涨幅超过 20%、均线多头排列且全部向上、回调不跌破 20 日线收盘、持续至少 15 个交易日、每次回调的量能萎缩到上涨段的 60% 以下。</p>
+<h3 id="怎么判断一只股票在不在底部：六个可测特征，少一个都只能算超跌"><a href="#怎么判断一只股票在不在底部：六个可测特征，少一个都只能算超跌" class="headerlink" title="怎么判断一只股票在不在底部：六个可测特征，少一个都只能算超跌"></a>怎么判断一只股票在不在底部：六个可测特征，少一个都只能算超跌</h3><p>底部不是一个点位，是一段可以用数字框出来的区域。判断一只股票是不是进了底部区域，有六个能在行情软件上直接量出来的特征：下跌时间、累计跌幅、地量水平、波幅收敛程度、利空钝化次数、以及第一个更高低点的出现。这篇把六条逐一给出测法和阈值来历，再列三种长得最像底部的非底部，以及这套判据在哪四类股票上直接失效。</p>
+<h3 id="均线周期怎么选：5、10、20、60的来历，和按持仓周期反推的三步法"><a href="#均线周期怎么选：5、10、20、60的来历，和按持仓周期反推的三步法" class="headerlink" title="均线周期怎么选：5、10、20、60的来历，和按持仓周期反推的三步法"></a>均线周期怎么选：5、10、20、60的来历，和按持仓周期反推的三步法</h3><p>5、10、20、60这四个数字不是市场规律，是日历：一周五个交易日、两周十天、一个月约二十天、一个季度约六十天。它对一周交易五天的市场成立，对二十四小时不休市的品种就不成立。这篇讲清四个默认周期的来历，给出按自己平均持仓时间反推参数的三步法，以及三条用来验证参数没有被拟合过头的判据，附五种市场的起点参数表。</p>
+<p>配套免费工具</p>
+<p>支撑阻力识别练习</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/K%E7%BA%BF/" rel="tag"># K线</a>
+              <a href="/tags/%E8%B6%8B%E5%8A%BF%E4%BA%A4%E6%98%93/" rel="tag"># 趋势交易</a>
+              <a href="/tags/%E5%9D%87%E7%BA%BF/" rel="tag"># 均线</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260910-up-20-percent-hold-or-sell/" rel="prev" title="赚了20%该止盈还是继续拿：趋势没走完的四个信号">
+                  <i class="fa fa-angle-left"></i> 赚了20%该止盈还是继续拿：趋势没走完的四个信号
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260910-trend-following-easier-than-reversal-trading/" rel="next" title="顺势交易比拐点交易容易在哪：一场关于容错率的真相">
+                  顺势交易比拐点交易容易在哪：一场关于容错率的真相 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

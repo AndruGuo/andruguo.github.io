@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;export-broker-statements&#x2F;   一、导出时的三条限制  二、交割单字段对照表  三、必须剔除的六类非交易行  四、用先进先出把流水配成交易  五、交割单里没有、必须自己补的三类数据  六、期货和外汇的差别  写在最后   很多人想统计自己的交易，卡在第一步：数据拿不出来，或者拿出来发现不是自">
+<meta property="og:type" content="article">
+<meta property="og:title" content="券商交割单导出到能用，中间有五步：字段对照表和三类必须自己补的数据">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260912-export-broker-statements/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;export-broker-statements&#x2F;   一、导出时的三条限制  二、交割单字段对照表  三、必须剔除的六类非交易行  四、用先进先出把流水配成交易  五、交割单里没有、必须自己补的三类数据  六、期货和外汇的差别  写在最后   很多人想统计自己的交易，卡在第一步：数据拿不出来，或者拿出来发现不是自">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-12T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.877Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="外汇">
+<meta property="article:tag" content="期货">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-export-broker-statements/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260912-export-broker-statements/","path":"交易/20260912-export-broker-statements/","title":"券商交割单导出到能用，中间有五步：字段对照表和三类必须自己补的数据"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>券商交割单导出到能用，中间有五步：字段对照表和三类必须自己补的数据 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%AF%BC%E5%87%BA%E6%97%B6%E7%9A%84%E4%B8%89%E6%9D%A1%E9%99%90%E5%88%B6"><span class="nav-number">1.</span> <span class="nav-text">一、导出时的三条限制</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%BA%A4%E5%89%B2%E5%8D%95%E5%AD%97%E6%AE%B5%E5%AF%B9%E7%85%A7%E8%A1%A8"><span class="nav-number">2.</span> <span class="nav-text">二、交割单字段对照表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%BF%85%E9%A1%BB%E5%89%94%E9%99%A4%E7%9A%84%E5%85%AD%E7%B1%BB%E9%9D%9E%E4%BA%A4%E6%98%93%E8%A1%8C"><span class="nav-number">3.</span> <span class="nav-text">三、必须剔除的六类非交易行</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E7%94%A8%E5%85%88%E8%BF%9B%E5%85%88%E5%87%BA%E6%8A%8A%E6%B5%81%E6%B0%B4%E9%85%8D%E6%88%90%E4%BA%A4%E6%98%93"><span class="nav-number">4.</span> <span class="nav-text">四、用先进先出把流水配成交易</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E4%BA%A4%E5%89%B2%E5%8D%95%E9%87%8C%E6%B2%A1%E6%9C%89%E3%80%81%E5%BF%85%E9%A1%BB%E8%87%AA%E5%B7%B1%E8%A1%A5%E7%9A%84%E4%B8%89%E7%B1%BB%E6%95%B0%E6%8D%AE"><span class="nav-number">5.</span> <span class="nav-text">五、交割单里没有、必须自己补的三类数据</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E6%9C%9F%E8%B4%A7%E5%92%8C%E5%A4%96%E6%B1%87%E7%9A%84%E5%B7%AE%E5%88%AB"><span class="nav-number">6.</span> <span class="nav-text">六、期货和外汇的差别</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">7.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E8%A7%84%E5%88%99%E5%8D%A1%E7%89%87"><span class="nav-number">7.1.</span> <span class="nav-text">交易规则卡片</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%E6%97%A5%E8%AE%B0"><span class="nav-number">7.2.</span> <span class="nav-text">交易复盘日记</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">7.3.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">8.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">9.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Excel-%E5%81%9A%E8%B5%84%E9%87%91%E6%9B%B2%E7%BA%BF%EF%BC%9A%E5%9B%9B%E6%AD%A5%E5%85%AC%E5%BC%8F%E9%93%BE%EF%BC%8C%E4%BB%A5%E5%8F%8A%E4%B8%AD%E9%80%94%E5%85%A5%E9%87%91%E4%BC%9A%E6%8A%8A%E5%9B%9E%E6%92%A4%E7%AE%97%E5%B0%8F%E5%A4%9A%E5%B0%91"><span class="nav-number">9.1.</span> <span class="nav-text">Excel 做资金曲线：四步公式链，以及中途入金会把回撤算小多少</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%B6%E7%9B%98%E5%90%8E%E5%A4%8D%E7%9B%98%E7%9C%8B%E5%93%AA%E4%B8%83%E4%B8%AA%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%AF%8F%E4%B8%AA%E6%A0%87%E6%B3%A8%E8%80%97%E6%97%B6%EF%BC%8C%E5%85%A8%E7%A8%8B-18-%E5%88%86%E9%92%9F%E5%81%9A%E5%BE%97%E5%AE%8C"><span class="nav-number">9.2.</span> <span class="nav-text">收盘后复盘看哪七个数据：每个标注耗时，全程 18 分钟做得完</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Excel-%E7%BB%9F%E8%AE%A1%E4%BA%A4%E6%98%93%E7%9A%84%E5%85%AC%E5%BC%8F%E6%80%8E%E4%B9%88%E5%86%99%EF%BC%9A%E5%8F%AF%E7%9B%B4%E6%8E%A5%E7%B2%98%E8%B4%B4%E7%9A%84%E5%8D%81%E5%9B%9B%E6%9D%A1%EF%BC%8C%E5%90%AB%E7%94%A8%E6%BB%9A%E5%8A%A8%E6%9C%80%E5%A4%A7%E5%80%BC%E7%AE%97%E7%9A%84%E7%9C%9F%E5%9B%9E%E6%92%A4"><span class="nav-number">9.3.</span> <span class="nav-text">Excel 统计交易的公式怎么写：可直接粘贴的十四条，含用滚动最大值算的真回撤</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E6%97%A5%E8%AE%B0%E5%88%B0%E5%BA%95%E6%9C%89%E6%B2%A1%E6%9C%89%E7%94%A8%EF%BC%9F%E5%86%99%E4%BA%86%E4%B8%89%E5%B9%B4%E7%9A%84%E4%BA%BA%E5%91%8A%E8%AF%89%E4%BD%A0%E7%AD%94%E6%A1%88"><span class="nav-number">9.4.</span> <span class="nav-text">交易日记到底有没有用？写了三年的人告诉你答案</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BB%99%E6%AF%8F%E7%AC%94%E4%BA%A4%E6%98%93%E6%89%93%E5%88%86%E6%80%8E%E4%B9%88%E8%AE%BE%E8%AE%A1%E6%89%8D%E6%9C%89%E7%94%A8%EF%BC%9A%E4%BA%94%E9%A1%B9%E5%90%84-20-%E5%88%86%EF%BC%8C%E5%85%A8%E9%83%A8%E5%8F%AA%E6%89%93%E6%89%A7%E8%A1%8C%E4%B8%8D%E6%89%93%E7%9B%88%E4%BA%8F"><span class="nav-number">9.5.</span> <span class="nav-text">给每笔交易打分怎么设计才有用：五项各 20 分，全部只打执行不打盈亏</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%8D%E7%9B%98%E8%AF%A5%E6%88%AA%E5%9B%BE%E5%93%AA%E4%BA%9B%E4%B8%9C%E8%A5%BF%EF%BC%9A%E4%BA%94%E5%BC%A0%E5%9B%BE%E5%8A%A0%E4%B8%89%E6%9D%A1%E6%A0%87%E6%B3%A8%E8%A7%84%E5%88%99%EF%BC%8C%E4%BA%8B%E5%90%8E%E7%9C%8B%E5%BE%97%E6%87%82%E7%9A%84%E5%85%B3%E9%94%AE%E5%9C%A8%E6%97%B6%E7%82%B9%E4%B8%8D%E5%9C%A8%E7%94%BB%E8%B4%A8"><span class="nav-number">9.6.</span> <span class="nav-text">复盘该截图哪些东西：五张图加三条标注规则，事后看得懂的关键在时点不在画质</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-export-broker-statements/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="券商交割单导出到能用，中间有五步：字段对照表和三类必须自己补的数据 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          券商交割单导出到能用，中间有五步：字段对照表和三类必须自己补的数据
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-12 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-12T12:00:00+08:00">2026-09-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4.1k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/export-broker-statements/">https://www.xtradingtime.com/articles/export-broker-statements/</a></p>
+</blockquote>
+<ul>
+<li><p>一、导出时的三条限制</p>
+</li>
+<li><p>二、交割单字段对照表</p>
+</li>
+<li><p>三、必须剔除的六类非交易行</p>
+</li>
+<li><p>四、用先进先出把流水配成交易</p>
+</li>
+<li><p>五、交割单里没有、必须自己补的三类数据</p>
+</li>
+<li><p>六、期货和外汇的差别</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>很多人想统计自己的交易，卡在第一步：数据拿不出来，或者拿出来发现不是自己要的那个形状。交割单是一份按成交笔数记的资金流水，不是一份按交易记的记录。这两者之间隔着五步处理。这篇讲怎么把数据弄出来并处理成能算的形状，算出来之后用什么公式，Excel 统计交易的公式怎么写里有十四条可以直接粘贴的。</p>
+<h2 id="一、导出时的三条限制"><a href="#一、导出时的三条限制" class="headerlink" title="一、导出时的三条限制"></a>一、导出时的三条限制</h2><p>限制一，单次导出的时间跨度有上限。 常见的做法是一次最多导出三个月，一年的记录要分四次导，导完再拼到一张表上。拼的时候注意各次导出的列顺序是否一致，有的券商在不同时间段导出的列不完全相同。</p>
+<p>限制二，手机端能查到的历史比电脑端短。 手机端通常只保留最近一到两年，更早的要用电脑端的交易软件导。如果你打算换券商，先把全部历史导出来存好，销户之后就取不到了。</p>
+<p>限制三，非交易时段部分券商的导出功能受限。 遇到导不出来先换个交易日的盘中时段试一次，再去联系客服。</p>
+<p>导出格式优先选 Excel 或 CSV，不要选 PDF。PDF 转回表格的过程中数字列极易错位，你会在后面的统计里发现一些莫名其妙的数。</p>
+<h2 id="二、交割单字段对照表"><a href="#二、交割单字段对照表" class="headerlink" title="二、交割单字段对照表"></a>二、交割单字段对照表</h2><p>不同券商的列名不完全一样，但含义是这几种。先把你手上这份的列名和下表对上，再往下走。</p>
+<p>「成交金额」和「发生金额」的差额就是这笔的全部费用。 如果你的表里费用是分列的，把佣金、印花税、过户费、其他费加起来核对一遍，对不上说明有一列被漏掉了。</p>
+<p>A 股的现行费率口径：印花税 0.05%，卖出单边收取（2023 年 8 月 28 日起由 0.1% 减半）；过户费 0.001% 双边（2022 年 4 月 29 日起由 0.002% 下调）；佣金各家不同，通常有每笔最低 5 元的门槛。一次买入加卖出的往返成本按 0.102% 估算是合理的起点。最低 5 元这一项对小额交易的影响极大：一笔 2000 元的买入，佣金按比例只有几毛钱，实际收 5 元，成本率一下变成 0.25%，是正常水平的五倍。</p>
+<h2 id="三、必须剔除的六类非交易行"><a href="#三、必须剔除的六类非交易行" class="headerlink" title="三、必须剔除的六类非交易行"></a>三、必须剔除的六类非交易行</h2><p>交割单里混着大量不是交易的记录，不剔除的话你的胜率和笔数全是错的。</p>
+<p>按「操作」或「摘要」列筛，剔除这六类：银证转账（资金进出账户，不是交易）、股息入账与红股入账（分红送转，会凭空多出一笔「收益」）、新股申购与中签缴款（申购流程会产生多行记录）、ETF 申购赎回（如果你不是在做套利，这类记录会污染统计）、撤单与废单（有的券商会记一行金额为零的记录）、利息归本（活期结息）。</p>
+<p>剔除方法：把「操作」列做成筛选，只保留「证券买入」和「证券卖出」两类（不同券商的字样可能是「买入」「卖出」或者「担保品买入」「担保品卖出」），其余全部删掉。删之前先把原始表另存一份，清洗过程中出错还能回头。</p>
+<h2 id="四、用先进先出把流水配成交易"><a href="#四、用先进先出把流水配成交易" class="headerlink" title="四、用先进先出把流水配成交易"></a>四、用先进先出把流水配成交易</h2><p>这是整个流程里唯一有点技术含量的一步。</p>
+<p>交割单按成交笔数记，一次下单分三笔成交就有三行；你分四次建仓、两次减仓，交割单上是六行，而你心里认为这是一笔交易。统计需要的是「一笔交易」这个粒度，所以要把流水配对。</p>
+<p>最简单可靠的方法是先进先出（FIFO）：同一个标的，把买入记录按时间排成一个队列，每来一笔卖出，就从队列最前面开始扣数量，扣完为止。</p>
+<p>举个具体的例子。你在某只股票上的记录是：买入 1000 股@10 元，买入 1000 股@11 元，卖出 1500 股@12 元。按先进先出配对得到两笔交易：第一笔 1000 股，10 元买 12 元卖；第二笔 500 股，11 元买 12 元卖；队列里还剩 500 股@11 元没有平掉，属于未了结持仓，不进统计。</p>
+<p>同一天的多笔成交可以先合并成加权平均价再配对，这样能把行数压下来。合并公式就是成交金额总和除以成交数量总和。</p>
+<p>配对完成之后，每一笔交易的净盈亏等于：卖出的发生金额减去买入的发生金额（按配对的数量比例分摊）。用发生金额而不是成交金额，费用就自动扣干净了，不用单独再算一遍。</p>
+<h2 id="五、交割单里没有、必须自己补的三类数据"><a href="#五、交割单里没有、必须自己补的三类数据" class="headerlink" title="五、交割单里没有、必须自己补的三类数据"></a>五、交割单里没有、必须自己补的三类数据</h2><p>这三类数据决定了你的统计能不能诊断问题，而交割单里一个都没有。</p>
+<p>第一类，计划止损位和计划风险金额。 这是开仓那一刻就确定的数，事后补不回来。有了它才能算出每笔交易的 R 倍数，也才能区分「行情不配合」和「止损没守住」这两种完全不同的亏损。从今天开始记，三个月后你会有足够的样本。</p>
+<p>第二类，入场理由和所属策略。 不标策略，你就没法回答「哪套打法在赚钱」这个问题。一个字母或者两个字的标签就够，不需要写小作文。</p>
+<p>第三类，是否按计划执行。 一个是或否的标记。这一列是所有诊断的起点，从交易记录里找问题里讲了怎么用它反推出真正的问题。</p>
+<p>补数据的方式决定了你的记录能不能坚持下来。当天收盘后花两分钟补这三列是可行的，攒一周再补基本不可能，因为你已经不记得当时在想什么。坚持的办法见交易记录怎么坚持记下去。</p>
+<h2 id="六、期货和外汇的差别"><a href="#六、期货和外汇的差别" class="headerlink" title="六、期货和外汇的差别"></a>六、期货和外汇的差别</h2><p>期货的交割单多了平今和平昨的区分，因为两者手续费率不同，有些品种平今仓的费率高出很多。配对时要按软件给出的开平标志来，不要自己按先进先出推，因为期货的平仓方向是下单时就指定的。</p>
+<p>外汇平台导出的是账户报表，通常是 HTML 或表格格式，好处是它本身就是按「一笔交易」记的，开仓价、平仓价、手数、盈亏、隔夜利息都在一行里，省掉了配对这一步。要补的仍然是计划止损和执行情况那三列。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>这套流程第一次做会花一两个小时，之后每个月只需要十几分钟。真正的分水岭在第五节：交割单给你的是发生了什么，你自己补的三列才回答为什么。只导不补的人，统计出来的是一份成绩单，诊断不出任何问题。</p>
+<p>工具选哪个是下一层的问题，三类记录工具各自的能力边界见交易记录软件怎么选，字段该设哪些见交易记录表模板。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。交易有风险，入市须谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="交易规则卡片"><a href="#交易规则卡片" class="headerlink" title="交易规则卡片"></a>交易规则卡片</h3><p>把你的进场、止损、出场规则写成卡片，下单前过一遍，防止临盘改主意</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>配套复盘工具</p>
+<h3 id="交易复盘日记"><a href="#交易复盘日记" class="headerlink" title="交易复盘日记"></a>交易复盘日记</h3><p>道理看懂了，手还是不听话。把每一笔的理由和情绪记下来，一周之后你自己就能看出问题出在哪。</p>
+<p>免费注册即可开始记录</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>复盘的三个层级</p>
+<p>每笔两分钟填五列，每月两小时走四步，每年看四件事。最有价值的是三种分类统计：按进场理由、按时段、按情绪。它们分别告诉你该砍掉什么机会、什么时段不做、要处理哪个偏误。</p>
+<p>怎么统计自己的胜率</p>
+<p>先把口径定死，样本至少 30 笔。三种分类统计的价值远高于总胜率：按进场理由、按时段、按执行评分。统计的目的是找出该砍掉什么，不是给自己打分。</p>
+<p>波段持仓每天两分钟</p>
+<p>六项检查表：结构、止损位、进场理由、反向信号、时间、总风险。两项不合格减仓，三项不合格出场，而且要在收盘后做，盘中的波动会影响判断。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="Excel-做资金曲线：四步公式链，以及中途入金会把回撤算小多少"><a href="#Excel-做资金曲线：四步公式链，以及中途入金会把回撤算小多少" class="headerlink" title="Excel 做资金曲线：四步公式链，以及中途入金会把回撤算小多少"></a>Excel 做资金曲线：四步公式链，以及中途入金会把回撤算小多少</h3><p>资金曲线的公式链只有四步：逐笔盈亏、累计权益、滚动峰值、回撤，其中最大回撤必须用滚动最大值算，用最高权益减最低权益会把回撤算大好几倍。但只做到这一步还不够：中途入金出金会人为抬高峰值，让后面的回撤被系统性低估。这篇给出四步公式链、画曲线和水下图的设置、单位净值法的六列公式，以及一份六笔数据的完整验算，三种算法算出 15.42%、13.59%、54.82% 三个数。</p>
+<h3 id="收盘后复盘看哪七个数据：每个标注耗时，全程-18-分钟做得完"><a href="#收盘后复盘看哪七个数据：每个标注耗时，全程-18-分钟做得完" class="headerlink" title="收盘后复盘看哪七个数据：每个标注耗时，全程 18 分钟做得完"></a>收盘后复盘看哪七个数据：每个标注耗时，全程 18 分钟做得完</h3><p>多数人的收盘复盘做不下去，不是因为懒，是因为流程里塞了做不完的东西：翻新闻、看研报、把当天所有股票扫一遍，一小时过去还没得出任何结论。复盘要能天天做，就必须能在二十分钟内做完。这篇给出七个数据、每个数据的具体耗时和读法、七个数一起指向的那一个结论，以及只有十分钟时该砍掉哪两个的精简版。附和大盘复盘的分工说明。</p>
+<h3 id="Excel-统计交易的公式怎么写：可直接粘贴的十四条，含用滚动最大值算的真回撤"><a href="#Excel-统计交易的公式怎么写：可直接粘贴的十四条，含用滚动最大值算的真回撤" class="headerlink" title="Excel 统计交易的公式怎么写：可直接粘贴的十四条，含用滚动最大值算的真回撤"></a>Excel 统计交易的公式怎么写：可直接粘贴的十四条，含用滚动最大值算的真回撤</h3><p>网上流传的交易统计表有一个共同的错，最大回撤用最高权益减最低权益。只要最低点出现在最高点之前，这个算法就会把回撤算大一倍以上。本文给出一套固定列位的表格结构和十四条可以直接粘贴的公式，覆盖胜率、盈亏比、期望值、利润因子、用滚动最大值算的真回撤、最长连亏和当前连亏，每条都说清数据在哪几列、公式放哪个单元格、算出来是什么，并附一份五笔假数据的完整验算和旧版 Excel 与 WPS 的替代写法。</p>
+<h3 id="交易日记到底有没有用？写了三年的人告诉你答案"><a href="#交易日记到底有没有用？写了三年的人告诉你答案" class="headerlink" title="交易日记到底有没有用？写了三年的人告诉你答案"></a>交易日记到底有没有用？写了三年的人告诉你答案</h3><p>交易日记有用吗？要不要写交易日记？这个问题没法一句话回答，因为大多数人写的交易日记确实没用：记成流水账、记完不回看，写半年账户还是老样子。但真正有用的交易日记，能帮你看见自己反复犯的坏习惯、把模糊的感觉变成可对比的数据。这篇用写了三年的真实视角，讲清楚交易日记的作用到底是什么、交易日记值得写吗、有用的和没用的差在哪。</p>
+<h3 id="给每笔交易打分怎么设计才有用：五项各-20-分，全部只打执行不打盈亏"><a href="#给每笔交易打分怎么设计才有用：五项各-20-分，全部只打执行不打盈亏" class="headerlink" title="给每笔交易打分怎么设计才有用：五项各 20 分，全部只打执行不打盈亏"></a>给每笔交易打分怎么设计才有用：五项各 20 分，全部只打执行不打盈亏</h3><p>给交易打分最常见的设计错误是把盈亏算进分数，那样打出来的分只是盈亏的另一种写法，不提供新信息。有用的打分表只评执行：信号判定、仓位计算、止损设置、出场执行、记录完成，五项各 20 分，满分 100，及格线 80 分对应站内执行率口径。这篇给五项的评分细则、及格线的来源、分数和盈亏的四种组合各说明什么，以及三个会让打分失效的设计陷阱。</p>
+<h3 id="复盘该截图哪些东西：五张图加三条标注规则，事后看得懂的关键在时点不在画质"><a href="#复盘该截图哪些东西：五张图加三条标注规则，事后看得懂的关键在时点不在画质" class="headerlink" title="复盘该截图哪些东西：五张图加三条标注规则，事后看得懂的关键在时点不在画质"></a>复盘该截图哪些东西：五张图加三条标注规则，事后看得懂的关键在时点不在画质</h3><p>复盘截图最常见的问题是只截一张成交之后的图，那张图上的信息量接近于零，因为结果已经写在价格上了。真正有价值的是五个时点的截图：信号出现时、下单前、入场后 5 根 K 线、出场时、以及第二天的验证图。每张图必须带三条标注：时间戳、当时的判断、当时的计划价位。这篇给五张图的截取时机、标注规则和一条最容易被忽略的命名规范。</p>
+<p>配套免费工具</p>
+<p>交易规则卡片</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E5%A4%96%E6%B1%87/" rel="tag"># 外汇</a>
+              <a href="/tags/%E6%9C%9F%E8%B4%A7/" rel="tag"># 期货</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260912-family-opposes-my-trading/" rel="prev" title="家里人反对我做交易：先分清他们反对的是四件事里的哪一件">
+                  <i class="fa fa-angle-left"></i> 家里人反对我做交易：先分清他们反对的是四件事里的哪一件
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260912-expected-value-calculation/" rel="next" title="期望值怎么算：三步公式加一次成本修正，算出你每笔平均赚多少">
+                  期望值怎么算：三步公式加一次成本修正，算出你每笔平均赚多少 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

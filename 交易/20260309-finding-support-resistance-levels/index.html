@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;finding-support-resistance-levels&#x2F;   引子  第一步：先确定时间框架，从大到小  第二步：什么样的位置才叫”有效”支撑阻力  第三类来源：你必须关注的三类支撑阻力  来源一：历史高低点  来源二：盘整区域  来源三：心理整数关口  第四步：实操画图完整流程与位置评级  实操流程">
+<meta property="og:type" content="article">
+<meta property="og:title" content="如何高效寻找支撑阻力位（完整版）">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260309-finding-support-resistance-levels/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;finding-support-resistance-levels&#x2F;   引子  第一步：先确定时间框架，从大到小  第二步：什么样的位置才叫”有效”支撑阻力  第三类来源：你必须关注的三类支撑阻力  来源一：历史高低点  来源二：盘整区域  来源三：心理整数关口  第四步：实操画图完整流程与位置评级  实操流程">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-03-09T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.812Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="交易心理">
+<meta property="article:tag" content="仓位管理">
+<meta property="article:tag" content="支撑阻力">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260309-finding-support-resistance-levels/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260309-finding-support-resistance-levels/","path":"交易/20260309-finding-support-resistance-levels/","title":"如何高效寻找支撑阻力位（完整版）"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>如何高效寻找支撑阻力位（完整版） | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%95%E5%AD%90"><span class="nav-number">1.</span> <span class="nav-text">引子</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E5%85%88%E7%A1%AE%E5%AE%9A%E6%97%B6%E9%97%B4%E6%A1%86%E6%9E%B6%EF%BC%8C%E4%BB%8E%E5%A4%A7%E5%88%B0%E5%B0%8F"><span class="nav-number">2.</span> <span class="nav-text">第一步：先确定时间框架，从大到小</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E4%BB%80%E4%B9%88%E6%A0%B7%E7%9A%84%E4%BD%8D%E7%BD%AE%E6%89%8D%E5%8F%AB%E2%80%9D%E6%9C%89%E6%95%88%E2%80%9D%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B"><span class="nav-number">3.</span> <span class="nav-text">第二步：什么样的位置才叫”有效”支撑阻力</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E7%B1%BB%E6%9D%A5%E6%BA%90%EF%BC%9A%E4%BD%A0%E5%BF%85%E9%A1%BB%E5%85%B3%E6%B3%A8%E7%9A%84%E4%B8%89%E7%B1%BB%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B"><span class="nav-number">4.</span> <span class="nav-text">第三类来源：你必须关注的三类支撑阻力</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9D%A5%E6%BA%90%E4%B8%80%EF%BC%9A%E5%8E%86%E5%8F%B2%E9%AB%98%E4%BD%8E%E7%82%B9"><span class="nav-number">4.1.</span> <span class="nav-text">来源一：历史高低点</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9D%A5%E6%BA%90%E4%BA%8C%EF%BC%9A%E7%9B%98%E6%95%B4%E5%8C%BA%E5%9F%9F"><span class="nav-number">4.2.</span> <span class="nav-text">来源二：盘整区域</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9D%A5%E6%BA%90%E4%B8%89%EF%BC%9A%E5%BF%83%E7%90%86%E6%95%B4%E6%95%B0%E5%85%B3%E5%8F%A3"><span class="nav-number">4.3.</span> <span class="nav-text">来源三：心理整数关口</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E5%9B%9B%E6%AD%A5%EF%BC%9A%E5%AE%9E%E6%93%8D%E7%94%BB%E5%9B%BE%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E4%B8%8E%E4%BD%8D%E7%BD%AE%E8%AF%84%E7%BA%A7"><span class="nav-number">5.</span> <span class="nav-text">第四步：实操画图完整流程与位置评级</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9E%E6%93%8D%E6%B5%81%E7%A8%8B"><span class="nav-number">5.1.</span> <span class="nav-text">实操流程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BB%99%E4%BD%8D%E7%BD%AE%E8%AF%84%E7%BA%A7%EF%BC%9A%E5%BC%BA%E3%80%81%E4%B8%AD%E3%80%81%E5%BC%B1"><span class="nav-number">5.2.</span> <span class="nav-text">给位置评级：强、中、弱</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">6.</span> <span class="nav-text">总结</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E8%AF%86%E5%88%AB%E7%BB%83%E4%B9%A0"><span class="nav-number">6.1.</span> <span class="nav-text">支撑阻力识别练习</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">6.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">7.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">8.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E4%BD%9C%E7%94%A8%E7%9A%84%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BB%B7%E6%A0%BC%E4%BC%9A%E5%9C%A8%E8%BF%99%E9%87%8C%E5%81%9C%E4%B8%8B%E6%9D%A5"><span class="nav-number">8.1.</span> <span class="nav-text">支撑阻力作用的底层原理：为什么价格会在这里停下来</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E5%9C%A8%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F%E4%B8%AD%E7%9A%84%E9%87%8D%E8%A6%81%E4%BD%9C%E7%94%A8"><span class="nav-number">8.2.</span> <span class="nav-text">支撑阻力在交易系统中的重要作用</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%A7%E9%81%93%E8%87%B3%E7%AE%80%EF%BC%9A%E4%B8%89%E6%9D%BF%E6%96%A7%E4%BA%A4%E6%98%93%E5%AE%9E%E6%88%98%E6%89%8B%E5%86%8C"><span class="nav-number">8.3.</span> <span class="nav-text">大道至简：三板斧交易实战手册</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B6%8B%E5%8A%BF%E7%BA%BF%E7%94%BB%E5%9C%A8%E5%93%AA%E6%89%8D%E7%AE%97%E6%9C%89%E6%95%88%EF%BC%9A%E4%BA%94%E6%9D%A1%E8%A7%84%E5%88%99%EF%BC%8C%E8%AE%A9%E4%B8%A4%E4%B8%AA%E4%BA%BA%E7%94%BB%E5%87%BA%E5%90%8C%E4%B8%80%E6%9D%A1%E7%BA%BF"><span class="nav-number">8.4.</span> <span class="nav-text">趋势线画在哪才算有效：五条规则，让两个人画出同一条线</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E5%8E%8B%E5%8A%9B%E4%BD%8D%E6%80%8E%E4%B9%88%E7%94%BB%E6%89%8D%E4%B8%8D%E6%98%AF%E8%87%AA%E5%B7%B1%E7%9E%8E%E7%94%BB%EF%BC%9A%E5%85%AD%E6%9D%A1%E8%A7%84%E5%88%99%EF%BC%8C%E7%94%BB%E5%AE%8C%E8%83%BD%E4%BA%A4%E7%BB%99%E5%88%AB%E4%BA%BA%E5%A4%8D%E6%A0%B8"><span class="nav-number">8.5.</span> <span class="nav-text">支撑压力位怎么画才不是自己瞎画：六条规则，画完能交给别人复核</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A6%82%E4%BD%95%E8%AF%86%E5%88%AB%E5%B8%82%E5%9C%BA%E5%8A%A8%E8%83%BD%EF%BC%9A%E8%B6%8B%E5%8A%BF%E7%9A%84%E7%87%83%E6%96%99%E5%9C%A8%E5%93%AA%E9%87%8C"><span class="nav-number">8.6.</span> <span class="nav-text">如何识别市场动能：趋势的燃料在哪里</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260309-finding-support-resistance-levels/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="如何高效寻找支撑阻力位（完整版） | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          如何高效寻找支撑阻力位（完整版）
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-03-09 12:00:00" itemprop="dateCreated datePublished" datetime="2026-03-09T12:00:00+08:00">2026-03-09</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>7.7k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>7 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/finding-support-resistance-levels/">https://www.xtradingtime.com/articles/finding-support-resistance-levels/</a></p>
+</blockquote>
+<ul>
+<li><p>引子</p>
+</li>
+<li><p>第一步：先确定时间框架，从大到小</p>
+</li>
+<li><p>第二步：什么样的位置才叫”有效”支撑阻力</p>
+</li>
+<li><p>第三类来源：你必须关注的三类支撑阻力</p>
+</li>
+<li><p>来源一：历史高低点</p>
+</li>
+<li><p>来源二：盘整区域</p>
+</li>
+<li><p>来源三：心理整数关口</p>
+</li>
+<li><p>第四步：实操画图完整流程与位置评级</p>
+</li>
+<li><p>实操流程</p>
+</li>
+<li><p>给位置评级：强、中、弱</p>
+</li>
+<li><p>总结</p>
+</li>
+</ul>
+<p></p>
+<p>支撑阻力位是技术分析的地基。地基打不好，建再高的楼都会塌。这篇文章把三节课的内容合并成一篇完整实操指南，从选时间框架开始，到最后给每个位置评级，手把手讲清楚。</p>
+<h2 id="引子"><a href="#引子" class="headerlink" title="引子"></a>引子</h2><p>我见过太多交易者的图表，密密麻麻画了几十条线，红的蓝的绿的，看起来专业无比。但一问他们”这条线为什么画在这里”，大多数人说不清楚。</p>
+<p>这是一个很普遍的问题：很多人在学技术分析时把支撑阻力当成一种感觉，“这里好像是个压力””那里应该有支撑”，然后随手画一条线上去。这样画出来的线，当然没用。</p>
+<p>支撑阻力位不是你认为价格会停的地方，而是价格在历史上真实停过的地方，或者是市场上大多数参与者都在关注的价格区域。这两者之间有本质区别。</p>
+<p>前者靠猜，后者靠逻辑。</p>
+<p>这篇文章把寻找支撑阻力位的完整方法从头讲到尾，分成四个部分：第一，先确定时间框架；第二，理解什么样的位置才是有效的；第三，掌握三类最重要的支撑阻力来源；第四，学会实操画图的完整流程，并给位置评级。</p>
+<p>读完这篇文章，你应该能把图表上那些随意画的线全部删掉，重新画一套清晰、有逻辑的支撑阻力体系。</p>
+<h2 id="第一步：先确定时间框架，从大到小"><a href="#第一步：先确定时间框架，从大到小" class="headerlink" title="第一步：先确定时间框架，从大到小"></a>第一步：先确定时间框架，从大到小</h2><p>这是绝大多数初学者跳过的一步。他们直接打开五分钟图开始画线，然后困惑为什么自己画的位置总是不准。</p>
+<p>从大周期到小周期，这个顺序不能反过来。</p>
+<p>原因很简单：大周期的支撑阻力位，比小周期的支撑阻力位有更强的约束力。一个月线级别的关键高点，会影响日线、四小时、一小时甚至更小周期上的走势。如果你只看小周期画线，你看到的只是局部，你很可能在大周期的关键位置面前搞不清方向。</p>
+<p>正确的操作顺序是这样的：</p>
+<p>第一层：月线或周线，找大结构</p>
+<p>先打开月线或周线图，这是最重要的一步。你要在这里找的是近几年甚至更长时间范围内，价格最明显的高点和低点在哪里。这些位置通常会成为最强的支撑阻力区域。</p>
+<p>很多交易者嫌周线月线”太慢”，不愿意看。这是个错误的想法。你在日线上一直搞不清楚的位置，放到周线月线上往往一眼就能看清楚那里到底有没有意义。</p>
+<p>第二层：日线，找中级结构</p>
+<p>在周线月线上找完大框架之后，切换到日线。日线上你要找的是过去半年到一年内的重要高低点和盘整区域。这些是你日内交易和波段交易的主要参考框架。</p>
+<p>日线是大多数专业交易者分析行情的核心周期。在日线上确认好的支撑阻力位，有相当高的可信度。</p>
+<p>第三层：四小时或一小时，找细节</p>
+<p>最后才是四小时或一小时。在这个层面，你要找的是短期内价格的明显摆动点。这些位置更适合用来精确入场和管理仓位，而不是用来判断行情方向。</p>
+<p>记住一个原则：大周期的位置决定方向，小周期的位置决定执行。</p>
+<p>如果你在做日线级别的波段交易，那么日线上的支撑阻力是你的核心依据。如果你是做日内短线，那么你需要先搞清楚日线上的结构在哪里，然后才在四小时或一小时上找具体入场点。</p>
+<p>绝对不能做的事情是：在日线级别的强支撑位上，用小周期的弱阻力位去判断阻力更强。大周期永远优先。</p>
+<p>这个顺序建立好之后，你才有资格往下走，开始画具体的位置。</p>
+<h2 id="第二步：什么样的位置才叫”有效”支撑阻力"><a href="#第二步：什么样的位置才叫”有效”支撑阻力" class="headerlink" title="第二步：什么样的位置才叫”有效”支撑阻力"></a>第二步：什么样的位置才叫”有效”支撑阻力</h2><p>不是所有的高点和低点都值得标注。很多人在图表上看到一个稍微突出的高点就画一条线，这会产生大量噪音，让图表失去参考价值。</p>
+<p>有效支撑阻力位有几个核心特征：</p>
+<p>特征一：价格在这里有明显的反转或停顿</p>
+<p>有效的支撑阻力位，是价格真实反应过的地方。具体来说，就是价格到达这个区域后，出现了明显的方向性反转，或者至少出现了明显的停顿和震荡。</p>
+<p>“明显”这个词很重要。价格稍微抖动一下就继续走，那不叫反应。你要找的是K线图上能一眼看出来的、价格明显受到约束的地方。</p>
+<p>特征二：被测试的次数越多，位置越重要</p>
+<p>一个好的支撑阻力位，不是只反应过一次，而是多次被测试后依然有效。价格每次回到这个区域都发生反应，说明市场上很多参与者都把这个价格视为重要的参考点。</p>
+<p>被测试次数越多，这个位置的”知名度”就越高，市场参与者就会更倾向于在这里做出反应。这是一个自我强化的过程。</p>
+<p>当然，这里有一个重要的补充：一个位置被测试的次数越多，被真正突破的概率也会逐渐上升。一个支撑位被测试了五六次还没突破，那每测试一次，里面的买单就会被消耗一部分，最终有可能在某次测试中被彻底突破。所以被测试次数多代表位置重要，但不代表位置无敌。</p>
+<p>特征三：离当前价格越近越有参考价值</p>
+<p>五年前的高点和三个月前的高点，谁更有参考价值？大多数情况下是三个月前的。市场有记忆，但这个记忆会随时间衰减。太久远的历史位置，虽然不能完全忽略（特别是月线级别的大位置），但在实际操作中的优先级低于近期的关键位置。</p>
+<p>特征四：不是随意画的线，而是有明确锚点的区域</p>
+<p>这一点至关重要：支撑阻力不是线，是区域。</p>
+<p>很多教材画的都是精确的水平线，但真实市场中，价格极少会精确到某个点位然后反转。它通常会在某个价格区域内反复震荡，然后再决定方向。</p>
+<p>所以正确的做法是画一个区域（一个矩形框或者两条线之间的区间），而不是一条精确的线。这个区域的上下边界，通常参考这个位置上多次反应时的最高点和最低点的大致范围。</p>
+<p>有没有明确的锚点，是区分”有根据的区域”和”随意画的线”的核心标准。你画的每一个支撑阻力区域，都应该能说出来：为什么画在这里？历史上哪几个时间点的价格行为支持这个区域？</p>
+<p>如果说不出来，就删掉。</p>
+<p>没有锚点的线是噪音，有锚点的区域才是信号。</p>
+<h2 id="第三类来源：你必须关注的三类支撑阻力"><a href="#第三类来源：你必须关注的三类支撑阻力" class="headerlink" title="第三类来源：你必须关注的三类支撑阻力"></a>第三类来源：你必须关注的三类支撑阻力</h2><p>知道了什么叫”有效”，接下来要搞清楚从哪里找。支撑阻力有很多种来源，但有三类是最重要的，也是最被市场广泛认可的。</p>
+<h3 id="来源一：历史高低点"><a href="#来源一：历史高低点" class="headerlink" title="来源一：历史高低点"></a>来源一：历史高低点</h3><p>这是最直接、最基础的来源，也是最不容易出错的来源。</p>
+<p>历史高低点之所以重要，逻辑很简单：价格在某个高点反转向下，意味着在那个价格上有大量的卖单；价格在某个低点反转向上，意味着在那个价格上有大量的买单。这些订单不会因为时间流逝就消失，当价格再次回到同一个区域，同样的力量仍然可能出现。</p>
+<p>在实操中，你要找的历史高低点，需要满足以下条件：</p>
+<p>第一，这个高点或低点要足够突出：它比周围的K线都高（或低），有明显的”尖顶”或”尖底”的形态，从图表上能一眼识别出来。</p>
+<p>第二，这个高点或低点之后的走势要足够有力：价格从这里离开之后，走了足够远的距离，说明当时这个价格上的买卖力量的不平衡是真实的、显著的。</p>
+<p>第三，如果这个高点或低点曾经是历史的最高价或最低价，那么它的重要性更高一个等级。</p>
+<p>历史高低点还有一个特殊作用：支撑和阻力会互换。一个之前起到支撑作用的历史低点，一旦被有效跌破，往往会在随后的反弹中变成阻力；反过来，一个之前起到阻力作用的历史高点，被有效突破之后，往往会在随后的回调中变成支撑。</p>
+<p>这个”支撑变阻力、阻力变支撑”的特征，在实战中非常好用。当价格突破了一个重要阻力位，然后回调测试这个位置时，如果这里出现了明显的支撑信号，那就是一个质量相当高的入场机会。</p>
+<h3 id="来源二：盘整区域"><a href="#来源二：盘整区域" class="headerlink" title="来源二：盘整区域"></a>来源二：盘整区域</h3><p>盘整区域是另一类非常重要的支撑阻力来源，但它比历史高低点更难识别，也更容易被初学者忽略。</p>
+<p>什么是盘整区域？就是价格在一个相对窄的范围内横向震荡了较长时间的区域。在这段时间内，价格反复上下波动，但没有形成明确的方向性突破。</p>
+<p>为什么盘整区域重要？</p>
+<p>因为价格在一个区域横向震荡的时间越长，市场参与者对这个价格区域的”熟悉程度”就越高。大量的交易在这个区间内发生，大量的参与者在这里建立了仓位。当价格最终从这个区间突破时，那些在错误方向上建仓的参与者会被迫离场，造成动能；而当价格在未来重新回到这个区间时，这里聚集的历史记忆依然会让市场产生明显的反应。</p>
+<p>识别盘整区域的方法比较直观：在图表上找那些价格来来回回、但一直在某个范围内走的区域。通常这种区域在视觉上会形成一个”箱体”的感觉。</p>
+<p>盘整区域的上边界和下边界，就是两个独立的支撑阻力位。上边界是阻力，下边界是支撑。一旦价格突破这个箱体，突破方向上的边界就会转换成相反属性的价格参考位。</p>
+<p>有一点需要特别注意：盘整区域要有一定的宽度才有意义。价格横了两三根K线算不上真正的盘整，你要找的是价格横了几十根甚至几百根K线、形成了明显范围的区域。</p>
+<p>价格在一个地方横得越久，离开这个地方之后对它的记忆就越深。</p>
+<h3 id="来源三：心理整数关口"><a href="#来源三：心理整数关口" class="headerlink" title="来源三：心理整数关口"></a>来源三：心理整数关口</h3><p>这是三类来源中最特殊的一类：它不来自于具体的价格行为，而来自于人类心理的共性。</p>
+<p>整数关口是指那些整数价格，比如黄金的1800美元、1900美元、2000美元；比特币的50000美元、100000美元；股票指数的3000点、4000点、5000点。</p>
+<p>为什么整数关口重要？</p>
+<p>因为人类天然对整数有偏好。无论是散户还是机构，在设置止损、止盈、限价单时，都倾向于使用整数价格。大量的订单聚集在整数位置，这就让整数关口天然地成为了市场的磁铁：价格在接近整数关口时会被吸引，到达整数关口后会遇到更多的阻力或支撑。</p>
+<p>整数关口的强度也有等级之分：</p>
+<p>最强的是大整数，比如100、1000、10000这类有大量零的数字，或者市场上被普遍关注的里程碑价格。</p>
+<p>次一级的是”半整数”，比如1850、1950这类以50结尾的价格，也有相当数量的参与者会把它当作参考点。</p>
+<p>普通整数（1、2、5这类以小整数结尾）的影响力相对有限，但在某些品种和时间框架上依然有参考价值。</p>
+<p>整数关口最好的用法，是作为其他类型支撑阻力位的补充验证。如果你在分析历史高低点或盘整区域时，发现那个位置恰好在一个重要的整数关口附近，那么这个位置的重要性会显著提升，因为有两种独立的力量都在支撑这个价格区域的有效性。</p>
+<h2 id="第四步：实操画图完整流程与位置评级"><a href="#第四步：实操画图完整流程与位置评级" class="headerlink" title="第四步：实操画图完整流程与位置评级"></a>第四步：实操画图完整流程与位置评级</h2><p>前三部分是理论框架，这一部分是实操。从打开图表到画完所有位置，完整的流程是什么？画完之后怎么给这些位置评级？</p>
+<h3 id="实操流程"><a href="#实操流程" class="headerlink" title="实操流程"></a>实操流程</h3><p>步骤一：从左往右，找显著摆动高低点</p>
+<p>打开图表，把时间往左边拉，让你能看到足够长的历史。然后从图表的最左边开始，往右边看，把那些明显突出的高点和低点一一找出来。</p>
+<p>判断一个高低点是否”显著”，用一个简单的标准：这个点比它左边和右边至少几根K线都高（低），而且价格从这里离开之后走了足够远的距离，让这个点在视觉上非常突出。</p>
+<p>不要试图找所有的高低点，只找那些你不需要仔细看就能立刻注意到的。如果你需要仔细研究才能确定某个点算不算高低点，那它可能不够显著，先跳过它。</p>
+<p>步骤二：标注区域，不画精确线</p>
+<p>找到显著高低点之后，在图表上标注的是区域而不是精确线。</p>
+<p>区域的宽度如何确定？通常是参考这个位置上价格的波动范围。比如一个高点，它的最高价是1850，但价格在到达这里之前有几根K线都在1840-1850之间震荡，那么这个支撑阻力区域就应该覆盖大约1840-1860这个范围，而不是只画一条1850的线。</p>
+<p>实际操作时，很多交易软件都支持画矩形框。用矩形框标注支撑阻力区域，比单独画一条线更准确也更直观。</p>
+<p>如果你更喜欢用两条线来界定区域，那就画两条线，分别代表区域的上边界和下边界。</p>
+<p>步骤三：同时检查盘整区域和整数关口</p>
+<p>找完显著摆动高低点之后，回头扫描一遍图表，看看是否有明显的盘整区域：那些价格横向震荡了很长时间的区块。把这些区域的上下边界也标注出来。</p>
+<p>然后检查整数关口。结合你已经标注的区域，看看有哪些整数价格在这些区域附近，或者有哪些整数关口本身就值得单独标注。</p>
+<p>步骤四：删掉多余的、太近的、重叠的位置</p>
+<p>画完所有位置之后，做一次整理。</p>
+<p>规则一：如果两个位置靠得太近（比如相差不到0.5%），合并成一个，取它们的平均值或覆盖它们的一个区域。</p>
+<p>规则二：如果某个位置你找不到足够充分的历史依据，或者它在图表上并不显著，直接删掉。</p>
+<p>规则三：检查整体密度。一张日线图上，有效的支撑阻力位通常在3到7个之间。如果你画了十几个，说明标准太宽松，需要再筛选一遍。</p>
+<h3 id="给位置评级：强、中、弱"><a href="#给位置评级：强、中、弱" class="headerlink" title="给位置评级：强、中、弱"></a>给位置评级：强、中、弱</h3><p>不是所有的支撑阻力位都一样重要。把它们区分开，在交易中会有实质性的帮助：强位置可以用来做主要决策，弱位置只能作为辅助参考。</p>
+<p>评级的维度主要有四个：</p>
+<p>维度一：所在时间框架</p>
+<p>月线级别的位置 &gt; 周线级别 &gt; 日线级别 &gt; 四小时级别 &gt; 更小周期。同等条件下，时间框架越大，位置越重要。</p>
+<p>维度二：被测试的次数</p>
+<p>被测试三次以上 &gt; 被测试两次 &gt; 只被测试一次。一次性反应的位置属于弱位，需要有其他维度的加分才能升级。</p>
+<p>维度三：价格反应的力度</p>
+<p>价格在这个位置反转时，走出了大幅度、高速度的K线，说明当时买卖双方力量的不平衡非常显著，这个位置就更重要。相比之下，如果价格在这里只是缓慢震荡然后方向不明确地走开，那这个位置的参考价值就有限。</p>
+<p>维度四：多重来源叠加</p>
+<p>如果一个价格区域同时满足以下多个条件：它是历史高低点、附近有一个整数关口、同时也是一段盘整区域的边界，那么这个位置是强位置，没有争议。相反，如果一个位置只有一种来源支撑，那需要其他维度来弥补。</p>
+<p>根据这四个维度，给位置打分：</p>
+<p>强位置：至少满足两个高评分维度。比如月线级别的历史高点，且该区域附近有整数关口，且价格从这里出发后走势强劲。这类位置应该把它当成主要决策依据，价格到达这里时，认真对待，在这里找信号，不要轻易忽略。</p>
+<p>中等位置：在一两个维度上比较突出，但没有多重加持。比如日线上被测试了两三次的历史低点，但没有整数关口，也没有盘整区域叠加。这类位置可以用来辅助判断，但不要单独依赖它做重大决策。</p>
+<p>弱位置：只有一个维度，且那个维度本身也不够强。比如四小时图上只被测试过一次的摆动高点。这类位置保留在图表上只是作为背景参考，不要当成主要依据。</p>
+<p>评级的实际用途是什么？</p>
+<p>当你的交易信号出现在一个强位置附近，你可以有更高的信心，配以更标准的仓位；当信号出现在弱位置附近，如果没有其他强有力的支撑因素，最好缩小仓位或者直接跳过这个机会。</p>
+<p>位置的强弱，最终影响的是你的仓位管理和止损设置，而不是”要不要交易”这个问题本身。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>把这篇文章的内容缩成四句话：</p>
+<p>第一，从大周期往小周期看，永远不要倒过来。大位置决定方向，小位置决定执行。</p>
+<p>第二，有效的支撑阻力位需要有历史锚点：价格真实反应过、被多次测试过、反应力度明显。不要随意画线。</p>
+<p>第三，三类最重要的来源：历史高低点、盘整区域、整数关口。三者叠加的位置是强位置，不能忽略。</p>
+<p>第四，画区域不画精确线。从左往右找显著点，标注区域，评级，删掉多余的。图表要清洁，位置要有依据。</p>
+<p>技术分析里有一种常见的误区，就是把支撑阻力当成一种玄学：“这里感觉有支撑”。实际上它是有方法可循的。只要方法对了，找出来的位置就不是你的主观臆测，而是大量市场参与者共同形成的客观参考区域。</p>
+<p>价格到了这些区域，不是一定会反转，但一定值得认真对待。</p>
+<p>图表上的支撑阻力位，不是你预测价格会停的地方，而是历史上价格真实停过的地方。这是你和市场唯一可靠的共识起点。</p>
+<p>如果这篇文章对你有帮助，点个「在看」让更多交易者看到。</p>
+<p>有问题欢迎在评论区交流，我会逐条回复。</p>
+<p>往期精选：</p>
+<ul>
+<li><p>画区不画线：支撑阻力的正确画法</p>
+</li>
+<li><p>支撑位和压力位：为什么有些有效有些直接被跌破</p>
+</li>
+<li><p>大周期定方向小周期找信号：三步搞定多周期交易</p>
+</li>
+</ul>
+<p>免责声明：本文内容仅供学习交流，不构成任何投资建议。交易有风险，入市需谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="支撑阻力识别练习"><a href="#支撑阻力识别练习" class="headerlink" title="支撑阻力识别练习"></a>支撑阻力识别练习</h3><p>随机给你一段真实行情，先画你的关键位，再看它后面到底怎么走</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>关键位分级：只做三分以上的</p>
+<p>图上能标出十几个位置，全都关注等于都不关注。用五个维度打分，只在三分以上的位置动手，同时记住一件反直觉的事：测试次数越多的位置，越接近失守。</p>
+<p>换手的痕迹怎么读</p>
+<p>密集区、真空带、换手后突破，三种表现的用法完全不同。密集区当阻力，真空带当加速区。判断关键位强弱时，「换手充不充分」比「被测试过几次」更本质。</p>
+<p>支撑与阻力会互相变身</p>
+<p>一个价位被有效突破之后，它的角色就反过来了。原来的阻力变支撑，原来的支撑变阻力。这不是玄学，是那批人的处境真的变了。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="支撑阻力作用的底层原理：为什么价格会在这里停下来"><a href="#支撑阻力作用的底层原理：为什么价格会在这里停下来" class="headerlink" title="支撑阻力作用的底层原理：为什么价格会在这里停下来"></a>支撑阻力作用的底层原理：为什么价格会在这里停下来</h3><p>技术分析里讲支撑阻力的文章遍地都是。但95%的内容只告诉你怎么画，没人告诉你为什么。今天这篇文章，我们不讲画线，讲原理，从订单流的角度，彻底解释清楚，为什么价格会在这里停下来。 引子：画线只是表象 很多人学支撑阻力的方式是这样的：找到前高前低，画一条线，然后等着看价格会不会在这里反弹。 这个方法本身没有大问题。但如果你不理解这条线背后发生了什么，你就无法判断：</p>
+<h3 id="支撑阻力在交易系统中的重要作用"><a href="#支撑阻力在交易系统中的重要作用" class="headerlink" title="支撑阻力在交易系统中的重要作用"></a>支撑阻力在交易系统中的重要作用</h3><p>很多人学了几年技术分析，交易系统里什么都有，就是没有把支撑阻力这件事真正搞清楚。结果是：入场位置选得很随意，止损放得莫名其妙，止盈更是全凭感觉。这篇文章要说的，就是支撑阻力在一个完整交易系统里到底扮演什么角色。 引子：大多数人对支撑阻力的认识停留在画线 你打开图表，拉出几条横线，标注一下这是支撑，那是阻力，然后等价格靠近这些线，再决定要不要进场。 这是大多数交易者对</p>
+<h3 id="大道至简：三板斧交易实战手册"><a href="#大道至简：三板斧交易实战手册" class="headerlink" title="大道至简：三板斧交易实战手册"></a>大道至简：三板斧交易实战手册</h3><p>叶问用咏春三板斧打赢了宫家六十四手。盈链团队用趋势、K线、支撑压力位三样工具分析市场，准确度照样不低。大道至简。你学的指标越多，赚的钱越少。这篇文章给你一套极简但完整的实战系统。</p>
+<h3 id="趋势线画在哪才算有效：五条规则，让两个人画出同一条线"><a href="#趋势线画在哪才算有效：五条规则，让两个人画出同一条线" class="headerlink" title="趋势线画在哪才算有效：五条规则，让两个人画出同一条线"></a>趋势线画在哪才算有效：五条规则，让两个人画出同一条线</h3><p>同一张图，十个人能画出十条趋势线，这不是市场的问题，是画法没有规则。这篇给出五条可复制的画线规则：连收盘价还是连最低价、几个点才算验证、中间被刺破的容忍幅度是多少、角度落在什么区间才有意义、以及什么时候必须重画。每条都给出可执行的数字标准，附三种趋势线彻底失效的行情，以及那时该换什么工具。</p>
+<h3 id="支撑压力位怎么画才不是自己瞎画：六条规则，画完能交给别人复核"><a href="#支撑压力位怎么画才不是自己瞎画：六条规则，画完能交给别人复核" class="headerlink" title="支撑压力位怎么画才不是自己瞎画：六条规则，画完能交给别人复核"></a>支撑压力位怎么画才不是自己瞎画：六条规则，画完能交给别人复核</h3><p>同一张图，你画的支撑位和别人画的差了三个点，谁对？问题不在眼力，在于你没有一套可复核的画法规则。这篇只讲画法本身：一个位置要被验证几次才配画上去、区域宽度按什么算、为什么要用成交密集区而不是单根K线的最高最低价、整数关口什么时候才算数、多久以前的位置该作废、一屏最多留几条。每条都给可执行的数字，附四种画了等于没画的位置。</p>
+<h3 id="如何识别市场动能：趋势的燃料在哪里"><a href="#如何识别市场动能：趋势的燃料在哪里" class="headerlink" title="如何识别市场动能：趋势的燃料在哪里"></a>如何识别市场动能：趋势的燃料在哪里</h3><p>趋势不会无缘无故死亡，它死于动能耗尽的那一刻。学会读懂动能，你就掌握了趋势的生死密码。 引子 很多人学了很多年技术分析，却仍然有一个困惑：为什么同样是上涨趋势，有时候可以安心持仓拿很长，有时候刚进去就开始回调，甚至行情直接反转？ 答案就藏在动能里。 动能这个词，很多人听过，但大多数人对它的理解是错的。他们以为动能是某个指标数值，比如MACD柱状线的高低，RSI数值是不</p>
+<p>配套免费工具</p>
+<p>支撑阻力识别练习</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E4%BA%A4%E6%98%93%E5%BF%83%E7%90%86/" rel="tag"># 交易心理</a>
+              <a href="/tags/%E4%BB%93%E4%BD%8D%E7%AE%A1%E7%90%86/" rel="tag"># 仓位管理</a>
+              <a href="/tags/%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B/" rel="tag"># 支撑阻力</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260309-five-losing-trader-psychology-flaws/" rel="prev" title="亏损交易者的5个人性弱点：你中了几个">
+                  <i class="fa fa-angle-left"></i> 亏损交易者的5个人性弱点：你中了几个
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260309-financial-tools-mastery-guide/" rel="next" title="建立自己的「投资兵器谱」：熟练应用金融工具的正确方式">
+                  建立自己的「投资兵器谱」：熟练应用金融工具的正确方式 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

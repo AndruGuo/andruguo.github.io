@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;tradingview-essential-features&#x2F;   一、为什么 TradingView 是必须的  TradingView 的核心优势  注册 + 配置  二、TradingView 图表平台的 10 大核心功能  功能 1：多图表布局  功能 2：K 线重放（最重要）  功能 3：自定义指标库">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TradingView 新手必学 10 大功能：从图表到策略一站式">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260508-tradingview-essential-features/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;tradingview-essential-features&#x2F;   一、为什么 TradingView 是必须的  TradingView 的核心优势  注册 + 配置  二、TradingView 图表平台的 10 大核心功能  功能 1：多图表布局  功能 2：K 线重放（最重要）  功能 3：自定义指标库">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-05-08T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.834Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="K线">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="复盘">
+<meta property="article:tag" content="黄金">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260508-tradingview-essential-features/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260508-tradingview-essential-features/","path":"交易/20260508-tradingview-essential-features/","title":"TradingView 新手必学 10 大功能：从图表到策略一站式"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>TradingView 新手必学 10 大功能：从图表到策略一站式 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88-TradingView-%E6%98%AF%E5%BF%85%E9%A1%BB%E7%9A%84"><span class="nav-number">1.</span> <span class="nav-text">一、为什么 TradingView 是必须的</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#TradingView-%E7%9A%84%E6%A0%B8%E5%BF%83%E4%BC%98%E5%8A%BF"><span class="nav-number">1.1.</span> <span class="nav-text">TradingView 的核心优势</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B3%A8%E5%86%8C-%E9%85%8D%E7%BD%AE"><span class="nav-number">1.2.</span> <span class="nav-text">注册 + 配置</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81TradingView-%E5%9B%BE%E8%A1%A8%E5%B9%B3%E5%8F%B0%E7%9A%84-10-%E5%A4%A7%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD"><span class="nav-number">2.</span> <span class="nav-text">二、TradingView 图表平台的 10 大核心功能</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8A%9F%E8%83%BD-1%EF%BC%9A%E5%A4%9A%E5%9B%BE%E8%A1%A8%E5%B8%83%E5%B1%80"><span class="nav-number">2.1.</span> <span class="nav-text">功能 1：多图表布局</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8A%9F%E8%83%BD-2%EF%BC%9AK-%E7%BA%BF%E9%87%8D%E6%94%BE%EF%BC%88%E6%9C%80%E9%87%8D%E8%A6%81%EF%BC%89"><span class="nav-number">2.2.</span> <span class="nav-text">功能 2：K 线重放（最重要）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8A%9F%E8%83%BD-3%EF%BC%9A%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8C%87%E6%A0%87%E5%BA%93"><span class="nav-number">2.3.</span> <span class="nav-text">功能 3：自定义指标库</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8A%9F%E8%83%BD-4%EF%BC%9APine-Script-%E7%BC%96%E7%A8%8B"><span class="nav-number">2.4.</span> <span class="nav-text">功能 4：Pine Script 编程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8A%9F%E8%83%BD-5%EF%BC%9A%E7%AD%9B%E9%80%89%E5%99%A8%EF%BC%88Stock-Screener%EF%BC%89"><span class="nav-number">2.5.</span> <span class="nav-text">功能 5：筛选器（Stock Screener）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8A%9F%E8%83%BD-6%EF%BC%9A%E8%AD%A6%E6%8A%A5%EF%BC%88Alerts%EF%BC%89"><span class="nav-number">2.6.</span> <span class="nav-text">功能 6：警报（Alerts）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8A%9F%E8%83%BD-7%EF%BC%9A%E7%AD%96%E7%95%A5%E5%9B%9E%E6%B5%8B%EF%BC%88Strategy-Tester%EF%BC%89"><span class="nav-number">2.7.</span> <span class="nav-text">功能 7：策略回测（Strategy Tester）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8A%9F%E8%83%BD-8%EF%BC%9A%E5%88%86%E5%B1%8F%E4%B8%8E%E5%AF%B9%E6%AF%94"><span class="nav-number">2.8.</span> <span class="nav-text">功能 8：分屏与对比</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8A%9F%E8%83%BD-9%EF%BC%9A%E5%9B%BE%E8%A1%A8%E8%8D%89%E7%A8%BF%E4%B8%8E%E7%A4%BE%E5%8C%BA%E5%88%86%E4%BA%AB"><span class="nav-number">2.9.</span> <span class="nav-text">功能 9：图表草稿与社区分享</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8A%9F%E8%83%BD-10%EF%BC%9A%E5%A4%8D%E7%9B%98%E5%B7%A5%E5%85%B7"><span class="nav-number">2.10.</span> <span class="nav-text">功能 10：复盘工具</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%813-%E4%B8%AA%E9%9A%90%E8%97%8F%E7%A5%9E%E6%8A%80"><span class="nav-number">3.</span> <span class="nav-text">三、3 个隐藏神技</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A5%9E%E6%8A%80-1%EF%BC%9A%E9%94%AE%E7%9B%98%E5%BF%AB%E6%8D%B7%E9%94%AE"><span class="nav-number">3.1.</span> <span class="nav-text">神技 1：键盘快捷键</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A5%9E%E6%8A%80-2%EF%BC%9A%E4%BD%BF%E7%94%A8%E7%BD%91%E6%A0%BC%E8%A7%86%E5%9B%BE"><span class="nav-number">3.2.</span> <span class="nav-text">神技 2：使用网格视图</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A5%9E%E6%8A%80-3%EF%BC%9A%E8%87%AA%E5%AE%9A%E4%B9%89%E9%A2%9C%E8%89%B2"><span class="nav-number">3.3.</span> <span class="nav-text">神技 3：自定义颜色</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%95%A3%E6%88%B7%E5%8D%87%E7%BA%A7%E5%88%B0%E4%BB%98%E8%B4%B9%E7%89%88%E7%9A%84-5-%E4%B8%AA%E7%90%86%E7%94%B1"><span class="nav-number">4.</span> <span class="nav-text">四、散户升级到付费版的 5 个理由</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%8D%E8%B4%B9%E7%89%88%E7%9A%84%E9%99%90%E5%88%B6"><span class="nav-number">4.1.</span> <span class="nav-text">免费版的限制</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%98%E8%B4%B9%E7%89%88%E7%9A%84%E4%BC%98%E5%8A%BF%EF%BC%88Pro-Pro-Premium%EF%BC%89"><span class="nav-number">4.2.</span> <span class="nav-text">付费版的优势（Pro &#x2F; Pro+ &#x2F; Premium）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%95%A3%E6%88%B7%E7%9A%84%E6%9C%80%E4%BD%B3%E9%80%89%E6%8B%A9"><span class="nav-number">4.3.</span> <span class="nav-text">散户的最佳选择</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81TradingView-%E7%9A%84%E5%B8%B8%E8%A7%81%E5%9D%91"><span class="nav-number">5.</span> <span class="nav-text">五、TradingView 的常见坑</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9D%91-1%EF%BC%9A%E7%94%A8%E5%85%8D%E8%B4%B9%E7%89%88%E5%81%9A%E6%97%A5%E5%86%85"><span class="nav-number">5.1.</span> <span class="nav-text">坑 1：用免费版做日内</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9D%91-2%EF%BC%9A%E8%BF%87%E5%BA%A6%E4%BD%BF%E7%94%A8%E6%8C%87%E6%A0%87"><span class="nav-number">5.2.</span> <span class="nav-text">坑 2：过度使用指标</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9D%91-3%EF%BC%9A%E4%B8%8D%E7%94%A8-K-%E7%BA%BF%E9%87%8D%E6%94%BE"><span class="nav-number">5.3.</span> <span class="nav-text">坑 3：不用 K 线重放</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9D%91-4%EF%BC%9A%E4%B8%8D%E4%BC%9A%E5%86%99-Pine-Script"><span class="nav-number">5.4.</span> <span class="nav-text">坑 4：不会写 Pine Script</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9D%91-5%EF%BC%9A%E4%B8%8D%E5%88%86%E4%BA%AB%E5%88%B0%E7%A4%BE%E5%8C%BA"><span class="nav-number">5.5.</span> <span class="nav-text">坑 5：不分享到社区</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E6%96%B0%E6%89%8B-30-%E5%A4%A9-TradingView-%E8%AE%AD%E7%BB%83%E8%AE%A1%E5%88%92"><span class="nav-number">6.</span> <span class="nav-text">六、新手 30 天 TradingView 训练计划</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-1-7-%E5%A4%A9%EF%BC%9A%E5%9F%BA%E7%A1%80%E7%86%9F%E6%82%89"><span class="nav-number">6.1.</span> <span class="nav-text">第 1-7 天：基础熟悉</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-8-14-%E5%A4%A9%EF%BC%9A%E5%9B%BE%E8%A1%A8%E5%88%86%E6%9E%90"><span class="nav-number">6.2.</span> <span class="nav-text">第 8-14 天：图表分析</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-15-21-%E5%A4%A9%EF%BC%9AK-%E7%BA%BF%E9%87%8D%E6%94%BE"><span class="nav-number">6.3.</span> <span class="nav-text">第 15-21 天：K 线重放</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-22-30-%E5%A4%A9%EF%BC%9A%E7%AD%96%E7%95%A5%E4%B8%8E%E7%A4%BE%E5%8C%BA"><span class="nav-number">6.4.</span> <span class="nav-text">第 22-30 天：策略与社区</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">7.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E8%AF%86%E5%88%AB%E7%BB%83%E4%B9%A0"><span class="nav-number">7.1.</span> <span class="nav-text">支撑阻力识别练习</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">7.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">8.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Pine-Script-%E5%85%A5%E9%97%A8%EF%BC%9A%E4%B8%89%E8%A1%8C%E5%87%BA%E4%B8%80%E6%9D%A1%E5%9D%87%E7%BA%BF%EF%BC%8C%E5%9B%9B%E6%9D%A1%E6%89%A7%E8%A1%8C%E8%A7%84%E5%88%99%E5%86%B3%E5%AE%9A%E4%BD%A0%E5%86%99%E7%9A%84%E5%AF%B9%E4%B8%8D%E5%AF%B9"><span class="nav-number">8.1.</span> <span class="nav-text">Pine Script 入门：三行出一条均线，四条执行规则决定你写的对不对</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#TradingView-%E8%AF%A5%E4%B8%8D%E8%AF%A5%E5%8D%87%E7%BA%A7%E4%BB%98%E8%B4%B9%E7%89%88%EF%BC%9A%E4%BA%94%E4%B8%AA%E8%A7%A6%E5%8F%91%E6%9D%A1%E4%BB%B6%EF%BC%8C%E5%91%BD%E4%B8%AD%E4%B8%A4%E4%B8%AA%E5%86%8D%E6%8E%8F%E9%92%B1"><span class="nav-number">8.2.</span> <span class="nav-text">TradingView 该不该升级付费版：五个触发条件，命中两个再掏钱</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%88%B8%E5%95%86%E5%92%8C%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0%E9%80%89%E6%8B%A9%EF%BC%9A%E6%95%A3%E6%88%B7%E5%BF%85%E9%A1%BB%E7%9C%8B%E7%9A%84-5-%E4%B8%AA%E8%AF%84%E4%BC%B0%E7%BB%B4%E5%BA%A6"><span class="nav-number">8.3.</span> <span class="nav-text">券商和交易平台选择：散户必须看的 5 个评估维度</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#TradingView-%E7%9C%8B-A-%E8%82%A1%E9%9D%A0%E4%B8%8D%E9%9D%A0%E8%B0%B1%EF%BC%9A%E5%BB%B6%E8%BF%9F-15-%E5%88%86%E9%92%9F%E7%9A%84%E7%9C%9F%E7%9B%B8%EF%BC%8C%E4%BB%A5%E5%8F%8A%E4%B9%B0%E4%BA%86%E5%AE%9E%E6%97%B6%E4%B9%9F%E8%A7%A3%E5%86%B3%E4%B8%8D%E4%BA%86%E7%9A%84%E5%9B%9B%E4%BB%B6%E4%BA%8B"><span class="nav-number">8.4.</span> <span class="nav-text">TradingView 看 A 股靠不靠谱：延迟 15 分钟的真相，以及买了实时也解决不了的四件事</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#TradingView-%E8%AD%A6%E6%8A%A5%E8%AE%BE%E7%BD%AE%E7%9A%84%E5%85%AD%E4%B8%AA%E5%85%B3%E9%94%AE%E9%80%89%E9%A1%B9%EF%BC%9A%E9%94%99%E4%B8%80%E4%B8%AA%EF%BC%8C%E4%BB%B7%E6%A0%BC%E5%88%B0%E4%BA%86%E6%89%8B%E6%9C%BA%E4%B9%9F%E4%B8%8D%E5%93%8D"><span class="nav-number">8.5.</span> <span class="nav-text">TradingView 警报设置的六个关键选项：错一个，价格到了手机也不响</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%94%A8%E5%9B%9E%E6%94%BE%E7%BB%83%E7%9B%98%E6%84%9F%EF%BC%8C%E5%85%88%E5%A0%B5%E4%BD%8F%E4%BA%94%E4%B8%AA%E5%81%B7%E7%9C%8B%E7%AD%94%E6%A1%88%E7%9A%84%E5%8F%A3%E5%AD%90%EF%BC%9A%E5%9B%9E%E6%94%BE%E5%8A%9F%E8%83%BD%E7%9A%84%E6%9C%BA%E5%88%B6%E4%B8%8E%E8%BE%B9%E7%95%8C"><span class="nav-number">8.6.</span> <span class="nav-text">用回放练盘感，先堵住五个偷看答案的口子：回放功能的机制与边界</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260508-tradingview-essential-features/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="TradingView 新手必学 10 大功能：从图表到策略一站式 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          TradingView 新手必学 10 大功能：从图表到策略一站式
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-05-08 12:00:00" itemprop="dateCreated datePublished" datetime="2026-05-08T12:00:00+08:00">2026-05-08</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4.5k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/tradingview-essential-features/">https://www.xtradingtime.com/articles/tradingview-essential-features/</a></p>
+</blockquote>
+<ul>
+<li><p>一、为什么 TradingView 是必须的</p>
+</li>
+<li><p>TradingView 的核心优势</p>
+</li>
+<li><p>注册 + 配置</p>
+</li>
+<li><p>二、TradingView 图表平台的 10 大核心功能</p>
+</li>
+<li><p>功能 1：多图表布局</p>
+</li>
+<li><p>功能 2：K 线重放（最重要）</p>
+</li>
+<li><p>功能 3：自定义指标库</p>
+</li>
+<li><p>功能 4：Pine Script 编程</p>
+</li>
+<li><p>功能 5：筛选器（Stock Screener）</p>
+</li>
+<li><p>功能 6：警报（Alerts）</p>
+</li>
+<li><p>功能 7：策略回测（Strategy Tester）</p>
+</li>
+<li><p>功能 8：分屏与对比</p>
+</li>
+<li><p>功能 9：图表草稿与社区分享</p>
+</li>
+<li><p>功能 10：复盘工具</p>
+</li>
+<li><p>三、3 个隐藏神技</p>
+</li>
+<li><p>神技 1：键盘快捷键</p>
+</li>
+<li><p>神技 2：使用网格视图</p>
+</li>
+<li><p>神技 3：自定义颜色</p>
+</li>
+<li><p>四、散户升级到付费版的 5 个理由</p>
+</li>
+<li><p>免费版的限制</p>
+</li>
+<li><p>付费版的优势（Pro &#x2F; Pro+ &#x2F; Premium）</p>
+</li>
+<li><p>散户的最佳选择</p>
+</li>
+<li><p>五、TradingView 的常见坑</p>
+</li>
+<li><p>坑 1：用免费版做日内</p>
+</li>
+<li><p>坑 2：过度使用指标</p>
+</li>
+<li><p>坑 3：不用 K 线重放</p>
+</li>
+<li><p>坑 4：不会写 Pine Script</p>
+</li>
+<li><p>坑 5：不分享到社区</p>
+</li>
+<li><p>六、新手 30 天 TradingView 训练计划</p>
+</li>
+<li><p>第 1-7 天：基础熟悉</p>
+</li>
+<li><p>第 8-14 天：图表分析</p>
+</li>
+<li><p>第 15-21 天：K 线重放</p>
+</li>
+<li><p>第 22-30 天：策略与社区</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>TradingView 是全球散户和机构都在用的图表平台，但 90% 的散户只用了 10% 的功能。今天拆透 TradingView 的 10 大核心功能（多图表&#x2F;重放&#x2F;自定义指标&#x2F;Pine 编程&#x2F;筛选器&#x2F;警报&#x2F;回测&#x2F;分屏&#x2F;草稿&#x2F;复盘）、3 个隐藏神技、以及散户必须升级到付费版的 5 个理由。读完你会用 TradingView 的能力翻 10 倍。</p>
+<h2 id="一、为什么-TradingView-是必须的"><a href="#一、为什么-TradingView-是必须的" class="headerlink" title="一、为什么 TradingView 是必须的"></a>一、为什么 TradingView 是必须的</h2><h3 id="TradingView-的核心优势"><a href="#TradingView-的核心优势" class="headerlink" title="TradingView 的核心优势"></a>TradingView 的核心优势</h3><p>与其他平台对比：</p>
+<p>结论：TradingView 是唯一的”全市场 + 强大 + 易学”平台。</p>
+<h3 id="注册-配置"><a href="#注册-配置" class="headerlink" title="注册 + 配置"></a>注册 + 配置</h3><p>网址：tradingview.com</p>
+<p>注册：邮箱 &#x2F; Google &#x2F; 苹果账号。</p>
+<p>初始设置：</p>
+<ul>
+<li><p>语言：中文（简体）</p>
+</li>
+<li><p>时区：北京 &#x2F; 纽约（看品种）</p>
+</li>
+<li><p>主题：暗色（推荐）</p>
+</li>
+</ul>
+<h2 id="二、TradingView-图表平台的-10-大核心功能"><a href="#二、TradingView-图表平台的-10-大核心功能" class="headerlink" title="二、TradingView 图表平台的 10 大核心功能"></a>二、TradingView 图表平台的 10 大核心功能</h2><h3 id="功能-1：多图表布局"><a href="#功能-1：多图表布局" class="headerlink" title="功能 1：多图表布局"></a>功能 1：多图表布局</h3><p>操作：</p>
+<ul>
+<li><p>顶部菜单 → “切换布局”</p>
+</li>
+<li><p>选 1 &#x2F; 2 &#x2F; 4 &#x2F; 6 &#x2F; 8 图表</p>
+</li>
+<li><p>同时看多品种或多周期</p>
+</li>
+</ul>
+<p>实战：</p>
+<ul>
+<li><p>4 图表：日 &#x2F; 4H &#x2F; 1H &#x2F; 15分（多周期共振）</p>
+</li>
+<li><p>6 图表：BTC &#x2F; ETH &#x2F; SPX &#x2F; DXY &#x2F; 黄金 &#x2F; 美债</p>
+</li>
+</ul>
+<h3 id="功能-2：K-线重放（最重要）"><a href="#功能-2：K-线重放（最重要）" class="headerlink" title="功能 2：K 线重放（最重要）"></a>功能 2：K 线重放（最重要）</h3><p>操作：</p>
+<ul>
+<li><p>顶部”K线重放”按钮</p>
+</li>
+<li><p>设置起始日期</p>
+</li>
+<li><p>一K一K回放历史</p>
+</li>
+</ul>
+<p>实战：</p>
+<ul>
+<li><p>模拟历史交易</p>
+</li>
+<li><p>复盘历史拐点</p>
+</li>
+<li><p>训练盘感</p>
+</li>
+</ul>
+<p>重要：这是 TradingView 最强大的训练工具。</p>
+<h3 id="功能-3：自定义指标库"><a href="#功能-3：自定义指标库" class="headerlink" title="功能 3：自定义指标库"></a>功能 3：自定义指标库</h3><p>操作：</p>
+<ul>
+<li><p>顶部”指标”按钮</p>
+</li>
+<li><p>搜索 + 添加（支持百万级公开指标）</p>
+</li>
+<li><p>自定义参数</p>
+</li>
+</ul>
+<p>推荐指标：</p>
+<ul>
+<li><p>VWAP（成交量加权均价）</p>
+</li>
+<li><p>ATR（真实波动幅度）</p>
+</li>
+<li><p>Pivot Points（关键支撑阻力）</p>
+</li>
+<li><p>Fibonacci Retracement（斐波那契回调）</p>
+</li>
+</ul>
+<h3 id="功能-4：Pine-Script-编程"><a href="#功能-4：Pine-Script-编程" class="headerlink" title="功能 4：Pine Script 编程"></a>功能 4：Pine Script 编程</h3><p>操作：</p>
+<ul>
+<li><p>顶部”Pine 编辑器”</p>
+</li>
+<li><p>写自己的策略和指标</p>
+</li>
+<li><p>测试 + 应用</p>
+</li>
+</ul>
+<p>优点：</p>
+<ul>
+<li><p>比 MT4 的 MQL 简单 10 倍</p>
+</li>
+<li><p>AI 可以帮写</p>
+</li>
+<li><p>学习曲线低</p>
+</li>
+</ul>
+<p>典型脚本：</p>
+<h3 id="功能-5：筛选器（Stock-Screener）"><a href="#功能-5：筛选器（Stock-Screener）" class="headerlink" title="功能 5：筛选器（Stock Screener）"></a>功能 5：筛选器（Stock Screener）</h3><p>操作：</p>
+<ul>
+<li><p>左侧菜单 → “筛选器”</p>
+</li>
+<li><p>设置条件（市值 &#x2F; PE &#x2F; 涨跌幅）</p>
+</li>
+<li><p>实时筛选</p>
+</li>
+</ul>
+<p>实战：</p>
+<ul>
+<li><p>A 股：找连续涨停 + 高换手</p>
+</li>
+<li><p>美股：找市值 &gt; 100 亿 + PE &lt; 20</p>
+</li>
+<li><p>加密：找 24h 涨幅 &gt; 10%</p>
+</li>
+</ul>
+<h3 id="功能-6：警报（Alerts）"><a href="#功能-6：警报（Alerts）" class="headerlink" title="功能 6：警报（Alerts）"></a>功能 6：警报（Alerts）</h3><p>操作：</p>
+<ul>
+<li><p>右键图表 → “添加警报”</p>
+</li>
+<li><p>设置条件（价格 &#x2F; 指标 &#x2F; 自定义）</p>
+</li>
+<li><p>邮件 &#x2F; SMS &#x2F; Webhook 提醒</p>
+</li>
+</ul>
+<p>实战：</p>
+<ul>
+<li><p>价格突破支撑 → 邮件</p>
+</li>
+<li><p>移动均线交叉 → APP 推送</p>
+</li>
+<li><p>重要点位接近 → 多渠道警报</p>
+</li>
+</ul>
+<h3 id="功能-7：策略回测（Strategy-Tester）"><a href="#功能-7：策略回测（Strategy-Tester）" class="headerlink" title="功能 7：策略回测（Strategy Tester）"></a>功能 7：策略回测（Strategy Tester）</h3><p>操作：</p>
+<ul>
+<li><p>Pine 编辑器写策略</p>
+</li>
+<li><p>自动运行回测</p>
+</li>
+<li><p>看收益 &#x2F; 胜率 &#x2F; 最大回撤</p>
+</li>
+</ul>
+<p>实战：</p>
+<ul>
+<li><p>测试新系统在历史的表现</p>
+</li>
+<li><p>优化参数</p>
+</li>
+<li><p>验证策略可行性</p>
+</li>
+</ul>
+<h3 id="功能-8：分屏与对比"><a href="#功能-8：分屏与对比" class="headerlink" title="功能 8：分屏与对比"></a>功能 8：分屏与对比</h3><p>操作：</p>
+<ul>
+<li><p>在一张图上叠加多品种</p>
+</li>
+<li><p>例如：BTC vs ETH 走势对比</p>
+</li>
+<li><p>看相对强弱</p>
+</li>
+</ul>
+<p>实战：</p>
+<ul>
+<li><p>比较板块龙头股</p>
+</li>
+<li><p>看 BTC vs Altcoin</p>
+</li>
+<li><p>看美元 vs 黄金</p>
+</li>
+</ul>
+<h3 id="功能-9：图表草稿与社区分享"><a href="#功能-9：图表草稿与社区分享" class="headerlink" title="功能 9：图表草稿与社区分享"></a>功能 9：图表草稿与社区分享</h3><p>操作：</p>
+<ul>
+<li><p>左下角”发表”</p>
+</li>
+<li><p>写分析 + 上传图表</p>
+</li>
+<li><p>分享给社区</p>
+</li>
+</ul>
+<p>实战：</p>
+<ul>
+<li><p>记录自己的分析</p>
+</li>
+<li><p>看别人的分析</p>
+</li>
+<li><p>加入社区（Twitter 整合）</p>
+</li>
+</ul>
+<h3 id="功能-10：复盘工具"><a href="#功能-10：复盘工具" class="headerlink" title="功能 10：复盘工具"></a>功能 10：复盘工具</h3><p>操作：</p>
+<ul>
+<li><p>“回放”按钮 + “我的图表”</p>
+</li>
+<li><p>标注历史关键点</p>
+</li>
+<li><p>写复盘记录</p>
+</li>
+</ul>
+<p>实战：</p>
+<ul>
+<li><p>每周复盘</p>
+</li>
+<li><p>总结经验</p>
+</li>
+<li><p>不重复同一错误</p>
+</li>
+</ul>
+<h2 id="三、3-个隐藏神技"><a href="#三、3-个隐藏神技" class="headerlink" title="三、3 个隐藏神技"></a>三、3 个隐藏神技</h2><h3 id="神技-1：键盘快捷键"><a href="#神技-1：键盘快捷键" class="headerlink" title="神技 1：键盘快捷键"></a>神技 1：键盘快捷键</h3><p>重要快捷键：</p>
+<ul>
+<li><p>F &#x3D; 全屏</p>
+</li>
+<li><p>R &#x3D; K 线重放</p>
+</li>
+<li><p>Ctrl + Z &#x3D; 撤销</p>
+</li>
+<li><p>Alt + S &#x3D; 切换显示成交量</p>
+</li>
+<li><p>Alt + V &#x3D; 切换 VWAP</p>
+</li>
+</ul>
+<p>为什么重要：</p>
+<ul>
+<li><p>快 10 倍</p>
+</li>
+<li><p>减少鼠标移动</p>
+</li>
+<li><p>提高分析效率</p>
+</li>
+</ul>
+<h3 id="神技-2：使用网格视图"><a href="#神技-2：使用网格视图" class="headerlink" title="神技 2：使用网格视图"></a>神技 2：使用网格视图</h3><p>操作：</p>
+<ul>
+<li><p>4 图表布局</p>
+</li>
+<li><p>每个图表显示不同周期</p>
+</li>
+<li><p>同步十字线（“crosshair”）</p>
+</li>
+</ul>
+<p>为什么重要：</p>
+<ul>
+<li><p>多周期共振分析</p>
+</li>
+<li><p>快速判断关键位置</p>
+</li>
+</ul>
+<h3 id="神技-3：自定义颜色"><a href="#神技-3：自定义颜色" class="headerlink" title="神技 3：自定义颜色"></a>神技 3：自定义颜色</h3><p>操作：</p>
+<ul>
+<li><p>右键图表 → “属性”</p>
+</li>
+<li><p>自定义所有元素颜色</p>
+</li>
+</ul>
+<p>为什么重要：</p>
+<ul>
+<li><p>减少视觉疲劳</p>
+</li>
+<li><p>突出关键信息</p>
+</li>
+<li><p>个性化体验</p>
+</li>
+</ul>
+<h2 id="四、散户升级到付费版的-5-个理由"><a href="#四、散户升级到付费版的-5-个理由" class="headerlink" title="四、散户升级到付费版的 5 个理由"></a>四、散户升级到付费版的 5 个理由</h2><h3 id="免费版的限制"><a href="#免费版的限制" class="headerlink" title="免费版的限制"></a>免费版的限制</h3><ul>
+<li><p>只能看 1 个图表</p>
+</li>
+<li><p>只能加 3 个指标</p>
+</li>
+<li><p>没有自定义分辨率</p>
+</li>
+<li><p>警报数量有限</p>
+</li>
+<li><p>没有多账户同步</p>
+</li>
+</ul>
+<h3 id="付费版的优势（Pro-Pro-Premium）"><a href="#付费版的优势（Pro-Pro-Premium）" class="headerlink" title="付费版的优势（Pro &#x2F; Pro+ &#x2F; Premium）"></a>付费版的优势（Pro &#x2F; Pro+ &#x2F; Premium）</h3><p>Pro: 2 图表 Pro+: 4 图表 Premium: 8 图表</p>
+<p>为什么必要：多周期共振是高级散户的基本功。</p>
+<p>Pro: 5 个 Pro+: 10 个 Premium: 25 个</p>
+<p>为什么必要：</p>
+<ul>
+<li><p>自己的策略可能需要 5+ 指标</p>
+</li>
+<li><p>综合分析</p>
+</li>
+</ul>
+<p>Premium 独享：可设 1 &#x2F; 5 &#x2F; 10 秒线（高频策略）。</p>
+<p>为什么必要：日内交易必须。</p>
+<p>免费版：1 条警报 Premium: 200 条</p>
+<p>为什么必要：交易员经常需要监控 50+ 品种。</p>
+<p>免费版：每月有限次 Premium: 无限</p>
+<p>为什么必要：开发新策略时频繁回测。</p>
+<h3 id="散户的最佳选择"><a href="#散户的最佳选择" class="headerlink" title="散户的最佳选择"></a>散户的最佳选择</h3><p>新手：免费版即可。</p>
+<p>进阶：Pro+ ($19.95 &#x2F; 月)，性价比最高。</p>
+<p>专业：Premium ($59.95 &#x2F; 月)，功能全开。</p>
+<h2 id="五、TradingView-的常见坑"><a href="#五、TradingView-的常见坑" class="headerlink" title="五、TradingView 的常见坑"></a>五、TradingView 的常见坑</h2><h3 id="坑-1：用免费版做日内"><a href="#坑-1：用免费版做日内" class="headerlink" title="坑 1：用免费版做日内"></a>坑 1：用免费版做日内</h3><p>典型错误：</p>
+<ul>
+<li><p>用免费版</p>
+</li>
+<li><p>只能看一个图表</p>
+</li>
+<li><p>错失多周期分析</p>
+</li>
+</ul>
+<p>正确做法：日内必须用付费版。</p>
+<h3 id="坑-2：过度使用指标"><a href="#坑-2：过度使用指标" class="headerlink" title="坑 2：过度使用指标"></a>坑 2：过度使用指标</h3><p>典型错误：</p>
+<ul>
+<li><p>加 10+ 指标</p>
+</li>
+<li><p>视觉混乱</p>
+</li>
+<li><p>分析瘫痪</p>
+</li>
+</ul>
+<p>正确做法：核心 3-4 个指标即可。</p>
+<h3 id="坑-3：不用-K-线重放"><a href="#坑-3：不用-K-线重放" class="headerlink" title="坑 3：不用 K 线重放"></a>坑 3：不用 K 线重放</h3><p>典型错误：</p>
+<ul>
+<li><p>不知道 K 线重放</p>
+</li>
+<li><p>只在实时盘交易</p>
+</li>
+<li><p>经验积累慢</p>
+</li>
+</ul>
+<p>正确做法：每周用 K 线重放训练盘感。</p>
+<h3 id="坑-4：不会写-Pine-Script"><a href="#坑-4：不会写-Pine-Script" class="headerlink" title="坑 4：不会写 Pine Script"></a>坑 4：不会写 Pine Script</h3><p>典型错误：</p>
+<ul>
+<li><p>觉得编程难</p>
+</li>
+<li><p>完全靠手动</p>
+</li>
+<li><p>不能自动化</p>
+</li>
+</ul>
+<p>正确做法：</p>
+<ul>
+<li><p>用 AI 帮写</p>
+</li>
+<li><p>学 1-2 周基础</p>
+</li>
+<li><p>自动化执行</p>
+</li>
+</ul>
+<h3 id="坑-5：不分享到社区"><a href="#坑-5：不分享到社区" class="headerlink" title="坑 5：不分享到社区"></a>坑 5：不分享到社区</h3><p>典型错误：</p>
+<ul>
+<li><p>自己分析自己看</p>
+</li>
+<li><p>不接受反馈</p>
+</li>
+<li><p>进步慢</p>
+</li>
+</ul>
+<p>正确做法：</p>
+<ul>
+<li><p>写公开分析</p>
+</li>
+<li><p>接受批评</p>
+</li>
+<li><p>加速成长</p>
+</li>
+</ul>
+<h2 id="六、新手-30-天-TradingView-训练计划"><a href="#六、新手-30-天-TradingView-训练计划" class="headerlink" title="六、新手 30 天 TradingView 训练计划"></a>六、新手 30 天 TradingView 训练计划</h2><h3 id="第-1-7-天：基础熟悉"><a href="#第-1-7-天：基础熟悉" class="headerlink" title="第 1-7 天：基础熟悉"></a>第 1-7 天：基础熟悉</h3><ul>
+<li><p>注册 + 设置</p>
+</li>
+<li><p>学会切换品种 &#x2F; 周期</p>
+</li>
+<li><p>添加基础指标（均线 &#x2F; RSI）</p>
+</li>
+<li><p>学键盘快捷键</p>
+</li>
+</ul>
+<h3 id="第-8-14-天：图表分析"><a href="#第-8-14-天：图表分析" class="headerlink" title="第 8-14 天：图表分析"></a>第 8-14 天：图表分析</h3><ul>
+<li><p>学画支撑阻力 &#x2F; 趋势线</p>
+</li>
+<li><p>用斐波那契回调</p>
+</li>
+<li><p>学习 PA 标注</p>
+</li>
+</ul>
+<h3 id="第-15-21-天：K-线重放"><a href="#第-15-21-天：K-线重放" class="headerlink" title="第 15-21 天：K 线重放"></a>第 15-21 天：K 线重放</h3><ul>
+<li><p>选 5 个品种历史回放</p>
+</li>
+<li><p>记录 50 笔模拟交易</p>
+</li>
+<li><p>总结模式</p>
+</li>
+</ul>
+<h3 id="第-22-30-天：策略与社区"><a href="#第-22-30-天：策略与社区" class="headerlink" title="第 22-30 天：策略与社区"></a>第 22-30 天：策略与社区</h3><ul>
+<li><p>学 Pine Script 基础</p>
+</li>
+<li><p>写第一个简单策略</p>
+</li>
+<li><p>在社区发布 1-2 篇分析</p>
+</li>
+</ul>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>TradingView 是散户的”望远镜 + 显微镜”。</p>
+<p>核心要点：</p>
+<ul>
+<li><p>10 大核心功能（多图表 &#x2F; 重放 &#x2F; 指标 &#x2F; Pine &#x2F; 筛选 &#x2F; 警报 &#x2F; 回测 &#x2F; 分屏 &#x2F; 草稿 &#x2F; 复盘）</p>
+</li>
+<li><p>3 个隐藏神技</p>
+</li>
+<li><p>5 个升级付费的理由</p>
+</li>
+<li><p>5 个常见坑要避开</p>
+</li>
+<li><p>30 天训练计划</p>
+</li>
+</ul>
+<p>把 TradingView 用透，你的能力会比同行强 5-10 倍。</p>
+<p>工具系列下一篇：券商和交易平台选择指南：5 个评估维度。工具有了，平台也很重要。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="支撑阻力识别练习"><a href="#支撑阻力识别练习" class="headerlink" title="支撑阻力识别练习"></a>支撑阻力识别练习</h3><p>随机给你一段真实行情，先画你的关键位，再看它后面到底怎么走</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="Pine-Script-入门：三行出一条均线，四条执行规则决定你写的对不对"><a href="#Pine-Script-入门：三行出一条均线，四条执行规则决定你写的对不对" class="headerlink" title="Pine Script 入门：三行出一条均线，四条执行规则决定你写的对不对"></a>Pine Script 入门：三行出一条均线，四条执行规则决定你写的对不对</h3><p>写一个能在图上画出均线的指标，Pine Script 只需要三行，本文第一段就能直接粘贴运行。但真正决定你写出来的东西准不准的，是四条执行规则：脚本按每根 K 线执行一遍、所有变量都是序列、未收盘的那根 K 线会被反复重算、脚本跑在 TradingView 服务器上而不是你的电脑上。这篇给出三段可直接粘贴的完整代码（均线、放量金叉信号、策略骨架），讲透四条执行规则，并列出 Pine 做不到的五件事。</p>
+<h3 id="TradingView-该不该升级付费版：五个触发条件，命中两个再掏钱"><a href="#TradingView-该不该升级付费版：五个触发条件，命中两个再掏钱" class="headerlink" title="TradingView 该不该升级付费版：五个触发条件，命中两个再掏钱"></a>TradingView 该不该升级付费版：五个触发条件，命中两个再掏钱</h3><p>免费版够不够用这个问题没有统一答案，但有统一的判断方法：把你每周真实撞到的限制数出来。TradingView 免费版的限制集中在五个地方，分别是单标签页图表数、每图指标数、警报条数与类型、历史数据深度、以及有没有 webhook。这篇给出五个触发条件、六种典型用法的分流表、掏钱之前先试的三个变通方案，以及三个不该成为升级理由的说法。</p>
+<h3 id="券商和交易平台选择：散户必须看的-5-个评估维度"><a href="#券商和交易平台选择：散户必须看的-5-个评估维度" class="headerlink" title="券商和交易平台选择：散户必须看的 5 个评估维度"></a>券商和交易平台选择：散户必须看的 5 个评估维度</h3><p>选错券商 &#x2F; 平台，年成本可能比交易盈利还高。本文拆透选平台的 5 大评估维度（费用 &#x2F; 监管 &#x2F; 滑点 &#x2F; 执行 &#x2F; 客服）、4 大主流市场的平台推荐（A股 &#x2F; 美股 &#x2F; 外汇 &#x2F; 加密）、以及散户做平台选择必踩的 5 个坑。读完你会知道：哪个平台真的适合你，哪些是“营销陷阱”。</p>
+<h3 id="TradingView-看-A-股靠不靠谱：延迟-15-分钟的真相，以及买了实时也解决不了的四件事"><a href="#TradingView-看-A-股靠不靠谱：延迟-15-分钟的真相，以及买了实时也解决不了的四件事" class="headerlink" title="TradingView 看 A 股靠不靠谱：延迟 15 分钟的真相，以及买了实时也解决不了的四件事"></a>TradingView 看 A 股靠不靠谱：延迟 15 分钟的真相，以及买了实时也解决不了的四件事</h3><p>TradingView 确实能看沪深两市，但免费看到的是延迟约 15 分钟的行情，实时数据需要另外购买交易所数据包，这笔钱不包含在会员套餐里。更关键的是，就算买了实时，A 股特有的复权口径、龙虎榜融资融券、涨跌停与停牌处理、指数与个股代码重合这四件事仍然解决不了。这篇给出 2026 年 9 月核实的延迟结论、按用法分流的能不能用对照表，以及该回国内软件的三个场景。</p>
+<h3 id="TradingView-警报设置的六个关键选项：错一个，价格到了手机也不响"><a href="#TradingView-警报设置的六个关键选项：错一个，价格到了手机也不响" class="headerlink" title="TradingView 警报设置的六个关键选项：错一个，价格到了手机也不响"></a>TradingView 警报设置的六个关键选项：错一个，价格到了手机也不响</h3><p>很多人抱怨警报没触发或者触发太多次，问题几乎都出在六个选项上：警报跑在服务器还是本地、触发频率选哪一档、判定用的是实时价还是收盘价、有效期多久会自动失效、通知走哪条通道、以及指标类警报会不会重绘。这篇把六个选项逐条讲清楚它的机制和限制，再给出免费档能做到什么的核实结果、指标警报的重绘陷阱、以及警报和条件单的根本区别。</p>
+<h3 id="用回放练盘感，先堵住五个偷看答案的口子：回放功能的机制与边界"><a href="#用回放练盘感，先堵住五个偷看答案的口子：回放功能的机制与边界" class="headerlink" title="用回放练盘感，先堵住五个偷看答案的口子：回放功能的机制与边界"></a>用回放练盘感，先堵住五个偷看答案的口子：回放功能的机制与边界</h3><p>回放训练无效，九成情况不是练得不够，是你一直在偷看答案。这篇不讲训练方法，讲回放这个功能本身的机制和限制：免费档只能回放日线及以上（2026 年 9 月核实）、指标在回放起点附近的预热失真、切换周期时右侧数据会露出来、叠加品种和画线不跟着回放走、以及选标的时就带着结果的选择偏差。五个泄漏口逐个给出堵法，再给出回放做不到的三件事。</p>
+<p>配套免费工具</p>
+<p>支撑阻力识别练习</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/K%E7%BA%BF/" rel="tag"># K线</a>
+              <a href="/tags/%E5%A4%8D%E7%9B%98/" rel="tag"># 复盘</a>
+              <a href="/tags/%E9%BB%84%E9%87%91/" rel="tag"># 黄金</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260508-weekly-routine-trader/" rel="prev" title="交易员每周例行：散户必备的 7 天工作流">
+                  <i class="fa fa-angle-left"></i> 交易员每周例行：散户必备的 7 天工作流
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260508-trading-plateau-breakthrough/" rel="next" title="交易瓶颈期突破：5 步重启你的交易">
+                  交易瓶颈期突破：5 步重启你的交易 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

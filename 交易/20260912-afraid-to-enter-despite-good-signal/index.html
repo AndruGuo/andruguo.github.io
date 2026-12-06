@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;afraid-to-enter-despite-good-signal&#x2F;   一、补回测怎么做  二、三种结果和它们的含义  三、结果一：期望值更高，这才是真的执行问题  四、结果二：两批差不多，问题在信号没有分级  五、结果三：你的恐惧是对的，把它写下来  六、还有一种情况需要单独查：上一笔的结果污染  七、这套">
+<meta property="og:type" content="article">
+<meta property="og:title" content="信号很好却不敢进：先把没进的那些单补回测一遍，三种结果指向三个完全不同的问题">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260912-afraid-to-enter-despite-good-signal/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;afraid-to-enter-despite-good-signal&#x2F;   一、补回测怎么做  二、三种结果和它们的含义  三、结果一：期望值更高，这才是真的执行问题  四、结果二：两批差不多，问题在信号没有分级  五、结果三：你的恐惧是对的，把它写下来  六、还有一种情况需要单独查：上一笔的结果污染  七、这套">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-12T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.876Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="交易心理">
+<meta property="article:tag" content="仓位管理">
+<meta property="article:tag" content="均线">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-afraid-to-enter-despite-good-signal/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260912-afraid-to-enter-despite-good-signal/","path":"交易/20260912-afraid-to-enter-despite-good-signal/","title":"信号很好却不敢进：先把没进的那些单补回测一遍，三种结果指向三个完全不同的问题"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>信号很好却不敢进：先把没进的那些单补回测一遍，三种结果指向三个完全不同的问题 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E8%A1%A5%E5%9B%9E%E6%B5%8B%E6%80%8E%E4%B9%88%E5%81%9A"><span class="nav-number">1.</span> <span class="nav-text">一、补回测怎么做</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%89%E7%A7%8D%E7%BB%93%E6%9E%9C%E5%92%8C%E5%AE%83%E4%BB%AC%E7%9A%84%E5%90%AB%E4%B9%89"><span class="nav-number">2.</span> <span class="nav-text">二、三种结果和它们的含义</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E7%BB%93%E6%9E%9C%E4%B8%80%EF%BC%9A%E6%9C%9F%E6%9C%9B%E5%80%BC%E6%9B%B4%E9%AB%98%EF%BC%8C%E8%BF%99%E6%89%8D%E6%98%AF%E7%9C%9F%E7%9A%84%E6%89%A7%E8%A1%8C%E9%97%AE%E9%A2%98"><span class="nav-number">3.</span> <span class="nav-text">三、结果一：期望值更高，这才是真的执行问题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E7%BB%93%E6%9E%9C%E4%BA%8C%EF%BC%9A%E4%B8%A4%E6%89%B9%E5%B7%AE%E4%B8%8D%E5%A4%9A%EF%BC%8C%E9%97%AE%E9%A2%98%E5%9C%A8%E4%BF%A1%E5%8F%B7%E6%B2%A1%E6%9C%89%E5%88%86%E7%BA%A7"><span class="nav-number">4.</span> <span class="nav-text">四、结果二：两批差不多，问题在信号没有分级</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E7%BB%93%E6%9E%9C%E4%B8%89%EF%BC%9A%E4%BD%A0%E7%9A%84%E6%81%90%E6%83%A7%E6%98%AF%E5%AF%B9%E7%9A%84%EF%BC%8C%E6%8A%8A%E5%AE%83%E5%86%99%E4%B8%8B%E6%9D%A5"><span class="nav-number">5.</span> <span class="nav-text">五、结果三：你的恐惧是对的，把它写下来</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E8%BF%98%E6%9C%89%E4%B8%80%E7%A7%8D%E6%83%85%E5%86%B5%E9%9C%80%E8%A6%81%E5%8D%95%E7%8B%AC%E6%9F%A5%EF%BC%9A%E4%B8%8A%E4%B8%80%E7%AC%94%E7%9A%84%E7%BB%93%E6%9E%9C%E6%B1%A1%E6%9F%93"><span class="nav-number">6.</span> <span class="nav-text">六、还有一种情况需要单独查：上一笔的结果污染</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E8%BF%99%E5%A5%97%E5%8A%9E%E6%B3%95%E7%9A%84%E4%B8%A4%E4%B8%AA%E5%A4%B1%E6%95%88%E5%9C%BA%E6%99%AF"><span class="nav-number">7.</span> <span class="nav-text">七、这套办法的两个失效场景</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">8.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%BF%83%E7%90%86%E8%AF%8A%E6%96%AD"><span class="nav-number">8.1.</span> <span class="nav-text">交易心理诊断</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%E6%97%A5%E8%AE%B0"><span class="nav-number">8.2.</span> <span class="nav-text">交易复盘日记</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">8.3.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">9.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">10.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E3%80%8C%E8%BF%99%E6%AC%A1%E4%B8%8D%E4%B8%80%E6%A0%B7%E3%80%8D%E7%9A%84%E5%9B%9B%E4%B8%AA%E5%8F%A5%E5%BC%8F%E7%89%B9%E5%BE%81%EF%BC%9A%E6%8A%8A%E7%A0%B4%E4%BE%8B%E5%8D%95%E5%8D%95%E7%8B%AC%E6%89%93%E6%A0%87%EF%BC%8C%E4%B8%A4%E4%B8%AA%E6%9C%88%E5%B0%B1%E8%83%BD%E7%AE%97%E5%87%BA%E5%AE%83%E7%9A%84%E6%9C%9F%E6%9C%9B%E5%80%BC"><span class="nav-number">10.1.</span> <span class="nav-text">「这次不一样」的四个句式特征：把破例单单独打标，两个月就能算出它的期望值</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E6%97%A5%E5%BF%97%E8%AF%A5%E8%AE%B0%E5%93%AA%E4%BA%9B%E5%AD%97%E6%AE%B5%EF%BC%9A%E4%B8%83%E4%B8%AA%E5%BF%85%E5%A1%AB%EF%BC%8C%E4%BA%94%E4%B8%AA%E9%80%89%E5%A1%AB%EF%BC%8C%E4%BB%A5%E5%8F%8A%E5%A4%9A%E6%95%B0%E4%BA%BA%E8%AE%B0%E4%B8%A4%E5%91%A8%E5%B0%B1%E6%94%BE%E5%BC%83%E7%9A%84%E4%B8%89%E4%B8%AA%E5%8E%9F%E5%9B%A0"><span class="nav-number">10.2.</span> <span class="nav-text">交易日志该记哪些字段：七个必填，五个选填，以及多数人记两周就放弃的三个原因</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8A%8A%E3%80%8C%E4%BF%9D%E6%8C%81%E5%B9%B3%E5%B8%B8%E5%BF%83%E3%80%8D%E7%BF%BB%E8%AF%91%E6%88%90%E5%9B%9B%E4%B8%AA%E5%8F%AF%E6%B5%8B%E6%8C%87%E6%A0%87%EF%BC%9A%E6%AF%8F%E4%B8%80%E4%B8%AA%E9%83%BD%E6%9C%89%E5%AF%B9%E5%BA%94%E7%9A%84%E7%BB%93%E6%9E%84%E6%9D%A0%E6%9D%86%EF%BC%8C%E6%B2%A1%E6%9C%89%E4%B8%80%E4%B8%AA%E9%9D%A0%E4%BF%AE%E5%85%BB"><span class="nav-number">10.3.</span> <span class="nav-text">把「保持平常心」翻译成四个可测指标：每一个都有对应的结构杠杆，没有一个靠修养</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B5%9A%E4%BA%86%E5%8F%8D%E8%80%8C%E6%9B%B4%E7%84%A6%E8%99%91%EF%BC%9A%E5%9B%9B%E6%9D%A1%E5%8F%AF%E6%B5%8B%E5%88%A4%E6%8D%AE%EF%BC%8C%E5%85%88%E5%88%86%E6%B8%85%E6%98%AF%E4%BB%93%E4%BD%8D%E8%B6%85%E9%98%88%E5%80%BC%E8%BF%98%E6%98%AF%E5%87%BA%E5%9C%BA%E8%AE%A1%E5%88%92%E7%BC%BA%E4%BD%8D"><span class="nav-number">10.4.</span> <span class="nav-text">赚了反而更焦虑：四条可测判据，先分清是仓位超阈值还是出场计划缺位</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%81%93%E7%90%86%E5%88%B0%E5%8A%A8%E4%BD%9C%E8%A6%81%E8%BF%87%E5%9B%9B%E9%81%93%E8%BD%AC%E5%8C%96%EF%BC%8C%E6%B5%8B%E5%87%BA%E4%BD%A0%E5%8D%A1%E5%9C%A8%E7%AC%AC%E5%87%A0%E9%81%93%EF%BC%9A%E5%A4%9A%E6%95%B0%E4%BA%BA%E5%8D%A1%E5%9C%A8%E7%AC%AC%E4%B8%80%E9%81%93"><span class="nav-number">10.5.</span> <span class="nav-text">道理到动作要过四道转化，测出你卡在第几道：多数人卡在第一道</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BC%80%E7%9B%98%E5%89%8D-5-%E5%88%86%E9%92%9F%E7%9A%84%E5%BF%83%E7%90%86%E9%97%B8%E9%97%A8%EF%BC%9A%E4%B8%89%E9%81%93%E9%A2%98%E7%AE%97%E5%87%BA%E4%BB%8A%E5%A4%A9%E7%9A%84%E4%BB%93%E4%BD%8D%E6%A1%A3%E4%BD%8D%EF%BC%8C%E7%AD%94%E5%AE%8C%E6%89%8D%E5%85%81%E8%AE%B8%E5%BC%80%E7%AC%AC%E4%B8%80%E5%8D%95"><span class="nav-number">10.6.</span> <span class="nav-text">开盘前 5 分钟的心理闸门：三道题算出今天的仓位档位，答完才允许开第一单</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-afraid-to-enter-despite-good-signal/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="信号很好却不敢进：先把没进的那些单补回测一遍，三种结果指向三个完全不同的问题 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          信号很好却不敢进：先把没进的那些单补回测一遍，三种结果指向三个完全不同的问题
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-12 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-12T12:00:00+08:00">2026-09-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4.3k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/afraid-to-enter-despite-good-signal/">https://www.xtradingtime.com/articles/afraid-to-enter-despite-good-signal/</a></p>
+</blockquote>
+<ul>
+<li><p>一、补回测怎么做</p>
+</li>
+<li><p>二、三种结果和它们的含义</p>
+</li>
+<li><p>三、结果一：期望值更高，这才是真的执行问题</p>
+</li>
+<li><p>四、结果二：两批差不多，问题在信号没有分级</p>
+</li>
+<li><p>五、结果三：你的恐惧是对的，把它写下来</p>
+</li>
+<li><p>六、还有一种情况需要单独查：上一笔的结果污染</p>
+</li>
+<li><p>七、这套办法的两个失效场景</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>「信号很好」这个判断，绝大多数情况下是事后做出的。价格走完之后回头看，当然好。真正需要确认的是：在按不下去的那一刻，这个信号在你的系统里到底排第几档。这个问题没法靠回忆回答，只能靠补回测。这篇给一套补回测的具体做法，以及三种结果各自对应的改法。做完之前，所有关于勇气和信心的讨论都是空转。</p>
+<h2 id="一、补回测怎么做"><a href="#一、补回测怎么做" class="headerlink" title="一、补回测怎么做"></a>一、补回测怎么做</h2><p>找出最近 20 个你看到了但没有进的信号，逐个补录，每个记五个字段。</p>
+<p>两个执行纪律必须守住。</p>
+<p>进场价按当时的规则取，不是按事后最优价取。 这一条不守，回测结果会系统性偏好，全部变成「早该进」。</p>
+<p>只回测你真的看到了的信号，不要事后去翻。 事后翻出来的信号属于另一个问题（信号识别能力），不属于本篇。</p>
+<p>20 个补完之后，算出这批没进的信号的平均期望值，单位用 R。同时从你的实际交易记录里取最近 20 笔，算出实际做了的那批的平均期望值。两个数放一起对照。</p>
+<h2 id="二、三种结果和它们的含义"><a href="#二、三种结果和它们的含义" class="headerlink" title="二、三种结果和它们的含义"></a>二、三种结果和它们的含义</h2><p>第三种结果出现的频率比想象中高得多。 很多人做完这个对照才发现，自己「不敢进」的那些信号，事后算下来期望值确实更差，也就是说盘中那个说不上来的犹豫，其实在替系统做一层没有被写下来的筛选。</p>
+<h2 id="三、结果一：期望值更高，这才是真的执行问题"><a href="#三、结果一：期望值更高，这才是真的执行问题" class="headerlink" title="三、结果一：期望值更高，这才是真的执行问题"></a>三、结果一：期望值更高，这才是真的执行问题</h2><p>没进的那批明显更好，说明筛选是反向的，这一类需要处理，但处理方式不是给自己打气。</p>
+<p>第一步先排除仓位。 把单笔风险降到 0.25%，跑 20 笔，重新统计入场执行率（有信号且无否决条件时的实际入场笔数占比）。执行率如果回到 80% 以上，就是仓位问题，按仓位处理，不用再往下看。</p>
+<p>第二步排除信号的二值性。 如果降仓之后执行率仍然低，检查信号定义里有没有形容词。「明显放量」「站稳均线」这类说法在盘中每次都要重新解释一遍，而解释的宽严会跟着当时的情绪走。把它们翻译成数值条件，这件事该进不敢进不该进乱进那篇给了一张完整的对照表和一条能写成 if 语句才算规则的验收标准。</p>
+<p>第三步才是机械化。 信号成立即挂条件单，不做临场决定。条件单的作用不是纪律更强，是把决策物理性地从盘中移走。</p>
+<h2 id="四、结果二：两批差不多，问题在信号没有分级"><a href="#四、结果二：两批差不多，问题在信号没有分级" class="headerlink" title="四、结果二：两批差不多，问题在信号没有分级"></a>四、结果二：两批差不多，问题在信号没有分级</h2><p>这是最常见的一种，而且最容易被误诊成执行问题。</p>
+<p>期望值没有差别，说明你的犹豫是无差别的，它对好信号和差信号一视同仁地拦。这种无差别拦截的根源通常不在心理，在系统：你的系统里所有信号都是同一等级，没有强弱之分。</p>
+<p>当所有信号被标成同一档时，每次都要在盘中临时判断这一个到底算不算数，而临时判断会消耗决策资源，消耗完之后表现出来的就是按不下去。</p>
+<p>改法是建立一个两档或三档的信号分级。</p>
+<p>分级的依据必须是可数的，比如条件满足数量：核心条件 3 条全满足记为 A 级，满足 2 条记为 B 级，满足 1 条不做。然后给每一级配不同的仓位：A 级用常态仓位，B 级用 1&#x2F;4 仓位。</p>
+<p>分级带来的直接好处是把「做不做」的问题换成了「做多大」的问题。 前者是一个二元决定，心理压力集中在一个点上。后者是一个连续决定，压力被分散掉了。多数人在换成后者之后，入场执行率会有明显回升。</p>
+<h2 id="五、结果三：你的恐惧是对的，把它写下来"><a href="#五、结果三：你的恐惧是对的，把它写下来" class="headerlink" title="五、结果三：你的恐惧是对的，把它写下来"></a>五、结果三：你的恐惧是对的，把它写下来</h2><p>没进的那批期望值更低，说明你的盘感已经在做一层有效筛选，只是这层筛选没有被写进规则。</p>
+<p>这种情况下要做的不是克服恐惧，是把恐惧显性化。</p>
+<p>具体做法：翻回那 20 个没进的信号，找它们的共同点。常见的共同点有这么几类。</p>
+<p>这些信号出现在某个特定时段。 比如开盘前半小时或者尾盘。</p>
+<p>这些信号出现在某个特定的市场状态下。 比如指数当天跌幅超过某个数、或者波动率处在极高的区间。</p>
+<p>这些信号的止损距离明显更远。 止损距离一远，同样的仓位下实际风险就变大，身体会先于判断做出反应。</p>
+<p>这些信号所在的标的你不熟。 能力圈之外的标的，犹豫是合理的，交易能力圈到底是什么那篇讲的绝不碰清单就是把这种犹豫制度化。</p>
+<p>找到共同点之后，把它写成一条否决条件。写下来之后，同样的信号再出现，你不会犹豫，你会直接跳过，因为规则已经替你决定了。这一步的收益不只是少纠结，还包括执行率的分母变小，统计口径变干净。</p>
+<h2 id="六、还有一种情况需要单独查：上一笔的结果污染"><a href="#六、还有一种情况需要单独查：上一笔的结果污染" class="headerlink" title="六、还有一种情况需要单独查：上一笔的结果污染"></a>六、还有一种情况需要单独查：上一笔的结果污染</h2><p>三种结果都对不上，或者结果在不同月份之间剧烈摇摆，那就查一个额外的字段：这些没进的信号，有多少发生在上一笔交易亏损之后的两个交易日内。</p>
+<p>如果比例超过 60%，说明这不是信号层面的问题，是结果污染。 上一笔的结果在影响下一笔的决策，而这两笔之间在统计上是独立的。</p>
+<p>这一类的改法和上面三种都不一样，它需要的是把连续两笔之间隔开：亏损之后强制间隔一个交易日再开新仓，或者按连亏档位执行冷却。三档熔断的具体数字在连亏几笔必须强制停手那篇里，5 笔冷却、8 笔降仓、13 笔停用诊断。</p>
+<p>注意这一类和大亏之后的单向不敢进是两回事。 后者通常由一次超出常态的单笔亏损触发，持续时间更长，有独立的处理办法，在大亏之后不敢开仓一开就手抖那篇。本篇处理的是常态下针对特定信号的犹豫，两者的样本特征不同：前者是所有信号都不敢进，后者是只有某一类信号不敢进。</p>
+<h2 id="七、这套办法的两个失效场景"><a href="#七、这套办法的两个失效场景" class="headerlink" title="七、这套办法的两个失效场景"></a>七、这套办法的两个失效场景</h2><p>样本不足 20 个未入场信号的时候不要做结论。 期望值是一个均值，10 个样本的均值会被一两个极端值主导。批内统一的样本下限是 50 笔，未入场信号的补回测可以放宽到 20 个看方向，但不能据此改规则。</p>
+<p>策略本身期望值为负的时候，这套对照没有意义。 两批都是负的，比较哪个更负没有价值。这种情况要先回到方法层面，亏钱是方法不对还是执行不对那篇给了五步分流。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>「信号很好我却不敢进」这句话里，有两个未经验证的假设：信号真的好，以及不敢进是缺点。</p>
+<p>补回测这个动作的作用，就是把这两个假设分别验证一遍。验证完之后，三种结果里只有一种需要你去对抗自己，另外两种需要你去改系统。</p>
+<p>大多数人做完对照会发现自己属于后两种。这是好消息，因为改系统比改自己容易得多。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。文中阈值为通用起点，需结合自身样本量调整。交易有风险，入市须谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="交易心理诊断"><a href="#交易心理诊断" class="headerlink" title="交易心理诊断"></a>交易心理诊断</h3><p>测一测你的亏损是技术问题还是情绪问题，答完就知道该先补哪块</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>配套复盘工具</p>
+<h3 id="交易复盘日记"><a href="#交易复盘日记" class="headerlink" title="交易复盘日记"></a>交易复盘日记</h3><p>道理看懂了，手还是不听话。把每一笔的理由和情绪记下来，一周之后你自己就能看出问题出在哪。</p>
+<p>免费注册即可开始记录</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>写给三年后的自己</p>
+<p>会庆幸的是设了止损、坚持记录、仓位小、没急着全职。会后悔的是换太多方法、在不该做的时候做了。三年后你的方法应该更简单，只留下能重复的。</p>
+<p>空仓时的焦虑怎么处理</p>
+<p>焦虑来自怕错过、觉得在偷懒、需要反馈。但错过的成本是零，追单的成本可能是一次亏损。把等待变成有产出的工作，设完提醒就关掉软件。</p>
+<p>四个亏钱习惯</p>
+<p>频繁交易、扛单、追高、换方法。四个的根源都是想控制结果，但交易里结果控制不了，能控制的只有过程。四个改法的共同点也一样：把决策变成规则，不靠意志力。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="「这次不一样」的四个句式特征：把破例单单独打标，两个月就能算出它的期望值"><a href="#「这次不一样」的四个句式特征：把破例单单独打标，两个月就能算出它的期望值" class="headerlink" title="「这次不一样」的四个句式特征：把破例单单独打标，两个月就能算出它的期望值"></a>「这次不一样」的四个句式特征：把破例单单独打标，两个月就能算出它的期望值</h3><p>每次破例之前，脑子里都会先生成一句理由，而这句理由几乎总是同一个结构：这次的情况特殊。它听起来像判断，实际上是许可证，作用是让一笔不符合规则的交易通过审批。这篇不讨论为什么人会这样想，而是给一个可执行的办法：识别四个固定句式，把所有由这些句式促成的交易单独打标，累计 15 笔之后算出破例单的期望值和胜率，用你自己的数据决定这条通道该不该封掉。</p>
+<h3 id="交易日志该记哪些字段：七个必填，五个选填，以及多数人记两周就放弃的三个原因"><a href="#交易日志该记哪些字段：七个必填，五个选填，以及多数人记两周就放弃的三个原因" class="headerlink" title="交易日志该记哪些字段：七个必填，五个选填，以及多数人记两周就放弃的三个原因"></a>交易日志该记哪些字段：七个必填，五个选填，以及多数人记两周就放弃的三个原因</h3><p>交易日志应该记哪些字段，多数模板给的是二十个字段的完整表，然后没人能坚持两周。这篇把字段分成必填和选填两组：七个必填字段（单笔录入不超过 60 秒）、五个选填字段（满 50 笔之后再加）。重点讲多数人放弃的三个真实原因，字段太多、记录时点错了、记了从不回头统计，并给出对应的三条设计规则和一份每二十笔的五分钟统计清单。</p>
+<h3 id="把「保持平常心」翻译成四个可测指标：每一个都有对应的结构杠杆，没有一个靠修养"><a href="#把「保持平常心」翻译成四个可测指标：每一个都有对应的结构杠杆，没有一个靠修养" class="headerlink" title="把「保持平常心」翻译成四个可测指标：每一个都有对应的结构杠杆，没有一个靠修养"></a>把「保持平常心」翻译成四个可测指标：每一个都有对应的结构杠杆，没有一个靠修养</h3><p>平常心这个词的问题在于它只描述状态不描述动作，所以关于它的建议最后都会落到接受、放下、看淡这几个不可执行的词上。可执行的版本是先把状态翻译成指标：夜间查看次数、单日交易笔数偏离度、盘中改单次数、复盘完成率，四个数都能从记录和手机里直接数出来。每个指标都有一根对应的结构杠杆，拉那根杠杆指标就会动，而四根杠杆里没有一根叫心态。这篇给四个指标的阈值和各自的调法。</p>
+<h3 id="赚了反而更焦虑：四条可测判据，先分清是仓位超阈值还是出场计划缺位"><a href="#赚了反而更焦虑：四条可测判据，先分清是仓位超阈值还是出场计划缺位" class="headerlink" title="赚了反而更焦虑：四条可测判据，先分清是仓位超阈值还是出场计划缺位"></a>赚了反而更焦虑：四条可测判据，先分清是仓位超阈值还是出场计划缺位</h3><p>账户浮盈的时候心里比亏钱的时候还慌，怕它跌回去，于是一天查十几次行情，止盈位来回挪，最后不是提前跑掉就是真的坐了一趟电梯。这件事被当成心态问题处理，通常没有效果，因为它根本不是一个需要被安抚的情绪，而是两个结构缺陷的外显症状。这篇给四条能从记录里直接查出来的判据，判据一和判据二指向仓位超过了你的心理阈值，判据三和判据四指向你从来没有在开仓那一刻把出场条件写完，两类的改法完全不同。</p>
+<h3 id="道理到动作要过四道转化，测出你卡在第几道：多数人卡在第一道"><a href="#道理到动作要过四道转化，测出你卡在第几道：多数人卡在第一道" class="headerlink" title="道理到动作要过四道转化，测出你卡在第几道：多数人卡在第一道"></a>道理到动作要过四道转化，测出你卡在第几道：多数人卡在第一道</h3><p>「知道所有道理但就是做不到」这句话把问题定位错了。从一条道理到一个能在盘中执行的动作，中间要过四道转化：道理写成含数字的规则、规则绑定 if-then 触发条件、触发时环境有没有阻断能力、执行后有没有计分反馈。每道转化都有一个十秒钟能做完的测试题。四道里只有第四道和自律有关，而绝大多数人卡在第一道，也就是那条道理根本没被写成规则。</p>
+<h3 id="开盘前-5-分钟的心理闸门：三道题算出今天的仓位档位，答完才允许开第一单"><a href="#开盘前-5-分钟的心理闸门：三道题算出今天的仓位档位，答完才允许开第一单" class="headerlink" title="开盘前 5 分钟的心理闸门：三道题算出今天的仓位档位，答完才允许开第一单"></a>开盘前 5 分钟的心理闸门：三道题算出今天的仓位档位，答完才允许开第一单</h3><p>盘前准备这件事通常被理解成看数据、定方向、标价位，也就是分析准备。但还有一层几乎没人做的准备：确认今天的你能不能按常态执行。同一套系统在睡眠不足、带着补回昨天的目标、或者处在连亏第四笔的状态下执行，结果完全不同。这篇给一个 5 分钟就能做完的心理闸门，三道题各自对应一个可核对的硬条件，三题的答案合成一个今天的仓位档位，从常态到不开新仓一共四档。</p>
+<p>配套免费工具</p>
+<p>交易心理诊断</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E4%BA%A4%E6%98%93%E5%BF%83%E7%90%86/" rel="tag"># 交易心理</a>
+              <a href="/tags/%E5%9D%87%E7%BA%BF/" rel="tag"># 均线</a>
+              <a href="/tags/%E4%BB%93%E4%BD%8D%E7%AE%A1%E7%90%86/" rel="tag"># 仓位管理</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260912-afraid-to-tell-anyone-about-losses/" rel="prev" title="亏钱之后不敢跟任何人说：四条把「不想说」和「在隐瞒」分开的判据">
+                  <i class="fa fa-angle-left"></i> 亏钱之后不敢跟任何人说：四条把「不想说」和「在隐瞒」分开的判据
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260912-a-share-daily-review-template/" rel="next" title="A股每日复盘模板：涨停数拆成首板和连板，成交量只记相对 20 日均量的倍数">
+                  A股每日复盘模板：涨停数拆成首板和连板，成交量只记相对 20 日均量的倍数 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

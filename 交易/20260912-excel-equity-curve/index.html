@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;excel-equity-curve&#x2F;   一、四步公式链  二、为什么必须用滚动最大值  三、中途入金出金，会把回撤算小  四、一份六笔数据的验算  五、画图的四个设置  六、四个让曲线骗人的坑  写在最后   资金曲线这张图，多数人画出来的版本有两个问题：最大回撤用最高权益减最低权益算，算大好几倍；中途往账户里">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Excel 做资金曲线：四步公式链，以及中途入金会把回撤算小多少">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260912-excel-equity-curve/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;excel-equity-curve&#x2F;   一、四步公式链  二、为什么必须用滚动最大值  三、中途入金出金，会把回撤算小  四、一份六笔数据的验算  五、画图的四个设置  六、四个让曲线骗人的坑  写在最后   资金曲线这张图，多数人画出来的版本有两个问题：最大回撤用最高权益减最低权益算，算大好几倍；中途往账户里">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-12T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.877Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-excel-equity-curve/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260912-excel-equity-curve/","path":"交易/20260912-excel-equity-curve/","title":"Excel 做资金曲线：四步公式链，以及中途入金会把回撤算小多少"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Excel 做资金曲线：四步公式链，以及中途入金会把回撤算小多少 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%9B%9B%E6%AD%A5%E5%85%AC%E5%BC%8F%E9%93%BE"><span class="nav-number">1.</span> <span class="nav-text">一、四步公式链</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E5%BF%85%E9%A1%BB%E7%94%A8%E6%BB%9A%E5%8A%A8%E6%9C%80%E5%A4%A7%E5%80%BC"><span class="nav-number">2.</span> <span class="nav-text">二、为什么必须用滚动最大值</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E4%B8%AD%E9%80%94%E5%85%A5%E9%87%91%E5%87%BA%E9%87%91%EF%BC%8C%E4%BC%9A%E6%8A%8A%E5%9B%9E%E6%92%A4%E7%AE%97%E5%B0%8F"><span class="nav-number">3.</span> <span class="nav-text">三、中途入金出金，会把回撤算小</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%B8%80%E4%BB%BD%E5%85%AD%E7%AC%94%E6%95%B0%E6%8D%AE%E7%9A%84%E9%AA%8C%E7%AE%97"><span class="nav-number">4.</span> <span class="nav-text">四、一份六笔数据的验算</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E7%94%BB%E5%9B%BE%E7%9A%84%E5%9B%9B%E4%B8%AA%E8%AE%BE%E7%BD%AE"><span class="nav-number">5.</span> <span class="nav-text">五、画图的四个设置</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%9B%9B%E4%B8%AA%E8%AE%A9%E6%9B%B2%E7%BA%BF%E9%AA%97%E4%BA%BA%E7%9A%84%E5%9D%91"><span class="nav-number">6.</span> <span class="nav-text">六、四个让曲线骗人的坑</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">7.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E8%A7%84%E5%88%99%E5%8D%A1%E7%89%87"><span class="nav-number">7.1.</span> <span class="nav-text">交易规则卡片</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%E6%97%A5%E8%AE%B0"><span class="nav-number">7.2.</span> <span class="nav-text">交易复盘日记</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">7.3.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">8.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">9.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Excel-%E7%BB%9F%E8%AE%A1%E4%BA%A4%E6%98%93%E7%9A%84%E5%85%AC%E5%BC%8F%E6%80%8E%E4%B9%88%E5%86%99%EF%BC%9A%E5%8F%AF%E7%9B%B4%E6%8E%A5%E7%B2%98%E8%B4%B4%E7%9A%84%E5%8D%81%E5%9B%9B%E6%9D%A1%EF%BC%8C%E5%90%AB%E7%94%A8%E6%BB%9A%E5%8A%A8%E6%9C%80%E5%A4%A7%E5%80%BC%E7%AE%97%E7%9A%84%E7%9C%9F%E5%9B%9E%E6%92%A4"><span class="nav-number">9.1.</span> <span class="nav-text">Excel 统计交易的公式怎么写：可直接粘贴的十四条，含用滚动最大值算的真回撤</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%88%B8%E5%95%86%E4%BA%A4%E5%89%B2%E5%8D%95%E5%AF%BC%E5%87%BA%E5%88%B0%E8%83%BD%E7%94%A8%EF%BC%8C%E4%B8%AD%E9%97%B4%E6%9C%89%E4%BA%94%E6%AD%A5%EF%BC%9A%E5%AD%97%E6%AE%B5%E5%AF%B9%E7%85%A7%E8%A1%A8%E5%92%8C%E4%B8%89%E7%B1%BB%E5%BF%85%E9%A1%BB%E8%87%AA%E5%B7%B1%E8%A1%A5%E7%9A%84%E6%95%B0%E6%8D%AE"><span class="nav-number">9.2.</span> <span class="nav-text">券商交割单导出到能用，中间有五步：字段对照表和三类必须自己补的数据</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%94%A8WPS%E8%A1%A8%E6%A0%BC%E5%81%9AA%E8%82%A1%E6%AF%8F%E6%97%A5%E5%A4%8D%E7%9B%98%EF%BC%9A%E8%87%AA%E5%8A%A8%E6%8A%93%E8%A1%8C%E6%83%85%EF%BC%8C%E9%99%84%E5%AE%8C%E6%95%B4%E5%AD%97%E6%AE%B5%E5%92%8C%E5%85%AC%E5%BC%8F"><span class="nav-number">9.3.</span> <span class="nav-text">用WPS表格做A股每日复盘：自动抓行情，附完整字段和公式</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%94%A8-Excel-%E5%81%9A%E6%9C%80%E7%AE%80%E5%9B%9E%E6%B5%8B%EF%BC%9A%E5%8D%81%E4%BA%8C%E5%88%97%E5%85%AC%E5%BC%8F%E8%B7%91%E9%80%9A%E4%B8%80%E5%A5%97%E7%B3%BB%E7%BB%9F%EF%BC%8C%E4%BB%A5%E5%8F%8A%E5%AE%83%E5%81%9A%E4%B8%8D%E5%88%B0%E7%9A%84%E4%B8%89%E4%BB%B6%E4%BA%8B"><span class="nav-number">9.4.</span> <span class="nav-text">用 Excel 做最简回测：十二列公式跑通一套系统，以及它做不到的三件事</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E6%97%A5%E5%BF%97%E8%AE%B0%E4%BA%86%E5%8D%8A%E5%B9%B4%E6%80%8E%E4%B9%88%E6%8C%96%E5%87%BA%E9%97%AE%E9%A2%98%EF%BC%9A%E6%8C%89%E5%85%AD%E4%B8%AA%E7%BB%B4%E5%BA%A6%E5%88%87%E5%88%86%EF%BC%8C%E5%93%AA%E4%B8%AA%E7%BB%B4%E5%BA%A6%E7%9A%84%E6%9C%9F%E6%9C%9B%E5%80%BC%E5%B7%AE%E5%BC%82%E6%9C%80%E5%A4%A7%E5%B0%B1%E5%85%88%E6%94%B9%E5%93%AA%E4%B8%AA"><span class="nav-number">9.5.</span> <span class="nav-text">交易日志记了半年怎么挖出问题：按六个维度切分，哪个维度的期望值差异最大就先改哪个</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%A8%E8%81%8C%E4%BA%A4%E6%98%93%E5%91%98%E4%B8%80%E5%A4%A9%E7%9A%84%E4%BD%9C%E6%81%AF%E6%80%8E%E4%B9%88%E6%8E%92%EF%BC%9A%E4%BA%94%E4%B8%AA%E6%97%B6%E6%AE%B5%EF%BC%8C%E7%9B%98%E4%B8%AD%E5%8F%AA%E5%8D%A0%E5%85%B6%E4%B8%AD%E4%B8%80%E6%AE%B5"><span class="nav-number">9.6.</span> <span class="nav-text">全职交易员一天的作息怎么排：五个时段，盘中只占其中一段</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-excel-equity-curve/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Excel 做资金曲线：四步公式链，以及中途入金会把回撤算小多少 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Excel 做资金曲线：四步公式链，以及中途入金会把回撤算小多少
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-12 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-12T12:00:00+08:00">2026-09-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4.2k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/excel-equity-curve/">https://www.xtradingtime.com/articles/excel-equity-curve/</a></p>
+</blockquote>
+<ul>
+<li><p>一、四步公式链</p>
+</li>
+<li><p>二、为什么必须用滚动最大值</p>
+</li>
+<li><p>三、中途入金出金，会把回撤算小</p>
+</li>
+<li><p>四、一份六笔数据的验算</p>
+</li>
+<li><p>五、画图的四个设置</p>
+</li>
+<li><p>六、四个让曲线骗人的坑</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>资金曲线这张图，多数人画出来的版本有两个问题：最大回撤用最高权益减最低权益算，算大好几倍；中途往账户里转过钱，曲线上出现一个台阶，后面的回撤全被低估。这篇给完整的四步公式链，全部可以直接粘贴，并且用一份六笔数据的验算把三种算法的差距摆出来。</p>
+<p>列位沿用Excel 统计交易的公式怎么写那一套，两篇用的是同一张表，公式可以直接叠加上去，不需要重建。</p>
+<h2 id="一、四步公式链"><a href="#一、四步公式链" class="headerlink" title="一、四步公式链"></a>一、四步公式链</h2><p>前提：A 到 H 列是手工录入区，G 列是每笔的净盈亏（已扣掉手续费和税），Q1 单元格填初始资金。数据从第 2 行开始，公式按填到第 201 行写。</p>
+<p>第一步，G 列，逐笔盈亏。 这一列是整条链的地基，手工填，必须填净额。填毛利算出来的曲线一定比真实的好看，因为交易成本被藏在了小数点后面。A 股一次买卖的往返成本按 0.102% 估算（印花税 0.05% 单边、双边佣金、过户费 0.001% 双边），高频交易的人这一项会吃掉大半利润。交割单里的费用怎么拆出来，见怎么导出券商交割单做统计。</p>
+<p>第二步，J 列，累计权益。 J2 写下面这条，然后下拉到第 201 行：</p>
+<p>$G$2:G2 这个写法是关键：起点锚死、终点不锚，下拉之后会变成 $G$2:G3、$G$2:G4。两个都锚死或者都不锚，算出来的都不是累计。</p>
+<p>第三步，K 列，滚动峰值。 K2 写这条并下拉：</p>
+<p>它算的是「截至这一笔为止，权益曾经到过的最高点」。公式里带上 $Q$1 是因为第一笔如果就亏钱，此前的最高点是初始资金本身。</p>
+<p>第四步，L 列和 M 列，回撤。 L2 和 M2 各写一条并下拉：</p>
+<p>L 是回撤金额，M 是回撤比例（把 M 列设成百分比格式）。最大回撤取的是这一列的最大值，不是最小值：</p>
+<p>这四步用到的函数只有 SUM、MAX、IF、IFERROR，所有版本的 Excel 和 WPS 都支持，不需要动态数组，也不需要新函数。</p>
+<h2 id="二、为什么必须用滚动最大值"><a href="#二、为什么必须用滚动最大值" class="headerlink" title="二、为什么必须用滚动最大值"></a>二、为什么必须用滚动最大值</h2><p>回撤的定义是「从曾经的高点跌下来了多少」，而「曾经」这两个字决定了峰值必须是截至当前的滚动值，不是整段历史的全局最高。</p>
+<p>用整段历史的最高权益减最低权益，只有在最低点出现在最高点之后时才碰巧对。只要最低点出现在最高点之前，这个算法就会把两段互不相干的行情硬拼成一次回撤。 具体差距看下一节的验算。</p>
+<h2 id="三、中途入金出金，会把回撤算小"><a href="#三、中途入金出金，会把回撤算小" class="headerlink" title="三、中途入金出金，会把回撤算小"></a>三、中途入金出金，会把回撤算小</h2><p>这是资金曲线特有的一个坑，上面四步解决不了。</p>
+<p>你往账户里转了一笔钱，J 列的权益立刻跳上去，K 列的滚动峰值跟着被抬高。问题在于这笔钱不是你赚来的，但它参与了后面所有回撤的计算。结果是回撤期间入金会掩盖回撤，入金之后的回撤会被低估。</p>
+<p>解法是改用单位净值法：把账户看成一只基金，入金等于申购，出金等于赎回，这两个动作不产生收益，只改变份额。在原表右侧扩展六列：</p>
+<p>R 列，现金流。 手工填，入金为正，出金为负，没有就填 0。</p>
+<p>S 列，期初权益。 S2 和 S3 写法不同，S2 单独一条，S3 往下拉：</p>
+<p>T 列，本期收益率。 T2 写这条并下拉：</p>
+<p>分母是「期初权益加上本期现金流」，这一步把入金从收益里剔除掉。</p>
+<p>U 列，单位净值。 U2 和 U3 写法不同：</p>
+<p>U3 往下拉。起始净值定为 1。</p>
+<p>V 列，净值的滚动峰值。 V2 写这条并下拉：</p>
+<p>W 列，净值口径的回撤比例。 W2 写这条并下拉，设成百分比格式：</p>
+<p>真实的最大回撤取 &#x3D;MAX(W2:W201)。画曲线时用 U 列（单位净值）而不是 J 列（账户权益），这样曲线反映的是你的能力，不是你的转账记录。</p>
+<h2 id="四、一份六笔数据的验算"><a href="#四、一份六笔数据的验算" class="headerlink" title="四、一份六笔数据的验算"></a>四、一份六笔数据的验算</h2><p>下面这组数据可以直接抄进表里核对，初始资金 100000，第 4 笔之前入金 100000。</p>
+<p>三种算法算出三个数：</p>
+<p>第二行是这篇要强调的重点。 第 5 笔的时候，你的交易能力实际上已经把净值从 1.03 打到 0.8712，这是全程最深的一次回撤；但账户权益因为刚入了 10 万，看起来只从 194000 掉到 185000，跌了 4.64%。你会觉得自己扛住了，实际上你正在最深的坑里。 用回撤触发减仓或停手的人，这个偏差会让你错过全部的风控信号，三档阈值（8% 减半、15% 停手、25% 停用）见账户回撤到多少该停手。</p>
+<h2 id="五、画图的四个设置"><a href="#五、画图的四个设置" class="headerlink" title="五、画图的四个设置"></a>五、画图的四个设置</h2><p>设置一，选折线图，X 轴用笔数不用日期。 交易记录的时间间隔不均匀，用日期轴会让你在没交易的那段时间看到一条长长的平线，视觉上被拉伸。想看时间维度就单独做一张按月汇总的图。</p>
+<p>设置二，纵轴不要从 0 开始。 Excel 默认会把纵轴起点设在 0，一条从 10 万涨到 12 万的曲线会被压成一条几乎水平的线。手动把纵轴下限设成接近你的最低净值。</p>
+<p>设置三，加一张水下图。 用 W 列做一张单独的折线图或面积图，纵轴反向（或者用 &#x3D;-W2 生成一列负数）。这张图比资金曲线更有诊断价值，因为它把「你有多少时间处在亏损状态」直接画出来了。曲线长时间贴在水下的人，问题通常不在胜率上。</p>
+<p>设置四，空行不用管。 公式拖到 201 行，没填数据的行在 SUM 里按 0 算，不会污染统计。唯一的副作用是权益列在空行上显示成初始资金，看着别扭但数值不受影响。</p>
+<h2 id="六、四个让曲线骗人的坑"><a href="#六、四个让曲线骗人的坑" class="headerlink" title="六、四个让曲线骗人的坑"></a>六、四个让曲线骗人的坑</h2><p>坑一，G 列填的是毛利。 费用不扣，整条曲线系统性上偏，交易越频繁偏得越多。</p>
+<p>坑二，只统计了平仓单，忽略未了结持仓。 浮亏挂着不平，曲线上就是一条漂亮的平线。判断方法：把当前持仓按最新价的浮动盈亏也加一行进去，看曲线形状变了多少。</p>
+<p>坑三，样本不足 50 笔就下结论。 20 笔算出来的最大回撤基本没有参考价值，你还没走到自己策略的坏运气区间。样本量的推导见回测样本量要多少。</p>
+<p>坑四，用历史最大回撤当成未来的上限。 历史回撤只是已经发生过的那一次，不是极限。想知道更坏的情况长什么样，需要做随机重排，方法见蒙特卡洛怎么验证系统。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>资金曲线的价值不在于它好不好看，在于它能不能告诉你「现在处在什么位置」。用错口径的曲线会在你最该减仓的时候告诉你一切正常，这比没有曲线更危险。</p>
+<p>四步公式链加上单位净值那六列，一次设好就能长期用。真正需要每天做的只有一件事：把 G 列的净盈亏和 R 列的现金流填上。想让这张表进一步回答「哪套打法在赚钱」，就按策略分组做几张同样的曲线，做法见从交易记录里找问题。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。交易有风险，入市须谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="交易规则卡片"><a href="#交易规则卡片" class="headerlink" title="交易规则卡片"></a>交易规则卡片</h3><p>把你的进场、止损、出场规则写成卡片，下单前过一遍，防止临盘改主意</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>配套复盘工具</p>
+<h3 id="交易复盘日记"><a href="#交易复盘日记" class="headerlink" title="交易复盘日记"></a>交易复盘日记</h3><p>道理看懂了，手还是不听话。把每一笔的理由和情绪记下来，一周之后你自己就能看出问题出在哪。</p>
+<p>免费注册即可开始记录</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>波段持仓每天两分钟</p>
+<p>六项检查表：结构、止损位、进场理由、反向信号、时间、总风险。两项不合格减仓，三项不合格出场，而且要在收盘后做，盘中的波动会影响判断。</p>
+<p>复盘一笔亏损单</p>
+<p>先分三类：执行到位但市场不配合、执行走样、方法失效。一单可以是亏钱但执行满分的，那种亏损是系统成本不需要改。只看盈亏的复盘，会把系统成本当成错误，然后越改越乱。</p>
+<p>一笔交易的完整推演</p>
+<p>从看图到下单五分钟，进场前写下六个数字，持仓期间三个动作，出场之后记五列。最关键的一步是把执行和结果分开评价，一单可以赚钱但执行不及格。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="Excel-统计交易的公式怎么写：可直接粘贴的十四条，含用滚动最大值算的真回撤"><a href="#Excel-统计交易的公式怎么写：可直接粘贴的十四条，含用滚动最大值算的真回撤" class="headerlink" title="Excel 统计交易的公式怎么写：可直接粘贴的十四条，含用滚动最大值算的真回撤"></a>Excel 统计交易的公式怎么写：可直接粘贴的十四条，含用滚动最大值算的真回撤</h3><p>网上流传的交易统计表有一个共同的错，最大回撤用最高权益减最低权益。只要最低点出现在最高点之前，这个算法就会把回撤算大一倍以上。本文给出一套固定列位的表格结构和十四条可以直接粘贴的公式，覆盖胜率、盈亏比、期望值、利润因子、用滚动最大值算的真回撤、最长连亏和当前连亏，每条都说清数据在哪几列、公式放哪个单元格、算出来是什么，并附一份五笔假数据的完整验算和旧版 Excel 与 WPS 的替代写法。</p>
+<h3 id="券商交割单导出到能用，中间有五步：字段对照表和三类必须自己补的数据"><a href="#券商交割单导出到能用，中间有五步：字段对照表和三类必须自己补的数据" class="headerlink" title="券商交割单导出到能用，中间有五步：字段对照表和三类必须自己补的数据"></a>券商交割单导出到能用，中间有五步：字段对照表和三类必须自己补的数据</h3><p>交割单导出来只是流水，不是交易记录。它按成交笔数记账，一笔分三次成交就是三行；它没有开仓平仓的配对关系，也没有你当初打算止损在哪。这篇给出导出时的三条限制、一张交割单字段对照表、手续费列怎么拆成佣金印花税过户费、用先进先出把流水配成交易的方法，以及导入统计表之前必须剔除的六类非交易行。</p>
+<h3 id="用WPS表格做A股每日复盘：自动抓行情，附完整字段和公式"><a href="#用WPS表格做A股每日复盘：自动抓行情，附完整字段和公式" class="headerlink" title="用WPS表格做A股每日复盘：自动抓行情，附完整字段和公式"></a>用WPS表格做A股每日复盘：自动抓行情，附完整字段和公式</h3><p>手把手教你在WPS表格里建一张A股复盘表：用「数据-股票」数据类型和FIELDVALUE函数自动抓收盘价和涨跌幅，省掉手抄行情的重复劳动，再配一套逼你回答「为什么」的决策字段。文中说清楚哪些是WPS原生能力、哪些需要装第三方函数库，以及自动抓数在什么情况下会失效。</p>
+<h3 id="用-Excel-做最简回测：十二列公式跑通一套系统，以及它做不到的三件事"><a href="#用-Excel-做最简回测：十二列公式跑通一套系统，以及它做不到的三件事" class="headerlink" title="用 Excel 做最简回测：十二列公式跑通一套系统，以及它做不到的三件事"></a>用 Excel 做最简回测：十二列公式跑通一套系统，以及它做不到的三件事</h3><p>Excel 能做回测，前提是你接受它的边界。这篇给出一个十二列的完整框架，信号、持仓状态、入场价、出场价、R 倍数、累计 R 全部用公式自动算，可以直接粘贴，没有循环引用也不需要宏。同时说清楚 Excel 回测做不到的三件事：盘中触发顺序、滑点与流动性建模、多品种共享资金，以及出现哪四个信号时必须换工具。</p>
+<h3 id="交易日志记了半年怎么挖出问题：按六个维度切分，哪个维度的期望值差异最大就先改哪个"><a href="#交易日志记了半年怎么挖出问题：按六个维度切分，哪个维度的期望值差异最大就先改哪个" class="headerlink" title="交易日志记了半年怎么挖出问题：按六个维度切分，哪个维度的期望值差异最大就先改哪个"></a>交易日志记了半年怎么挖出问题：按六个维度切分，哪个维度的期望值差异最大就先改哪个</h3><p>半年的交易日志本身不产生结论，把它按六个维度切开才会。六个维度是规则、时段、品种、持仓时长、入场后早期浮盈、连亏位置，每个维度把样本分成几组分别算期望值，组间差异最大的那个维度就是你的问题所在。这篇给六个维度的切法、判定阈值、每个维度问题成立时的改法，以及切分时最容易犯的样本量错误：任何一组不足 20 笔，那次切分的结论不成立。</p>
+<h3 id="全职交易员一天的作息怎么排：五个时段，盘中只占其中一段"><a href="#全职交易员一天的作息怎么排：五个时段，盘中只占其中一段" class="headerlink" title="全职交易员一天的作息怎么排：五个时段，盘中只占其中一段"></a>全职交易员一天的作息怎么排：五个时段，盘中只占其中一段</h3><p>全职之后时间从紧缺变成过剩，而过剩比紧缺更难处理。A股连续竞价四小时共 240 分钟，按每天两笔、每笔决策加执行十分钟计，真正在做事的只有 20 分钟，剩下 220 分钟全是等待。这篇给全职交易者的五时段安排，三个可测的验收数（起床时间一周标准差、盘中计划外交易占比、复盘完成率），以及全职特有的三个风险：时间过剩、社交隔离和作息漂移。</p>
+<p>配套免费工具</p>
+<p>交易规则卡片</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260912-excel-simple-backtest/" rel="prev" title="用 Excel 做最简回测：十二列公式跑通一套系统，以及它做不到的三件事">
+                  <i class="fa fa-angle-left"></i> 用 Excel 做最简回测：十二列公式跑通一套系统，以及它做不到的三件事
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260912-depressed-after-big-losses/" rel="next" title="交易亏了很多钱之后情绪一直好不了：六个需要专业帮助的信号，先看这一条再谈交易">
+                  交易亏了很多钱之后情绪一直好不了：六个需要专业帮助的信号，先看这一条再谈交易 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

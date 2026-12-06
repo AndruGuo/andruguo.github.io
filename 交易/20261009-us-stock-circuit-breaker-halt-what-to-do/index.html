@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;us-stock-circuit-breaker-halt-what-to-do&#x2F;   一、先分清三套机制：同样是停盘，规则完全不同  二、第一套机制：全市场三档熔断与美东 15:25 临界点  三、第二套机制：个股 LULD 动态价格带与 SEC Rule 201 辨析  四、第三套机制：监管性停牌才是流动性黑洞">
+<meta property="og:type" content="article">
+<meta property="og:title" content="美股熔断是什么、熔断了怎么办：标普三档熔断、个股 LULD 临停与应对 SOP">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20261009-us-stock-circuit-breaker-halt-what-to-do/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;us-stock-circuit-breaker-halt-what-to-do&#x2F;   一、先分清三套机制：同样是停盘，规则完全不同  二、第一套机制：全市场三档熔断与美东 15:25 临界点  三、第二套机制：个股 LULD 动态价格带与 SEC Rule 201 辨析  四、第三套机制：监管性停牌才是流动性黑洞">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-10-09T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.886Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="复盘">
+<meta property="article:tag" content="止损">
+<meta property="article:tag" content="美股">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20261009-us-stock-circuit-breaker-halt-what-to-do/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20261009-us-stock-circuit-breaker-halt-what-to-do/","path":"交易/20261009-us-stock-circuit-breaker-halt-what-to-do/","title":"美股熔断是什么、熔断了怎么办：标普三档熔断、个股 LULD 临停与应对 SOP"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>美股熔断是什么、熔断了怎么办：标普三档熔断、个股 LULD 临停与应对 SOP | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E5%88%86%E6%B8%85%E4%B8%89%E5%A5%97%E6%9C%BA%E5%88%B6%EF%BC%9A%E5%90%8C%E6%A0%B7%E6%98%AF%E5%81%9C%E7%9B%98%EF%BC%8C%E8%A7%84%E5%88%99%E5%AE%8C%E5%85%A8%E4%B8%8D%E5%90%8C"><span class="nav-number">1.</span> <span class="nav-text">一、先分清三套机制：同样是停盘，规则完全不同</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E7%AC%AC%E4%B8%80%E5%A5%97%E6%9C%BA%E5%88%B6%EF%BC%9A%E5%85%A8%E5%B8%82%E5%9C%BA%E4%B8%89%E6%A1%A3%E7%86%94%E6%96%AD%E4%B8%8E%E7%BE%8E%E4%B8%9C-15-25-%E4%B8%B4%E7%95%8C%E7%82%B9"><span class="nav-number">2.</span> <span class="nav-text">二、第一套机制：全市场三档熔断与美东 15:25 临界点</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E7%AC%AC%E4%BA%8C%E5%A5%97%E6%9C%BA%E5%88%B6%EF%BC%9A%E4%B8%AA%E8%82%A1-LULD-%E5%8A%A8%E6%80%81%E4%BB%B7%E6%A0%BC%E5%B8%A6%E4%B8%8E-SEC-Rule-201-%E8%BE%A8%E6%9E%90"><span class="nav-number">3.</span> <span class="nav-text">三、第二套机制：个股 LULD 动态价格带与 SEC Rule 201 辨析</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E7%AC%AC%E4%B8%89%E5%A5%97%E6%9C%BA%E5%88%B6%EF%BC%9A%E7%9B%91%E7%AE%A1%E6%80%A7%E5%81%9C%E7%89%8C%E6%89%8D%E6%98%AF%E6%B5%81%E5%8A%A8%E6%80%A7%E9%BB%91%E6%B4%9E"><span class="nav-number">4.</span> <span class="nav-text">四、第三套机制：监管性停牌才是流动性黑洞</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E7%86%94%E6%96%AD%E5%8F%91%E7%94%9F%E6%97%B6%E6%80%8E%E4%B9%88%E5%8A%9E%EF%BC%9A5-%E6%AD%A5%E5%BA%94%E5%AF%B9%E6%B5%81%E7%A8%8B%E4%B8%8E%E4%BA%8B%E5%89%8D%E5%87%86%E5%A4%87"><span class="nav-number">5.</span> <span class="nav-text">五、熔断发生时怎么办：5 步应对流程与事前准备</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A30-%E7%A7%92%E5%86%85%E5%88%A4%E5%AE%9A%E5%B1%9E%E4%BA%8E%E5%93%AA%E4%B8%80%E7%B1%BB%E5%81%9C%E7%9B%98"><span class="nav-number">5.1.</span> <span class="nav-text">第一步：30 秒内判定属于哪一类停盘</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E6%A0%B8%E5%AF%B9%E6%8C%81%E4%BB%93%E6%9A%B4%E9%9C%B2%E4%B8%8E%E6%9C%AA%E6%88%90%E4%BA%A4%E5%A7%94%E6%89%98%E5%A4%84%E7%90%86%E8%A7%84%E5%88%99"><span class="nav-number">5.2.</span> <span class="nav-text">第二步：核对持仓暴露与未成交委托处理规则</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5%EF%BC%9A%E6%9A%82%E5%81%9C%E6%9C%9F%E5%86%85%E5%8F%AA%E5%81%9A%E5%8E%8B%E5%8A%9B%E6%B5%8B%E7%AE%97%EF%BC%8C%E4%B8%8D%E5%81%9A%E6%83%85%E7%BB%AA%E5%8C%96%E5%86%B3%E7%AD%96"><span class="nav-number">5.3.</span> <span class="nav-text">第三步：暂停期内只做压力测算，不做情绪化决策</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E5%9B%9B%E6%AD%A5%EF%BC%9A%E5%A4%8D%E7%89%8C%E5%89%8D%E5%87%A0%E5%88%86%E9%92%9F%E4%B8%A5%E7%A6%81%E5%B8%82%E4%BB%B7%E5%8D%95%E8%BF%BD%E6%9D%80%EF%BC%8C%E6%94%B9%E7%94%A8%E9%99%90%E4%BB%B7%E5%8D%95"><span class="nav-number">5.4.</span> <span class="nav-text">第四步：复牌前几分钟严禁市价单追杀，改用限价单</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%94%E6%AD%A5%EF%BC%9A%E6%8A%8A%E6%AF%8F%E6%AC%A1%E4%BA%B2%E5%8E%86%E7%9A%84%E6%9A%82%E5%81%9C%E5%86%99%E6%88%90%E7%BB%93%E6%9E%84%E5%8C%96%E5%A4%8D%E7%9B%98"><span class="nav-number">5.5.</span> <span class="nav-text">第五步：把每次亲历的暂停写成结构化复盘</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%8B%E5%89%8D%E9%98%B2%E7%BA%BF%EF%BC%9A%E8%A7%84%E5%88%99%E5%BF%85%E9%A1%BB%E5%9C%A8%E9%A3%8E%E5%B9%B3%E6%B5%AA%E9%9D%99%E6%97%B6%E5%86%99%E5%A5%BD"><span class="nav-number">5.6.</span> <span class="nav-text">事前防线：规则必须在风平浪静时写好</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E7%A0%B4%E9%99%A4%E6%9C%80%E8%B4%B5%E7%9A%84%E4%B8%80%E4%B8%AA%E9%94%99%E8%A7%89%EF%BC%9A%E7%86%94%E6%96%AD%E7%BB%9D%E4%B8%8D%E7%AD%89%E4%BA%8E%E8%A7%81%E5%BA%95%E4%BF%A1%E5%8F%B7"><span class="nav-number">6.</span> <span class="nav-text">六、破除最贵的一个错觉：熔断绝不等于见底信号</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">7.</span> <span class="nav-text">写在最后</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="nav-number">8.</span> <span class="nav-text">常见问题</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E7%BE%8E%E8%82%A1%E8%A7%A6%E5%8F%91%E4%B8%80%E6%A1%A3%EF%BC%88-7-%EF%BC%89%E5%85%A8%E5%B8%82%E5%9C%BA%E7%86%94%E6%96%AD%E5%90%8E%EF%BC%8C%E5%BD%93%E5%A4%A9%E8%BF%98%E4%BC%9A%E8%A7%A6%E5%8F%91%E7%AC%AC%E4%BA%8C%E6%AC%A1%E4%B8%80%E6%A1%A3%E7%86%94%E6%96%AD%E5%90%97%EF%BC%9F"><span class="nav-number">8.1.</span> <span class="nav-text">1. 美股触发一档（-7%）全市场熔断后，当天还会触发第二次一档熔断吗？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E4%B8%AA%E8%82%A1%E8%A7%A6%E5%8F%91-LULD-%E4%B8%B4%E5%81%9C-5-%E5%88%86%E9%92%9F%E6%9C%9F%E9%97%B4%EF%BC%8C%E6%88%91%E5%8F%AF%E4%BB%A5%E6%92%A4%E5%8D%95%E6%88%96%E4%BF%AE%E6%94%B9%E6%8C%82%E5%8D%95%E5%90%97%EF%BC%9F"><span class="nav-number">8.2.</span> <span class="nav-text">2. 个股触发 LULD 临停 5 分钟期间，我可以撤单或修改挂单吗？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E6%8F%90%E5%89%8D%E6%8C%82%E5%A5%BD%E7%9A%84%E5%B8%82%E4%BB%B7%E6%AD%A2%E6%8D%9F%E5%8D%95%E9%81%87%E5%88%B0%E7%86%94%E6%96%AD%E6%88%96-LULD-%E5%81%9C%E7%89%8C%E4%BC%9A%E6%80%8E%E6%A0%B7%EF%BC%9F"><span class="nav-number">8.3.</span> <span class="nav-text">3. 提前挂好的市价止损单遇到熔断或 LULD 停牌会怎样？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E7%BE%8E%E8%82%A1%E7%86%94%E6%96%AD%E5%92%8C-SEC-Rule-201%EF%BC%88%E4%B8%8B%E8%B7%8C-10-%E5%8D%96%E7%A9%BA%E9%99%90%E5%88%B6%EF%BC%89%E6%98%AF%E4%B8%80%E5%9B%9E%E4%BA%8B%E5%90%97%EF%BC%9F"><span class="nav-number">8.4.</span> <span class="nav-text">4. 美股熔断和 SEC Rule 201（下跌 10% 卖空限制）是一回事吗？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#K%E7%BA%BF%E6%A8%A1%E6%8B%9F%E5%A4%8D%E7%9B%98%E8%AE%AD%E7%BB%83"><span class="nav-number">8.5.</span> <span class="nav-text">K线模拟复盘训练</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">8.6.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">9.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F%E7%9A%84%E7%86%94%E6%96%AD%E6%9C%BA%E5%88%B6%E6%80%8E%E4%B9%88%E8%AE%BE%EF%BC%9A%E5%9B%9B%E5%B1%82%E7%BB%93%E6%9E%84%E3%80%81%E4%B9%9D%E8%A1%8C%E9%9D%A2%E6%9D%BF%E8%A1%A8%E3%80%81%E4%B8%89%E6%9D%A1%E9%98%B2%E7%BB%95%E8%BF%87%E8%AE%BE%E8%AE%A1"><span class="nav-number">9.1.</span> <span class="nav-text">交易系统的熔断机制怎么设：四层结构、九行面板表、三条防绕过设计</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%82%A1%E7%A5%A8%E5%81%9C%E7%89%8C%E4%BA%86%E6%80%8E%E4%B9%88%E5%8A%9E%E3%80%81%E5%A4%9A%E4%B9%85%E5%A4%8D%E7%89%8C%EF%BC%9A5-%E7%B1%BB%E5%81%9C%E7%89%8C%E6%97%B6%E9%95%BF%E4%B8%8A%E9%99%90%E3%80%81%E8%A1%A5%E8%B7%8C%E6%B5%8B%E7%AE%97%E4%B8%8E%E5%A4%8D%E7%89%8C%E9%A6%96%E6%97%A5%E5%BA%94%E5%AF%B9"><span class="nav-number">9.2.</span> <span class="nav-text">股票停牌了怎么办、多久复牌：5 类停牌时长上限、补跌测算与复牌首日应对</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A3%81%E5%90%B8%E6%95%88%E5%BA%94%EF%BC%9A%E4%B8%80%E4%B8%AA%E6%83%B3%E9%98%BB%E6%AD%A2%E6%81%90%E6%85%8C%E7%9A%84%E6%9C%BA%E5%88%B6%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%90%E8%A1%8C4%E5%A4%A9%E5%B0%B1%E5%8F%AB%E5%81%9C%E4%BA%86"><span class="nav-number">9.3.</span> <span class="nav-text">磁吸效应：一个想阻止恐慌的机制，为什么运行4天就叫停了</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BE%8E%E8%82%A1%E8%83%BD%E9%9A%8F%E4%BE%BF%E6%97%A5%E5%86%85T-0%E5%90%97%EF%BC%9APDT%E8%A7%84%E5%88%99%E4%B8%8E25000%E7%BE%8E%E5%85%83%E9%97%A8%E6%A7%9B%EF%BC%8C2026%E5%B9%B4%E5%B7%B2%E7%BB%8F%E5%8F%98%E4%BA%86"><span class="nav-number">9.4.</span> <span class="nav-text">美股能随便日内T+0吗：PDT规则与25000美元门槛，2026年已经变了</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BE%8E%E8%82%A1%E7%9B%98%E5%89%8D%E6%B6%A8%E4%BA%86%EF%BC%8C%E6%AD%A3%E5%BC%8F%E5%BC%80%E7%9B%98%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%B7%8C%EF%BC%9A%E7%9B%98%E5%89%8D%E4%BB%B7%E6%A0%BC%E7%9A%84%E5%90%AB%E9%87%91%E9%87%8F%EF%BC%8C%E5%92%8C%E4%B8%80%E5%BC%A0%E4%BA%94%E9%97%AE%E6%A0%B8%E5%AF%B9%E8%A1%A8"><span class="nav-number">9.5.</span> <span class="nav-text">美股盘前涨了，正式开盘会不会跌：盘前价格的含金量，和一张五问核对表</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A2%83%E5%86%85%E6%80%8E%E4%B9%88%E5%90%88%E8%A7%84%E4%B9%B0%E7%BE%8E%E8%82%A1%EF%BC%9AQDII-%E5%9F%BA%E9%87%91%E3%80%81%E6%B8%AF%E8%82%A1%E9%80%9A%E7%AD%89%E9%80%94%E5%BE%84%E8%B4%B9%E7%8E%87%E4%B8%8E%E6%BA%A2%E4%BB%B7%E7%8E%87%E5%AF%B9%E6%AF%94%E6%8E%92%E9%9B%B7"><span class="nav-number">9.6.</span> <span class="nav-text">境内怎么合规买美股：QDII 基金、港股通等途径费率与溢价率对比排雷</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20261009-us-stock-circuit-breaker-halt-what-to-do/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="美股熔断是什么、熔断了怎么办：标普三档熔断、个股 LULD 临停与应对 SOP | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          美股熔断是什么、熔断了怎么办：标普三档熔断、个股 LULD 临停与应对 SOP
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-10-09 12:00:00" itemprop="dateCreated datePublished" datetime="2026-10-09T12:00:00+08:00">2026-10-09</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>7.1k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>6 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/us-stock-circuit-breaker-halt-what-to-do/">https://www.xtradingtime.com/articles/us-stock-circuit-breaker-halt-what-to-do/</a></p>
+</blockquote>
+<ul>
+<li><p>一、先分清三套机制：同样是停盘，规则完全不同</p>
+</li>
+<li><p>二、第一套机制：全市场三档熔断与美东 15:25 临界点</p>
+</li>
+<li><p>三、第二套机制：个股 LULD 动态价格带与 SEC Rule 201 辨析</p>
+</li>
+<li><p>四、第三套机制：监管性停牌才是流动性黑洞</p>
+</li>
+<li><p>五、熔断发生时怎么办：5 步应对流程与事前准备</p>
+</li>
+<li><p>第一步：30 秒内判定属于哪一类停盘</p>
+</li>
+<li><p>第二步：核对持仓暴露与未成交委托处理规则</p>
+</li>
+<li><p>第三步：暂停期内只做压力测算，不做情绪化决策</p>
+</li>
+<li><p>第四步：复牌前几分钟严禁市价单追杀，改用限价单</p>
+</li>
+<li><p>第五步：把每次亲历的暂停写成结构化复盘</p>
+</li>
+<li><p>事前防线：规则必须在风平浪静时写好</p>
+</li>
+<li><p>六、破除最贵的一个错觉：熔断绝不等于见底信号</p>
+</li>
+<li><p>写在最后</p>
+</li>
+<li><p>常见问题</p>
+</li>
+<li><ol>
+<li>美股触发一档（-7%）全市场熔断后，当天还会触发第二次一档熔断吗？</li>
+</ol>
+</li>
+<li><ol start="2">
+<li>个股触发 LULD 临停 5 分钟期间，我可以撤单或修改挂单吗？</li>
+</ol>
+</li>
+<li><ol start="3">
+<li>提前挂好的市价止损单遇到熔断或 LULD 停牌会怎样？</li>
+</ol>
+</li>
+<li><ol start="4">
+<li>美股熔断和 SEC Rule 201（下跌 10% 卖空限制）是一回事吗？</li>
+</ol>
+</li>
+</ul>
+<p>一提到美股熔断，多数人脑海里立刻浮现 2020 年 3 月一个月内四次全市场停摆的新闻画面。但实盘看盘时，你更常遇到的是某一只美股突然静止不动五分钟，或者某家小公司从开盘就一直显示停牌。把这些现象统统归为「熔断」，真正撞上时最容易手忙脚乱，分不清到底是全市场停了还是个股停了、挂着的止损单还在不在、复牌那一秒该不该立刻砍仓。美股的盘中暂停由三套规则各自管辖，先把边界拆明白，再按固定流程应对，恐慌就能压住一大半。</p>
+<h2 id="一、先分清三套机制：同样是停盘，规则完全不同"><a href="#一、先分清三套机制：同样是停盘，规则完全不同" class="headerlink" title="一、先分清三套机制：同样是停盘，规则完全不同"></a>一、先分清三套机制：同样是停盘，规则完全不同</h2><p>同样是行情不动、订单暂时无法成交，美股市场里实际上存在三种性质迥异的触发场景：</p>
+<ul>
+<li><p>全市场熔断（Market-Wide Circuit Breakers，简称 MWCB）：整片美股市场所有挂牌股票同时停摆 15 分钟或直接休市，衡量尺子是标准普尔 500 指数（标普 500）相对前一交易日收盘价的跌幅。</p>
+</li>
+<li><p>个股涨跌幅限制暂停（Limit Up-Limit Down，简称 LULD）：仅单只股票或交易所交易产品（ETP）在极端短线剧烈波动时暂停 5 分钟，其他股票照常撮合成交。</p>
+</li>
+<li><p>监管性停牌（Regulatory Halt）：与价格涨跌幅无关，由交易所或监管机构因「新闻待发布」、信息披露核查、涉嫌市场操纵或系统技术异常主动下令停牌，复牌时间极不固定。</p>
+</li>
+</ul>
+<p>三套机制的触发门槛、暂停时长、复牌跳空特征以及与之并行的卖空限制规则，可以对照下图与总览表一次记清：</p>
+<p>顺带说明，美股这套三档熔断与 A 股 2016 年初短暂试行后迅速暂停的熔断设计在阈值间距与磁吸效应上差异很大，想了解国内那段复盘可以看 2015 年 A 股熔断机制的设计缺陷；如果想对比 A 股个股停牌后的复牌博弈，可以参考 A 股停牌复牌怎么应对。</p>
+<h2 id="二、第一套机制：全市场三档熔断与美东-15-25-临界点"><a href="#二、第一套机制：全市场三档熔断与美东-15-25-临界点" class="headerlink" title="二、第一套机制：全市场三档熔断与美东 15:25 临界点"></a>二、第一套机制：全市场三档熔断与美东 15:25 临界点</h2><p>全市场熔断的由来可以追溯到 1987 年 10 月 19 日的「黑色星期一」：当天道琼斯工业平均指数单日暴跌约 22.6%，监管层随后推动建立全市场冷静期机制。经过多次迭代，现行规则归入纽约证券交易所规则第 7.12 条（NYSE Rule 7.12，原 80B 条）及各交易所对应条款，统一以标普 500 指数较前一交易日收盘价的跌幅为准绳，划分三档阈值：</p>
+<p>执行层面必须记住四条硬细节：</p>
+<ul>
+<li><p>美东 15:25 是分水岭：常规交易时段为美东时间（ET）09:30 到 16:00。一档和二档在 15:25 之后不再触发停盘，避免在收盘集合竞价前强行打断流动性定价；若是美股法定提前休市的半日交易日（例如 13:00 收盘），该临界点相应提前至收盘前 35 分钟（即 12:25）。三档 -20% 属于终极保险丝，任何时间触及都直接结束当天交易。</p>
+</li>
+<li><p>每档每天只触发一次：如果上午 10:00 触发一档熔断并恢复交易，盘中就算再度回落触及 -7%，当天也不会二次触发一档，下一次停盘要等到跌幅触及 -13% 的二档。</p>
+</li>
+<li><p>规则会随交易时段演进微调：例如 2026 年 9 月纽交所围绕延长交易时段推进对 Rule 7.12 三档熔断后复牌衔接的修订提案。制度条款并非一成不变，实盘遇极端行情务必以纽交所、纳斯达克与美国证券交易委员会（SEC）当期公告为准。</p>
+</li>
+<li><p>2020 年 3 月的四次记录：现行机制启用后最密集的实战出现在 2020 年 3 月 9 日、12 日、16 日和 18 日，短短十天内四次触发一档熔断，全由疫情冲击下的流动性恐慌引发。</p>
+</li>
+</ul>
+<h2 id="三、第二套机制：个股-LULD-动态价格带与-SEC-Rule-201-辨析"><a href="#三、第二套机制：个股-LULD-动态价格带与-SEC-Rule-201-辨析" class="headerlink" title="三、第二套机制：个股 LULD 动态价格带与 SEC Rule 201 辨析"></a>三、第二套机制：个股 LULD 动态价格带与 SEC Rule 201 辨析</h2><p>美股单只股票没有 A 股那样全天锁死的 10% 或 20% 静态涨跌停板，而是采用随价格滚动调整的涨跌幅限制暂停机制（LULD）。它按三个固定步骤运转：</p>
+<ul>
+<li><p>系统实时计算该股票过去 5 分钟成交价的算数均值，生成动态参考价；</p>
+</li>
+<li><p>以参考价为中心，按股票所属层级与价位向上下各划出一条价格带；</p>
+</li>
+<li><p>若全国最优买价或卖价触及价格带边界进入限价状态，且 15 秒内未能回到带内，交易所立即对该股实施 5 分钟临停；如果 5 分钟届满时买卖盘仍严重失衡，暂停还可以按 5 分钟步进继续延长。</p>
+</li>
+</ul>
+<p>不同股票的价格带宽度并非统一一刀切（以下为现行 LULD 计划常规概括，具体以官方计划文件与交易所公示为准）：</p>
+<ul>
+<li><p>第一档（Tier 1）：包括标普 500 成分股、罗素 1000 成分股及指定交易所交易产品（ETP）。股价高于 3 美元时，常规价格带为参考价上下 5%。</p>
+</li>
+<li><p>第二档（Tier 2）：其余普通挂牌股票。股价高于 3 美元时，常规价格带为参考价上下 10%。</p>
+</li>
+<li><p>低价股分层：无论 Tier 1 还是 Tier 2，股价处于 0.75 美元到 3 美元（含）区间时，价格带放宽至 20%；低于 0.75 美元时，取 0.15 美元与 75% 两者中的较小值。</p>
+</li>
+<li><p>开盘与尾盘特殊窗口：依据美国证券交易委员会（SEC）批准并于 2020 年 2 月 24 日生效的 LULD 计划第 18 号修订案，美股已取消早年开盘前 15 分钟（美东 09:30 到 09:45）的价格带加倍，开盘即直接适用上述常规比例；现行保留放宽加倍的窗口仅在收盘前最后 25 分钟（美东 15:35 到 16:00），且仅适用于 Tier 1 全部价位以及股价不高于 3 美元的 Tier 2 证券（例如 Tier 1 高于 3 美元由 5% 放宽至 10%），股价高于 3 美元的 Tier 2 证券在尾盘同样不加倍。</p>
+</li>
+</ul>
+<p>把上图右侧的教学轨迹看一遍，你就能明白 LULD 对散户最大的暗伤在哪里：当股价在几秒内急跌穿透 95.0 美元下价格带并触发 5 分钟临停时，你提前挂好的止损单在停盘期间完全卡死无法撮合；5 分钟后复牌，第一笔集合竞价成交可能已经直接跳空到 92.6 美元，原本按市价触发的止损单会在滑点最剧烈的瞬间成交。对于想从零梳理美股交易基础与券商规则的读者，也可以先对照 国内投资者怎么买美股。</p>
+<p>另外要单独拎出一条常和熔断混淆的规定：SEC Rule 201（替代上涨报价卖空限制规则，Alternative Uptick Rule）。当单只股票盘中成交价较前一交易日收盘价下跌达到 10% 时，系统立即触发该限制，持续至当日收盘并覆盖次一交易日全天。限制生效期间，空头只能以高于当前全国最优买价的价格挂出卖空委托，不能直接对着买一砸盘。重点在于：SEC Rule 201 不会暂停交易，股票照常买卖，它只是在急跌时给主动砸盘卖空加上一道减速带。</p>
+<h2 id="四、第三套机制：监管性停牌才是流动性黑洞"><a href="#四、第三套机制：监管性停牌才是流动性黑洞" class="headerlink" title="四、第三套机制：监管性停牌才是流动性黑洞"></a>四、第三套机制：监管性停牌才是流动性黑洞</h2><p>相比有明确倒计时的全市场熔断（15 分钟）和个股 LULD（5 分钟），真正容易把持仓者按在原地动弹不得的是监管性停牌。它完全不看涨跌幅度，通常由三类原因触发：</p>
+<ul>
+<li><p>重大消息待披露（News Pending）：上市公司即将公布并购重组、关键临床试验结果、重大诉讼或超预期财报指引，向交易所申请临时停牌直至公告释放完毕；</p>
+</li>
+<li><p>监管调查介入：SEC 或交易所怀疑公司存在财务信息披露失实、异常关联交易或涉嫌市场操纵，直接下令停牌审查（SEC 依据《证券交易法》可单次实施最长 10 个交易日的交易中止）；</p>
+</li>
+<li><p>系统与异常交易排查：交易所撮合技术故障或出现大规模错单。</p>
+</li>
+</ul>
+<p>监管性停牌的最大风险不是「跌多少」，而是彻底失去退出通道。停牌可能持续半小时，也可能拖上几个交易日甚至以摘牌退市收场；即便复牌，停牌期间积压的全部信息往往在第一笔竞价里一次性定价完毕，形成巨大的向上或向下跳空缺口，常规止损单在缺口面前完全没有缓冲余地。</p>
+<h2 id="五、熔断发生时怎么办：5-步应对流程与事前准备"><a href="#五、熔断发生时怎么办：5-步应对流程与事前准备" class="headerlink" title="五、熔断发生时怎么办：5 步应对流程与事前准备"></a>五、熔断发生时怎么办：5 步应对流程与事前准备</h2><p>真正在盘中撞上停盘，盯盘心跳加速时最忌凭直觉乱点撤单或乱挂市价单。直接照搬下面这套 5 步标准操作流程（SOP）执行，并在平时把 5 项事前防线写进交易计划：</p>
+<h3 id="第一步：30-秒内判定属于哪一类停盘"><a href="#第一步：30-秒内判定属于哪一类停盘" class="headerlink" title="第一步：30 秒内判定属于哪一类停盘"></a>第一步：30 秒内判定属于哪一类停盘</h3><p>先看大盘标普 500 指数和纳斯达克行情是否同步静止，再看券商端弹窗或交易所公告代码。全局提示属于全市场熔断，单股静止且过去几分钟剧烈异动多属 LULD 临停，弹窗标注「News Pending」或监管代码则属监管性停牌。判定类型决定了你接下来等的是 5 分钟、15 分钟还是未知时长。</p>
+<h3 id="第二步：核对持仓暴露与未成交委托处理规则"><a href="#第二步：核对持仓暴露与未成交委托处理规则" class="headerlink" title="第二步：核对持仓暴露与未成交委托处理规则"></a>第二步：核对持仓暴露与未成交委托处理规则</h3><p>不要靠猜来判断停盘期间挂着的单子还生不生效。不同交易所与不同美股券商在停牌期间对未成交限价单、止损单的处理存在差异，有的默认保留并在复牌竞价参与撮合，有的会被系统自动撤单或要求重新确认。利用停盘窗口打开券商订单页，逐条核对哪些仓位带融资杠杆、哪些未成交单若在复牌瞬间跳空成交会引发超额亏损。</p>
+<h3 id="第三步：暂停期内只做压力测算，不做情绪化决策"><a href="#第三步：暂停期内只做压力测算，不做情绪化决策" class="headerlink" title="第三步：暂停期内只做压力测算，不做情绪化决策"></a>第三步：暂停期内只做压力测算，不做情绪化决策</h3><p>交易所设计 15 分钟全市场暂停，本意就是打断算法与散户的连锁踩踏。把这段时间拿来算账，而不是刷社交媒体恐慌信息：拿张纸算清楚「如果复牌再直接跳空低开 10%，我的账户保证金维持率会跌到哪里，会不会触发券商强平」。如果持有融资仓，务必明白熔断期间你卖不掉，复牌跳空随时可能越过警戒线，关于维持保证金与强平机制可见 穿仓和强平的区别。</p>
+<h3 id="第四步：复牌前几分钟严禁市价单追杀，改用限价单"><a href="#第四步：复牌前几分钟严禁市价单追杀，改用限价单" class="headerlink" title="第四步：复牌前几分钟严禁市价单追杀，改用限价单"></a>第四步：复牌前几分钟严禁市价单追杀，改用限价单</h3><p>复牌后最初 1 到 3 分钟是全天流动性最薄、买卖点差最宽的时刻。普通市价单（Market Order）以及触发后转市价成交的常规止损单（Stop Market），在这个窗口极易以偏离预期几个甚至十几个百分点的极端价格成交。无论打算离场还是减仓，都应改用明确报出底价的限价单（Limit Order），宁可分批挂单或晚成交几十秒，也不要把定价权白白交给复牌瞬间空荡荡的订单簿。</p>
+<h3 id="第五步：把每次亲历的暂停写成结构化复盘"><a href="#第五步：把每次亲历的暂停写成结构化复盘" class="headerlink" title="第五步：把每次亲历的暂停写成结构化复盘"></a>第五步：把每次亲历的暂停写成结构化复盘</h3><p>收盘后用十行字记录这次事件：触发机制、美东触发时刻、暂停时长、你当时的杠杆与未成交单状态、复牌 5 分钟内滑点表现以及你的执行动作。亲手记录三到五次后，下一次大盘急跌再听到熔断警报，你大脑调取的是自己的历史预案，而不是市场恐慌情绪。</p>
+<h3 id="事前防线：规则必须在风平浪静时写好"><a href="#事前防线：规则必须在风平浪静时写好" class="headerlink" title="事前防线：规则必须在风平浪静时写好"></a>事前防线：规则必须在风平浪静时写好</h3><p>停盘发生后的操作空间非常有限，真正决定账户生死的永远是开仓前的五道防线：</p>
+<ul>
+<li><p>单票仓位不过载：如果仅仅停牌 15 分钟就让你坐立不安、心跳失控，说明仓位已经远远超过心理与资金承受上限；</p>
+</li>
+<li><p>杠杆账户预留跳空缓冲：融资仓位绝不贴着维持保证金红线运转，至少预留足以扛过一次极端跳空低开的安全垫；</p>
+</li>
+<li><p>止损设计计入跳空滑点：永远把止损价看作触发信号而非保证成交价，测算最大风险时要把跳空失真算进去；</p>
+</li>
+<li><p>重大公告日提前降敞口：财报、美联储议息或临床关键节点前，提前决定是否减仓，而不是赌监管停牌后的开奖方向；</p>
+</li>
+<li><p>落笔成文的极端行情预案：在平时就写死「标普 500 跌破 7% 时我做什么、绝不做什么」，系统性极端风控思路可延伸阅读 极端行情的系统性风险应对。</p>
+</li>
+</ul>
+<h2 id="六、破除最贵的一个错觉：熔断绝不等于见底信号"><a href="#六、破除最贵的一个错觉：熔断绝不等于见底信号" class="headerlink" title="六、破除最贵的一个错觉：熔断绝不等于见底信号"></a>六、破除最贵的一个错觉：熔断绝不等于见底信号</h2><p>每次全市场熔断刷屏，总有人喊「熔断就是恐慌极值，闭眼抄底」。这把交易保护机制和行情拐点规律混为一谈，毫无统计学依据。</p>
+<p>2020 年 3 月第一次熔断发生在 3 月 9 日，如果当天冲进去抄底，后面还要连续挨上 3 月 12 日、16 日和 18 日另外三次熔断的剧烈回撤；随后市场之所以在 3 月下旬企稳回升，背后推手是美联储无限量流动性投放与财政救市政策落地，而不是熔断机制本身带来了买盘。熔断只说明卖压已经快到需要强制按下暂停键，它既不承诺底部，也不承诺必然续跌。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>面对美股盘中突然停摆，真正稳住阵脚靠的不是临场胆量，而是三件清清楚楚的事：先分清是大盘三档熔断、个股 LULD 临停还是监管性停牌；再在暂停期查清委托单、守住复牌改用限价单的铁律；最后把仓位缓冲与极端预案提前写在平静的日子里。暂停不会替你做决定，它只是把原本被情绪抢走的几分钟冷静时间还给你。</p>
+<h2 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h2><h3 id="1-美股触发一档（-7-）全市场熔断后，当天还会触发第二次一档熔断吗？"><a href="#1-美股触发一档（-7-）全市场熔断后，当天还会触发第二次一档熔断吗？" class="headerlink" title="1. 美股触发一档（-7%）全市场熔断后，当天还会触发第二次一档熔断吗？"></a>1. 美股触发一档（-7%）全市场熔断后，当天还会触发第二次一档熔断吗？</h3><p>不会。按照现行全市场熔断规则，一档（-7%）和二档（-13%）在同一个交易日内各仅触发一次。如果一档复牌后标普 500 再次回落到 -7%，市场不会二次停盘，必须进一步跌到 -13% 才会触发二档熔断；若时间已过美东 15:25，一档和二档均不再暂停。</p>
+<h3 id="2-个股触发-LULD-临停-5-分钟期间，我可以撤单或修改挂单吗？"><a href="#2-个股触发-LULD-临停-5-分钟期间，我可以撤单或修改挂单吗？" class="headerlink" title="2. 个股触发 LULD 临停 5 分钟期间，我可以撤单或修改挂单吗？"></a>2. 个股触发 LULD 临停 5 分钟期间，我可以撤单或修改挂单吗？</h3><p>能否在 LULD 暂停期间提交新单、撤单或修改原单，取决于挂单所在交易所的复牌集合竞价规则以及你所用券商的前端支持情况。多数主流美股券商允许在暂停期提交或撤销面向复牌竞价的限价委托，但在复牌前极短的锁定窗口可能禁止撤改，务必提前查阅自己券商的官方帮助文档。</p>
+<h3 id="3-提前挂好的市价止损单遇到熔断或-LULD-停牌会怎样？"><a href="#3-提前挂好的市价止损单遇到熔断或-LULD-停牌会怎样？" class="headerlink" title="3. 提前挂好的市价止损单遇到熔断或 LULD 停牌会怎样？"></a>3. 提前挂好的市价止损单遇到熔断或 LULD 停牌会怎样？</h3><p>如果停牌期间价格已越过你的止损触发价，或者复牌第一笔竞价直接跳空跌穿触发价，常规市价止损单会被激活并转化为市价单立即撮合。由于复牌初期订单簿深度往往很薄、买卖价差显著放大，这类市价单可能成交在远低于止损设定价的位置。若不接受无下限滑点，应提前评估使用止损限价单（Stop Limit）并在仓位上预留跳空缓冲。</p>
+<h3 id="4-美股熔断和-SEC-Rule-201（下跌-10-卖空限制）是一回事吗？"><a href="#4-美股熔断和-SEC-Rule-201（下跌-10-卖空限制）是一回事吗？" class="headerlink" title="4. 美股熔断和 SEC Rule 201（下跌 10% 卖空限制）是一回事吗？"></a>4. 美股熔断和 SEC Rule 201（下跌 10% 卖空限制）是一回事吗？</h3><p>不是。全市场熔断与个股 LULD 都会真实暂停交易撮合；而 SEC Rule 201 在单只股票较前收盘下跌达到 10% 时触发，只限制当日剩余时间及次一交易日空头以低价主动砸盘卖空，股票本身仍正常连续交易，不会停盘。</p>
+<p>免责声明：本文内容仅供交易教育与制度知识参考，不构成任何证券买卖或投资建议。美股熔断阈值、LULD 价格带分层、复牌集合竞价与券商委托处理规则均可能随交易所及美国证券交易委员会（SEC）最新修订调整，实盘下单前请务必以交易所与所在券商当期官方公告为准。美股及杠杆交易存在较高本金亏损风险，入市须谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="K线模拟复盘训练"><a href="#K线模拟复盘训练" class="headerlink" title="K线模拟复盘训练"></a>K线模拟复盘训练</h3><p>用历史行情逐根K线推演，练到你能在没有后视镜的情况下做决策</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="交易系统的熔断机制怎么设：四层结构、九行面板表、三条防绕过设计"><a href="#交易系统的熔断机制怎么设：四层结构、九行面板表、三条防绕过设计" class="headerlink" title="交易系统的熔断机制怎么设：四层结构、九行面板表、三条防绕过设计"></a>交易系统的熔断机制怎么设：四层结构、九行面板表、三条防绕过设计</h3><p>单个阈值不是熔断机制。写下「连亏五笔停手」的人很多，真到第五笔还能停下来的人很少，差的不是决心，是另外三层结构：动作层、判定层、恢复层。这篇把站内已有的连亏、回撤、单日笔数三组阈值组装成一套能自动运转的停手机制，给出九行五列的完整熔断面板表、多个触发器同时命中时的冲突规则、以及针对换账户、换品种、改口径这三种绕过方式的结构性防范。</p>
+<h3 id="股票停牌了怎么办、多久复牌：5-类停牌时长上限、补跌测算与复牌首日应对"><a href="#股票停牌了怎么办、多久复牌：5-类停牌时长上限、补跌测算与复牌首日应对" class="headerlink" title="股票停牌了怎么办、多久复牌：5 类停牌时长上限、补跌测算与复牌首日应对"></a>股票停牌了怎么办、多久复牌：5 类停牌时长上限、补跌测算与复牌首日应对</h3><p>股票停牌不是一件事，而是五类规则完全不同的停牌机制。2018 年停复牌新规后常规停牌绝大多数在 10 个交易日内结束，唯有重大违法与退市相关停牌无统一上限。本文拆解五类停牌精准时长口径、精算 30% 停牌资金冻结如何暗中放大余仓风险 42.9% 与复牌连跌停拖累账，并给出停牌期必做 3 件事及复牌当天 3 种走势应对剧本。</p>
+<h3 id="磁吸效应：一个想阻止恐慌的机制，为什么运行4天就叫停了"><a href="#磁吸效应：一个想阻止恐慌的机制，为什么运行4天就叫停了" class="headerlink" title="磁吸效应：一个想阻止恐慌的机制，为什么运行4天就叫停了"></a>磁吸效应：一个想阻止恐慌的机制，为什么运行4天就叫停了</h3><p>2016年初，中国股市引入指数熔断机制，本意是借鉴美股经验，给市场一个冷静期。结果这套机制只运行了4个交易日就被叫停，因为它自己制造了一种叫磁吸效应的东西：投资者为了赶在熔断触发、交易被完全暂停之前离场，反而抢先集中抛售，把本该防止的踩踏提前引爆了。这篇文章拆解磁吸效应的具体机制原理，以及它背后更普遍的启示：任何风控规则一旦被市场参与者提前预判和博弈，都可能走向和设计初衷相反的方向。</p>
+<h3 id="美股能随便日内T-0吗：PDT规则与25000美元门槛，2026年已经变了"><a href="#美股能随便日内T-0吗：PDT规则与25000美元门槛，2026年已经变了" class="headerlink" title="美股能随便日内T+0吗：PDT规则与25000美元门槛，2026年已经变了"></a>美股能随便日内T+0吗：PDT规则与25000美元门槛，2026年已经变了</h3><p>过去二十多年，美股保证金账户有一条著名的限制：五个交易日内日内交易满四次，就会被认定为「模式日内交易者」，账户净值必须有25000美元。2026年这条规则被废止，换成了日内保证金标准，但券商有过渡期，现金账户的结算规则也没变。这篇文章讲清楚旧规则是什么、新规则改了什么、你的券商此刻到底按哪一套执行，以及规则放松之后更该警惕的事：日内交易的真正门槛从来不是25000美元。</p>
+<h3 id="美股盘前涨了，正式开盘会不会跌：盘前价格的含金量，和一张五问核对表"><a href="#美股盘前涨了，正式开盘会不会跌：盘前价格的含金量，和一张五问核对表" class="headerlink" title="美股盘前涨了，正式开盘会不会跌：盘前价格的含金量，和一张五问核对表"></a>美股盘前涨了，正式开盘会不会跌：盘前价格的含金量，和一张五问核对表</h3><p>盘前涨8%，开盘就一定跟着涨吗？不一定。盘前价格来自成交稀薄的延长时段，它能告诉你市场对消息的第一反应，但不能直接当成开盘价的预告。这篇文章讲清楚盘前盘后的交易时段（含北京时间换算）、盘前价格为什么容易失真、开盘那一刻价格是怎么重新定出来的，并给出一张五问核对表，帮你在盘前看到大涨时，先判断这个涨幅可不可信，再决定要不要动手。</p>
+<h3 id="境内怎么合规买美股：QDII-基金、港股通等途径费率与溢价率对比排雷"><a href="#境内怎么合规买美股：QDII-基金、港股通等途径费率与溢价率对比排雷" class="headerlink" title="境内怎么合规买美股：QDII 基金、港股通等途径费率与溢价率对比排雷"></a>境内怎么合规买美股：QDII 基金、港股通等途径费率与溢价率对比排雷</h3><p>境内投资者合法合规接触美股资产的公开渠道主要有公募 QDII 基金、香港互认基金与粤港澳大湾区跨境理财通南向通，而港股通并不包含美股。本文完整对比四条公开途径的门槛、规则、3 年复利费率差与场内 QDII-ETF 高溢价杀伤实算，并客观梳理境外券商直接开户的公开监管记录与合规红线。</p>
+<p>配套免费工具</p>
+<p>K线模拟复盘训练</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/%E5%A4%8D%E7%9B%98/" rel="tag"># 复盘</a>
+              <a href="/tags/%E7%BE%8E%E8%82%A1/" rel="tag"># 美股</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20261009-us-stock-pdt-rule-day-trading-25000-2026/" rel="prev" title="美股能随便日内T+0吗：PDT规则与25000美元门槛，2026年已经变了">
+                  <i class="fa fa-angle-left"></i> 美股能随便日内T+0吗：PDT规则与25000美元门槛，2026年已经变了
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20261009-rebar-iron-ore-crude-oil-volatility-compare/" rel="next" title="螺纹钢、铁矿石、原油怎么选：用同一把尺子比波动，别只看谁涨得快">
+                  螺纹钢、铁矿石、原油怎么选：用同一把尺子比波动，别只看谁涨得快 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

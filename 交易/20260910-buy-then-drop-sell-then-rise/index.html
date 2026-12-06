@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;buy-then-drop-sell-then-rise&#x2F;   一、先把三个自查的数摆出来  二、成因一：入场价系统性落在当日高位  三、成因二：止损位压在成交密集区里面  四、成因三：只有反向的样本被记住了  五、三个自查的失效场景  六、算完之后按这个顺序改  写在最后   「我一买就跌，一卖就涨，是不是被主力">
+<meta property="og:type" content="article">
+<meta property="og:title" content="一买就跌一卖就涨的三个成因：每个配一个能在交割单上算出来的数">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260910-buy-then-drop-sell-then-rise/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;buy-then-drop-sell-then-rise&#x2F;   一、先把三个自查的数摆出来  二、成因一：入场价系统性落在当日高位  三、成因二：止损位压在成交密集区里面  四、成因三：只有反向的样本被记住了  五、三个自查的失效场景  六、算完之后按这个顺序改  写在最后   「我一买就跌，一卖就涨，是不是被主力">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-10T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.865Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="K线">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="图表形态">
+<meta property="article:tag" content="止损">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-buy-then-drop-sell-then-rise/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260910-buy-then-drop-sell-then-rise/","path":"交易/20260910-buy-then-drop-sell-then-rise/","title":"一买就跌一卖就涨的三个成因：每个配一个能在交割单上算出来的数"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>一买就跌一卖就涨的三个成因：每个配一个能在交割单上算出来的数 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E6%8A%8A%E4%B8%89%E4%B8%AA%E8%87%AA%E6%9F%A5%E7%9A%84%E6%95%B0%E6%91%86%E5%87%BA%E6%9D%A5"><span class="nav-number">1.</span> <span class="nav-text">一、先把三个自查的数摆出来</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%88%90%E5%9B%A0%E4%B8%80%EF%BC%9A%E5%85%A5%E5%9C%BA%E4%BB%B7%E7%B3%BB%E7%BB%9F%E6%80%A7%E8%90%BD%E5%9C%A8%E5%BD%93%E6%97%A5%E9%AB%98%E4%BD%8D"><span class="nav-number">2.</span> <span class="nav-text">二、成因一：入场价系统性落在当日高位</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E6%88%90%E5%9B%A0%E4%BA%8C%EF%BC%9A%E6%AD%A2%E6%8D%9F%E4%BD%8D%E5%8E%8B%E5%9C%A8%E6%88%90%E4%BA%A4%E5%AF%86%E9%9B%86%E5%8C%BA%E9%87%8C%E9%9D%A2"><span class="nav-number">3.</span> <span class="nav-text">三、成因二：止损位压在成交密集区里面</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%88%90%E5%9B%A0%E4%B8%89%EF%BC%9A%E5%8F%AA%E6%9C%89%E5%8F%8D%E5%90%91%E7%9A%84%E6%A0%B7%E6%9C%AC%E8%A2%AB%E8%AE%B0%E4%BD%8F%E4%BA%86"><span class="nav-number">4.</span> <span class="nav-text">四、成因三：只有反向的样本被记住了</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E4%B8%89%E4%B8%AA%E8%87%AA%E6%9F%A5%E7%9A%84%E5%A4%B1%E6%95%88%E5%9C%BA%E6%99%AF"><span class="nav-number">5.</span> <span class="nav-text">五、三个自查的失效场景</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E7%AE%97%E5%AE%8C%E4%B9%8B%E5%90%8E%E6%8C%89%E8%BF%99%E4%B8%AA%E9%A1%BA%E5%BA%8F%E6%94%B9"><span class="nav-number">6.</span> <span class="nav-text">六、算完之后按这个顺序改</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">7.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%BF%83%E7%90%86%E8%AF%8A%E6%96%AD"><span class="nav-number">7.1.</span> <span class="nav-text">交易心理诊断</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%E6%97%A5%E8%AE%B0"><span class="nav-number">7.2.</span> <span class="nav-text">交易复盘日记</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">7.3.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">8.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8B%BF%E4%B8%8D%E4%BD%8F%E7%9B%88%E5%88%A9%E5%8D%95%E4%BA%8F%E6%8D%9F%E5%8D%B4%E6%AD%BB%E6%89%9B%EF%BC%9A%E4%B8%80%E4%B8%AA%E6%AF%94%E5%80%BC%E5%B0%B1%E8%83%BD%E6%B5%8B%E5%87%BA%E6%9D%A5%EF%BC%8C%E9%99%84%E4%B8%89%E6%9D%A1%E5%AF%B9%E6%8A%97%E8%A7%84%E5%88%99"><span class="nav-number">8.1.</span> <span class="nav-text">拿不住盈利单亏损却死扛：一个比值就能测出来，附三条对抗规则</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%80%BB%E5%9C%A8%E6%9C%80%E4%BD%8E%E7%82%B9%E5%89%B2%E8%82%89%E7%9A%84%E4%B8%89%E4%B8%AA%E6%88%90%E5%9B%A0%EF%BC%8C%E4%B8%89%E4%B8%AA%E6%94%B9%E6%B3%95%EF%BC%8C%E5%A4%96%E5%8A%A0%E4%B8%80%E4%B8%AA%E3%80%8C%E4%B8%80%E5%89%B2%E5%B0%B1%E5%8F%8D%E5%BC%B9%E3%80%8D%E7%9A%84%E5%AE%A2%E8%A7%82%E5%9F%BA%E5%87%86"><span class="nav-number">8.2.</span> <span class="nav-text">总在最低点割肉的三个成因，三个改法，外加一个「一割就反弹」的客观基准</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E8%BF%9B%E5%9C%BA%E5%B0%B1%E5%8F%8D%E5%90%91%EF%BC%9A%E5%85%A5%E5%9C%BA%E6%97%B6%E6%9C%BA%E7%9A%84%E4%B8%89%E4%B8%AA%E5%88%A4%E6%8D%AE%EF%BC%8C%E4%BB%A5%E5%8F%8A%E3%80%8C%E7%AD%89%E7%A1%AE%E8%AE%A4%E3%80%8D%E5%88%B0%E5%BA%95%E8%AF%A5%E7%AD%89%E4%BB%80%E4%B9%88"><span class="nav-number">8.3.</span> <span class="nav-text">一进场就反向：入场时机的三个判据，以及「等确认」到底该等什么</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%A5%E8%BF%9B%E4%B8%8D%E6%95%A2%E8%BF%9B%E4%B8%8D%E8%AF%A5%E8%BF%9B%E4%B9%B1%E8%BF%9B%EF%BC%9A%E5%85%A5%E5%9C%BA%E7%8A%B9%E8%B1%AB%E7%9A%84%E4%B8%A4%E4%B8%AA%E6%88%90%E5%9B%A0%EF%BC%8C%E5%90%84%E9%85%8D%E4%B8%80%E6%9D%A1%E6%9C%BA%E6%A2%B0%E8%A7%84%E5%88%99"><span class="nav-number">8.4.</span> <span class="nav-text">该进不敢进不该进乱进：入场犹豫的两个成因，各配一条机械规则</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8D%8A%E5%B9%B4%E4%BA%8F20-%E7%9A%84%E6%8E%92%E6%9F%A5%E6%B8%85%E5%8D%95%EF%BC%9A%E5%85%88%E6%8A%8A%E4%BA%8F%E6%8D%9F%E6%8B%86%E6%88%90%E4%B8%A4%E4%B8%AA%E6%95%B0%EF%BC%8C%E5%86%8D%E9%80%90%E8%A1%8C%E6%89%93%E5%8B%BE%E6%89%BE%E7%97%85%E7%81%B6"><span class="nav-number">8.5.</span> <span class="nav-text">半年亏20%的排查清单：先把亏损拆成两个数，再逐行打勾找病灶</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A2%E6%8D%9F%E6%80%BB%E8%A2%AB%E7%B2%BE%E5%87%86%E6%89%93%E6%8E%89%EF%BC%9A%E4%B8%89%E4%B8%AA%E7%A6%81%E5%8C%BA%E4%B8%A4%E4%B8%AA%E5%AE%89%E5%85%A8%E5%8C%BA%EF%BC%8C%E9%99%84%E4%B8%80%E5%BC%A0%E8%A2%AB%E6%89%AB%E6%A6%82%E7%8E%87%E8%A1%A8%E5%92%8CATR%E7%AE%97%E6%B3%95"><span class="nav-number">8.6.</span> <span class="nav-text">止损总被精准打掉：三个禁区两个安全区，附一张被扫概率表和ATR算法</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-buy-then-drop-sell-then-rise/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="一买就跌一卖就涨的三个成因：每个配一个能在交割单上算出来的数 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          一买就跌一卖就涨的三个成因：每个配一个能在交割单上算出来的数
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-10 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-10T12:00:00+08:00">2026-09-10</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4.1k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/buy-then-drop-sell-then-rise/">https://www.xtradingtime.com/articles/buy-then-drop-sell-then-rise/</a></p>
+</blockquote>
+<ul>
+<li><p>一、先把三个自查的数摆出来</p>
+</li>
+<li><p>二、成因一：入场价系统性落在当日高位</p>
+</li>
+<li><p>三、成因二：止损位压在成交密集区里面</p>
+</li>
+<li><p>四、成因三：只有反向的样本被记住了</p>
+</li>
+<li><p>五、三个自查的失效场景</p>
+</li>
+<li><p>六、算完之后按这个顺序改</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>「我一买就跌，一卖就涨，是不是被主力盯上了」是散户群里出现频率最高的一句话。这个解释的问题不在于它冒犯谁，而在于它不可证伪：无论行情怎么走，你都能说是主力干的，于是永远改不了。真实成因有三个，而且三个都能在你自己的交割单上算出一个具体的数。这篇给出三个数的算法和判断阈值，算完你就知道自己属于哪一种。</p>
+<h2 id="一、先把三个自查的数摆出来"><a href="#一、先把三个自查的数摆出来" class="headerlink" title="一、先把三个自查的数摆出来"></a>一、先把三个自查的数摆出来</h2><p>不用往下读也能先动手，三个数都只需要交割单和K线图：</p>
+<p>三个指标互相独立，可以同时命中，也可能只中一个。先算 EP，它命中的概率最高。</p>
+<h2 id="二、成因一：入场价系统性落在当日高位"><a href="#二、成因一：入场价系统性落在当日高位" class="headerlink" title="二、成因一：入场价系统性落在当日高位"></a>二、成因一：入场价系统性落在当日高位</h2><p>「一买就跌」最常见的物理原因不是主力，是你买在了那一天的上沿。</p>
+<p>入场分位数 EP 衡量的就是这件事。EP &#x3D; 0 表示你买在当日最低，EP &#x3D; 1 表示买在当日最高。如果入场时点是随机的，EP 的长期均值应该在 0.5 附近。</p>
+<p>我用日内随机游走做过一次模拟（78 个 5 分钟步长，无漂移，12 万次），把入场点按 EP 分成五档，统计当日收盘价低于入场价的比例：</p>
+<p>注意最后一行：即使市场完全没有方向、没有任何人针对你，只要你习惯买在当日区间的顶部 20%，当天收盘就有 89% 的概率让你浮亏。</p>
+<p>这个模拟的算法很简单：生成一条无漂移的随机游走当作日内走势，在中段随机取一个点当入场价，算出它在当日高低区间里的位置，再看收盘价是否低于它。没有任何主力参数，纯粹是几何关系。</p>
+<p>所以「一买就跌」在很多情况下是一个恒等式，不是阴谋。</p>
+<p>怎么算自己的 EP： 打开最近 30 笔交易，对每一笔翻出入场那天的日K，记下当日最高、最低和你的成交价，套公式，最后取平均。</p>
+<p>均值超过 0.65 就是系统性追价。 这个阈值不是拍的：0.65 落在上表第四档（0.6 到 0.8）内，对应当日收盘浮亏的概率已经接近七成。</p>
+<p>追价这件事有个很明确的触发场景，就是看到一根放量长阳之后手痒。量能到底该怎么读才不至于把出货看成启动，新手看价老手看量那篇给了六种量价形态的对照。</p>
+<h2 id="三、成因二：止损位压在成交密集区里面"><a href="#三、成因二：止损位压在成交密集区里面" class="headerlink" title="三、成因二：止损位压在成交密集区里面"></a>三、成因二：止损位压在成交密集区里面</h2><p>「一卖就涨」里的「卖」，多数时候不是你主动卖的，是止损单被打掉的。</p>
+<p>止损被打掉之后价格立刻回来，说明你的止损位落在了一个大量筹码堆积的价格带里。那个价格带本身就是波动最密集的地方，被扫到几乎是必然事件。</p>
+<p>止损缓冲 B 的算法： 找到入场位置下方最近的一段横盘密集区，取它的下沿价格，然后算 B &#x3D; (你的止损价 − 密集区下沿) ÷ 当前ATR。</p>
+<p>B 是负数或者接近 0，意味着你的止损就挂在密集区内部或者上沿，这是最差的位置。</p>
+<p>B 至少要做到 0.5，也就是止损位要落在密集区下沿再往下 0.5 个 ATR 的地方。 这个数字的来源是：日线随机波动的单日最大不利偏移期望约 0.5 个 ATR（日标准差 0.63 ATR 乘以 √(2&#x2F;π)），所以 0.5 个 ATR 只是刚够覆盖一天的平均噪音，一天内被吃掉的概率仍有四成。它是下限不是目标，结构位不清晰时按止损那篇的 1.5 ATR 走。</p>
+<p>止损位的三个禁区和两个安全区，以及完整的 ATR 挂法，在止损总被精准打掉：三个禁区两个安全区那篇里展开讲。这里只强调一个结论：止损被扫和你看对没看对方向无关，只和你把它放在了哪里有关。</p>
+<h2 id="四、成因三：只有反向的样本被记住了"><a href="#四、成因三：只有反向的样本被记住了" class="headerlink" title="四、成因三：只有反向的样本被记住了"></a>四、成因三：只有反向的样本被记住了</h2><p>前两个都不成立的话，剩下的就是记忆问题，而这个也可以算。</p>
+<p>在无漂移的假设下，持有 5 个交易日的最大不利偏移和最大有利偏移应该是对称的。我做了 3 万次模拟：</p>
+<ul>
+<li><p>5 日内最大不利偏移 MAE：均值 1.08 ATR，中位数 0.91 ATR</p>
+</li>
+<li><p>5 日内最大有利偏移 MFE：均值 1.07 ATR，中位数 0.90 ATR</p>
+</li>
+</ul>
+<p>理论值是 1.12 ATR，两边完全相等，模拟结果和理论一致。</p>
+<p>这意味着什么： 如果你的交割单里，MFE 和 MAE 的比值 S 落在 0.8 到 1.25 之间，那你的入场并没有被针对，你只是记住了跌的那些，忘了涨的那些。</p>
+<p>人对同等金额亏损的痛感大约是盈利的两倍（损失厌恶），这是行为金融学里被反复验证的结论，所以亏的那些更容易被记住。所以「一买就跌」的主观频率天然会高于客观频率，哪怕客观频率就是 50%。</p>
+<p>S 明显小于 0.8，说明入场后不利方向的幅度确实比有利方向大，问题回到成因一，你买贵了。</p>
+<p>S 明显大于 1.25，说明你的入场其实不差，问题在出场，你没拿住。这种情况看拿不住盈利单亏损却死扛那篇里的持有时长比。</p>
+<h2 id="五、三个自查的失效场景"><a href="#五、三个自查的失效场景" class="headerlink" title="五、三个自查的失效场景"></a>五、三个自查的失效场景</h2><p>这套方法有明确的不适用范围，用之前先确认：</p>
+<p>样本少于 30 笔，三个数都不用算。 30 笔以下的均值波动大到没有判断力，EP 均值 0.7 可能只是连续几笔运气。</p>
+<p>日内高频交易不适用 EP。 如果你的持仓时间只有几分钟，用日K的高低区间做分母没有意义，改用你实际持仓周期对应的那一段区间。</p>
+<p>单边急涨行情下 EP 会天然偏高。 涨停板或者连续跳空的品种，任何入场点的 EP 都在 0.8 以上，这时候 EP 失效，改看止损缓冲 B。A股的涨跌停机制怎么影响成交和流动性，A股涨跌停规则那篇有细节。</p>
+<h2 id="六、算完之后按这个顺序改"><a href="#六、算完之后按这个顺序改" class="headerlink" title="六、算完之后按这个顺序改"></a>六、算完之后按这个顺序改</h2><p>三个成因如果同时命中，改的顺序有讲究，先改成本最低、见效最快的那个。</p>
+<p>第一步改 EP。 具体做法是把「看到信号就下单」改成「看到信号，等回踩到当日中位附近再下单」。这一条会让你错过一部分单边行情，代价是明确的，收益也是明确的：EP 均值从 0.75 降到 0.5，当日浮亏概率从 68% 降到 50%。</p>
+<p>第二步改止损缓冲。 把止损从密集区里挪出来，同时按新的止损距离重算仓位，让单笔风险金额不变。仓位怎么从止损距离反推，一笔交易该用多少仓位那篇给了公式。</p>
+<p>第三步不用改，只需要记录。 如果 S 正常，那你要做的是开始记交易日志，把每一笔的 EP 和 MAE 都写下来。三十笔之后，主观印象自然会被数据覆盖掉。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>「被主力盯上」这个说法之所以流行，是因为它把责任推到了一个你无法验证也无法改变的对象上。它让人舒服，代价是永远停在原地。</p>
+<p>上面三个数都不复杂，30 笔交易的计算量大概 40 分钟。算出来的结果通常很朴素：EP 均值 0.72，止损缓冲 0.1 个 ATR，对称比 1.05。 翻译过来就是，你买在当天的高位，止损挂在噪音里，剩下的都是错觉。</p>
+<p>这个结论不好听，但它每一条都能改。</p>
+<p>为什么大家总在同一时间冲进去，有限注意力理论从另一个角度解释过。本篇只回答一件事：怎么用自己的交割单验证「一买就跌」是真的还是记忆偏差。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。文中概率数据来自无漂移随机游走模拟，用于说明几何关系，实际市场存在漂移和波动率聚集，数值仅供参考。交易有风险，入市须谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="交易心理诊断"><a href="#交易心理诊断" class="headerlink" title="交易心理诊断"></a>交易心理诊断</h3><p>测一测你的亏损是技术问题还是情绪问题，答完就知道该先补哪块</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>配套复盘工具</p>
+<h3 id="交易复盘日记"><a href="#交易复盘日记" class="headerlink" title="交易复盘日记"></a>交易复盘日记</h3><p>道理看懂了，手还是不听话。把每一笔的理由和情绪记下来，一周之后你自己就能看出问题出在哪。</p>
+<p>免费注册即可开始记录</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="拿不住盈利单亏损却死扛：一个比值就能测出来，附三条对抗规则"><a href="#拿不住盈利单亏损却死扛：一个比值就能测出来，附三条对抗规则" class="headerlink" title="拿不住盈利单亏损却死扛：一个比值就能测出来，附三条对抗规则"></a>拿不住盈利单亏损却死扛：一个比值就能测出来，附三条对抗规则</h3><p>处置效应这个词听起来抽象，但它在你的交割单上留下的痕迹是一个具体的数：平均盈利持有时长除以平均亏损持有时长。这个比值有明确的理论基准，只要知道自己的目标盈亏比就能反推出正常值应该是多少。这篇给出比值的算法、对照表、以及实测值偏低时的三条对抗规则，每条规则都指向把出场决策从持仓中途前移到开仓那一刻。</p>
+<h3 id="总在最低点割肉的三个成因，三个改法，外加一个「一割就反弹」的客观基准"><a href="#总在最低点割肉的三个成因，三个改法，外加一个「一割就反弹」的客观基准" class="headerlink" title="总在最低点割肉的三个成因，三个改法，外加一个「一割就反弹」的客观基准"></a>总在最低点割肉的三个成因，三个改法，外加一个「一割就反弹」的客观基准</h3><p>割在最低点然后眼睁睁看它反弹，这件事的频率没有你感觉的那么高，但也确实不低。三个成因分别是：出场由痛感触发而不是规则触发、动手的时点落在日内最差的位置、以及把随机反弹误当成被针对的证据。这篇给出三个可以在交割单上直接算的数，配三个改法，并给出「割完就反弹」在纯随机市场里的客观基准值，让你知道多少幅度算正常。</p>
+<h3 id="一进场就反向：入场时机的三个判据，以及「等确认」到底该等什么"><a href="#一进场就反向：入场时机的三个判据，以及「等确认」到底该等什么" class="headerlink" title="一进场就反向：入场时机的三个判据，以及「等确认」到底该等什么"></a>一进场就反向：入场时机的三个判据，以及「等确认」到底该等什么</h3><p>进场就被打回去，止损之后价格又走回原来的方向，这个循环的第一个原因是入场后短期逆行的基准概率远比想象中高。这篇先给出逆行幅度与概率的对照表，让你知道多大的回撤属于正常，再给出入场时机的三个可检验判据，最后把「等确认」拆成三件具体的事，并给出一个盈亏平衡公式，算清楚等待到底在什么条件下才划算。</p>
+<h3 id="该进不敢进不该进乱进：入场犹豫的两个成因，各配一条机械规则"><a href="#该进不敢进不该进乱进：入场犹豫的两个成因，各配一条机械规则" class="headerlink" title="该进不敢进不该进乱进：入场犹豫的两个成因，各配一条机械规则"></a>该进不敢进不该进乱进：入场犹豫的两个成因，各配一条机械规则</h3><p>不敢进和乱进看起来是相反的毛病，实际上是同一个缺陷的两面：入场信号没有被定义成非黑即白的判定。信号一模糊，符合条件的永远「还差点意思」，不符合条件的又「看起来像机会」，两种症状必然同时出现。这篇给两个成因的分流诊断表、一张把模糊说法翻译成数值条件的对照表、一份六条排除清单加周下单配额的机械规则，以及三个验收指标。</p>
+<h3 id="半年亏20-的排查清单：先把亏损拆成两个数，再逐行打勾找病灶"><a href="#半年亏20-的排查清单：先把亏损拆成两个数，再逐行打勾找病灶" class="headerlink" title="半年亏20%的排查清单：先把亏损拆成两个数，再逐行打勾找病灶"></a>半年亏20%的排查清单：先把亏损拆成两个数，再逐行打勾找病灶</h3><p>半年亏20%这个结果本身不含任何诊断信息，把它拆成「交易笔数」和「平均每笔R值」两个数之后，病灶的范围立刻缩小一半。这篇给出拆解公式、一张八行的症状排查表（每行配一个自查动作、一个阈值和一篇深入文章）、按修改成本排序的排查顺序、三种最常见的组合病症，以及排查完之后用30天验证是否改对了的方法。</p>
+<h3 id="止损总被精准打掉：三个禁区两个安全区，附一张被扫概率表和ATR算法"><a href="#止损总被精准打掉：三个禁区两个安全区，附一张被扫概率表和ATR算法" class="headerlink" title="止损总被精准打掉：三个禁区两个安全区，附一张被扫概率表和ATR算法"></a>止损总被精准打掉：三个禁区两个安全区，附一张被扫概率表和ATR算法</h3><p>止损被打掉然后价格立刻反向，这件事的成因是位置而不是阴谋。所有人都被教在同一批价位挂止损，那些价位因此成为流动性最密集的地方，被触及是必然结果。这篇给出止损位的三个禁区和两个安全区，一张按ATR倍数和持有天数计算的被扫概率表，完整的ATR止损算法和仓位反推公式，以及连续被扫多少次才算异常的统计判据。</p>
+<p>配套免费工具</p>
+<p>交易心理诊断</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/K%E7%BA%BF/" rel="tag"># K线</a>
+              <a href="/tags/%E5%9B%BE%E8%A1%A8%E5%BD%A2%E6%80%81/" rel="tag"># 图表形态</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260910-cant-hold-winners-cut-losers/" rel="prev" title="拿不住盈利单亏损却死扛：一个比值就能测出来，附三条对抗规则">
+                  <i class="fa fa-angle-left"></i> 拿不住盈利单亏损却死扛：一个比值就能测出来，附三条对抗规则
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260910-build-rules-in-three-months/" rel="next" title="三个月建立自己的交易规则：四个阶段的施工顺序，每阶段有验收标准">
+                  三个月建立自己的交易规则：四个阶段的施工顺序，每阶段有验收标准 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

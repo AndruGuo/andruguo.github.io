@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;spot-fake-profit-screenshot&#x2F;   五条判据一览  判据一：把数字放大到 300% 看边缘  判据二：三个必须成立的等式  判据三：拿时间戳去核对真实行情  判据四：券商 APP 的固定细节  判据五：用夏普比率给「平滑」定量  三种验不出来的情况  模拟盘  真账户小资金  只截赚的那几">
+<meta property="og:type" content="article">
+<meta property="og:title" content="别人晒的收益是真是P：五条当场能验的破绽">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260910-spot-fake-profit-screenshot/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;spot-fake-profit-screenshot&#x2F;   五条判据一览  判据一：把数字放大到 300% 看边缘  判据二：三个必须成立的等式  判据三：拿时间戳去核对真实行情  判据四：券商 APP 的固定细节  判据五：用夏普比率给「平滑」定量  三种验不出来的情况  模拟盘  真账户小资金  只截赚的那几">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-10T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.869Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-spot-fake-profit-screenshot/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260910-spot-fake-profit-screenshot/","path":"交易/20260910-spot-fake-profit-screenshot/","title":"别人晒的收益是真是P：五条当场能验的破绽"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>别人晒的收益是真是P：五条当场能验的破绽 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E6%9D%A1%E5%88%A4%E6%8D%AE%E4%B8%80%E8%A7%88"><span class="nav-number">1.</span> <span class="nav-text">五条判据一览</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%A4%E6%8D%AE%E4%B8%80%EF%BC%9A%E6%8A%8A%E6%95%B0%E5%AD%97%E6%94%BE%E5%A4%A7%E5%88%B0-300-%E7%9C%8B%E8%BE%B9%E7%BC%98"><span class="nav-number">2.</span> <span class="nav-text">判据一：把数字放大到 300% 看边缘</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%A4%E6%8D%AE%E4%BA%8C%EF%BC%9A%E4%B8%89%E4%B8%AA%E5%BF%85%E9%A1%BB%E6%88%90%E7%AB%8B%E7%9A%84%E7%AD%89%E5%BC%8F"><span class="nav-number">3.</span> <span class="nav-text">判据二：三个必须成立的等式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%A4%E6%8D%AE%E4%B8%89%EF%BC%9A%E6%8B%BF%E6%97%B6%E9%97%B4%E6%88%B3%E5%8E%BB%E6%A0%B8%E5%AF%B9%E7%9C%9F%E5%AE%9E%E8%A1%8C%E6%83%85"><span class="nav-number">4.</span> <span class="nav-text">判据三：拿时间戳去核对真实行情</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%A4%E6%8D%AE%E5%9B%9B%EF%BC%9A%E5%88%B8%E5%95%86-APP-%E7%9A%84%E5%9B%BA%E5%AE%9A%E7%BB%86%E8%8A%82"><span class="nav-number">5.</span> <span class="nav-text">判据四：券商 APP 的固定细节</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%A4%E6%8D%AE%E4%BA%94%EF%BC%9A%E7%94%A8%E5%A4%8F%E6%99%AE%E6%AF%94%E7%8E%87%E7%BB%99%E3%80%8C%E5%B9%B3%E6%BB%91%E3%80%8D%E5%AE%9A%E9%87%8F"><span class="nav-number">6.</span> <span class="nav-text">判据五：用夏普比率给「平滑」定量</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E7%A7%8D%E9%AA%8C%E4%B8%8D%E5%87%BA%E6%9D%A5%E7%9A%84%E6%83%85%E5%86%B5"><span class="nav-number">7.</span> <span class="nav-text">三种验不出来的情况</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A8%A1%E6%8B%9F%E7%9B%98"><span class="nav-number">7.1.</span> <span class="nav-text">模拟盘</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%9C%9F%E8%B4%A6%E6%88%B7%E5%B0%8F%E8%B5%84%E9%87%91"><span class="nav-number">7.2.</span> <span class="nav-text">真账户小资金</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%AA%E6%88%AA%E8%B5%9A%E7%9A%84%E9%82%A3%E5%87%A0%E7%AC%94"><span class="nav-number">7.3.</span> <span class="nav-text">只截赚的那几笔</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9E%E9%99%85%E6%80%8E%E4%B9%88%E7%94%A8"><span class="nav-number">8.</span> <span class="nav-text">实际怎么用</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">9.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9A%8F%E6%9C%BA%E6%BC%AB%E6%AD%A5%E6%A8%A1%E6%8B%9F"><span class="nav-number">9.1.</span> <span class="nav-text">随机漫步模拟</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%E6%97%A5%E8%AE%B0"><span class="nav-number">9.2.</span> <span class="nav-text">交易复盘日记</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">9.3.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">10.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E8%AF%BE%E7%A8%8B%E6%98%AF%E4%B8%8D%E6%98%AF%E5%89%B2%E9%9F%AD%E8%8F%9C%EF%BC%9A%E5%85%AD%E6%9D%A1%E4%B8%80%E6%9F%A5%E5%B0%B1%E9%9C%B2%E9%A6%85%E7%9A%84%E5%88%A4%E6%8D%AE"><span class="nav-number">10.1.</span> <span class="nav-text">交易课程是不是割韭菜：六条一查就露馅的判据</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%96%E6%98%AF%E7%9C%9F%E4%BA%A4%E6%98%93%E8%BF%98%E6%98%AF%E5%8F%AA%E5%8D%96%E8%AF%BE%EF%BC%9A%E5%85%AD%E6%9D%A1%E4%BD%A0%E8%83%BD%E8%87%AA%E5%B7%B1%E6%9F%A5%E7%9A%84%E5%88%A4%E6%8D%AE"><span class="nav-number">10.2.</span> <span class="nav-text">他是真交易还是只卖课：六条你能自己查的判据</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AF%94%E7%89%B9%E7%9A%87%E6%98%AF%E8%B0%81%EF%BC%9F%E4%BB%8E%E7%88%86%E4%BB%93%E8%B4%9F%E5%80%BA%E5%88%B0%E8%87%AA%E8%BF%B0-1-%E4%B8%87%E7%BF%BB%E8%87%B3-5000-%E4%B8%87%EF%BC%9A%E7%BB%8F%E5%8E%86%E7%9C%9F%E7%9B%B8%E3%80%81%E5%B9%B8%E5%AD%98%E8%80%85%E5%81%8F%E5%B7%AE%E4%B8%8E%E6%99%AE%E9%80%9A%E4%BA%BA%E8%83%BD%E5%AD%A6%E4%BB%80%E4%B9%88"><span class="nav-number">10.3.</span> <span class="nav-text">比特皇是谁？从爆仓负债到自述 1 万翻至 5000 万：经历真相、幸存者偏差与普通人能学什么</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%80%81%E6%81%B6%E9%AD%94%E6%98%AF%E8%B0%81%EF%BC%9F%E4%BB%8E%E8%B4%9F%E5%80%BA-60-%E4%B8%87%E5%88%B0%E5%B8%81%E5%9C%88%E5%90%88%E7%BA%A6%E5%A4%A7%E4%BD%AC%EF%BC%9A%E5%AE%9E%E7%9B%98%E4%BA%89%E8%AE%AE%E3%80%81%E7%BD%91%E8%B4%B7%E8%AD%A6%E7%A4%BA%E4%B8%8E%E6%99%AE%E9%80%9A%E4%BA%BA%E8%83%BD%E5%AD%A6%E4%BB%80%E4%B9%88"><span class="nav-number">10.4.</span> <span class="nav-text">老恶魔是谁？从负债 60 万到币圈合约大佬：实盘争议、网贷警示与普通人能学什么</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E3%80%8C%E5%87%A0%E5%A4%A9%E5%87%A0%E5%80%8D%E3%80%8D%E7%9A%84%E6%BB%9A%E4%BB%93%E6%88%AA%E5%9B%BE%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%83%BD%E4%BF%A1%EF%BC%9A10-%E4%BB%BD%E9%87%8C%E4%B8%83%E6%88%90%E6%9C%89%E5%9B%BE%E5%8F%AF%E6%99%92%EF%BC%8C%E8%BF%87%E5%8D%8A%E5%85%B6%E5%AE%9E%E4%BA%8F%E4%BA%86%E6%9C%AC%E9%87%91"><span class="nav-number">10.5.</span> <span class="nav-text">「几天几倍」的滚仓截图为什么不能信：10 份里七成有图可晒，过半其实亏了本金</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%A7%E5%AE%B6%E9%83%BD%E5%9C%A8%E5%90%8C%E4%B8%80%E4%B8%AA%E5%9C%B0%E6%96%B9%E7%8A%AF%E9%94%99%EF%BC%8C%E5%8E%9F%E5%9B%A0%E4%B8%8D%E6%98%AF%E4%BA%BA%E6%80%A7%EF%BC%9A%E4%B8%89%E4%B8%AA%E7%BB%93%E6%9E%84%E6%9D%A1%E4%BB%B6%E5%90%8C%E6%97%B6%E6%88%90%E7%AB%8B%EF%BC%8C%E5%81%8F%E5%B7%AE%E6%89%8D%E4%BC%9A%E5%8F%98%E6%88%90%E4%BA%8F%E6%8D%9F"><span class="nav-number">10.6.</span> <span class="nav-text">大家都在同一个地方犯错，原因不是人性：三个结构条件同时成立，偏差才会变成亏损</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-spot-fake-profit-screenshot/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="别人晒的收益是真是P：五条当场能验的破绽 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          别人晒的收益是真是P：五条当场能验的破绽
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-10 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-10T12:00:00+08:00">2026-09-10</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4.5k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/spot-fake-profit-screenshot/">https://www.xtradingtime.com/articles/spot-fake-profit-screenshot/</a></p>
+</blockquote>
+<ul>
+<li><p>五条判据一览</p>
+</li>
+<li><p>判据一：把数字放大到 300% 看边缘</p>
+</li>
+<li><p>判据二：三个必须成立的等式</p>
+</li>
+<li><p>判据三：拿时间戳去核对真实行情</p>
+</li>
+<li><p>判据四：券商 APP 的固定细节</p>
+</li>
+<li><p>判据五：用夏普比率给「平滑」定量</p>
+</li>
+<li><p>三种验不出来的情况</p>
+</li>
+<li><p>模拟盘</p>
+</li>
+<li><p>真账户小资金</p>
+</li>
+<li><p>只截赚的那几笔</p>
+</li>
+<li><p>实际怎么用</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>看到一张盈利截图，多数人的反应是判断「这个数字合不合理」。这是最没用的验法，因为盈利多少本来就没有上限。真正有效的做法是找勾稽关系：一张截图上的数字不是独立的，它们互相约束。P图的人往往只改了最显眼的那个盈亏数字，没有同步重算被它牵连的其它三四个数字。</p>
+<p>下面五条判据里，第二条的淘汰率最高，而且只需要一个计算器。</p>
+<h2 id="五条判据一览"><a href="#五条判据一览" class="headerlink" title="五条判据一览"></a>五条判据一览</h2><h2 id="判据一：把数字放大到-300-看边缘"><a href="#判据一：把数字放大到-300-看边缘" class="headerlink" title="判据一：把数字放大到 300% 看边缘"></a>判据一：把数字放大到 300% 看边缘</h2><p>手机截图里的文字是系统渲染出来的，同一屏内相同字号的数字，抗锯齿方式、笔画粗细、基线位置必须完全一致。</p>
+<p>要看的四个点：</p>
+<p>数字边缘的灰度过渡。原生渲染的数字边缘有均匀的半透明像素，用图片编辑器贴上去的数字，边缘要么过硬（直接切边），要么过软（做过模糊）。</p>
+<p>小数点的水平位置。 券商 APP 的金额通常用等宽数字，同一列里所有数字的小数点应该在一条垂直线上。改过的那行经常会偏移一两个像素。</p>
+<p>负号。红绿配色下负号本来就细，P图时最容易丢。看到一个「盈利」数字周围其它字段全是绿色（跌），要留意。</p>
+<p>背景。券商界面的卡片背景多数带轻微渐变或分割线，覆盖式修改会在数字后面留下一块纯色补丁。</p>
+<p>这一条只能用来找线索，不能单独定案，因为微信、抖音的二次压缩会破坏边缘信息。放大后看不出问题不等于是真的。</p>
+<h2 id="判据二：三个必须成立的等式"><a href="#判据二：三个必须成立的等式" class="headerlink" title="判据二：三个必须成立的等式"></a>判据二：三个必须成立的等式</h2><p>这条是核心。券商界面上的数字之间存在硬性的会计关系，改一个就得改一串。</p>
+<p>等式一：总资产 &#x3D; 可用余额 + 持仓市值 + 冻结资金</p>
+<p>举个例子。一张截图显示总资产 68.00 万，可用余额 12.00 万，持仓市值 52.00 万，没有冻结资金。12 加 52 等于 64，和 68 差了 4 万。这张图不成立。</p>
+<p>等式二：单只标的浮动盈亏 &#x3D; （现价 − 成本价）× 持仓数量</p>
+<p>截图显示某股持仓 10000 股，成本价 12.500，现价 15.800，浮动盈亏栏写 42000。实际应该是 15.800 减 12.500 等于 3.300，乘以 10000 等于 33000。差了 9000，这张图不成立。</p>
+<p>等式三：盈亏比例 &#x3D; 浮动盈亏 ÷（成本价 × 持仓数量）</p>
+<p>接着上面的例子，成本 12.500 乘 10000 等于 125000，33000 除以 125000 等于 26.4%。如果比例栏写着 33.6%，说明改数字的人是按「浮盈除以现价市值」算的，或者干脆是拍脑袋填的。</p>
+<p>三个等式全对才通过，任意一个对不上直接判负。 实践中，P图的人改盈亏数字的成功率很高，同步改对全部三个等式的概率很低，因为要重新解一遍方程。</p>
+<p>要求对方给交割单而不是持仓截图，可以把这一步的验证难度再提一档。交割单上的印花税必须正好等于卖出成交金额的 0.05%（2023年8月28日起从 0.1% 减半），过户费等于成交金额的 0.001%（2022年4月29日起由 0.002% 降至此标准，沪深一致），这两个数按一遍就知道。完整的做法在交易课程是不是割韭菜那篇的判据一里写了。</p>
+<h2 id="判据三：拿时间戳去核对真实行情"><a href="#判据三：拿时间戳去核对真实行情" class="headerlink" title="判据三：拿时间戳去核对真实行情"></a>判据三：拿时间戳去核对真实行情</h2><p>截图上通常有两个时间：系统状态栏的时间，和行情数据的刷新时间。</p>
+<p>查证动作：记下截图上的日期、时间、标的名称、显示的现价，打开任意行情软件调出那一天的分时图或分钟K线，看那个时间点的价格对不对得上。</p>
+<p>这一步能抓到三类破绽：</p>
+<p>价格对不上。 截图显示 14:30 现价 15.80，实际那天 14:30 的价格是 14.62。结束。</p>
+<p>时间不该有行情。 截图时间是周六下午，或者工作日晚上 21:00，但持仓市值在跳动。A股 15:00 收盘之后价格不会再变。</p>
+<p>涨跌幅越界。 主板个股单日涨跌幅 10%，创业板和科创板 20%，主板 ST 股自 2026年7月6日起从 5% 放宽到 10%。截图上如果出现主板普通股当日涨 14%，直接判负。</p>
+<h2 id="判据四：券商-APP-的固定细节"><a href="#判据四：券商-APP-的固定细节" class="headerlink" title="判据四：券商 APP 的固定细节"></a>判据四：券商 APP 的固定细节</h2><p>不同券商的界面字段是固定的，改图的人经常用错。</p>
+<p>字段名。 有的券商写「参考市值」，有的写「市值」，有的写「证券市值」。同一家 APP 不会混用。找一个用同款券商的朋友对照一眼即可。</p>
+<p>状态栏。 截图右上角的电量、信号、Wi-Fi 图标是随系统截的。看到一张「盘中实时」截图但状态栏时间和行情时间差了两小时，说明这张底图是从别处拿的。</p>
+<p>分辨率和圆角。 截图的像素尺寸对应特定机型。一张 1080×2340 的底图上贴了一块 750 宽的数字区域，放大后能看出两种清晰度。</p>
+<p>这一条同样只提供线索。真正肯下功夫的人会把这些做对，所以它的作用是排序，不是定案。</p>
+<h2 id="判据五：用夏普比率给「平滑」定量"><a href="#判据五：用夏普比率给「平滑」定量" class="headerlink" title="判据五：用夏普比率给「平滑」定量"></a>判据五：用夏普比率给「平滑」定量</h2><p>「这条曲线太平滑了，不像真的」是很多人的直觉，但直觉没法拿去和人辩论。可以把它变成一个数。</p>
+<p>假设有人晒出半年账户翻 4 倍、期间最大回撤 2% 的曲线。半年约 125 个交易日，要在 125 天里做到 4 倍，日均复利收益是 4 的 125 次方根减 1，等于 1.115%。年化下来大约 1500%。</p>
+<p>最大回撤只有 2%，意味着日收益波动率极低。就算按日波动 1% 这个已经相当宽松的假设估，年化夏普比率约等于（1.115% × 252）÷（1% × 根号 252），算出来是 17.7。</p>
+<p>参照系是：多数长期存活的顶级量化基金，公开可查的年化夏普比率在 2 到 4 之间。 一张业余账户截图算出 17.7，不需要再讨论细节了。</p>
+<p>这个算法读者可以自己复现：年化夏普 ≈（日均收益 × 252）÷（日收益标准差 × 15.87），其中 15.87 是 252 的平方根。算出来超过 5 就该高度怀疑，超过 10 基本可以判负。</p>
+<p>高胜率本身并不等于赚钱，这中间的机制在为什么胜率高还是亏钱里讲过，一条又平又陡的曲线通常连高胜率都算不上，它只是画出来的。</p>
+<h2 id="三种验不出来的情况"><a href="#三种验不出来的情况" class="headerlink" title="三种验不出来的情况"></a>三种验不出来的情况</h2><p>写清楚判据的边界，比假装它万能有用。</p>
+<h3 id="模拟盘"><a href="#模拟盘" class="headerlink" title="模拟盘"></a>模拟盘</h3><p>模拟盘的界面是真的，行情是真的，等式全部成立，时间戳也对得上。上面五条判据一条都抓不到。</p>
+<p>唯一的破法是要出入金记录：真实账户会有银证转账流水，模拟盘没有。所以看到一张完美的截图，下一句该问的是「能看一下这个账户的出入金记录吗」。</p>
+<h3 id="真账户小资金"><a href="#真账户小资金" class="headerlink" title="真账户小资金"></a>真账户小资金</h3><p>有人开一个 5 万的账户，专门用来晒。这个账户里的每笔盈利都是真的，五条判据全过，但它和他讲的「我管理的仓位」完全无关。</p>
+<p>破法是看仓位和总资产的比例是否和他的叙述一致，以及要求同一账户的连续时间序列。</p>
+<h3 id="只截赚的那几笔"><a href="#只截赚的那几笔" class="headerlink" title="只截赚的那几笔"></a>只截赚的那几笔</h3><p>账户是真的，交易是真的，但一年做了 200 笔，只截了赚得最多的 8 笔。这不是造假，是选择性披露，而且完全合法。</p>
+<p>破法是要求指定日期。 你随口说一个日期，让他给那天的对账单。真账户随时能调，选择性披露的人只有那几张。这一条也是判断博主真伪的核心动作，怎么判断博主是真交易还是卖课里把它展开成了一套完整流程。</p>
+<h2 id="实际怎么用"><a href="#实际怎么用" class="headerlink" title="实际怎么用"></a>实际怎么用</h2><p>按成本从低到高跑：</p>
+<p>先跑判据二，一个计算器一分钟出结果，能筛掉大部分。</p>
+<p>再跑判据三，调一次历史行情，两分钟。</p>
+<p>判据五只在对方晒的是曲线而不是单张截图时才用，一个除法。</p>
+<p>判据一和判据四留到最后，它们成本高、结论弱，只用来给已经存疑的图补证据。</p>
+<p>五条全过之后，你得到的结论不是「这个人很厉害」，而是「这张图大概率没P」。这两件事之间还隔着模拟盘、小资金账户和选择性披露三道门，别跳过去。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>验证晒单这件事，本质上和交易是同一种思维：不看结论看证据链，不问结果问过程能不能重复。</p>
+<p>一个有意思的副作用是，认真跑过几次这套流程之后，你对自己账户的数字也会变敏感。多数人其实说不清自己上个月的真实收益率，因为从来没算过总资产和持仓的勾稽关系。</p>
+<p>别人P不P图影响的是他的信誉，你算不算得清自己的账，影响的是你的钱。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。文中涉及的费率和涨跌幅规则以最新公开规定为准。交易有风险，入市须谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="随机漫步模拟"><a href="#随机漫步模拟" class="headerlink" title="随机漫步模拟"></a>随机漫步模拟</h3><p>看看纯随机的曲线能有多像”趋势”，这一眼能治好很多过度解读</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>配套复盘工具</p>
+<h3 id="交易复盘日记"><a href="#交易复盘日记" class="headerlink" title="交易复盘日记"></a>交易复盘日记</h3><p>道理看懂了，手还是不听话。把每一笔的理由和情绪记下来，一周之后你自己就能看出问题出在哪。</p>
+<p>免费注册即可开始记录</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="交易课程是不是割韭菜：六条一查就露馅的判据"><a href="#交易课程是不是割韭菜：六条一查就露馅的判据" class="headerlink" title="交易课程是不是割韭菜：六条一查就露馅的判据"></a>交易课程是不是割韭菜：六条一查就露馅的判据</h3><p>判断一个交易课程值不值得买，不需要先交钱。这篇给出六条读者当场就能查证的判据：有没有可核对的交割单、有没有公开过亏损和回撤、收费结构里有没有拉人头层级、有没有承诺收益率、话术里有没有人造稀缺、退款条款写没写死。每条都配具体的查证动作和识别标志，另附三种容易误伤好老师的情况。</p>
+<h3 id="他是真交易还是只卖课：六条你能自己查的判据"><a href="#他是真交易还是只卖课：六条你能自己查的判据" class="headerlink" title="他是真交易还是只卖课：六条你能自己查的判据"></a>他是真交易还是只卖课：六条你能自己查的判据</h3><p>分辨一个交易博主是真在做交易还是只在做流量，不用看他讲得对不对。这篇给出六条可以直接去他账号里查的判据：随机指定日期要对账单、亏损单的公开程度、收入结构里的利益冲突、极端行情当天的内容形态、能不能说出自己的历史最大回撤数字、以及观点有没有可事后核对的价格锚。附四种会误判的情况和一张打分表。</p>
+<h3 id="比特皇是谁？从爆仓负债到自述-1-万翻至-5000-万：经历真相、幸存者偏差与普通人能学什么"><a href="#比特皇是谁？从爆仓负债到自述-1-万翻至-5000-万：经历真相、幸存者偏差与普通人能学什么" class="headerlink" title="比特皇是谁？从爆仓负债到自述 1 万翻至 5000 万：经历真相、幸存者偏差与普通人能学什么"></a>比特皇是谁？从爆仓负债到自述 1 万翻至 5000 万：经历真相、幸存者偏差与普通人能学什么</h3><p>客观还原比特皇公开微博与问答中的真实经历时间线：辟谣网传 4 万翻 1 亿等失实传言，精算其自述四个一千万耗时与中途 70% 到 80% 深度回撤背后残酷的回本倍数，拆解他亲口警示的幸存者偏差，并列出普通人可借鉴与严禁模仿的对照清单。</p>
+<h3 id="老恶魔是谁？从负债-60-万到币圈合约大佬：实盘争议、网贷警示与普通人能学什么"><a href="#老恶魔是谁？从负债-60-万到币圈合约大佬：实盘争议、网贷警示与普通人能学什么" class="headerlink" title="老恶魔是谁？从负债 60 万到币圈合约大佬：实盘争议、网贷警示与普通人能学什么"></a>老恶魔是谁？从负债 60 万到币圈合约大佬：实盘争议、网贷警示与普通人能学什么</h3><p>客观起底币圈合约交易者「老恶魔」的真实脉络与信息边界：严格区分 2025.3.28 原帖自述（2017 入市、大学网贷教训、银行贷 60 万承压、2021 首个百万、2023-24 三次千万回撤）与网传 35 天 17 万翻 1 亿等未核实战绩，用复利归零概率模型验证其「不提现归零率逼近 100%」警示，并给出普通人该学 3 项与绝不能抄 3 项清单。</p>
+<h3 id="「几天几倍」的滚仓截图为什么不能信：10-份里七成有图可晒，过半其实亏了本金"><a href="#「几天几倍」的滚仓截图为什么不能信：10-份里七成有图可晒，过半其实亏了本金" class="headerlink" title="「几天几倍」的滚仓截图为什么不能信：10 份里七成有图可晒，过半其实亏了本金"></a>「几天几倍」的滚仓截图为什么不能信：10 份里七成有图可晒，过半其实亏了本金</h3><p>「把亏得起的钱分成 10 份，每份 10 倍浮盈滚满、赌到归零」，晒出来的永远是赢的那一份。这篇在价格没有方向优势的假设下把账算清：每份滚三层到 8 倍的概率是 11.82%，低于打平所需的 12.5%，每份期望只剩 0.946 份；一万人各分 10 份，71.6% 的人至少有一份能截图，66.5% 的人最后亏了本金，有截图的人里 53.2% 整体是亏的。再给出这种打法要期望为正需要多大的优势，以及看到截图该问的三个问题。</p>
+<h3 id="大家都在同一个地方犯错，原因不是人性：三个结构条件同时成立，偏差才会变成亏损"><a href="#大家都在同一个地方犯错，原因不是人性：三个结构条件同时成立，偏差才会变成亏损" class="headerlink" title="大家都在同一个地方犯错，原因不是人性：三个结构条件同时成立，偏差才会变成亏损"></a>大家都在同一个地方犯错，原因不是人性：三个结构条件同时成立，偏差才会变成亏损</h3><p>「因为人性」是对这个现象最常见的解释，但它解释不了一件事：损失厌恶和处置效应在交易流程的每个环节都同样存在，为什么亏损却高度集中在其中两三个环节上。如果人性论成立，错误应该均匀分布。实际不均匀，说明起作用的是别的东西。这篇给出三个结构条件，决策可推迟、结果可归因于运气、没有外部对账，三条同时成立的环节才会把偏差转成亏损，并给一张把交易流程六个节点逐个过筛的自查表。</p>
+<p>配套免费工具</p>
+<p>随机漫步模拟</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260910-spot-or-futures-prerequisites/" rel="prev" title="碰合约之前必须满足的六条硬门槛：每条都能拿记录验证，缺一条就继续做现货">
+                  <i class="fa fa-angle-left"></i> 碰合约之前必须满足的六条硬门槛：每条都能拿记录验证，缺一条就继续做现货
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260910-should-i-pay-for-trading-course/" rel="next" title="要不要花钱报交易课：五条判据先自测，过不了三条就先别报">
+                  要不要花钱报交易课：五条判据先自测，过不了三条就先别报 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

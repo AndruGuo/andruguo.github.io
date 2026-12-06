@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;liquidity-sweep-stop-hunt&#x2F;   一、先复习一下流动性的真实定义  二、流动性猎场 1：等高&#x2F;等低点  什么是”等高&#x2F;等低点”  为什么这是流动性猎场  机构的吃法  散户跟猎的方法  三、流动性猎场 2：趋势线流动性  趋势线流动性的形成  机构的吃法  散户跟猎的方法">
+<meta property="og:type" content="article">
+<meta property="og:title" content="流动性扫荡完全指南：机构如何精准猎杀你的止损单">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260507-liquidity-sweep-stop-hunt/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;liquidity-sweep-stop-hunt&#x2F;   一、先复习一下流动性的真实定义  二、流动性猎场 1：等高&#x2F;等低点  什么是”等高&#x2F;等低点”  为什么这是流动性猎场  机构的吃法  散户跟猎的方法  三、流动性猎场 2：趋势线流动性  趋势线流动性的形成  机构的吃法  散户跟猎的方法">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-05-07T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.831Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="ICT">
+<meta property="article:tag" content="SMC">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="止损">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260507-liquidity-sweep-stop-hunt/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260507-liquidity-sweep-stop-hunt/","path":"交易/20260507-liquidity-sweep-stop-hunt/","title":"流动性扫荡完全指南：机构如何精准猎杀你的止损单"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>流动性扫荡完全指南：机构如何精准猎杀你的止损单 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E5%A4%8D%E4%B9%A0%E4%B8%80%E4%B8%8B%E6%B5%81%E5%8A%A8%E6%80%A7%E7%9A%84%E7%9C%9F%E5%AE%9E%E5%AE%9A%E4%B9%89"><span class="nav-number">1.</span> <span class="nav-text">一、先复习一下流动性的真实定义</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%B5%81%E5%8A%A8%E6%80%A7%E7%8C%8E%E5%9C%BA-1%EF%BC%9A%E7%AD%89%E9%AB%98-%E7%AD%89%E4%BD%8E%E7%82%B9"><span class="nav-number">2.</span> <span class="nav-text">二、流动性猎场 1：等高&#x2F;等低点</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF%E2%80%9D%E7%AD%89%E9%AB%98-%E7%AD%89%E4%BD%8E%E7%82%B9%E2%80%9D"><span class="nav-number">2.1.</span> <span class="nav-text">什么是”等高&#x2F;等低点”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%99%E6%98%AF%E6%B5%81%E5%8A%A8%E6%80%A7%E7%8C%8E%E5%9C%BA"><span class="nav-number">2.2.</span> <span class="nav-text">为什么这是流动性猎场</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%BA%E6%9E%84%E7%9A%84%E5%90%83%E6%B3%95"><span class="nav-number">2.3.</span> <span class="nav-text">机构的吃法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%95%A3%E6%88%B7%E8%B7%9F%E7%8C%8E%E7%9A%84%E6%96%B9%E6%B3%95"><span class="nav-number">2.4.</span> <span class="nav-text">散户跟猎的方法</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E6%B5%81%E5%8A%A8%E6%80%A7%E7%8C%8E%E5%9C%BA-2%EF%BC%9A%E8%B6%8B%E5%8A%BF%E7%BA%BF%E6%B5%81%E5%8A%A8%E6%80%A7"><span class="nav-number">3.</span> <span class="nav-text">三、流动性猎场 2：趋势线流动性</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B6%8B%E5%8A%BF%E7%BA%BF%E6%B5%81%E5%8A%A8%E6%80%A7%E7%9A%84%E5%BD%A2%E6%88%90"><span class="nav-number">3.1.</span> <span class="nav-text">趋势线流动性的形成</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%BA%E6%9E%84%E7%9A%84%E5%90%83%E6%B3%95-1"><span class="nav-number">3.2.</span> <span class="nav-text">机构的吃法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%95%A3%E6%88%B7%E8%B7%9F%E7%8C%8E%E7%9A%84%E6%96%B9%E6%B3%95-1"><span class="nav-number">3.3.</span> <span class="nav-text">散户跟猎的方法</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%B5%81%E5%8A%A8%E6%80%A7%E7%8C%8E%E5%9C%BA-3%EF%BC%9AFTB%EF%BC%88Failed-To-Break%EF%BC%89%E6%9C%AA%E8%83%BD%E7%AA%81%E7%A0%B4"><span class="nav-number">4.</span> <span class="nav-text">四、流动性猎场 3：FTB（Failed To Break）未能突破</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF-FTB"><span class="nav-number">4.1.</span> <span class="nav-text">什么是 FTB</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88-FTB-%E6%98%AF%E6%B5%81%E5%8A%A8%E6%80%A7%E7%8C%8E%E5%9C%BA"><span class="nav-number">4.2.</span> <span class="nav-text">为什么 FTB 是流动性猎场</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#FTB-%E7%9A%84%E2%80%9D%E4%BA%8C%E6%AC%A1%E5%86%B2%E5%87%BB%E2%80%9D%E6%A8%A1%E5%BC%8F"><span class="nav-number">4.3.</span> <span class="nav-text">FTB 的”二次冲击”模式</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%95%A3%E6%88%B7%E8%B7%9F%E7%8C%8E%E7%9A%84%E6%96%B9%E6%B3%95-2"><span class="nav-number">4.4.</span> <span class="nav-text">散户跟猎的方法</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%B5%81%E5%8A%A8%E6%80%A7%E7%8C%8E%E5%9C%BA-4%EF%BC%9AFTC%EF%BC%88Failed-To-Close%EF%BC%89%E6%9C%AA%E8%83%BD%E6%94%B6%E7%9B%98"><span class="nav-number">5.</span> <span class="nav-text">五、流动性猎场 4：FTC（Failed To Close）未能收盘</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF-FTC"><span class="nav-number">5.1.</span> <span class="nav-text">什么是 FTC</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88-FTC-%E6%98%AF%E6%B5%81%E5%8A%A8%E6%80%A7%E7%8C%8E%E5%9C%BA"><span class="nav-number">5.2.</span> <span class="nav-text">为什么 FTC 是流动性猎场</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#FTC-%E7%9A%84%E5%AE%9E%E6%88%98%E6%84%8F%E4%B9%89"><span class="nav-number">5.3.</span> <span class="nav-text">FTC 的实战意义</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%95%A3%E6%88%B7%E8%B7%9F%E7%8C%8E%E7%9A%84%E6%96%B9%E6%B3%95-3"><span class="nav-number">5.4.</span> <span class="nav-text">散户跟猎的方法</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%813-%E4%B8%AA%E6%9C%BA%E6%9E%84%E7%8C%8E%E6%9D%80%E7%9A%84%E9%AB%98%E5%8F%91%E6%97%B6%E9%97%B4%E7%AA%97%E5%8F%A3"><span class="nav-number">6.</span> <span class="nav-text">六、3 个机构猎杀的高发时间窗口</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AA%97%E5%8F%A3-1%EF%BC%9A%E7%BA%BD%E7%BA%A6%E5%BC%80%E7%9B%98%E5%89%8D%E5%90%8E%EF%BC%88%E5%8C%97%E4%BA%AC%E6%97%B6%E9%97%B4-21-00-22-30%EF%BC%89"><span class="nav-number">6.1.</span> <span class="nav-text">窗口 1：纽约开盘前后（北京时间 21:00-22:30）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AA%97%E5%8F%A3-2%EF%BC%9A%E4%BC%A6%E6%95%A6%E5%BC%80%E7%9B%98%E5%89%8D%E5%90%8E%EF%BC%88%E5%8C%97%E4%BA%AC%E6%97%B6%E9%97%B4-16-00-17-30%EF%BC%89"><span class="nav-number">6.2.</span> <span class="nav-text">窗口 2：伦敦开盘前后（北京时间 16:00-17:30）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AA%97%E5%8F%A3-3%EF%BC%9AA-%E8%82%A1%E5%BC%80%E7%9B%98%E7%AA%97%E5%8F%A3%EF%BC%88%E5%8C%97%E4%BA%AC%E6%97%B6%E9%97%B4-9-30-10-00%EF%BC%89"><span class="nav-number">6.3.</span> <span class="nav-text">窗口 3：A 股开盘窗口（北京时间 9:30-10:00）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E6%89%AB%E5%AE%8C%E4%B9%8B%E5%90%8E%E6%80%8E%E4%B9%88%E8%B7%9F%EF%BC%9A%E6%8A%98%E6%89%A3%E8%AE%A2%E5%8D%95%E5%9D%97%E5%85%A5%E5%9C%BA%E6%B3%95"><span class="nav-number">7.</span> <span class="nav-text">七、扫完之后怎么跟：折扣订单块入场法</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%B3%E9%94%AE%E5%88%A4%E6%96%AD%EF%BC%9A%E6%89%AB%E5%AE%8C%E5%90%8E%E6%98%AF%E5%8F%8D%E8%BD%AC%E8%BF%98%E6%98%AF%E5%BB%B6%E7%BB%AD"><span class="nav-number">7.1.</span> <span class="nav-text">关键判断：扫完后是反转还是延续</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8A%98%E6%89%A3%E8%AE%A2%E5%8D%95%E5%9D%97%E5%85%A5%E5%9C%BA%E6%B3%95"><span class="nav-number">7.2.</span> <span class="nav-text">折扣订单块入场法</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">8.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E8%AF%86%E5%88%AB%E7%BB%83%E4%B9%A0"><span class="nav-number">8.1.</span> <span class="nav-text">支撑阻力识别练习</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">8.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">9.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">10.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#ICT-SMC%E5%85%A5%E9%97%A8%EF%BC%9A%E4%BD%A0%E7%9A%84%E6%AD%A2%E6%8D%9F%E5%8D%95%E6%89%8D%E6%98%AF%E5%B8%82%E5%9C%BA%E8%A6%81%E6%94%B6%E5%89%B2%E7%9A%84%E7%8C%8E%E7%89%A9"><span class="nav-number">10.1.</span> <span class="nav-text">ICT&#x2F;SMC入门：你的止损单才是市场要收割的猎物</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#PA-%E4%BB%B7%E6%A0%BC%E8%A1%8C%E4%B8%BA-vs-SMC-ICT-%E8%81%AA%E6%98%8E%E9%92%B1%EF%BC%9A%E5%90%8C%E4%B8%80%E6%AE%B5%E8%A1%8C%E6%83%85%E6%80%8E%E4%B9%88%E7%BB%93%E5%90%88%E7%94%A8%E6%89%8D%E4%B8%8D%E6%89%93%E6%9E%B6%EF%BC%9F"><span class="nav-number">10.2.</span> <span class="nav-text">PA 价格行为 vs SMC&#x2F;ICT 聪明钱：同一段行情怎么结合用才不打架？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#SMC-%E4%BA%A4%E6%98%93%E6%B3%95%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9ABOS%E3%80%81CHoCH%E3%80%81%E8%AE%A2%E5%8D%95%E5%9D%97%E4%B8%8E%E6%B5%81%E5%8A%A8%E6%80%A7%E6%89%AB%E8%8D%A1-4-%E5%A4%A7%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E5%85%A8%E5%9B%BE%E8%A7%A3"><span class="nav-number">10.3.</span> <span class="nav-text">SMC 交易法是什么：BOS、CHoCH、订单块与流动性扫荡 4 大核心概念全图解</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B5%81%E5%8A%A8%E6%80%A7%E6%89%AB%E8%8D%A1%E8%BF%9B%E9%98%B6%EF%BC%9A%E5%A4%9A%E6%97%B6%E9%97%B4%E6%A1%86%E6%9E%B6%E7%9A%84-6-%E4%B8%AA%E8%AF%86%E5%88%AB%E4%BF%A1%E5%8F%B7"><span class="nav-number">10.4.</span> <span class="nav-text">流动性扫荡进阶：多时间框架的 6 个识别信号</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#SMC-%E4%B8%8E-PA-%E7%9A%84%E4%BA%92%E8%A1%A5%E4%BD%BF%E7%94%A8%EF%BC%9A%E8%AE%A2%E5%8D%95%E5%9D%97%E5%AE%9A%E4%BD%8D%E7%BD%AE%E3%80%81%E4%BB%B7%E6%A0%BC%E8%A1%8C%E4%B8%BA%E5%AE%9A%E5%85%A5%E5%9C%BA%E7%9A%84%E5%AE%9E%E6%88%98%E6%A1%86%E6%9E%B6"><span class="nav-number">10.5.</span> <span class="nav-text">SMC 与 PA 的互补使用：订单块定位置、价格行为定入场的实战框架</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#FVG%E4%BB%B7%E5%80%BC%E7%BC%BA%E5%8F%A3%E5%AE%8C%E5%85%A8%E6%8C%87%E5%8D%97%EF%BC%9A%E5%A4%A7%E9%98%B3%E7%BA%BF%E9%87%8C%E7%9A%84%E2%80%9C%E6%B5%81%E5%8A%A8%E6%80%A7%E7%9C%9F%E7%9B%B8%E2%80%9D"><span class="nav-number">10.6.</span> <span class="nav-text">FVG价值缺口完全指南：大阳线里的“流动性真相”</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260507-liquidity-sweep-stop-hunt/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="流动性扫荡完全指南：机构如何精准猎杀你的止损单 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          流动性扫荡完全指南：机构如何精准猎杀你的止损单
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-05-07 12:00:00" itemprop="dateCreated datePublished" datetime="2026-05-07T12:00:00+08:00">2026-05-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>5.8k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>5 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/liquidity-sweep-stop-hunt/">https://www.xtradingtime.com/articles/liquidity-sweep-stop-hunt/</a></p>
+</blockquote>
+<ul>
+<li><p>一、先复习一下流动性的真实定义</p>
+</li>
+<li><p>二、流动性猎场 1：等高&#x2F;等低点</p>
+</li>
+<li><p>什么是”等高&#x2F;等低点”</p>
+</li>
+<li><p>为什么这是流动性猎场</p>
+</li>
+<li><p>机构的吃法</p>
+</li>
+<li><p>散户跟猎的方法</p>
+</li>
+<li><p>三、流动性猎场 2：趋势线流动性</p>
+</li>
+<li><p>趋势线流动性的形成</p>
+</li>
+<li><p>机构的吃法</p>
+</li>
+<li><p>散户跟猎的方法</p>
+</li>
+<li><p>四、流动性猎场 3：FTB（Failed To Break）未能突破</p>
+</li>
+<li><p>什么是 FTB</p>
+</li>
+<li><p>为什么 FTB 是流动性猎场</p>
+</li>
+<li><p>FTB 的”二次冲击”模式</p>
+</li>
+<li><p>散户跟猎的方法</p>
+</li>
+<li><p>五、流动性猎场 4：FTC（Failed To Close）未能收盘</p>
+</li>
+<li><p>什么是 FTC</p>
+</li>
+<li><p>为什么 FTC 是流动性猎场</p>
+</li>
+<li><p>FTC 的实战意义</p>
+</li>
+<li><p>散户跟猎的方法</p>
+</li>
+<li><p>六、3 个机构猎杀的高发时间窗口</p>
+</li>
+<li><p>窗口 1：纽约开盘前后（北京时间 21:00-22:30）</p>
+</li>
+<li><p>窗口 2：伦敦开盘前后（北京时间 16:00-17:30）</p>
+</li>
+<li><p>窗口 3：A 股开盘窗口（北京时间 9:30-10:00）</p>
+</li>
+<li><p>七、扫完之后怎么跟：折扣订单块入场法</p>
+</li>
+<li><p>关键判断：扫完后是反转还是延续</p>
+</li>
+<li><p>折扣订单块入场法</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>你每次在支撑位下方设止损，其实是在告诉机构”这里有钱，来拿吧”。这不是阴谋论，是流动性的真实定义。止损单堆在哪里，哪里就有等待吸收的流动性。对机构来说，那些位置不是障碍，是补仓机会。今天用 4 种流动性猎场的完整识别 + 3 个时间窗口 + 实战折扣订单块入场法，让你从”被精准止损”的散户，变成”跟在机构后面吃肉”的跟猎者。</p>
+<h2 id="一、先复习一下流动性的真实定义"><a href="#一、先复习一下流动性的真实定义" class="headerlink" title="一、先复习一下流动性的真实定义"></a>一、先复习一下流动性的真实定义</h2><p>如果你已经读过本系列入门篇 ICT&#x2F;SMC入门：你的止损单才是市场要收割的猎物，应该理解了流动性的核心定义：</p>
+<p>流动性 &#x3D; 散户止损单的集中区域</p>
+<p>简单说：止损单堆在哪里，哪里就是流动性池。机构的目标是吃掉这些止损单。</p>
+<p>但具体的”止损池”长什么样？散户的止损都集中在哪些位置？</p>
+<p>来看 4 种最常见的流动性猎场。ICT&#x2F;SMC 体系里 90% 的实战机会都来自这 4 种结构。</p>
+<h2 id="二、流动性猎场-1：等高-等低点"><a href="#二、流动性猎场-1：等高-等低点" class="headerlink" title="二、流动性猎场 1：等高&#x2F;等低点"></a>二、流动性猎场 1：等高&#x2F;等低点</h2><p>最常见、也最容易识别的流动性猎场。</p>
+<h3 id="什么是”等高-等低点”"><a href="#什么是”等高-等低点”" class="headerlink" title="什么是”等高&#x2F;等低点”"></a>什么是”等高&#x2F;等低点”</h3><p>价格多次测试同一个水平价位，但都没有突破。形成”双顶”、“三顶”，或”双底”、“三底”。</p>
+<p>视觉特征：</p>
+<ul>
+<li><p>价格反复回到同一水平</p>
+</li>
+<li><p>每次反弹&#x2F;回调都被这个水平拒绝</p>
+</li>
+<li><p>形态学上称为”水平阻力”或”水平支撑”</p>
+</li>
+</ul>
+<h3 id="为什么这是流动性猎场"><a href="#为什么这是流动性猎场" class="headerlink" title="为什么这是流动性猎场"></a>为什么这是流动性猎场</h3><p>每次价格触碰阻力被回头，做空者会在阻力位上方留下止损。 每次价格触碰支撑被反弹，做多者会在支撑位下方留下止损。</p>
+<p>价格反复测试 3-5 次后，这个位置堆积的止损单密度极高。</p>
+<h3 id="机构的吃法"><a href="#机构的吃法" class="headerlink" title="机构的吃法"></a>机构的吃法</h3><p>某天突然，价格”假突破”等高点：</p>
+<ul>
+<li><p>一根长针刺破阻力</p>
+</li>
+<li><p>价格在 30-60 分钟内回归原区间</p>
+</li>
+<li><p>突破伴随异常成交量</p>
+</li>
+</ul>
+<p>这一针就是机构的吃单窗口：</p>
+<ul>
+<li><p>散户的”突破做空”止损被打掉 → 散户成为机构的对手方卖家</p>
+</li>
+<li><p>散户的”前期阻力做空”止损被打掉 → 提供更多卖出流动性</p>
+</li>
+<li><p>机构在这一针的最高点附近完成建仓</p>
+</li>
+</ul>
+<p>结果：价格反向运动，往往加速。</p>
+<h3 id="散户跟猎的方法"><a href="#散户跟猎的方法" class="headerlink" title="散户跟猎的方法"></a>散户跟猎的方法</h3><p>看到等高&#x2F;等低点被刺破后立即回归：</p>
+<ul>
+<li><p>第一确认：刺破到回归发生在 30 分钟内</p>
+</li>
+<li><p>第二确认：回归 K 线伴随强势反向（吞没线、Pin Bar）</p>
+</li>
+<li><p>入场：回归 K 线收盘后入场反向单</p>
+</li>
+<li><p>止损：刺破极值之外 1-2 个 ATR</p>
+</li>
+<li><p>目标：原区间另一边</p>
+</li>
+</ul>
+<h2 id="三、流动性猎场-2：趋势线流动性"><a href="#三、流动性猎场-2：趋势线流动性" class="headerlink" title="三、流动性猎场 2：趋势线流动性"></a>三、流动性猎场 2：趋势线流动性</h2><p>趋势线是散户最爱用的工具之一。正因为太爱用，它变成了机构的猎场。</p>
+<h3 id="趋势线流动性的形成"><a href="#趋势线流动性的形成" class="headerlink" title="趋势线流动性的形成"></a>趋势线流动性的形成</h3><p>散户画趋势线的两种方式：</p>
+<ul>
+<li><p>上升趋势线：连接波段低点，止损放在线下方</p>
+</li>
+<li><p>下降趋势线：连接波段高点，止损放在线上方</p>
+</li>
+</ul>
+<p>随着趋势的延伸，越多人在同一条线上设止损。这条线就成了流动性堆积的”集中器”。</p>
+<h3 id="机构的吃法-1"><a href="#机构的吃法-1" class="headerlink" title="机构的吃法"></a>机构的吃法</h3><p>价格被趋势线拒绝若干次后，机构会发起”清线动作”：</p>
+<ul>
+<li><p>一根长针刺破趋势线</p>
+</li>
+<li><p>散户的趋势线止损被触发</p>
+</li>
+<li><p>价格 30 分钟内回归到趋势线另一侧</p>
+</li>
+</ul>
+<p>关键特征：刺破后没有结构性破位。趋势线被破了，但前期高低点没破。</p>
+<h3 id="散户跟猎的方法-1"><a href="#散户跟猎的方法-1" class="headerlink" title="散户跟猎的方法"></a>散户跟猎的方法</h3><p>步骤 1：识别有效趋势线</p>
+<ul>
+<li><p>至少触碰过 3 次的趋势线才算有效</p>
+</li>
+<li><p>角度合理（30-60度），不能太陡</p>
+</li>
+</ul>
+<p>步骤 2：等清线动作</p>
+<ul>
+<li><p>价格刺破趋势线，但没破前期关键低点（上升趋势）&#x2F;前期关键高点（下降趋势）</p>
+</li>
+<li><p>刺破伴随大成交量</p>
+</li>
+</ul>
+<p>步骤 3：入场</p>
+<ul>
+<li><p>等价格回到趋势线原侧 + 反转 K 线</p>
+</li>
+<li><p>入场顺势单（趋势继续）</p>
+</li>
+<li><p>止损放在刺破极值之外</p>
+</li>
+</ul>
+<p>趋势线下方那一段，不是趋势失败，是机构清仓前的最后一次蓄力。</p>
+<h2 id="四、流动性猎场-3：FTB（Failed-To-Break）未能突破"><a href="#四、流动性猎场-3：FTB（Failed-To-Break）未能突破" class="headerlink" title="四、流动性猎场 3：FTB（Failed To Break）未能突破"></a>四、流动性猎场 3：FTB（Failed To Break）未能突破</h2><p>FTB 是一个相对冷门但极重要的流动性猎场。</p>
+<h3 id="什么是-FTB"><a href="#什么是-FTB" class="headerlink" title="什么是 FTB"></a>什么是 FTB</h3><p>价格冲击一个强供给区&#x2F;需求区，被拒绝退回。</p>
+<p>具体场景：</p>
+<ul>
+<li><p>价格上涨到一个明显的阻力区（前期高点 &#x2F; 重要均线 &#x2F; 整数关）</p>
+</li>
+<li><p>价格被这个区域强势拒绝，回头下跌</p>
+</li>
+<li><p>但回头并不深，留下一个明显的”未能突破”形态</p>
+</li>
+</ul>
+<h3 id="为什么-FTB-是流动性猎场"><a href="#为什么-FTB-是流动性猎场" class="headerlink" title="为什么 FTB 是流动性猎场"></a>为什么 FTB 是流动性猎场</h3><p>价格被阻力拒绝后，散户的反应是什么？</p>
+<ul>
+<li><p>一些激进散户开始做空（认为反转开始）</p>
+</li>
+<li><p>这些做空止损放在阻力上方</p>
+</li>
+<li><p>形成新的止损池</p>
+</li>
+</ul>
+<p>关键点：阻力上方的止损池没有立即被吃。机构知道这些散户的存在，但当下不需要他们。</p>
+<h3 id="FTB-的”二次冲击”模式"><a href="#FTB-的”二次冲击”模式" class="headerlink" title="FTB 的”二次冲击”模式"></a>FTB 的”二次冲击”模式</h3><p>经过几天&#x2F;几周的横盘后：</p>
+<ul>
+<li><p>价格再次靠近这个阻力位</p>
+</li>
+<li><p>再次冲击，这一次更强势</p>
+</li>
+<li><p>一根突破阳线把所有 FTB 散户的止损全部扫掉</p>
+</li>
+<li><p>价格在止损盘的助推下加速上涨</p>
+</li>
+</ul>
+<p>这就是 FTB 流动性的兑现。第一次”未能突破”是机构的”标记动作”，第二次冲击才是真正的突破。</p>
+<h3 id="散户跟猎的方法-2"><a href="#散户跟猎的方法-2" class="headerlink" title="散户跟猎的方法"></a>散户跟猎的方法</h3><p>识别 FTB：</p>
+<ul>
+<li><p>价格强势冲击阻力</p>
+</li>
+<li><p>被拒绝但回头幅度小（不超过前期波段的 50%）</p>
+</li>
+<li><p>此后横盘 3-10 天</p>
+</li>
+</ul>
+<p>等二次冲击：</p>
+<ul>
+<li><p>价格再次靠近原阻力区</p>
+</li>
+<li><p>这次伴随更强的成交量</p>
+</li>
+<li><p>形态上出现”突破前的吸筹”（小阳线 + 缩量）</p>
+</li>
+</ul>
+<p>入场：</p>
+<ul>
+<li><p>突破阳线收盘后入场</p>
+</li>
+<li><p>止损放在突破阳线低点</p>
+</li>
+<li><p>目标：FTB 形成位之外 1-2 倍的等量延伸</p>
+</li>
+</ul>
+<h2 id="五、流动性猎场-4：FTC（Failed-To-Close）未能收盘"><a href="#五、流动性猎场-4：FTC（Failed-To-Close）未能收盘" class="headerlink" title="五、流动性猎场 4：FTC（Failed To Close）未能收盘"></a>五、流动性猎场 4：FTC（Failed To Close）未能收盘</h2><p>最隐蔽、也最高胜率的流动性猎场。</p>
+<h3 id="什么是-FTC"><a href="#什么是-FTC" class="headerlink" title="什么是 FTC"></a>什么是 FTC</h3><p>K 线刺穿某个关键水平（影线触及），但收盘价没有突破。</p>
+<p>视觉特征：</p>
+<ul>
+<li><p>一根带长影线的 K 线</p>
+</li>
+<li><p>影线刺破水平</p>
+</li>
+<li><p>K 线本体收盘在水平另一侧</p>
+</li>
+<li><p>形态上像”假突破”，但其实是结构性的</p>
+</li>
+</ul>
+<h3 id="为什么-FTC-是流动性猎场"><a href="#为什么-FTC-是流动性猎场" class="headerlink" title="为什么 FTC 是流动性猎场"></a>为什么 FTC 是流动性猎场</h3><p>FTC 的形成意味着：</p>
+<ul>
+<li><p>影线触及那一刻有大量散户挂单成交（突破单 + 止损单）</p>
+</li>
+<li><p>但 K 线没有真正突破，意味着没有足够买盘&#x2F;卖盘后续跟进</p>
+</li>
+<li><p>这个水平之后会变成”磁铁”，反复吸引价格回来测试</p>
+</li>
+</ul>
+<p>这就是 FTC 的特殊性：它不是一次性的事件，是长期的吸引力。</p>
+<h3 id="FTC-的实战意义"><a href="#FTC-的实战意义" class="headerlink" title="FTC 的实战意义"></a>FTC 的实战意义</h3><p>每次价格回到 FTC 的水平时：</p>
+<ul>
+<li><p>上次未成交的限价单依然挂在那里</p>
+</li>
+<li><p>散户会再次尝试做”突破”</p>
+</li>
+<li><p>机构会再次”扫荡”那些止损</p>
+</li>
+</ul>
+<p>FTC 水平就像一块磁铁：</p>
+<ul>
+<li><p>价格反复被吸引回来</p>
+</li>
+<li><p>每次回来都是一次”清仓动作”</p>
+</li>
+<li><p>直到这个水平的流动性被彻底耗尽</p>
+</li>
+</ul>
+<h3 id="散户跟猎的方法-3"><a href="#散户跟猎的方法-3" class="headerlink" title="散户跟猎的方法"></a>散户跟猎的方法</h3><p>识别 FTC：</p>
+<ul>
+<li><p>影线刺破关键水平</p>
+</li>
+<li><p>收盘没破</p>
+</li>
+<li><p>形成单根带长影线的 K 线</p>
+</li>
+</ul>
+<p>等待回访：</p>
+<ul>
+<li><p>价格离开 FTC 水平后，等它再次回来</p>
+</li>
+<li><p>通常 3-15 个 K 线周期内会回归</p>
+</li>
+<li><p>回访时盯紧成交量</p>
+</li>
+</ul>
+<p>入场：</p>
+<ul>
+<li><p>回访时出现强势反转 K 线 → 反向入场</p>
+</li>
+<li><p>止损放在 FTC 极值之外</p>
+</li>
+<li><p>目标：原波动区间的另一边</p>
+</li>
+</ul>
+<h2 id="六、3-个机构猎杀的高发时间窗口"><a href="#六、3-个机构猎杀的高发时间窗口" class="headerlink" title="六、3 个机构猎杀的高发时间窗口"></a>六、3 个机构猎杀的高发时间窗口</h2><p>不是所有时间都会发生流动性扫荡。机构的”狩猎时间”高度集中：</p>
+<h3 id="窗口-1：纽约开盘前后（北京时间-21-00-22-30）"><a href="#窗口-1：纽约开盘前后（北京时间-21-00-22-30）" class="headerlink" title="窗口 1：纽约开盘前后（北京时间 21:00-22:30）"></a>窗口 1：纽约开盘前后（北京时间 21:00-22:30）</h3><p>全球流动性最强的时段。60% 以上的日内流动性扫荡发生在这个窗口。</p>
+<p>为什么？</p>
+<ul>
+<li><p>美国机构集中开盘</p>
+</li>
+<li><p>重要经济数据多在这个时段公布</p>
+</li>
+<li><p>欧美市场重叠，资金量级最大</p>
+</li>
+</ul>
+<p>实战策略：</p>
+<ul>
+<li><p>提前 30 分钟看图，标注关键流动性位</p>
+</li>
+<li><p>等待”假突破 + 回归”模式</p>
+</li>
+<li><p>跟猎反向单</p>
+</li>
+</ul>
+<h3 id="窗口-2：伦敦开盘前后（北京时间-16-00-17-30）"><a href="#窗口-2：伦敦开盘前后（北京时间-16-00-17-30）" class="headerlink" title="窗口 2：伦敦开盘前后（北京时间 16:00-17:30）"></a>窗口 2：伦敦开盘前后（北京时间 16:00-17:30）</h3><p>欧洲机构开盘窗口。外汇市场流动性扫荡的高发时段。</p>
+<p>特征：</p>
+<ul>
+<li><p>主要影响 EUR&#x2F;USD、GBP&#x2F;USD、USD&#x2F;CHF</p>
+</li>
+<li><p>通常从亚洲盘的”清淡区间”开始猎杀</p>
+</li>
+<li><p>持续约 1-2 小时</p>
+</li>
+</ul>
+<p>实战策略：</p>
+<ul>
+<li><p>标注亚洲盘的高低点（典型流动性位）</p>
+</li>
+<li><p>等待伦敦开盘后的扫荡动作</p>
+</li>
+<li><p>跟猎反向单</p>
+</li>
+</ul>
+<h3 id="窗口-3：A-股开盘窗口（北京时间-9-30-10-00）"><a href="#窗口-3：A-股开盘窗口（北京时间-9-30-10-00）" class="headerlink" title="窗口 3：A 股开盘窗口（北京时间 9:30-10:00）"></a>窗口 3：A 股开盘窗口（北京时间 9:30-10:00）</h3><p>国内市场的流动性扫荡时段。</p>
+<p>特征：</p>
+<ul>
+<li><p>集合竞价已经定下方向</p>
+</li>
+<li><p>9:30-10:00 是”清扫前一日止损”的高发窗口</p>
+</li>
+<li><p>10:00 后流动性快速衰减</p>
+</li>
+</ul>
+<p>实战策略：</p>
+<ul>
+<li><p>关注前一日的关键高低点</p>
+</li>
+<li><p>9:30-9:45 内的扫荡 + 立即回归 &#x3D; 高胜率信号</p>
+</li>
+<li><p>不在 10:30 之后做扫荡跟猎</p>
+</li>
+</ul>
+<h2 id="七、扫完之后怎么跟：折扣订单块入场法"><a href="#七、扫完之后怎么跟：折扣订单块入场法" class="headerlink" title="七、扫完之后怎么跟：折扣订单块入场法"></a>七、扫完之后怎么跟：折扣订单块入场法</h2><p>识别流动性猎场只是第一步。真正赚钱的是”扫完之后怎么跟”。</p>
+<h3 id="关键判断：扫完后是反转还是延续"><a href="#关键判断：扫完后是反转还是延续" class="headerlink" title="关键判断：扫完后是反转还是延续"></a>关键判断：扫完后是反转还是延续</h3><p>反转情境（适合跟猎反向单）：</p>
+<ul>
+<li><p>扫完后 30 分钟内强势回归原区间</p>
+</li>
+<li><p>出现明确的反转 K 线（吞没&#x2F;Pin Bar）</p>
+</li>
+<li><p>成交量配合反向</p>
+</li>
+</ul>
+<p>延续情境（不适合反向单）：</p>
+<ul>
+<li><p>扫完后没有回归，继续延伸</p>
+</li>
+<li><p>出现新的同向推动 K 线</p>
+</li>
+<li><p>成交量延续放大</p>
+</li>
+</ul>
+<p>铁律：扫完后没有强势收盘回归 &#x3D; 这不是猎杀，是真正的趋势变化，不要逆势抄底。</p>
+<h3 id="折扣订单块入场法"><a href="#折扣订单块入场法" class="headerlink" title="折扣订单块入场法"></a>折扣订单块入场法</h3><p>如果确认是反转情境，下一步是找”折扣订单块”入场。</p>
+<p>什么是折扣订单块：</p>
+<ul>
+<li><p>价格扫完流动性后回归到原区间</p>
+</li>
+<li><p>区间内的”50% 中位线”以下区域 &#x3D; 折扣区（discount）</p>
+</li>
+<li><p>区间内的”50% 中位线”以上区域 &#x3D; 溢价区（premium）</p>
+</li>
+</ul>
+<p>入场逻辑：</p>
+<ul>
+<li><p>在折扣区做多 &#x2F; 在溢价区做空</p>
+</li>
+<li><p>买在便宜的地方</p>
+</li>
+<li><p>目标价是溢价区&#x2F;折扣区的反向边界</p>
+</li>
+</ul>
+<p>完整步骤：</p>
+<ul>
+<li><p>第 1 步：识别流动性猎场（4 种之一）</p>
+</li>
+<li><p>第 2 步：等待扫荡动作（长针 + 异常成交量）</p>
+</li>
+<li><p>第 3 步：等回归到原区间内</p>
+</li>
+<li><p>第 4 步：等价格走到折扣区（区间下半部分）</p>
+</li>
+<li><p>第 5 步：寻找看涨订单块作为入场点</p>
+</li>
+<li><p>第 6 步：在订单块附近设限价单 + 止损放扫荡极值之外</p>
+</li>
+<li><p>第 7 步：目标价位 &#x3D; 区间溢价区上沿</p>
+</li>
+</ul>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>记住一句话：价格不会无缘无故冲到那个位置，它去那里是有目的的，目的就是吸收止损单。</p>
+<p>下次看到大针的第一反应：</p>
+<ul>
+<li><p>不是”行情要反转了”（散户思维）</p>
+</li>
+<li><p>是”这里有人的止损被吃掉了，机构现在仓位满了吗？“（聪明钱思维）</p>
+</li>
+</ul>
+<p>这一个思维转换，会改变你看图的方式：</p>
+<ul>
+<li><p>看到等高点 → 想到上方止损池</p>
+</li>
+<li><p>看到趋势线 → 想到线下流动性</p>
+</li>
+<li><p>看到长影线 → 想到刚刚发生的猎杀</p>
+</li>
+</ul>
+<p>把 4 种流动性猎场练到本能识别。3 个时间窗口练到肌肉记忆。折扣订单块入场法练到模板化执行。</p>
+<p>3 个月后你会发现：你不再是被收割的猎物，你是跟在猎人背后吃肉的人。</p>
+<p>ICT&#x2F;SMC 系列下一篇：订单块完全指南：机构留下的建仓痕迹。订单块是 ICT&#x2F;SMC 体系里最重要的入场区域。这一篇讲透看涨订单块、看跌订单块、破坏块（Breaker Block）、缓解块（Mitigation Block）的识别和实战。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="支撑阻力识别练习"><a href="#支撑阻力识别练习" class="headerlink" title="支撑阻力识别练习"></a>支撑阻力识别练习</h3><p>随机给你一段真实行情，先画你的关键位，再看它后面到底怎么走</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>止损密集区怎么定位</p>
+<p>明显的转折低点下方、整数关口上下方、突破位下方，这三类一定有堆积。用成交量、测试次数、时间距离三个指标估厚度，三个都强的位置几乎一定会被测试，问题只是什么时候。</p>
+<p>楔形的两种入场与三种止损</p>
+<p>通道线挂单盈亏比好但胜率低，突破后回调进场反过来。两种没有优劣，选一种坚持用，最怕在两者之间反复切换。止损宽窄的跷跷板动不了，取决于你的系统靠什么赚钱。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="ICT-SMC入门：你的止损单才是市场要收割的猎物"><a href="#ICT-SMC入门：你的止损单才是市场要收割的猎物" class="headerlink" title="ICT&#x2F;SMC入门：你的止损单才是市场要收割的猎物"></a>ICT&#x2F;SMC入门：你的止损单才是市场要收割的猎物</h3><p>传统技术分析告诉你：市场是买方和卖方的博弈，支撑位会反弹，RSI超卖就买入。但ICT&#x2F;SMC告诉你完全不同的事：市场是猎人和猎物的关系。聪明钱（机构）专门猎杀投机钱（散户）的止损单。每次价格精准跌破支撑后立刻反弹拉升，不是运气，是机制。本文用一个把500美元做到35万美元的真实案例，拆透ICT&#x2F;SMC的核心逻辑：流动性&#x3D;止损池、机构如何打窝、为什么纽约&#x2F;伦敦开盘前后是猎杀高发时段，以及如何从被猎转为跟猎。</p>
+<h3 id="PA-价格行为-vs-SMC-ICT-聪明钱：同一段行情怎么结合用才不打架？"><a href="#PA-价格行为-vs-SMC-ICT-聪明钱：同一段行情怎么结合用才不打架？" class="headerlink" title="PA 价格行为 vs SMC&#x2F;ICT 聪明钱：同一段行情怎么结合用才不打架？"></a>PA 价格行为 vs SMC&#x2F;ICT 聪明钱：同一段行情怎么结合用才不打架？</h3><p>很多交易者同时学 PA（价格行为学）和 SMC&#x2F;ICT（聪明钱概念），结果盘面画满趋势线、OB、FVG 和 H2 信号，互相打架根本不敢下单。核心解法只有一句分工：用 SMC 定位流动性猎杀区与结构地图，用 PA 的信号 K 线与始终在场方向管触发与止损。附 6 组概念同源映射表、精确盈亏比算例与三大冲突裁决铁律。</p>
+<h3 id="SMC-交易法是什么：BOS、CHoCH、订单块与流动性扫荡-4-大核心概念全图解"><a href="#SMC-交易法是什么：BOS、CHoCH、订单块与流动性扫荡-4-大核心概念全图解" class="headerlink" title="SMC 交易法是什么：BOS、CHoCH、订单块与流动性扫荡 4 大核心概念全图解"></a>SMC 交易法是什么：BOS、CHoCH、订单块与流动性扫荡 4 大核心概念全图解</h3><p>SMC（Smart Money Concepts，聪明钱概念）是一套从机构流动性需求出发解读价格走势的框架，核心前提只有一句话：大资金买不到足额筹码，除非同一时刻有人卖给它。本文用 21 根教学几何 K 线完整拆解流动性扫荡、BOS 续势、CHoCH 变盘、FVG 失衡与订单块 OB 四步链条，精算回踩折价区 3.00:1 与突破追高 0.16:1 的盈亏比差距，并厘清 SMC 与 ICT 的血缘关系及 3 大常见误解。</p>
+<h3 id="流动性扫荡进阶：多时间框架的-6-个识别信号"><a href="#流动性扫荡进阶：多时间框架的-6-个识别信号" class="headerlink" title="流动性扫荡进阶：多时间框架的 6 个识别信号"></a>流动性扫荡进阶：多时间框架的 6 个识别信号</h3><p>ICT 流动性扫荡（Liquidity Grab）是机构最经典的“诱多&#x2F;诱空”行为。但散户做这种策略，胜率经常 &lt; 50%，不是因为概念不懂，是因为没有“多时间框架”思维。本文拆透流动性扫荡的 6 个识别信号、3 大类型（前高&#x2F;前低&#x2F;区间扫荡）、多时间框架的交叉验证方法、以及散户避坑的 5 个原则。读完你会知道：流动性扫荡不是一个信号，是一个“机构剧本”。</p>
+<h3 id="SMC-与-PA-的互补使用：订单块定位置、价格行为定入场的实战框架"><a href="#SMC-与-PA-的互补使用：订单块定位置、价格行为定入场的实战框架" class="headerlink" title="SMC 与 PA 的互补使用：订单块定位置、价格行为定入场的实战框架"></a>SMC 与 PA 的互补使用：订单块定位置、价格行为定入场的实战框架</h3><p>SMC（聪明钱概念）与 PA（价格行为）观察的是同一张 K 线图的不同维度，并非二选一的对立体系。本文拆透 SMC 与 PA 的 5 维分工、3 种实盘互补模式、多周期实战推演、信号冲突裁决规则以及先 PA 后 SMC 的学习路线。</p>
+<h3 id="FVG价值缺口完全指南：大阳线里的“流动性真相”"><a href="#FVG价值缺口完全指南：大阳线里的“流动性真相”" class="headerlink" title="FVG价值缺口完全指南：大阳线里的“流动性真相”"></a>FVG价值缺口完全指南：大阳线里的“流动性真相”</h3><p>你有没有遇到过：明明设了止损，价格穿过去了，单子却没成交？或者挂了突破单，价格突破了却没挂上？这不是bug，是FVG（Fair Value Gap，合理价值缺口）。流传很广的一句话“大阳线里只有买单没有卖单”其实是错的。准确说法是：买单数量远大于中间价位的卖单供给，导致价格被迫跳跃，留下一段成交量极度稀薄的失衡区。本文用订单簿视角拆透FVG的真正成因、为什么价格会回来“补”失衡区、以及高胜率FVG入场公式。</p>
+<p>配套免费工具</p>
+<p>支撑阻力识别练习</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/ICT/" rel="tag"># ICT</a>
+              <a href="/tags/SMC/" rel="tag"># SMC</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260507-ma-as-trend-filter/" rel="prev" title="均线+PA融合系统：把均线降级为“环境过滤器”的正确姿势">
+                  <i class="fa fa-angle-left"></i> 均线+PA融合系统：把均线降级为“环境过滤器”的正确姿势
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260507-jesse-livermore-lessons/" rel="next" title="杰西·李佛摩的真正教训：股票大作手回忆录读不懂的 5 件事">
+                  杰西·李佛摩的真正教训：股票大作手回忆录读不懂的 5 件事 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

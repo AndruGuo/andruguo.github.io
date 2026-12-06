@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;self-similar-target-price-swing-trading&#x2F;   引子：数浪，是很多人止盈的第一道门槛  什么是自相似目标位  为什么”约等于”思路比精确计数更实用  怎么在实际图表上寻找这种自相似结构  这个思路不是要否定波浪理论本身  一个更完整的案例演示  常见问题：如果这一段和前几段幅度">
+<meta property="og:type" content="article">
+<meta property="og:title" content="波段交易不必陷入复杂的数浪：用「约等于」的目标位思路代替精确波浪理论">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260908-self-similar-target-price-swing-trading/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;self-similar-target-price-swing-trading&#x2F;   引子：数浪，是很多人止盈的第一道门槛  什么是自相似目标位  为什么”约等于”思路比精确计数更实用  怎么在实际图表上寻找这种自相似结构  这个思路不是要否定波浪理论本身  一个更完整的案例演示  常见问题：如果这一段和前几段幅度">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-08T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.863Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="期货">
+<meta property="article:tag" content="趋势交易">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260908-self-similar-target-price-swing-trading/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260908-self-similar-target-price-swing-trading/","path":"交易/20260908-self-similar-target-price-swing-trading/","title":"波段交易不必陷入复杂的数浪：用「约等于」的目标位思路代替精确波浪理论"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>波段交易不必陷入复杂的数浪：用「约等于」的目标位思路代替精确波浪理论 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%95%E5%AD%90%EF%BC%9A%E6%95%B0%E6%B5%AA%EF%BC%8C%E6%98%AF%E5%BE%88%E5%A4%9A%E4%BA%BA%E6%AD%A2%E7%9B%88%E7%9A%84%E7%AC%AC%E4%B8%80%E9%81%93%E9%97%A8%E6%A7%9B"><span class="nav-number">1.</span> <span class="nav-text">引子：数浪，是很多人止盈的第一道门槛</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF%E8%87%AA%E7%9B%B8%E4%BC%BC%E7%9B%AE%E6%A0%87%E4%BD%8D"><span class="nav-number">2.</span> <span class="nav-text">什么是自相似目标位</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E2%80%9D%E7%BA%A6%E7%AD%89%E4%BA%8E%E2%80%9D%E6%80%9D%E8%B7%AF%E6%AF%94%E7%B2%BE%E7%A1%AE%E8%AE%A1%E6%95%B0%E6%9B%B4%E5%AE%9E%E7%94%A8"><span class="nav-number">3.</span> <span class="nav-text">为什么”约等于”思路比精确计数更实用</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%8E%E4%B9%88%E5%9C%A8%E5%AE%9E%E9%99%85%E5%9B%BE%E8%A1%A8%E4%B8%8A%E5%AF%BB%E6%89%BE%E8%BF%99%E7%A7%8D%E8%87%AA%E7%9B%B8%E4%BC%BC%E7%BB%93%E6%9E%84"><span class="nav-number">4.</span> <span class="nav-text">怎么在实际图表上寻找这种自相似结构</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BF%99%E4%B8%AA%E6%80%9D%E8%B7%AF%E4%B8%8D%E6%98%AF%E8%A6%81%E5%90%A6%E5%AE%9A%E6%B3%A2%E6%B5%AA%E7%90%86%E8%AE%BA%E6%9C%AC%E8%BA%AB"><span class="nav-number">5.</span> <span class="nav-text">这个思路不是要否定波浪理论本身</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E4%B8%AA%E6%9B%B4%E5%AE%8C%E6%95%B4%E7%9A%84%E6%A1%88%E4%BE%8B%E6%BC%94%E7%A4%BA"><span class="nav-number">6.</span> <span class="nav-text">一个更完整的案例演示</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%EF%BC%9A%E5%A6%82%E6%9E%9C%E8%BF%99%E4%B8%80%E6%AE%B5%E5%92%8C%E5%89%8D%E5%87%A0%E6%AE%B5%E5%B9%85%E5%BA%A6%E5%B7%AE%E5%BC%82%E8%BE%83%E5%A4%A7%E6%80%8E%E4%B9%88%E5%8A%9E"><span class="nav-number">7.</span> <span class="nav-text">常见问题：如果这一段和前几段幅度差异较大怎么办</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%87%AA%E7%9B%B8%E4%BC%BC%E7%BB%93%E6%9E%84%E5%92%8C%E6%B3%A2%E6%B5%AA%E7%90%86%E8%AE%BA%E7%9A%84%E6%9C%AC%E8%B4%A8%E5%8C%BA%E5%88%AB"><span class="nav-number">8.</span> <span class="nav-text">自相似结构和波浪理论的本质区别</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8A%8A%E8%87%AA%E7%9B%B8%E4%BC%BC%E7%BB%93%E6%9E%84%E8%AE%B0%E5%BD%95%E4%B8%8B%E6%9D%A5%EF%BC%8C%E5%BD%A2%E6%88%90%E8%87%AA%E5%B7%B1%E7%9A%84%E5%93%81%E7%A7%8D%E6%A1%A3%E6%A1%88"><span class="nav-number">9.</span> <span class="nav-text">把自相似结构记录下来，形成自己的品种档案</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%8E%E5%B8%B8%E8%A7%81%E7%9A%84%E6%B3%A2%E6%AE%B5%E6%AD%A2%E7%9B%88%E6%96%B9%E6%B3%95%E8%AE%A8%E8%AE%BA%E6%9C%89%E4%BB%80%E4%B9%88%E4%B8%8D%E5%90%8C"><span class="nav-number">10.</span> <span class="nav-text">与常见的波段止盈方法讨论有什么不同</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%93%AA%E4%BA%9B%E5%93%81%E7%A7%8D%E6%9B%B4%E5%AE%B9%E6%98%93%E5%87%BA%E7%8E%B0%E8%BF%99%E7%A7%8D%E8%87%AA%E7%9B%B8%E4%BC%BC%E7%BB%93%E6%9E%84"><span class="nav-number">11.</span> <span class="nav-text">哪些品种更容易出现这种自相似结构</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">12.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#K%E7%BA%BF%E6%A8%A1%E6%8B%9F%E5%A4%8D%E7%9B%98%E8%AE%AD%E7%BB%83"><span class="nav-number">12.1.</span> <span class="nav-text">K线模拟复盘训练</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">12.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">13.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%88%9180-%E7%9A%84%E5%8D%95%E5%AD%90%EF%BC%8C%E6%94%B6%E7%9B%98%E5%89%8D%E6%97%A0%E6%9D%A1%E4%BB%B6%E5%B9%B3%E4%BB%93%EF%BC%9A%E6%97%B6%E9%97%B4%E4%B9%9F%E6%98%AF%E4%B8%80%E7%A7%8D%E6%AD%A2%E6%8D%9F"><span class="nav-number">13.1.</span> <span class="nav-text">我80%的单子，收盘前无条件平仓：时间也是一种止损</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BD%A2%E6%80%81%E7%9B%AE%E6%A0%87%E4%BD%8D%E9%82%A3%E4%B8%AA%E6%95%B0%E5%AD%97%E6%98%AF%E6%80%8E%E4%B9%88%E7%AE%97%E5%87%BA%E6%9D%A5%E7%9A%84%EF%BC%9A%E4%B8%89%E7%A7%8D%E9%87%8F%E6%B3%95%E5%90%84%E8%87%AA%E7%9A%84%E5%89%8D%E7%BD%AE%E6%9D%A1%E4%BB%B6%EF%BC%8C%E5%A4%96%E5%8A%A0%E4%B8%80%E6%9D%A1%E5%87%8C%E9%A9%BE%E4%BA%8E%E6%89%80%E6%9C%89%E7%AE%97%E6%B3%95%E7%9A%84%E6%A3%80%E6%9F%A5"><span class="nav-number">13.2.</span> <span class="nav-text">形态目标位那个数字是怎么算出来的：三种量法各自的前置条件，外加一条凌驾于所有算法的检查</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%81%9A%E6%B3%A2%E6%AE%B5%E8%AF%A5%E7%9C%8B%E5%93%AA%E5%87%A0%E4%B8%AA%E5%91%A8%E6%9C%9F%EF%BC%9A%E7%94%A8%E5%B9%B3%E5%9D%87%E6%8C%81%E4%BB%93%E6%97%B6%E9%97%B4%E5%8F%8D%E6%8E%A8%EF%BC%8C%E8%90%BD%E8%BF%9B-20-%E5%88%B0-60-%E6%A0%B9-K-%E7%BA%BF%E9%82%A3%E4%B8%80%E6%A1%A3"><span class="nav-number">13.3.</span> <span class="nav-text">做波段该看哪几个周期：用平均持仓时间反推，落进 20 到 60 根 K 线那一档</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E6%97%B6%E9%97%B4%E5%A6%82%E6%9E%9C%E9%80%89%E9%94%99%E4%BA%86%EF%BC%8C%E5%81%9A%E4%BB%80%E4%B9%88%E9%83%BD%E6%B2%A1%E6%84%8F%E4%B9%89%EF%BC%9A%E4%B8%BB%E8%A6%81%E4%BA%A4%E6%98%93%E6%97%B6%E6%AE%B5%E4%B8%8E%E9%9D%9E%E4%B8%BB%E8%A6%81%E6%97%B6%E6%AE%B5%E7%9A%84%E9%80%89%E6%8B%A9%E9%80%BB%E8%BE%91"><span class="nav-number">13.4.</span> <span class="nav-text">交易时间如果选错了，做什么都没意义：主要交易时段与非主要时段的选择逻辑</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#50-%E9%87%8F%E5%8C%96-40-%E5%AE%9A%E6%8A%95-10-%E6%B3%A2%E6%AE%B5%EF%BC%9A%E4%B8%80%E5%A5%97%E4%B8%89%E5%B1%82%E8%B5%84%E9%87%91%E9%85%8D%E7%BD%AE%E5%AE%9E%E9%AA%8C"><span class="nav-number">13.5.</span> <span class="nav-text">50%量化+40%定投+10%波段：一套三层资金配置实验</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%A7%E4%BB%93%E4%BD%8D%E5%90%83%E6%B3%A2%E6%AE%B5%EF%BC%8C%E5%B0%8F%E4%BB%93%E4%BD%8D%E5%8D%9A%E5%BC%B9%E6%80%A7%EF%BC%9A%E4%B8%80%E5%A5%97%E8%83%BD%E7%A9%BF%E8%B6%8A%E7%89%9B%E7%86%8A%E7%9A%84%E5%8F%8C%E5%B1%82%E8%B5%84%E9%87%91%E5%88%86%E9%85%8D%E4%BD%93%E7%B3%BB"><span class="nav-number">13.6.</span> <span class="nav-text">大仓位吃波段，小仓位博弹性：一套能穿越牛熊的双层资金分配体系</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260908-self-similar-target-price-swing-trading/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="波段交易不必陷入复杂的数浪：用「约等于」的目标位思路代替精确波浪理论 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          波段交易不必陷入复杂的数浪：用「约等于」的目标位思路代替精确波浪理论
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-08 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-08T12:00:00+08:00">2026-09-08</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>6.4k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>6 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/self-similar-target-price-swing-trading/">https://www.xtradingtime.com/articles/self-similar-target-price-swing-trading/</a></p>
+</blockquote>
+<ul>
+<li><p>引子：数浪，是很多人止盈的第一道门槛</p>
+</li>
+<li><p>什么是自相似目标位</p>
+</li>
+<li><p>为什么”约等于”思路比精确计数更实用</p>
+</li>
+<li><p>怎么在实际图表上寻找这种自相似结构</p>
+</li>
+<li><p>这个思路不是要否定波浪理论本身</p>
+</li>
+<li><p>一个更完整的案例演示</p>
+</li>
+<li><p>常见问题：如果这一段和前几段幅度差异较大怎么办</p>
+</li>
+<li><p>自相似结构和波浪理论的本质区别</p>
+</li>
+<li><p>把自相似结构记录下来，形成自己的品种档案</p>
+</li>
+<li><p>与常见的波段止盈方法讨论有什么不同</p>
+</li>
+<li><p>哪些品种更容易出现这种自相似结构</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>一提到给波段交易设定目标位，很多人第一反应就是搬出艾略特波浪理论，纠结这是第几浪、当前处在推动浪还是调整浪，光是数浪本身就要耗费大量精力，还常常数错。一位期货操盘手分享了一个更简化的思路：不用精确计数，只要观察到几段行情的幅度和时间跨度大致相近，就可以假设接下来的一段也会落在相似的区间内，这个思路他称之为自相似目标位。</p>
+<h2 id="引子：数浪，是很多人止盈的第一道门槛"><a href="#引子：数浪，是很多人止盈的第一道门槛" class="headerlink" title="引子：数浪，是很多人止盈的第一道门槛"></a>引子：数浪，是很多人止盈的第一道门槛</h2><p>学过一点技术分析的人，多少都接触过波浪理论。它试图用一套完整的规则，去解释价格运动的内在结构，理论体系本身相当精细，但落到实际操作中，很多人卡在了最基础的一步：数清楚当前走到了第几浪。同一段行情，不同的人可能数出完全不同的浪型，等到真正需要下单的时候，脑子里全是各种浪型标签的自我怀疑，反而耽误了实际的交易节奏。</p>
+<p>一位期货操盘手直言，做波段交易完全不需要把自己逼到这个份上。他的处理方式是，先把复杂的波浪理论放在一边，只用一个朴素的观察去定位目标位：如果一段行情里，前面几段的价格幅度和时间跨度已经表现出明显的相似性，那么完全可以假设接下来的一段，大概率也会落在相似的区间内，不需要给每一段都精确贴上浪型标签。</p>
+<h2 id="什么是自相似目标位"><a href="#什么是自相似目标位" class="headerlink" title="什么是自相似目标位"></a>什么是自相似目标位</h2><p>这个思路的核心逻辑并不复杂：假设一段趋势行情已经走出了三段幅度和持续时间都大致相近的波动，比如连续三段下跌，每一段的跌幅都在百分之二十五到二十八之间，持续时间也高度接近，那么当价格进入第四段类似结构的下跌时，就可以合理推测，这一段大概率也会在相似的幅度和时间范围内结束。如果这时候在合适的位置进场，目标位就可以直接参照前面几段的幅度去设定，价格接近这个参照区间，就应该考虑离场，而不必再去纠结这一段到底应该被归类为波浪理论里的第几浪。</p>
+<p>这里的关键词是”约等于”，而不是精确相等。这位操盘手特意强调，不需要要求接下来这一段的幅度和前面几段完全一致，只要落在一个合理接近的区间内，就足够作为参照。他分享了自己实际操作过的一个案例：连续几段下跌的跌幅分别落在百分之二十七左右和百分之二十六左右，判断为高度相似，于是在对应的位置进场做空，等价格跌到相似幅度的区间后离场，这笔交易的整个决策过程，完全没有用到精确的波浪计数。</p>
+<h2 id="为什么”约等于”思路比精确计数更实用"><a href="#为什么”约等于”思路比精确计数更实用" class="headerlink" title="为什么”约等于”思路比精确计数更实用"></a>为什么”约等于”思路比精确计数更实用</h2><p>精确的波浪计数之所以容易在实战中失效，很大一部分原因在于它对标签的要求过于苛刻，一旦当前走势和标准浪型出现哪怕很小的偏差，整个计数体系就可能需要推倒重来，交易者花在纠结标签上的时间，往往比花在实际决策上的时间还要多。而自相似目标位思路绕开了这个陷阱，它不关心某一段行情应该被贴上什么理论标签，只关心一个更朴素的问题：眼前这几段走势，幅度和时间跨度像不像。</p>
+<p>这种思路的优势在于它对判断精度的要求更低，也更容易被交易者稳定地执行。判断”像不像”远比判断”这是精确的第几浪”要简单得多，而且容错空间更大，即便判断有一定的误差，只要大方向没有错，依然能得出一个合理的目标位参照区间，不会因为标签判断错误而导致整个决策彻底跑偏。</p>
+<p>这三段是一个约等于的关系，到了相似的幅度区间，这个位置就是一个波段结束的位置，这就叫自相似目标位。</p>
+<h2 id="怎么在实际图表上寻找这种自相似结构"><a href="#怎么在实际图表上寻找这种自相似结构" class="headerlink" title="怎么在实际图表上寻找这种自相似结构"></a>怎么在实际图表上寻找这种自相似结构</h2><p>要在图表上找到可以参照的自相似结构，第一步是观察价格是否已经走出至少两到三段方向一致、幅度和持续时间大致接近的波动。这种结构在趋势行情中相对常见，因为很多品种的价格运动，本身就带有某种周期性重复的特征，一段推动之后往往伴随一段调整，调整结束后又是一段新的推动，如果连续几轮推动的幅度表现出相似性，就构成了可以参照的自相似结构。</p>
+<p>第二步是在新一段走势开始之后，持续跟踪它的实际幅度，一旦接近前面几段建立起来的参照区间，就要开始考虑逐步离场，而不是等到价格明显超出这个区间之后才反应过来。需要注意的是，自相似目标位提供的是一个参照区间，而不是一个精确到某个点位的必然终点，实际操作中应该结合当前的持仓情况，在接近目标区间时分批离场，而不是机械地等待价格精确触及某个数字才动手。</p>
+<h2 id="这个思路不是要否定波浪理论本身"><a href="#这个思路不是要否定波浪理论本身" class="headerlink" title="这个思路不是要否定波浪理论本身"></a>这个思路不是要否定波浪理论本身</h2><p>需要澄清的是，这个简化思路并不是要全盘否定波浪理论的价值，而是提供了一个更适合大多数普通交易者的替代方案。对于愿意投入大量时间钻研波浪理论、并且能够熟练准确地进行浪型标注的交易者来说，精确的波浪计数依然可以提供有价值的参考。但对于绝大多数没有这个时间和精力投入的交易者来说，自相似目标位这种基于朴素观察的方法，提供了一个门槛更低、执行起来更稳定的替代路径，能够在不深入研究复杂理论的前提下，依然对波段行情的目标位做出合理的估计。</p>
+<p>这跟设定止盈是否科学的整体逻辑是一致的：止盈方法的价值不在于理论上多么精密，而在于能不能被交易者稳定、一致地执行。一个简单但能被坚持执行的方法，往往比一个精密但因为门槛过高而无法坚持的方法，能带来更好的实际效果。</p>
+<h2 id="一个更完整的案例演示"><a href="#一个更完整的案例演示" class="headerlink" title="一个更完整的案例演示"></a>一个更完整的案例演示</h2><p>假设某个品种正在经历一轮持续的下跌调整，观察发现前面已经走出了三段相对独立的下跌，第一段跌幅大约百分之二十七，持续了大约两周时间；第二段跌幅大约百分之二十六，持续时间同样接近两周；第三段跌幅大约百分之二十八，持续时间也差不多。三段行情的幅度都落在百分之二十六到二十八这个狭窄区间内，持续时间也高度接近，这就构成了一个可以参照的自相似结构。</p>
+<p>当价格开始走出第四段类似形态的下跌时，交易者可以在确认这一段确实是同类型下跌的位置进场做空，并且直接参照前三段的幅度区间，把目标位设定在当前起点下方百分之二十六到二十八的区间内。行情走到这个区间之后，即便还没有出现明显的反转信号，也应该开始考虑分批减仓，因为按照前面几段建立起来的规律，这个区间大概率就是本轮下跌的合理终点，继续贪图更大的空间，反而可能让已经到手的利润因为等待而回吐。</p>
+<h2 id="常见问题：如果这一段和前几段幅度差异较大怎么办"><a href="#常见问题：如果这一段和前几段幅度差异较大怎么办" class="headerlink" title="常见问题：如果这一段和前几段幅度差异较大怎么办"></a>常见问题：如果这一段和前几段幅度差异较大怎么办</h2><p>实际操作中经常会遇到这样的情况：新一段行情走到一半，幅度已经明显超过了前几段建立起来的参照区间，但价格依然没有出现明显的转折迹象。这种情况下，自相似目标位提供的参照区间已经不再适用，因为它的前提是新一段行情和前几段保持相似的结构，一旦这个前提被打破，就不应该继续机械地套用原来的目标位，而应该重新评估当前的价格结构，判断是不是进入了一个新的、幅度更大的阶段，需要用新出现的这一段本身的特征去重新估计后续空间。</p>
+<p>另一种常见情况是，几段行情的幅度虽然大方向接近，但差异幅度较大，比如前几段分别是百分之十五、百分之三十、百分之二十，跨度太大，很难说构成了真正意义上的自相似结构。遇到这种情况，比较稳妥的做法是不要强行套用这个方法，自相似目标位这个思路本身有一个使用前提，就是前面几段确实表现出了足够的相似性，如果历史数据本身就比较凌乱，勉强找相似性反而容易得出误导性的结论，这时候不如换用其他更适合当前行情特征的止盈方法。</p>
+<h2 id="自相似结构和波浪理论的本质区别"><a href="#自相似结构和波浪理论的本质区别" class="headerlink" title="自相似结构和波浪理论的本质区别"></a>自相似结构和波浪理论的本质区别</h2><p>自相似目标位思路和波浪理论虽然都在处理价格结构的重复性规律，但两者的出发点有本质区别。波浪理论试图建立一套普适性的规则体系，认为价格运动天然遵循某种固定的浪型结构，不管当前是哪个品种、哪个周期，理论上都应该能够套用同一套浪型分类标准，这也是它需要精确计数和严格标注的原因。而自相似目标位思路完全不追求这种普适性，它只关注眼前这一段具体的行情，是不是自己已经表现出了内部的重复性规律，如果表现出了，就用这个规律本身去做参照，如果没有表现出，就不强行套用，这是一种更加就事论事、依赖具体观察而非固定理论框架的思路。</p>
+<p>这个区别决定了两者在实战中的适用门槛完全不同。波浪理论要求使用者对整套理论体系有相当程度的掌握，才能做出相对准确的浪型判断，学习门槛较高，而且不同使用者之间容易出现判断分歧。自相似目标位思路则不需要预先掌握任何复杂的理论框架，只需要具备基本的观察能力，能够比较几段行情的幅度和时间跨度是否接近，这个判断相对客观，不同的人得出的结论也更容易趋于一致，这也是这个思路更适合大多数普通交易者的原因所在。</p>
+<h2 id="把自相似结构记录下来，形成自己的品种档案"><a href="#把自相似结构记录下来，形成自己的品种档案" class="headerlink" title="把自相似结构记录下来，形成自己的品种档案"></a>把自相似结构记录下来，形成自己的品种档案</h2><p>如果长期交易同一个或者少数几个品种，比较有效的做法是，把这个品种历史上出现过的自相似结构，逐一记录下来，形成一份属于自己的品种档案。每次观察到一轮完整的、表现出内部相似性的行情结束之后，把这一轮各段的具体幅度和持续时间记录在案，长期积累下来，就能对这个品种典型的自相似结构幅度范围形成一个相对清晰的认知，而不是每一次都要从零开始临时判断。</p>
+<p>这份档案的价值在于，它能帮助交易者更快地识别出当前是否正在形成一个可以参照的自相似结构，也能帮助交易者判断当前这一段行情的幅度，是落在这个品种历史上常见的区间内，还是已经明显超出了历史经验范围。如果明显超出，就应该提高警惕，这可能意味着当前这一段行情具备了不同于以往的特殊性质，不宜再简单套用过去积累下来的参照区间。</p>
+<p>长期坚持维护这样一份档案，还有一个附带的好处：它会让交易者对自己长期跟踪的品种，形成一种超越具体某一次交易的、更宏观的价格结构认知，这种认知积累到一定程度之后，往往比临时抱佛脚去研究一套通用的理论框架，更能贴合这个具体品种的实际运行特征。</p>
+<h2 id="与常见的波段止盈方法讨论有什么不同"><a href="#与常见的波段止盈方法讨论有什么不同" class="headerlink" title="与常见的波段止盈方法讨论有什么不同"></a>与常见的波段止盈方法讨论有什么不同</h2><p>关于波段交易的止盈框架已经有不少讨论，大多涉及具体的技术指标或者固定比例止盈这类方法。这篇文章想要补充的是一个更侧重价格结构本身的视角：不依赖任何单一指标，也不依赖固定的百分比，而是直接观察价格运动本身呈现出的重复性结构，用这种结构自身的规律去推导目标位。这种方法和依赖斐波那契回撤这类固定比例工具的思路有相似之处，都是在寻找价格运动中可以重复参照的规律，区别在于自相似目标位更依赖交易者对当前行情实际走势的直接观察，而不是套用一个固定不变的比例公式。</p>
+<h2 id="哪些品种更容易出现这种自相似结构"><a href="#哪些品种更容易出现这种自相似结构" class="headerlink" title="哪些品种更容易出现这种自相似结构"></a>哪些品种更容易出现这种自相似结构</h2><p>自相似目标位思路并不是对所有品种、所有行情阶段都同样适用，它更容易在参与者结构相对稳定、行情节奏具有一定周期性重复特征的品种上发挥作用，比如一些成熟的大宗商品或者主要股指期货品种，在趋势行情中往往会表现出推动段和调整段交替出现、且幅度相对接近的规律。相比之下，一些消息面驱动特征极强、经常出现脉冲式暴涨暴跌的品种，价格结构的重复性规律相对较弱，用自相似目标位去套用效果会打折扣，因为脉冲行情的幅度往往和此前的正常波动完全不在一个量级上，缺乏可比性。</p>
+<p>判断当前操作的品种适不适合使用这个思路，可以先回顾这个品种过去一段时间的走势，看看历史上出现过的类似结构行情，幅度和时间跨度是不是表现出了一定的规律性。如果历史数据显示这个品种确实存在这种规律性，那么自相似目标位就是一个值得纳入止盈体系的工具；如果历史数据本身就比较凌乱，找不出明显的规律，就不必强行套用这个方法，换成其他更适合这个品种特征的止盈思路会更加务实。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>给波段交易设定目标位，不一定非要钻研复杂的波浪理论。观察价格是否已经走出几段幅度和时间跨度相近的波动，用这种自相似的结构去推导接下来一段大概率会落在的区间，是一个门槛更低、也更容易被稳定执行的替代思路。</p>
+<p>这个方法不追求精确到某一个具体点位，追求的是一个合理的参照区间，只要交易者能够耐心观察价格结构本身呈现出的规律，就能在不依赖复杂理论工具的情况下，为自己的波段交易设定出一个可靠的止盈目标。</p>
+<p>下一次面对一段看起来复杂难辨的波段行情时，不妨先放下对精确浪型标签的执念，回头看看前面几段的幅度和时间跨度，是不是已经悄悄给出了答案。</p>
+<p>止盈方法从来没有唯一的标准答案，能不能被自己稳定地理解和执行，比理论上是否精密更加重要。对于愿意投入大量时间钻研波浪理论的交易者，那套体系依然有它的价值；但对于绝大多数没有这份时间和精力的普通交易者，学会观察价格结构本身呈现出的重复规律，用一种更朴素、更贴近直觉的方式给自己的波段交易设定目标位，反而是一条更容易走通的路。找到一条自己能长期坚持走下去的路，比找到一条理论上最完美的路，往往更能带来真实的收益，这也是自相似目标位这个朴素思路，值得被更多普通交易者认真对待的原因，它不追求理论上的完美，只追求实盘中能被真正用起来。</p>
+<p>以上内容仅代表个人观察与思考，不构成任何投资建议。交易有风险，入市需谨慎，请结合自身实际情况独立判断。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="K线模拟复盘训练"><a href="#K线模拟复盘训练" class="headerlink" title="K线模拟复盘训练"></a>K线模拟复盘训练</h3><p>用历史行情逐根K线推演，练到你能在没有后视镜的情况下做决策</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="我80-的单子，收盘前无条件平仓：时间也是一种止损"><a href="#我80-的单子，收盘前无条件平仓：时间也是一种止损" class="headerlink" title="我80%的单子，收盘前无条件平仓：时间也是一种止损"></a>我80%的单子，收盘前无条件平仓：时间也是一种止损</h3><p>止损只设价格线，是很多交易者止损体系里缺的一块。一位期货操盘手分享了自己极端严格的一条纪律：只要时间到了没给出利润，不管当时是盈是亏，一律无条件平仓。这条时间止损规则，帮他把80%的单子控制在当天见分晓。</p>
+<h3 id="形态目标位那个数字是怎么算出来的：三种量法各自的前置条件，外加一条凌驾于所有算法的检查"><a href="#形态目标位那个数字是怎么算出来的：三种量法各自的前置条件，外加一条凌驾于所有算法的检查" class="headerlink" title="形态目标位那个数字是怎么算出来的：三种量法各自的前置条件，外加一条凌驾于所有算法的检查"></a>形态目标位那个数字是怎么算出来的：三种量法各自的前置条件，外加一条凌驾于所有算法的检查</h3><p>目标位挂在 110 还是 112，多数人给不出理由。这篇不讲什么时候出场，只回答目标位那个数字是从哪来的。形态高度平移、斐波扩展、固定 R 倍数这三种量法各有明确的前置条件，条件不成立时算出来的数字是自己编的。另有一条检查凌驾于三种算法之上：目标位到当前价之间如果压着前期成交密集区，算法的数字要让位给密集区下沿。文末给出想自己统计命中率时必须事先写死的口径清单，本文不给任何命中率数值。</p>
+<h3 id="做波段该看哪几个周期：用平均持仓时间反推，落进-20-到-60-根-K-线那一档"><a href="#做波段该看哪几个周期：用平均持仓时间反推，落进-20-到-60-根-K-线那一档" class="headerlink" title="做波段该看哪几个周期：用平均持仓时间反推，落进 20 到 60 根 K 线那一档"></a>做波段该看哪几个周期：用平均持仓时间反推，落进 20 到 60 根 K 线那一档</h3><p>A 股一个交易日交易 4 小时，60 分钟线一天正好 4 根，一周 5 个交易日，所以周线、日线、60 分钟这组三周期的倍数关系不是选出来的，是交易时间决定的。这篇给出一个可以自己算的方法：量出最近 20 笔波段单的平均持仓时间，除以候选周期的单根时长，落进 20 到 60 根区间的那个就是你的进场周期，再往上乘 4 到 5 得决策周期和背景周期。附四档持仓时长对应的周期组合和止损挂靠位置。</p>
+<h3 id="交易时间如果选错了，做什么都没意义：主要交易时段与非主要时段的选择逻辑"><a href="#交易时间如果选错了，做什么都没意义：主要交易时段与非主要时段的选择逻辑" class="headerlink" title="交易时间如果选错了，做什么都没意义：主要交易时段与非主要时段的选择逻辑"></a>交易时间如果选错了，做什么都没意义：主要交易时段与非主要时段的选择逻辑</h3><p>同一套交易系统，回测好看实盘却持续亏损，很多时候问题不在策略本身，而在做单的时间点。拆解人参与主导的主要时段与程序化主导的非主要时段，给出A股期货外汇加密各市场可执行的时间过滤方法。</p>
+<h3 id="50-量化-40-定投-10-波段：一套三层资金配置实验"><a href="#50-量化-40-定投-10-波段：一套三层资金配置实验" class="headerlink" title="50%量化+40%定投+10%波段：一套三层资金配置实验"></a>50%量化+40%定投+10%波段：一套三层资金配置实验</h3><p>一位交易者在实现资金量级跃迁之后，公开了自己正在测试的资金结构调整方案：50%投入量化系统，40%用于核心品种定投，10%留在MT5账户做短线波段。这篇文章拆解资金三层配置的设计逻辑，讲清楚量化定投短线组合里多出的量化层到底解决了什么问题。</p>
+<h3 id="大仓位吃波段，小仓位博弹性：一套能穿越牛熊的双层资金分配体系"><a href="#大仓位吃波段，小仓位博弹性：一套能穿越牛熊的双层资金分配体系" class="headerlink" title="大仓位吃波段，小仓位博弹性：一套能穿越牛熊的双层资金分配体系"></a>大仓位吃波段，小仓位博弹性：一套能穿越牛熊的双层资金分配体系</h3><p>很多交易者只有一个账户、一套打法，行情一变风格就被打回原形。这篇文章拆解一套双层资金分配结构：大仓位做主流波段稳住基本盘，小仓位博热点弹性，进攻层利润定期回流稳健层。讲清楚这套仓位管理逻辑为什么比单一策略更抗风险，以及两层比例该怎么设计，属于可以直接照搬的资金分配框架。</p>
+<p>配套免费工具</p>
+<p>K线模拟复盘训练</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E8%B6%8B%E5%8A%BF%E4%BA%A4%E6%98%93/" rel="tag"># 趋势交易</a>
+              <a href="/tags/%E6%9C%9F%E8%B4%A7/" rel="tag"># 期货</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260908-stable-trading-behavior-not-prediction/" rel="prev" title="稳定盈利的真相：不是稳定预测行情，是稳定你的交易动作">
+                  <i class="fa fa-angle-left"></i> 稳定盈利的真相：不是稳定预测行情，是稳定你的交易动作
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260908-define-normal-drawdown-before-holding/" rel="next" title="持仓拿不拿得住，关键在于你有没有提前定义「正常的回撤」">
+                  持仓拿不拿得住，关键在于你有没有提前定义「正常的回撤」 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

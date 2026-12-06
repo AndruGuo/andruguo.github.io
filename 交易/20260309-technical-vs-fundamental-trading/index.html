@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;technical-vs-fundamental-trading&#x2F;   引子  基本面分析的真实局限  技术分析的真实局限  90%基本面交易者踩的那个陷阱  为什么技术分析交易者在执行层面有天然优势  最有效的结合方式  一个反常识的结论  总结    这场争论已经打了一百年，还会再打一百年。但争的人都搞错了问">
+<meta property="og:type" content="article">
+<meta property="og:title" content="技术面VS基本面：90%基本面交易者不知道的陷阱">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260309-technical-vs-fundamental-trading/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;technical-vs-fundamental-trading&#x2F;   引子  基本面分析的真实局限  技术分析的真实局限  90%基本面交易者踩的那个陷阱  为什么技术分析交易者在执行层面有天然优势  最有效的结合方式  一个反常识的结论  总结    这场争论已经打了一百年，还会再打一百年。但争的人都搞错了问">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-03-09T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.824Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="K线">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="仓位管理">
+<meta property="article:tag" content="图表形态">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260309-technical-vs-fundamental-trading/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260309-technical-vs-fundamental-trading/","path":"交易/20260309-technical-vs-fundamental-trading/","title":"技术面VS基本面：90%基本面交易者不知道的陷阱"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>技术面VS基本面：90%基本面交易者不知道的陷阱 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%95%E5%AD%90"><span class="nav-number">1.</span> <span class="nav-text">引子</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9F%BA%E6%9C%AC%E9%9D%A2%E5%88%86%E6%9E%90%E7%9A%84%E7%9C%9F%E5%AE%9E%E5%B1%80%E9%99%90"><span class="nav-number">2.</span> <span class="nav-text">基本面分析的真实局限</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%E7%9A%84%E7%9C%9F%E5%AE%9E%E5%B1%80%E9%99%90"><span class="nav-number">3.</span> <span class="nav-text">技术分析的真实局限</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#90-%E5%9F%BA%E6%9C%AC%E9%9D%A2%E4%BA%A4%E6%98%93%E8%80%85%E8%B8%A9%E7%9A%84%E9%82%A3%E4%B8%AA%E9%99%B7%E9%98%B1"><span class="nav-number">4.</span> <span class="nav-text">90%基本面交易者踩的那个陷阱</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%E4%BA%A4%E6%98%93%E8%80%85%E5%9C%A8%E6%89%A7%E8%A1%8C%E5%B1%82%E9%9D%A2%E6%9C%89%E5%A4%A9%E7%84%B6%E4%BC%98%E5%8A%BF"><span class="nav-number">5.</span> <span class="nav-text">为什么技术分析交易者在执行层面有天然优势</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%80%E6%9C%89%E6%95%88%E7%9A%84%E7%BB%93%E5%90%88%E6%96%B9%E5%BC%8F"><span class="nav-number">6.</span> <span class="nav-text">最有效的结合方式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E4%B8%AA%E5%8F%8D%E5%B8%B8%E8%AF%86%E7%9A%84%E7%BB%93%E8%AE%BA"><span class="nav-number">7.</span> <span class="nav-text">一个反常识的结论</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">8.</span> <span class="nav-text">总结</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#K%E7%BA%BF%E6%A8%A1%E6%8B%9F%E5%A4%8D%E7%9B%98%E8%AE%AD%E7%BB%83"><span class="nav-number">8.1.</span> <span class="nav-text">K线模拟复盘训练</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">8.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">9.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#15%E5%B9%B4%E4%BA%A4%E6%98%93%E7%BB%8F%E9%AA%8C%E6%80%BB%E7%BB%93%E7%9A%84%E4%BA%A4%E6%98%93%E5%A4%A7%E5%BF%8C%EF%BC%9A%E8%BF%99%E4%BA%9B%E7%A6%81%E5%8C%BA%EF%BC%8C%E4%B8%80%E6%9D%A1%E9%83%BD%E4%B8%8D%E8%83%BD%E7%A2%B0"><span class="nav-number">9.1.</span> <span class="nav-text">15年交易经验总结的交易大忌：这些禁区，一条都不能碰</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%91%86%E8%84%B1%E6%8A%95%E8%B5%84%E9%99%B7%E9%98%B1%EF%BC%9A%E5%A6%82%E4%BD%95%E8%A7%84%E9%81%BF%E9%9F%AD%E8%8F%9C%E8%A2%AB%E6%94%B6%E5%89%B2%E7%9A%84%E5%91%BD%E8%BF%90"><span class="nav-number">9.2.</span> <span class="nav-text">摆脱投资陷阱：如何规避韭菜被收割的命运</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A7%A3%E8%AF%BB%E5%B7%B4%E8%8F%B2%E7%89%B9%E3%80%8A%E6%BB%9A%E9%9B%AA%E7%90%83%E3%80%8B%EF%BC%9A%E4%BB%8E15%E5%B9%B4%E4%BA%A4%E6%98%93%E7%BB%8F%E5%8E%86%E5%87%BA%E5%8F%91%E7%9C%8B%E4%BB%96%E7%9A%84%E6%8A%95%E8%B5%84%E5%93%B2%E5%AD%A6"><span class="nav-number">9.3.</span> <span class="nav-text">解读巴菲特《滚雪球》：从15年交易经历出发看他的投资哲学</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BD%A0%E7%9C%9F%E7%9A%84%E6%83%B3%E7%9F%A5%E9%81%93%E5%B8%82%E5%9C%BA%E6%B6%A8%E8%B7%8C%E7%9A%84%E5%8E%9F%E5%9B%A0%E5%90%97%EF%BC%9A%E5%9B%A0%E6%9E%9C%E6%80%9D%E7%BB%B4%E6%98%AF%E4%BA%A4%E6%98%93%E6%9C%80%E5%A4%A7%E7%9A%84%E9%99%B7%E9%98%B1"><span class="nav-number">9.4.</span> <span class="nav-text">你真的想知道市场涨跌的原因吗：因果思维是交易最大的陷阱</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9%E9%9D%A0%E8%B0%B1%E7%9A%84%E5%A4%96%E6%B1%87%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0%EF%BC%9A%E7%9B%91%E7%AE%A1%E9%82%A3%E4%BA%9B%E4%BA%8B%E4%BD%A0%E5%BF%85%E9%A1%BB%E6%90%9E%E6%B8%85%E6%A5%9A"><span class="nav-number">9.5.</span> <span class="nav-text">如何选择靠谱的外汇交易平台：监管那些事你必须搞清楚</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%E7%94%A8%E9%94%99%E4%BA%86%EF%BC%9A%E6%AD%A3%E7%A1%AE%E5%BA%94%E7%94%A8%E6%95%88%E6%9E%9C%E5%80%8D%E5%A2%9E"><span class="nav-number">9.6.</span> <span class="nav-text">技术分析用错了：正确应用效果倍增</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260309-technical-vs-fundamental-trading/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="技术面VS基本面：90%基本面交易者不知道的陷阱 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          技术面VS基本面：90%基本面交易者不知道的陷阱
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-03-09 12:00:00" itemprop="dateCreated datePublished" datetime="2026-03-09T12:00:00+08:00">2026-03-09</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>6.2k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>6 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/technical-vs-fundamental-trading/">https://www.xtradingtime.com/articles/technical-vs-fundamental-trading/</a></p>
+</blockquote>
+<ul>
+<li><p>引子</p>
+</li>
+<li><p>基本面分析的真实局限</p>
+</li>
+<li><p>技术分析的真实局限</p>
+</li>
+<li><p>90%基本面交易者踩的那个陷阱</p>
+</li>
+<li><p>为什么技术分析交易者在执行层面有天然优势</p>
+</li>
+<li><p>最有效的结合方式</p>
+</li>
+<li><p>一个反常识的结论</p>
+</li>
+<li><p>总结</p>
+</li>
+</ul>
+<p></p>
+<p>这场争论已经打了一百年，还会再打一百年。但争的人都搞错了问题。</p>
+<h2 id="引子"><a href="#引子" class="headerlink" title="引子"></a>引子</h2><p>技术面还是基本面，这个问题在投资社区里永远都有人在吵。</p>
+<p>基本面派说：你不研究公司，只看图表，这和占卜有什么区别？</p>
+<p>技术分析派说：你不看K线，只看财报，等你分析完，行情早就跑了一半。</p>
+<p>双方都举得出例子。巴菲特靠基本面分析赚了几十年，成了世界首富之一。保罗·都铎·琼斯靠技术分析做期货，连续多年不亏损年，把一笔小资金变成了几十亿美元的帝国。</p>
+<p>两个方法都有人用它赚到了钱。所以谁对谁错？</p>
+<p>这个问题本身问错了。</p>
+<p>真正重要的问题不是”哪个方法更好”，而是”你在用哪个方法，以及你有没有把它用对”。</p>
+<p>这篇文章想做的事是：把技术分析和基本面分析各自的真实局限性讲清楚，特别是把90%基本面交易者踩进去却不自知的那个陷阱讲清楚，然后告诉你，最有效的结合方式是什么。</p>
+<h2 id="基本面分析的真实局限"><a href="#基本面分析的真实局限" class="headerlink" title="基本面分析的真实局限"></a>基本面分析的真实局限</h2><p>先说基本面分析。</p>
+<p>基本面分析的核心逻辑是：通过研究公司的财务状况、行业竞争地位、管理层质量、成长潜力等因素，判断一家公司的内在价值，然后对比当前市价，找出低估或高估的机会。</p>
+<p>这个逻辑是对的。问题不在逻辑，在于执行。</p>
+<p>基本面分析最大的局限，是它告诉你的是”值多少”，但不告诉你”什么时候价格会回到它应该的位置”。</p>
+<p>这个时间差，可以非常漫长，漫长到足以让你破产。</p>
+<p>凯恩斯说过一句话：市场可以保持非理性的时间，比你保持偿付能力的时间更长。</p>
+<p>这是一句非常残酷的真话。</p>
+<p>你可以分析得完全正确（这家公司的基本面确实优秀，当前价格确实低估），但市场可以无视这个事实，继续在低估区域盘整两年，甚至继续下跌30%。在这段时间里，如果你有仓位，你就要承受这30%的浮亏，要承受资金成本，要承受心理压力。</p>
+<p>更麻烦的是，“低估”这个判断本身就充满不确定性。</p>
+<p>基本面分析依赖大量假设：未来增速、折现率、行业竞争格局……每一个假设都是一个变量。这些变量组合在一起，产生的估值区间可以非常宽泛。两个同样优秀的分析师，对同一家公司的估值，可以差出30%甚至50%。</p>
+<p>这不是谁的分析做得不好，而是这类分析本身就有这么大的不确定性。</p>
+<p>第二个局限：基本面分析的信息处理速度，跟不上市场的反应速度。</p>
+<p>财报是季度发布的。而市场是每秒钟都在对信息重新定价的。</p>
+<p>公司的基本面每三个月更新一次，但影响股价的事件（竞争对手的动向、行业政策的变化、宏观环境的转变、大资金的持仓调整）每天都在发生，并且实时被市场定价在股价里。</p>
+<p>这意味着，等你花两个星期做完一家公司的深度基本面研究，市场早就把你研究过的信息，以及你没研究到的信息，全部消化完了。</p>
+<p>第三个局限：基本面分析的可操作性，在很多市场和品种里是极低的。</p>
+<p>做基本面分析，你需要有可靠的财务数据。A股的财报质量参差不齐，造假案例不罕见。商品期货、外汇市场、加密货币市场，根本没有”财报”这个概念。</p>
+<p>大量的市场参与者，他们交易的标的，根本不适合做传统意义上的基本面分析。</p>
+<h2 id="技术分析的真实局限"><a href="#技术分析的真实局限" class="headerlink" title="技术分析的真实局限"></a>技术分析的真实局限</h2><p>技术分析的局限，通常被基本面派放大了，但技术分析本身确实有几个真实的问题。</p>
+<p>技术分析的核心局限，是它告诉你的是”价格在哪里”，但不告诉你”为什么在那里”。</p>
+<p>这个缺失，在某些情况下会造成很严重的问题。</p>
+<p>比如你在图表上看到一个完美的上升三角形突破形态，技术面给出非常强烈的买入信号。你进场了。然后两天后，这家公司爆出财务造假，股价直接跌停，你的止损根本来不及触发。</p>
+<p>在这个例子里，技术分析给了一个错误的信号，不是因为技术分析方法错了，而是因为有一个基本面的重大变化，是技术图表无法提前告知你的。</p>
+<p>这是技术分析天生的信息盲区：它只能读历史数据，它看不到数据背后的”为什么”，也看不到那些还没有被定价的信息。</p>
+<p>技术分析的第二个局限：所有的技术信号，都是在历史数据的基础上构建的，本质上是在用过去预测未来。</p>
+<p>技术分析有效，依赖一个前提假设：市场的历史规律会重复。在大多数情况下，这个假设是成立的，因为市场背后是人性，而人性的贪婪和恐惧具有很强的规律性和重复性。</p>
+<p>但这个前提不是永远成立的。市场结构会改变，参与者构成会改变，监管环境会改变，流动性状态会改变。在这些变化发生时，过去有效的技术信号，可能会失效。</p>
+<p>第三个局限：技术分析需要大量的实践经验，才能从”看到形态”进化到”理解形态的含义”。</p>
+<p>初学者看K线，容易犯一个错误：把技术分析变成形态识别游戏。看到一个头肩顶就做空，看到一个双底就做多，完全忽略了形态背后的市场结构、成交量配合、以及这个形态所处的大趋势背景。</p>
+<p>这个阶段的技术分析，胜率通常很低，让人觉得技术分析是玄学。但这不是技术分析本身的问题，而是使用者理解深度不够的问题。</p>
+<h2 id="90-基本面交易者踩的那个陷阱"><a href="#90-基本面交易者踩的那个陷阱" class="headerlink" title="90%基本面交易者踩的那个陷阱"></a>90%基本面交易者踩的那个陷阱</h2><p>现在来说最核心的部分：那90%的基本面交易者到底在哪里出了问题。</p>
+<p>他们踩的陷阱，不是分析能力不够，而是用了好的研究，做了烂的执行。</p>
+<p>具体来说，就是：用基本面选标的，但没有任何入场和出场的纪律。</p>
+<p>一个典型的基本面交易者的操作流程是这样的：</p>
+<ul>
+<li><p>研究一家公司，发现基本面优秀，判断当前价格低估</p>
+</li>
+<li><p>买入</p>
+</li>
+<li><p>价格下跌，继续持有，理由是”基本面没变”</p>
+</li>
+<li><p>价格再跌，继续持有，“越跌越买”</p>
+</li>
+<li><p>价格跌了40%，开始动摇，但”都跌这么多了，不能在最低点割”</p>
+</li>
+<li><p>等待……等待……</p>
+</li>
+<li><p>要么等到价格回来，要么最终扛不住，在一个很差的价位割肉</p>
+</li>
+</ul>
+<p>这个流程里，没有止损，没有明确的入场依据，没有对”这笔交易在什么情况下是错的”的定义，没有风险控制。</p>
+<p>用好研究支撑烂执行，是最危险的组合，因为你会用”基本面没变”这个理由，为无限期持有亏损仓位提供合理化的借口。</p>
+<p>这个陷阱的本质是什么？</p>
+<p>分析能力和执行纪律，是两件完全不同的事情，需要分别建立，分别训练。</p>
+<p>很多人以为，分析做得好，交易自然就做得好。这是一个根本性的误解。</p>
+<p>分析告诉你”应该买什么”。执行纪律告诉你”什么时候买、买多少、亏多少就离场、赚多少就锁利、什么情况下加仓”。</p>
+<p>缺少后者，再好的分析也无法转化为稳定的盈利。</p>
+<p>金句位：好的分析解决”做什么”，好的执行纪律解决”怎么做”，两者缺一不可，但大多数人只练了前者。</p>
+<h2 id="为什么技术分析交易者在执行层面有天然优势"><a href="#为什么技术分析交易者在执行层面有天然优势" class="headerlink" title="为什么技术分析交易者在执行层面有天然优势"></a>为什么技术分析交易者在执行层面有天然优势</h2><p>这里说的不是说技术分析更好，而是说，技术分析的框架，天然包含了执行纪律的要素。</p>
+<p>一个基于技术分析的交易系统，通常会明确定义以下几件事：</p>
+<p>入场条件：什么样的价格形态、什么样的市场结构，触发买入信号。不符合条件的，不进场。</p>
+<p>止损位置：在哪个价格水平，说明这笔交易的假设是错的，应该离场。这是在进场前就确定的，不是亏钱了再临时决定。</p>
+<p>持仓管理：在价格向有利方向运动时，如何保护已有利润，在哪个位置移动止损。</p>
+<p>出场条件：什么样的价格行为，说明这段行情结束了，应该锁定利润。</p>
+<p>这四件事，构成了一个完整的交易执行框架。</p>
+<p>注意这个框架的核心特征：每一个决策点都是在进场之前就定义好的，而不是在持仓过程中临时决定的。</p>
+<p>这就是执行纪律的本质：提前规则化，消除临场的情绪干扰。</p>
+<p>基本面分析天然缺少这个框架。你做完基本面分析之后，知道这家公司值多少钱，知道当前是低估的，但你不知道：应该在什么价格买，买完之后价格跌多少说明你的判断错了，如果持续上涨应该在哪里减仓，如果判断正确价格回到合理价值区间后是否继续持有。</p>
+<p>这些问题，基本面分析本身无法回答。</p>
+<p>于是大多数基本面交易者，把这些问题交给了感觉。进场时机凭感觉，止损凭感觉，出场凭感觉。好一点的，有一个大概的估值区间，但依然没有明确的执行规则。</p>
+<p>这不是基本面分析的错，而是使用者没有为基本面分析配套一套执行纪律。</p>
+<h2 id="最有效的结合方式"><a href="#最有效的结合方式" class="headerlink" title="最有效的结合方式"></a>最有效的结合方式</h2><p>讲清楚了两边的局限，现在说最有价值的部分：如何把两者结合起来。</p>
+<p>结合的逻辑很清楚：</p>
+<p>基本面决定”做什么方向”，技术面决定”什么时候进”。</p>
+<p>这两件事各司其职，互不干扰。</p>
+<p>具体来说：</p>
+<p>第一步：用基本面（或宏观逻辑）确定大方向。</p>
+<p>比如，你判断某个商品板块因为供需关系变化，未来半年有上涨逻辑。或者你判断某家公司因为竞争对手退出，市占率会提升，盈利能力会改善。</p>
+<p>这个判断给你一个方向：做多。在这个框架下，你只找做多的机会，不考虑做空。</p>
+<p>这一步，基本面分析给出的是筛选器，而不是进场信号。它告诉你”可以在这里找买机会”，而不是”现在就买”。</p>
+<p>第二步：用技术分析找具体的进场时机和位置。</p>
+<p>方向确定了，你等价格走到一个技术上合适的位置（比如回调到关键支撑位，或者在盘整之后出现突破信号），然后进场。</p>
+<p>这时候进场的依据是技术的，不是感觉的。你有明确的理由：价格在这里获得了支撑，或者价格突破了盘整区间，显示买方力量增强。</p>
+<p>第三步：按照技术面的规则管理仓位。</p>
+<p>进场之后，止损设在技术上的关键位置：比如最近的重要低点，或者支撑区的下方。持仓过程中，按照趋势延续&#x2F;中断的技术信号来决定是否继续持有。出场，也是在技术面给出信号的时候，而不是在感觉”差不多赚够了”的时候。</p>
+<p>这个结合方式的好处是什么？</p>
+<p>好处一：你有理由持仓，也有规则离场。基本面给了你持仓的信心，技术面给了你离场的纪律。这两件事很多人只有其中一个，要么无脑持仓，要么轻易离场。</p>
+<p>好处二：你的进场成本得到了优化。不是”判断要涨就立刻买”，而是等到价格回调到技术上有支撑的位置才买。这样做，止损距离更小，盈亏比更好。</p>
+<p>好处三：当基本面判断错了，技术面止损会把你踢出去，而不是让你无限期持有亏损仓位等待”价值回归”。</p>
+<p>这是最关键的一点：止损，是基本面分析交易者最缺失的东西。而技术分析框架，天然包含了这个要素。</p>
+<h2 id="一个反常识的结论"><a href="#一个反常识的结论" class="headerlink" title="一个反常识的结论"></a>一个反常识的结论</h2><p>最后说一个可能让很多人不舒服的结论：</p>
+<p>对于大多数普通交易者，先建立技术分析框架，后引入基本面筛选，比反过来更有效。</p>
+<p>为什么？</p>
+<p>因为技术分析框架的核心价值，不在于预测能力，而在于它强迫你建立执行纪律。</p>
+<p>一个人学技术分析，第一件事是学止损：哪里止损，为什么止损，止损之后怎么办。这个过程，本质上是在建立”我的判断可能是错的，所以我需要提前定义什么情况下认错并离场”这个认知。</p>
+<p>这个认知，是所有稳定盈利交易者最底层的共识。</p>
+<p>而一个人学基本面分析，可以走完整个学习过程，却完全不涉及止损这件事。因为基本面分析的框架里，没有为止损留位置，它处理的是”值多少”，不处理”错了怎么办”。</p>
+<p>这不是说基本面分析不好，而是说，对于一个还没有建立起交易纪律的人来说，先从基本面入手，很容易形成”长期持有，等待价值回归”的思维定式，而这个思维定式，在短中期交易中，会让你承受不必要的巨大亏损。</p>
+<p>所以，建议的顺序是：</p>
+<p>先用技术分析框架建立执行纪律：明确的入场条件、止损规则、仓位管理、出场原则。</p>
+<p>在这个基础上，再引入基本面或宏观分析作为方向过滤器，帮助你选择更有胜算的标的和时机。</p>
+<p>而不是反过来：先做大量基本面研究，然后凭感觉进场，没有止损，等待价值回归。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>技术面和基本面不是对立的两个阵营。把它们对立起来争论谁对谁错，是把一个执行问题变成了一个方法论问题，让人在错误的方向上浪费精力。</p>
+<p>真正的问题是：你有没有完整的交易执行框架？</p>
+<p>基本面分析给你方向，技术分析给你纪律。缺了任何一个，都是不完整的。</p>
+<p>但如果非要排个优先级：执行纪律，永远比分析能力更重要，更急需，也更难建立。</p>
+<p>因为分析可以学，信息可以获取，但面对亏损时不能保持纪律，是人性的弱点，克服它，需要系统性的方法，不是靠多看几篇分析报告就能做到的。</p>
+<p>结尾金句：会分析的人很多，能执行的人很少，交易赚的钱，永远只到执行者手里。</p>
+<p>如果这篇文章对你有帮助，点个「在看」让更多交易者看到。</p>
+<p>有问题欢迎在评论区交流，我会逐条回复。</p>
+<p>往期精选：</p>
+<ul>
+<li><p>技术分析到底在分析什么？如何学好如何获利</p>
+</li>
+<li><p>分析思维vs交易思维：为什么你分析对了还亏钱</p>
+</li>
+<li><p>交易执行力：为什么道理都懂就是做不到</p>
+</li>
+</ul>
+<p>免责声明：本文内容仅供学习交流，不构成任何投资建议。交易有风险，入市需谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="K线模拟复盘训练"><a href="#K线模拟复盘训练" class="headerlink" title="K线模拟复盘训练"></a>K线模拟复盘训练</h3><p>用历史行情逐根K线推演，练到你能在没有后视镜的情况下做决策</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="15年交易经验总结的交易大忌：这些禁区，一条都不能碰"><a href="#15年交易经验总结的交易大忌：这些禁区，一条都不能碰" class="headerlink" title="15年交易经验总结的交易大忌：这些禁区，一条都不能碰"></a>15年交易经验总结的交易大忌：这些禁区，一条都不能碰</h3><p>做交易这些年，我见过太多人在同一个地方翻车。不是因为他们不聪明，也不是因为他们不努力，而是因为他们碰了不该碰的东西。 引子：有些错误，代价是不可逆的 交易里有两类错误。 第一类错误，是最好不要这样做的错误。比如追涨杀跌、频繁换策略、看太多分析师意见、一天盯盘十几个小时……这些行为会拖累你的表现，但不会直接把你打出局。你还有机会复盘、改正、重新来过。 第二类错误，是绝对不能</p>
+<h3 id="摆脱投资陷阱：如何规避韭菜被收割的命运"><a href="#摆脱投资陷阱：如何规避韭菜被收割的命运" class="headerlink" title="摆脱投资陷阱：如何规避韭菜被收割的命运"></a>摆脱投资陷阱：如何规避韭菜被收割的命运</h3><p>你不是不够聪明，也不是运气太差，你只是没意识到，你在一个精心设计的系统里，而这个系统的目标，就是让你把钱交出来。 引子 我问你几个问题，如实回答就好。 你有没有因为朋友说这只股最近很猛就买进去？有没有在一根大阳线之后追进去，跌了10%才开始后悔？有没有在账户亏了30%以后，觉得再等等，总会涨回来的，然后越等越深？ 如果有，你不是个例。 A股有两亿散户，90%</p>
+<h3 id="解读巴菲特《滚雪球》：从15年交易经历出发看他的投资哲学"><a href="#解读巴菲特《滚雪球》：从15年交易经历出发看他的投资哲学" class="headerlink" title="解读巴菲特《滚雪球》：从15年交易经历出发看他的投资哲学"></a>解读巴菲特《滚雪球》：从15年交易经历出发看他的投资哲学</h3><p>巴菲特是有史以来最成功的投资者之一，没有任何争议。但这不意味着他的方法适合你。把他的方法直接套用在自己身上，可能是很多散户在投资上犯的最昂贵的错误之一。 引子 《滚雪球》是巴菲特唯一授权的传记。一千多页，从他七岁开始做生意讲到他七十多岁时的伯克希尔·哈撒韦。读完它，你会对这个人有一种发自内心的佩服，不只是因为他有钱，而是因为他几十年如一日地坚持了一套简单但极度反人性的方法论</p>
+<h3 id="你真的想知道市场涨跌的原因吗：因果思维是交易最大的陷阱"><a href="#你真的想知道市场涨跌的原因吗：因果思维是交易最大的陷阱" class="headerlink" title="你真的想知道市场涨跌的原因吗：因果思维是交易最大的陷阱"></a>你真的想知道市场涨跌的原因吗：因果思维是交易最大的陷阱</h3><p>每次大跌之后，你打开财经新闻，总能找到一个完美的解释。每次大涨之后，同样有一个冠冕堂皇的理由在等着你。但你有没有想过：这些解释，到底在帮你赚钱，还是在帮你制造幻觉？ 引子 2023年3月，硅谷银行倒闭。 事发当天，美股大跌，各路媒体立刻给出了标准答案：「因为硅谷银行爆雷，市场恐慌性抛售，所以美股大跌。」 听起来非常合理，对不对？ 但问题来了：在硅谷银行事件发酵的前两周，美股</p>
+<h3 id="如何选择靠谱的外汇交易平台：监管那些事你必须搞清楚"><a href="#如何选择靠谱的外汇交易平台：监管那些事你必须搞清楚" class="headerlink" title="如何选择靠谱的外汇交易平台：监管那些事你必须搞清楚"></a>如何选择靠谱的外汇交易平台：监管那些事你必须搞清楚</h3><p>很多人在外汇市场亏钱，不是因为技术差，而是一开始就选错了平台。这个错误本身不会让你输掉一笔交易，它会让你在系统层面上就输掉了，你的钱可能出不来，你的订单可能被操控，你投诉无门。 引子 我认识一个交易者，在某个平台做了将近两年。技术不算差，胜率有，系统也搭出来了。 但有一天他突然发现出金申请被一直挂起，客服起初说系统维护，然后说合规审核，再然后，没有再然后了。网</p>
+<h3 id="技术分析用错了：正确应用效果倍增"><a href="#技术分析用错了：正确应用效果倍增" class="headerlink" title="技术分析用错了：正确应用效果倍增"></a>技术分析用错了：正确应用效果倍增</h3><p>技术分析本身没有问题，问题在于你把它用倒了。你在用结果来预测原因，用现象来驱动决策，然后不断困惑为什么复盘时灵、实盘时废。这篇文章把三种最常见的错误用法和正确的替代方案摆在一起，让你看清楚差距在哪里。 引子 很多人学技术分析的路径是这样的： 先看到一本书或者一个视频，说均线金叉是买入信号。回去看历史K线，确实，很多金叉之后行情涨了。然后兴冲冲去实盘，按信号操作，结果发现三</p>
+<p>配套免费工具</p>
+<p>K线模拟复盘训练</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/K%E7%BA%BF/" rel="tag"># K线</a>
+              <a href="/tags/%E5%9B%BE%E8%A1%A8%E5%BD%A2%E6%80%81/" rel="tag"># 图表形态</a>
+              <a href="/tags/%E4%BB%93%E4%BD%8D%E7%AE%A1%E7%90%86/" rel="tag"># 仓位管理</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260309-three-levels-trading-mastery/" rel="prev" title="交易技术进阶的3个阶段：你现在在哪一层？">
+                  <i class="fa fa-angle-left"></i> 交易技术进阶的3个阶段：你现在在哪一层？
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260309-technical-analysis-profit-mechanics/" rel="next" title="技术分析依靠什么赚钱？底层逻辑一次讲清">
+                  技术分析依靠什么赚钱？底层逻辑一次讲清 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

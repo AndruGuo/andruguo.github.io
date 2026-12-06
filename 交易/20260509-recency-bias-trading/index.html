@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;recency-bias-trading&#x2F;   一、什么是近因偏差  定义  经典例子  与赌徒谬误的区别  二、近因偏差的 4 种典型表现  表现 1：追高接盘（最常见）  表现 2：恐慌割肉  表现 3：高估”近期成功策略”  表现 4：低估长期数据  三、近因偏差的 3 个根本原因  原因 1：大脑的”短期记">
+<meta property="og:type" content="article">
+<meta property="og:title" content="近因偏差：你为什么总在最高点买、最低点卖">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260509-recency-bias-trading/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;recency-bias-trading&#x2F;   一、什么是近因偏差  定义  经典例子  与赌徒谬误的区别  二、近因偏差的 4 种典型表现  表现 1：追高接盘（最常见）  表现 2：恐慌割肉  表现 3：高估”近期成功策略”  表现 4：低估长期数据  三、近因偏差的 3 个根本原因  原因 1：大脑的”短期记">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-05-09T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.835Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="交易心理">
+<meta property="article:tag" content="比特币">
+<meta property="article:tag" content="趋势交易">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260509-recency-bias-trading/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260509-recency-bias-trading/","path":"交易/20260509-recency-bias-trading/","title":"近因偏差：你为什么总在最高点买、最低点卖"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>近因偏差：你为什么总在最高点买、最低点卖 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%BB%80%E4%B9%88%E6%98%AF%E8%BF%91%E5%9B%A0%E5%81%8F%E5%B7%AE"><span class="nav-number">1.</span> <span class="nav-text">一、什么是近因偏差</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9A%E4%B9%89"><span class="nav-number">1.1.</span> <span class="nav-text">定义</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BB%8F%E5%85%B8%E4%BE%8B%E5%AD%90"><span class="nav-number">1.2.</span> <span class="nav-text">经典例子</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8E%E8%B5%8C%E5%BE%92%E8%B0%AC%E8%AF%AF%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="nav-number">1.3.</span> <span class="nav-text">与赌徒谬误的区别</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E8%BF%91%E5%9B%A0%E5%81%8F%E5%B7%AE%E7%9A%84-4-%E7%A7%8D%E5%85%B8%E5%9E%8B%E8%A1%A8%E7%8E%B0"><span class="nav-number">2.</span> <span class="nav-text">二、近因偏差的 4 种典型表现</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A1%A8%E7%8E%B0-1%EF%BC%9A%E8%BF%BD%E9%AB%98%E6%8E%A5%E7%9B%98%EF%BC%88%E6%9C%80%E5%B8%B8%E8%A7%81%EF%BC%89"><span class="nav-number">2.1.</span> <span class="nav-text">表现 1：追高接盘（最常见）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A1%A8%E7%8E%B0-2%EF%BC%9A%E6%81%90%E6%85%8C%E5%89%B2%E8%82%89"><span class="nav-number">2.2.</span> <span class="nav-text">表现 2：恐慌割肉</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A1%A8%E7%8E%B0-3%EF%BC%9A%E9%AB%98%E4%BC%B0%E2%80%9D%E8%BF%91%E6%9C%9F%E6%88%90%E5%8A%9F%E7%AD%96%E7%95%A5%E2%80%9D"><span class="nav-number">2.3.</span> <span class="nav-text">表现 3：高估”近期成功策略”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A1%A8%E7%8E%B0-4%EF%BC%9A%E4%BD%8E%E4%BC%B0%E9%95%BF%E6%9C%9F%E6%95%B0%E6%8D%AE"><span class="nav-number">2.4.</span> <span class="nav-text">表现 4：低估长期数据</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E8%BF%91%E5%9B%A0%E5%81%8F%E5%B7%AE%E7%9A%84-3-%E4%B8%AA%E6%A0%B9%E6%9C%AC%E5%8E%9F%E5%9B%A0"><span class="nav-number">3.</span> <span class="nav-text">三、近因偏差的 3 个根本原因</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8E%9F%E5%9B%A0-1%EF%BC%9A%E5%A4%A7%E8%84%91%E7%9A%84%E2%80%9D%E7%9F%AD%E6%9C%9F%E8%AE%B0%E5%BF%86%E2%80%9D"><span class="nav-number">3.1.</span> <span class="nav-text">原因 1：大脑的”短期记忆”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8E%9F%E5%9B%A0-2%EF%BC%9A%E5%AA%92%E4%BD%93%E6%94%BE%E5%A4%A7%E6%95%88%E5%BA%94"><span class="nav-number">3.2.</span> <span class="nav-text">原因 2：媒体放大效应</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8E%9F%E5%9B%A0-3%EF%BC%9A%E7%A4%BE%E4%BA%A4%E4%BC%A0%E6%9F%93"><span class="nav-number">3.3.</span> <span class="nav-text">原因 3：社交传染</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%815-%E4%B8%AA%E7%A0%B4%E8%A7%A3%E8%BF%91%E5%9B%A0%E5%81%8F%E5%B7%AE%E7%9A%84%E6%96%B9%E6%B3%95"><span class="nav-number">4.</span> <span class="nav-text">四、5 个破解近因偏差的方法</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95-1%EF%BC%9A%E7%9C%8B-5-10-%E5%B9%B4%E9%95%BF%E6%9C%9F%E6%95%B0%E6%8D%AE"><span class="nav-number">4.1.</span> <span class="nav-text">方法 1：看 5-10 年长期数据</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95-2%EF%BC%9A%E7%94%A8%E7%BB%9F%E8%AE%A1%E8%80%8C%E9%9D%9E%E7%9B%B4%E8%A7%89"><span class="nav-number">4.2.</span> <span class="nav-text">方法 2：用统计而非直觉</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95-3%EF%BC%9A%E5%AE%9A%E6%9C%9F%E5%9B%9E%E9%A1%BE%E5%8E%86%E5%8F%B2"><span class="nav-number">4.3.</span> <span class="nav-text">方法 3：定期回顾历史</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95-4%EF%BC%9A%E8%BF%9C%E7%A6%BB%E7%83%AD%E7%82%B9%E6%96%B0%E9%97%BB"><span class="nav-number">4.4.</span> <span class="nav-text">方法 4：远离热点新闻</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95-5%EF%BC%9A%E5%9F%BA%E4%BA%8E%E8%A7%84%E5%88%99%E4%BA%A4%E6%98%93"><span class="nav-number">4.5.</span> <span class="nav-text">方法 5：基于规则交易</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E8%AF%86%E5%88%AB%E8%87%AA%E5%B7%B1%E8%A2%AB%E8%BF%91%E5%9B%A0%E5%81%8F%E5%B7%AE%E6%8E%A7%E5%88%B6%E7%9A%84-5-%E4%B8%AA%E4%BF%A1%E5%8F%B7"><span class="nav-number">5.</span> <span class="nav-text">五、识别自己被近因偏差控制的 5 个信号</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%A1%E5%8F%B7-1%EF%BC%9A%E5%86%B3%E7%AD%96%E4%BE%9D%E6%8D%AE%E6%98%AF%E2%80%9D%E6%9C%80%E8%BF%91%E2%80%9D"><span class="nav-number">5.1.</span> <span class="nav-text">信号 1：决策依据是”最近”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%A1%E5%8F%B7-2%EF%BC%9A%E5%BF%BD%E8%A7%86%E9%95%BF%E6%9C%9F%E6%95%B0%E6%8D%AE"><span class="nav-number">5.2.</span> <span class="nav-text">信号 2：忽视长期数据</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%A1%E5%8F%B7-3%EF%BC%9A%E9%87%8D%E4%BB%93%E2%80%9D%E7%83%AD%E9%97%A8%E2%80%9D"><span class="nav-number">5.3.</span> <span class="nav-text">信号 3：重仓”热门”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%A1%E5%8F%B7-4%EF%BC%9A%E7%AD%96%E7%95%A5%E8%B0%83%E6%95%B4%E9%A2%91%E7%B9%81"><span class="nav-number">5.4.</span> <span class="nav-text">信号 4：策略调整频繁</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%A1%E5%8F%B7-5%EF%BC%9A%E5%BF%98%E8%AE%B0%E5%8E%86%E5%8F%B2%E6%95%99%E8%AE%AD"><span class="nav-number">5.5.</span> <span class="nav-text">信号 5：忘记历史教训</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E9%95%BF%E6%9C%9F%E4%B8%BB%E4%B9%89%E6%80%9D%E7%BB%B4%E7%9A%84-4-%E4%B8%AA%E6%A0%B8%E5%BF%83"><span class="nav-number">6.</span> <span class="nav-text">六、长期主义思维的 4 个核心</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A0%B8%E5%BF%83-1%EF%BC%9A%E7%94%A8-5-10-%E5%B9%B4%E8%A7%86%E8%A7%92%E7%9C%8B%E9%97%AE%E9%A2%98"><span class="nav-number">6.1.</span> <span class="nav-text">核心 1：用 5-10 年视角看问题</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A0%B8%E5%BF%83-2%EF%BC%9A%E6%8E%A5%E5%8F%97%E7%9F%AD%E6%9C%9F%E6%B3%A2%E5%8A%A8"><span class="nav-number">6.2.</span> <span class="nav-text">核心 2：接受短期波动</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A0%B8%E5%BF%83-3%EF%BC%9A%E7%9B%B8%E4%BF%A1%E5%A4%8D%E5%88%A9"><span class="nav-number">6.3.</span> <span class="nav-text">核心 3：相信复利</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A0%B8%E5%BF%83-4%EF%BC%9A%E5%BB%BA%E7%AB%8B%E8%87%AA%E5%B7%B1%E7%9A%84%E2%80%9D%E9%95%BF%E6%9C%9F%E8%B4%A6%E6%9C%AC%E2%80%9D"><span class="nav-number">6.4.</span> <span class="nav-text">核心 4：建立自己的”长期账本”</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">7.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%BF%83%E7%90%86%E8%AF%8A%E6%96%AD"><span class="nav-number">7.1.</span> <span class="nav-text">交易心理诊断</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%E6%97%A5%E8%AE%B0"><span class="nav-number">7.2.</span> <span class="nav-text">交易复盘日记</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">7.3.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">8.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BF%83%E7%90%86%E8%B4%A6%E6%88%B7%E9%99%B7%E9%98%B1%EF%BC%9A%E6%95%A3%E6%88%B7%E6%9C%80%E9%9A%90%E7%A7%98%E7%9A%84-4-%E7%A7%8D%E4%BA%8F%E6%8D%9F%E6%94%BE%E5%A4%A7%E5%99%A8"><span class="nav-number">8.1.</span> <span class="nav-text">心理账户陷阱：散户最隐秘的 4 种亏损放大器</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A1%AE%E8%AE%A4%E5%81%8F%E8%AF%AF%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9A%E5%8F%AA%E6%89%BE%E6%94%AF%E6%8C%81%E8%87%AA%E5%B7%B1%E7%9A%84%E8%AF%81%E6%8D%AE%EF%BC%8C%E4%BA%A4%E6%98%93%E9%87%8C%E4%BA%94%E4%B8%AA%E4%BE%8B%E5%AD%90%E5%92%8C%E4%B8%8B%E5%8D%95%E5%89%8D%E7%9A%84%E5%8F%8D%E8%AF%81%E6%B8%85%E5%8D%95"><span class="nav-number">8.2.</span> <span class="nav-text">确认偏误是什么：只找支持自己的证据，交易里五个例子和下单前的反证清单</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%AC%E8%83%BD%E4%B8%8E%E7%90%86%E6%80%A7%E7%9A%84%E6%8B%89%E9%94%AF%E6%88%98%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%A0%E8%B6%8A%E6%83%B3%E6%8E%A7%E5%88%B6%E8%87%AA%E5%B7%B1%EF%BC%8C%E8%B6%8A%E5%AE%B9%E6%98%93%E5%81%9A%E9%94%99"><span class="nav-number">8.3.</span> <span class="nav-text">本能与理性的拉锯战：为什么你越想控制自己，越容易做错</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BD%A0%E4%B8%BA%E4%BB%80%E4%B9%88%E5%A4%A9%E7%94%9F%E5%8E%8C%E6%81%B6%E8%BF%BD%E6%B6%A8%E6%9D%80%E8%B7%8C%EF%BC%9A%E4%B8%80%E4%B8%AA%E5%8F%82%E7%85%A7%E7%82%B9%E6%95%88%E5%BA%94%E7%9A%84%E9%99%B7%E9%98%B1"><span class="nav-number">8.4.</span> <span class="nav-text">你为什么天生厌恶追涨杀跌：一个参照点效应的陷阱</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%83%B3%E6%88%90%E4%B8%BA%E7%9B%88%E5%88%A9%E7%9A%8420-%EF%BC%8C%E5%85%88%E8%8A%B12%E4%B8%AA%E6%9C%88%E8%A7%82%E5%AF%9F80-%E7%9A%84%E4%BA%BA%E5%9C%A8%E5%81%9A%E4%BB%80%E4%B9%88"><span class="nav-number">8.5.</span> <span class="nav-text">想成为盈利的20%，先花2个月观察80%的人在做什么</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E4%B9%B0%E5%B0%B1%E8%B7%8C%EF%BC%8C%E4%B8%80%E5%8D%96%E5%B0%B1%E6%B6%A8%EF%BC%9F%E3%80%8C%E6%9C%89%E9%99%90%E6%B3%A8%E6%84%8F%E5%8A%9B%E3%80%8D%E7%90%86%E8%AE%BA%E5%91%8A%E8%AF%89%E4%BD%A0%E4%B8%BA%E4%BB%80%E4%B9%88"><span class="nav-number">8.6.</span> <span class="nav-text">一买就跌，一卖就涨？「有限注意力」理论告诉你为什么</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260509-recency-bias-trading/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="近因偏差：你为什么总在最高点买、最低点卖 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          近因偏差：你为什么总在最高点买、最低点卖
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-05-09 12:00:00" itemprop="dateCreated datePublished" datetime="2026-05-09T12:00:00+08:00">2026-05-09</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>3.9k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/recency-bias-trading/">https://www.xtradingtime.com/articles/recency-bias-trading/</a></p>
+</blockquote>
+<ul>
+<li><p>一、什么是近因偏差</p>
+</li>
+<li><p>定义</p>
+</li>
+<li><p>经典例子</p>
+</li>
+<li><p>与赌徒谬误的区别</p>
+</li>
+<li><p>二、近因偏差的 4 种典型表现</p>
+</li>
+<li><p>表现 1：追高接盘（最常见）</p>
+</li>
+<li><p>表现 2：恐慌割肉</p>
+</li>
+<li><p>表现 3：高估”近期成功策略”</p>
+</li>
+<li><p>表现 4：低估长期数据</p>
+</li>
+<li><p>三、近因偏差的 3 个根本原因</p>
+</li>
+<li><p>原因 1：大脑的”短期记忆”</p>
+</li>
+<li><p>原因 2：媒体放大效应</p>
+</li>
+<li><p>原因 3：社交传染</p>
+</li>
+<li><p>四、5 个破解近因偏差的方法</p>
+</li>
+<li><p>方法 1：看 5-10 年长期数据</p>
+</li>
+<li><p>方法 2：用统计而非直觉</p>
+</li>
+<li><p>方法 3：定期回顾历史</p>
+</li>
+<li><p>方法 4：远离热点新闻</p>
+</li>
+<li><p>方法 5：基于规则交易</p>
+</li>
+<li><p>五、识别自己被近因偏差控制的 5 个信号</p>
+</li>
+<li><p>信号 1：决策依据是”最近”</p>
+</li>
+<li><p>信号 2：忽视长期数据</p>
+</li>
+<li><p>信号 3：重仓”热门”</p>
+</li>
+<li><p>信号 4：策略调整频繁</p>
+</li>
+<li><p>信号 5：忘记历史教训</p>
+</li>
+<li><p>六、长期主义思维的 4 个核心</p>
+</li>
+<li><p>核心 1：用 5-10 年视角看问题</p>
+</li>
+<li><p>核心 2：接受短期波动</p>
+</li>
+<li><p>核心 3：相信复利</p>
+</li>
+<li><p>核心 4：建立自己的”长期账本”</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>近因偏差（Recency Bias）是散户最隐蔽的认知陷阱：过度看重”最近发生的事”，忽视长期规律。今天拆透近因偏差的 4 种典型表现、3 个根本原因、5 个破解方法、以及散户如何识别自己是否陷入这个陷阱。读完你会知道：你买在顶部不是运气差，是大脑结构决定的。</p>
+<h2 id="一、什么是近因偏差"><a href="#一、什么是近因偏差" class="headerlink" title="一、什么是近因偏差"></a>一、什么是近因偏差</h2><h3 id="定义"><a href="#定义" class="headerlink" title="定义"></a>定义</h3><p>近因偏差：</p>
+<ul>
+<li><p>过度看重最近的信息</p>
+</li>
+<li><p>忽视长期数据</p>
+</li>
+<li><p>用”最近经历”预测未来</p>
+</li>
+</ul>
+<h3 id="经典例子"><a href="#经典例子" class="headerlink" title="经典例子"></a>经典例子</h3><p>例子 1：</p>
+<ul>
+<li><p>某股票连续上涨 5 周</p>
+</li>
+<li><p>散户认为”还会继续涨”</p>
+</li>
+<li><p>重仓买入 → 立即开始下跌</p>
+</li>
+</ul>
+<p>例子 2：</p>
+<ul>
+<li><p>某板块连续下跌 1 月</p>
+</li>
+<li><p>散户认为”还会再跌”</p>
+</li>
+<li><p>不愿意低位买入 → 错过反弹</p>
+</li>
+</ul>
+<p>例子 3：</p>
+<ul>
+<li><p>比特币 1 个月翻倍</p>
+</li>
+<li><p>散户认为”加密货币就是这样涨的”</p>
+</li>
+<li><p>重仓 → 第 2 个月跌 50%</p>
+</li>
+</ul>
+<h3 id="与赌徒谬误的区别"><a href="#与赌徒谬误的区别" class="headerlink" title="与赌徒谬误的区别"></a>与赌徒谬误的区别</h3><p>赌徒谬误：认为”该反转了”。 近因偏差：认为”会延续最近趋势”。</p>
+<p>两者都是错误，但方向相反：</p>
+<ul>
+<li><p>赌徒谬误：连涨后觉得要跌</p>
+</li>
+<li><p>近因偏差：连涨后觉得还涨</p>
+</li>
+</ul>
+<p>核心问题：</p>
+<ul>
+<li><p>都没有看长期数据</p>
+</li>
+<li><p>都用直觉</p>
+</li>
+<li><p>都是非理性</p>
+</li>
+</ul>
+<h2 id="二、近因偏差的-4-种典型表现"><a href="#二、近因偏差的-4-种典型表现" class="headerlink" title="二、近因偏差的 4 种典型表现"></a>二、近因偏差的 4 种典型表现</h2><h3 id="表现-1：追高接盘（最常见）"><a href="#表现-1：追高接盘（最常见）" class="headerlink" title="表现 1：追高接盘（最常见）"></a>表现 1：追高接盘（最常见）</h3><p>典型情境：</p>
+<ul>
+<li><p>某品种近期暴涨</p>
+</li>
+<li><p>散户感觉”机会大”</p>
+</li>
+<li><p>FOMO 追高入场</p>
+</li>
+<li><p>立即开始下跌</p>
+</li>
+</ul>
+<p>心理机制：</p>
+<ul>
+<li><p>看到最近上涨</p>
+</li>
+<li><p>大脑放大”连续上涨”的印象</p>
+</li>
+<li><p>忽视估值 &#x2F; 长期趋势</p>
+</li>
+</ul>
+<p>统计：</p>
+<ul>
+<li><p>60-70% 散户的入场点 &#x3D; 短期顶部</p>
+</li>
+<li><p>主要原因 &#x3D; 近因偏差</p>
+</li>
+</ul>
+<h3 id="表现-2：恐慌割肉"><a href="#表现-2：恐慌割肉" class="headerlink" title="表现 2：恐慌割肉"></a>表现 2：恐慌割肉</h3><p>典型情境：</p>
+<ul>
+<li><p>某品种近期下跌</p>
+</li>
+<li><p>散户恐惧”还会再跌”</p>
+</li>
+<li><p>低位割肉</p>
+</li>
+<li><p>立即开始反弹</p>
+</li>
+</ul>
+<p>心理机制：</p>
+<ul>
+<li><p>看到最近下跌</p>
+</li>
+<li><p>大脑放大”连续下跌”的印象</p>
+</li>
+<li><p>忽视底部信号 &#x2F; 长期价值</p>
+</li>
+</ul>
+<p>统计：</p>
+<ul>
+<li><p>散户的出场点经常是短期底部</p>
+</li>
+<li><p>同样是近因偏差</p>
+</li>
+</ul>
+<h3 id="表现-3：高估”近期成功策略”"><a href="#表现-3：高估”近期成功策略”" class="headerlink" title="表现 3：高估”近期成功策略”"></a>表现 3：高估”近期成功策略”</h3><p>典型情境：</p>
+<ul>
+<li><p>某策略最近 1 个月赚钱</p>
+</li>
+<li><p>散户觉得”这个策略好”</p>
+</li>
+<li><p>重仓使用</p>
+</li>
+<li><p>立即失效</p>
+</li>
+</ul>
+<p>心理机制：</p>
+<ul>
+<li><p>看 1 个月样本（太小）</p>
+</li>
+<li><p>觉得”这就是规律”</p>
+</li>
+<li><p>实际是市场环境短期匹配</p>
+</li>
+</ul>
+<p>统计：</p>
+<ul>
+<li>30-50% 的”成功策略”是市场环境匹配，不是策略本身</li>
+</ul>
+<h3 id="表现-4：低估长期数据"><a href="#表现-4：低估长期数据" class="headerlink" title="表现 4：低估长期数据"></a>表现 4：低估长期数据</h3><p>典型情境：</p>
+<ul>
+<li><p>100 年股市数据：年化 8-10%</p>
+</li>
+<li><p>但 2024 年单年 30%</p>
+</li>
+<li><p>散户觉得”未来都是 30%”</p>
+</li>
+<li><p>计划过激</p>
+</li>
+</ul>
+<p>心理机制：</p>
+<ul>
+<li><p>大脑加权”近期”</p>
+</li>
+<li><p>弱化”长期均值”</p>
+</li>
+<li><p>错误预期</p>
+</li>
+</ul>
+<h2 id="三、近因偏差的-3-个根本原因"><a href="#三、近因偏差的-3-个根本原因" class="headerlink" title="三、近因偏差的 3 个根本原因"></a>三、近因偏差的 3 个根本原因</h2><h3 id="原因-1：大脑的”短期记忆”"><a href="#原因-1：大脑的”短期记忆”" class="headerlink" title="原因 1：大脑的”短期记忆”"></a>原因 1：大脑的”短期记忆”</h3><p>生物机制：</p>
+<ul>
+<li><p>人脑工作记忆容量有限</p>
+</li>
+<li><p>自然偏向最近事件</p>
+</li>
+<li><p>远期事件被压缩</p>
+</li>
+</ul>
+<p>结果：</p>
+<ul>
+<li><p>决策依赖近期</p>
+</li>
+<li><p>长期数据被忽视</p>
+</li>
+<li><p>进化遗产</p>
+</li>
+</ul>
+<h3 id="原因-2：媒体放大效应"><a href="#原因-2：媒体放大效应" class="headerlink" title="原因 2：媒体放大效应"></a>原因 2：媒体放大效应</h3><p>机制：</p>
+<ul>
+<li><p>媒体报道最近事件</p>
+</li>
+<li><p>重复报道 → 强化印象</p>
+</li>
+<li><p>散户受影响</p>
+</li>
+</ul>
+<p>例子：</p>
+<ul>
+<li><p>比特币暴涨 → 媒体头条 → 散户 FOMO</p>
+</li>
+<li><p>比特币暴跌 → 媒体唱衰 → 散户恐慌</p>
+</li>
+</ul>
+<h3 id="原因-3：社交传染"><a href="#原因-3：社交传染" class="headerlink" title="原因 3：社交传染"></a>原因 3：社交传染</h3><p>机制：</p>
+<ul>
+<li><p>朋友圈讨论最近事件</p>
+</li>
+<li><p>朋友买什么自己买</p>
+</li>
+<li><p>群体性近因偏差</p>
+</li>
+</ul>
+<p>例子：</p>
+<ul>
+<li><p>朋友最近买 X 赚了 → 自己也买</p>
+</li>
+<li><p>没看长期 → 被套</p>
+</li>
+</ul>
+<h2 id="四、5-个破解近因偏差的方法"><a href="#四、5-个破解近因偏差的方法" class="headerlink" title="四、5 个破解近因偏差的方法"></a>四、5 个破解近因偏差的方法</h2><h3 id="方法-1：看-5-10-年长期数据"><a href="#方法-1：看-5-10-年长期数据" class="headerlink" title="方法 1：看 5-10 年长期数据"></a>方法 1：看 5-10 年长期数据</h3><p>操作：</p>
+<ul>
+<li><p>任何决策前</p>
+</li>
+<li><p>看 5-10 年走势 &#x2F; 规律</p>
+</li>
+<li><p>不只看 1-3 个月</p>
+</li>
+</ul>
+<p>实战：</p>
+<ul>
+<li><p>做加密 → 看 4 年减半周期</p>
+</li>
+<li><p>做美股 → 看百年涨跌历史</p>
+</li>
+<li><p>做 A 股 → 看 30 年牛熊周期</p>
+</li>
+</ul>
+<h3 id="方法-2：用统计而非直觉"><a href="#方法-2：用统计而非直觉" class="headerlink" title="方法 2：用统计而非直觉"></a>方法 2：用统计而非直觉</h3><p>操作：</p>
+<ul>
+<li><p>系统胜率：100+ 笔统计（不是 10 笔）</p>
+</li>
+<li><p>收益率：年化 &#x2F; 多年（不是月度）</p>
+</li>
+<li><p>最大回撤：完整周期</p>
+</li>
+</ul>
+<p>为什么：</p>
+<ul>
+<li><p>统计 &#x3D; 客观</p>
+</li>
+<li><p>直觉 &#x3D; 近因偏差</p>
+</li>
+<li><p>数据胜过感觉</p>
+</li>
+</ul>
+<h3 id="方法-3：定期回顾历史"><a href="#方法-3：定期回顾历史" class="headerlink" title="方法 3：定期回顾历史"></a>方法 3：定期回顾历史</h3><p>操作：</p>
+<ul>
+<li><p>每月回顾过去 1 年</p>
+</li>
+<li><p>每季回顾过去 3 年</p>
+</li>
+<li><p>每年回顾过去 5-10 年</p>
+</li>
+</ul>
+<p>为什么：</p>
+<ul>
+<li><p>强制看长期</p>
+</li>
+<li><p>抗近因偏差</p>
+</li>
+<li><p>保持平衡</p>
+</li>
+</ul>
+<h3 id="方法-4：远离热点新闻"><a href="#方法-4：远离热点新闻" class="headerlink" title="方法 4：远离热点新闻"></a>方法 4：远离热点新闻</h3><p>操作：</p>
+<ul>
+<li><p>不看每日财经新闻</p>
+</li>
+<li><p>不看大涨大跌头条</p>
+</li>
+<li><p>不看 KOL 喊单</p>
+</li>
+</ul>
+<p>为什么：</p>
+<ul>
+<li><p>媒体放大近因偏差</p>
+</li>
+<li><p>远离 &#x3D; 减少噪音</p>
+</li>
+<li><p>长期主义</p>
+</li>
+</ul>
+<h3 id="方法-5：基于规则交易"><a href="#方法-5：基于规则交易" class="headerlink" title="方法 5：基于规则交易"></a>方法 5：基于规则交易</h3><p>操作：</p>
+<ul>
+<li><p>写下入场 &#x2F; 止损规则</p>
+</li>
+<li><p>触发执行</p>
+</li>
+<li><p>不被”最近”影响</p>
+</li>
+</ul>
+<p>为什么：</p>
+<ul>
+<li><p>规则不受近因影响</p>
+</li>
+<li><p>客观执行</p>
+</li>
+<li><p>排除直觉</p>
+</li>
+</ul>
+<h2 id="五、识别自己被近因偏差控制的-5-个信号"><a href="#五、识别自己被近因偏差控制的-5-个信号" class="headerlink" title="五、识别自己被近因偏差控制的 5 个信号"></a>五、识别自己被近因偏差控制的 5 个信号</h2><h3 id="信号-1：决策依据是”最近”"><a href="#信号-1：决策依据是”最近”" class="headerlink" title="信号 1：决策依据是”最近”"></a>信号 1：决策依据是”最近”</h3><p>问自己：</p>
+<ul>
+<li><p>“为什么我现在要买入？”</p>
+</li>
+<li><p>如果答案是”最近涨了” → 近因偏差</p>
+</li>
+<li><p>如果答案是”信号触发” → 客观</p>
+</li>
+</ul>
+<h3 id="信号-2：忽视长期数据"><a href="#信号-2：忽视长期数据" class="headerlink" title="信号 2：忽视长期数据"></a>信号 2：忽视长期数据</h3><p>典型行为：</p>
+<ul>
+<li><p>看 1-3 个月图表</p>
+</li>
+<li><p>不看 5-10 年</p>
+</li>
+<li><p>觉得”长期数据不重要”</p>
+</li>
+</ul>
+<p>真相：</p>
+<ul>
+<li><p>长期才是真实</p>
+</li>
+<li><p>短期是噪音</p>
+</li>
+</ul>
+<h3 id="信号-3：重仓”热门”"><a href="#信号-3：重仓”热门”" class="headerlink" title="信号 3：重仓”热门”"></a>信号 3：重仓”热门”</h3><p>典型行为：</p>
+<ul>
+<li><p>重仓最近热门品种</p>
+</li>
+<li><p>不分散配置</p>
+</li>
+<li><p>“这次不一样”</p>
+</li>
+</ul>
+<p>真相：</p>
+<ul>
+<li><p>热门 ≠ 长期赢家</p>
+</li>
+<li><p>大多数热门最终冷却</p>
+</li>
+</ul>
+<h3 id="信号-4：策略调整频繁"><a href="#信号-4：策略调整频繁" class="headerlink" title="信号 4：策略调整频繁"></a>信号 4：策略调整频繁</h3><p>典型行为：</p>
+<ul>
+<li><p>1 个月策略不行 → 换</p>
+</li>
+<li><p>反复换策略</p>
+</li>
+<li><p>没有耐心</p>
+</li>
+</ul>
+<p>真相：</p>
+<ul>
+<li><p>策略需要 6-12 月验证</p>
+</li>
+<li><p>1 个月不行不代表策略错</p>
+</li>
+</ul>
+<h3 id="信号-5：忘记历史教训"><a href="#信号-5：忘记历史教训" class="headerlink" title="信号 5：忘记历史教训"></a>信号 5：忘记历史教训</h3><p>典型行为：</p>
+<ul>
+<li><p>上次大亏后说”再也不重仓了”</p>
+</li>
+<li><p>1-2 月后 → 又重仓</p>
+</li>
+<li><p>重复犯错</p>
+</li>
+</ul>
+<p>真相：</p>
+<ul>
+<li><p>历史教训 &#x3D; 真智慧</p>
+</li>
+<li><p>但近因偏差让你忘记</p>
+</li>
+</ul>
+<h2 id="六、长期主义思维的-4-个核心"><a href="#六、长期主义思维的-4-个核心" class="headerlink" title="六、长期主义思维的 4 个核心"></a>六、长期主义思维的 4 个核心</h2><h3 id="核心-1：用-5-10-年视角看问题"><a href="#核心-1：用-5-10-年视角看问题" class="headerlink" title="核心 1：用 5-10 年视角看问题"></a>核心 1：用 5-10 年视角看问题</h3><p>问自己：</p>
+<ul>
+<li><p>5 年后这个决策对吗？</p>
+</li>
+<li><p>10 年后这个仓位对吗？</p>
+</li>
+<li><p>长期能持续吗？</p>
+</li>
+</ul>
+<h3 id="核心-2：接受短期波动"><a href="#核心-2：接受短期波动" class="headerlink" title="核心 2：接受短期波动"></a>核心 2：接受短期波动</h3><p>心法：</p>
+<ul>
+<li><p>短期是噪音</p>
+</li>
+<li><p>长期是信号</p>
+</li>
+<li><p>不被短期波动左右</p>
+</li>
+</ul>
+<h3 id="核心-3：相信复利"><a href="#核心-3：相信复利" class="headerlink" title="核心 3：相信复利"></a>核心 3：相信复利</h3><p>数学：</p>
+<ul>
+<li><p>年化 15% × 30 年 &#x3D; 65 倍</p>
+</li>
+<li><p>年化 25% × 30 年 &#x3D; 800 倍</p>
+</li>
+<li><p>时间是朋友</p>
+</li>
+</ul>
+<h3 id="核心-4：建立自己的”长期账本”"><a href="#核心-4：建立自己的”长期账本”" class="headerlink" title="核心 4：建立自己的”长期账本”"></a>核心 4：建立自己的”长期账本”</h3><p>操作：</p>
+<ul>
+<li><p>每年记录长期决策</p>
+</li>
+<li><p>5 年回看</p>
+</li>
+<li><p>调整长期路径</p>
+</li>
+</ul>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>你买在顶部不是运气差，是大脑结构决定的。</p>
+<p>核心要点：</p>
+<ul>
+<li><p>近因偏差定义 + 与赌徒谬误区别</p>
+</li>
+<li><p>4 种典型表现（追高&#x2F;割肉&#x2F;高估策略&#x2F;低估长期）</p>
+</li>
+<li><p>3 个根本原因（大脑&#x2F;媒体&#x2F;社交）</p>
+</li>
+<li><p>5 个破解方法（长期数据&#x2F;统计&#x2F;回顾&#x2F;远离新闻&#x2F;规则）</p>
+</li>
+<li><p>5 个识别信号</p>
+</li>
+<li><p>长期主义思维 4 核心</p>
+</li>
+</ul>
+<p>最重要的认知：</p>
+<ul>
+<li><p>你的近因偏差 &#x3D; 进化遗产</p>
+</li>
+<li><p>不能”克服”，只能”规避”</p>
+</li>
+<li><p>用规则 + 长期视角 &#x3D; 反向利用</p>
+</li>
+</ul>
+<p>把近因偏差识别 + 规避内化为本能，你不再被”最近”绑架。</p>
+<p>心理系列阅读组合：</p>
+<ul>
+<li><p>赌徒谬误</p>
+</li>
+<li><p>心理账户陷阱</p>
+</li>
+<li><p>前景理论</p>
+</li>
+<li><p>近因偏差（本篇）</p>
+</li>
+</ul>
+<p>把这 4 篇连起来，你拥有了完整的”行为经济学交易知识库”。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="交易心理诊断"><a href="#交易心理诊断" class="headerlink" title="交易心理诊断"></a>交易心理诊断</h3><p>测一测你的亏损是技术问题还是情绪问题，答完就知道该先补哪块</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>配套复盘工具</p>
+<h3 id="交易复盘日记"><a href="#交易复盘日记" class="headerlink" title="交易复盘日记"></a>交易复盘日记</h3><p>道理看懂了，手还是不听话。把每一笔的理由和情绪记下来，一周之后你自己就能看出问题出在哪。</p>
+<p>免费注册即可开始记录</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="心理账户陷阱：散户最隐秘的-4-种亏损放大器"><a href="#心理账户陷阱：散户最隐秘的-4-种亏损放大器" class="headerlink" title="心理账户陷阱：散户最隐秘的 4 种亏损放大器"></a>心理账户陷阱：散户最隐秘的 4 种亏损放大器</h3><p>心理账户（Mental Accounting）是行为经济学家 Richard Thaler 提出的概念：人会把同样的钱“心理标记”成不同账户，导致非理性决策。本文拆透交易中最常见的 4 种心理账户陷阱（赚到的钱&#x2F;已亏的钱&#x2F;快钱&#x2F;慢钱）、3 个识别自己是否被心理账户控制的方法、5 个破解方法。读完你会知道：钱就是钱，没有“赚来的”和“省来的”区别。</p>
+<h3 id="确认偏误是什么：只找支持自己的证据，交易里五个例子和下单前的反证清单"><a href="#确认偏误是什么：只找支持自己的证据，交易里五个例子和下单前的反证清单" class="headerlink" title="确认偏误是什么：只找支持自己的证据，交易里五个例子和下单前的反证清单"></a>确认偏误是什么：只找支持自己的证据，交易里五个例子和下单前的反证清单</h3><p>确认偏误是什么：先有了看法，再去找、去解读、去记住支持它的信息，相反的证据看不见，或者被解释掉。心理学家 Nickerson 1998 年的综述把它定义为以偏向既有信念、预期或假设的方式寻找或解读证据。交易里最常见的样子是：多单一亏就去搜利好、跌到止损翻出另一个周期的图把止损往下挪。文中用比特币 2026 年 9 月 15 日到 10 月 26 日的真实日线，列出多空两边各自挑得出的证据，再给下单前、持仓中、复盘时各一套具体做法。</p>
+<h3 id="本能与理性的拉锯战：为什么你越想控制自己，越容易做错"><a href="#本能与理性的拉锯战：为什么你越想控制自己，越容易做错" class="headerlink" title="本能与理性的拉锯战：为什么你越想控制自己，越容易做错"></a>本能与理性的拉锯战：为什么你越想控制自己，越容易做错</h3><p>很多交易失误的表面原因是技术判断错了，真正的原因是本能在关键时刻抢过了方向盘。人性里有两套系统，一套是先天的、强大的本能，一套是后天磨炼出来的、脆弱的理性。压力越大，本能越容易占上风。这篇文章拆开这套双系统框架，讲清楚本能是怎么一步步把追涨杀跌、重仓冲动这些交易失误具体制造出来的，以及为什么临场硬扛没用，真正有效的解法是把理性提前写进规则里。</p>
+<h3 id="你为什么天生厌恶追涨杀跌：一个参照点效应的陷阱"><a href="#你为什么天生厌恶追涨杀跌：一个参照点效应的陷阱" class="headerlink" title="你为什么天生厌恶追涨杀跌：一个参照点效应的陷阱"></a>你为什么天生厌恶追涨杀跌：一个参照点效应的陷阱</h3><p>股票从5元涨到10元时几乎没人敢追，但从10元涨到40元再回落到30元时，反而很多人敢在30元买入。这不是巧合，是一个叫参照点效应的心理机制在作祟。拆解这个机制如何让大多数人天生偏好高抛低吸、厌恶追涨杀跌，以及想要真正做到顺势而为，需要把参照系切换成什么。</p>
+<h3 id="想成为盈利的20-，先花2个月观察80-的人在做什么"><a href="#想成为盈利的20-，先花2个月观察80-的人在做什么" class="headerlink" title="想成为盈利的20%，先花2个月观察80%的人在做什么"></a>想成为盈利的20%，先花2个月观察80%的人在做什么</h3><p>查理·芒格有句话：如果我知道会在哪里死去，我一定不会去那里。这篇文章从这句反向思维出发，给出一个具体可执行的方法：花两到三个月系统性观察交易社区、评论区里群体行为的一致性，找到那些应该被主动规避的共性动作，从而更大概率脱离容易亏钱的80%群体。</p>
+<h3 id="一买就跌，一卖就涨？「有限注意力」理论告诉你为什么"><a href="#一买就跌，一卖就涨？「有限注意力」理论告诉你为什么" class="headerlink" title="一买就跌，一卖就涨？「有限注意力」理论告诉你为什么"></a>一买就跌，一卖就涨？「有限注意力」理论告诉你为什么</h3><p>很多交易者都有过这种错觉：自己一买就跌，一卖就涨，好像全世界都在针对自己的仓位。行为金融学里的「有限注意力」理论给出了一个完全不同的解释：这不是运气问题，也不是被针对，而是群体注意力堆积和破圈的必然结果。看懂这个机制，你会发现自己为什么总是后知后觉地追在顶部。</p>
+<p>配套免费工具</p>
+<p>交易心理诊断</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E4%BA%A4%E6%98%93%E5%BF%83%E7%90%86/" rel="tag"># 交易心理</a>
+              <a href="/tags/%E8%B6%8B%E5%8A%BF%E4%BA%A4%E6%98%93/" rel="tag"># 趋势交易</a>
+              <a href="/tags/%E6%AF%94%E7%89%B9%E5%B8%81/" rel="tag"># 比特币</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260509-rounding-top-bottom/" rel="prev" title="圆顶圆底形态：长期反转的最稳定信号">
+                  <i class="fa fa-angle-left"></i> 圆顶圆底形态：长期反转的最稳定信号
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260509-prospect-theory-trading/" rel="next" title="前景理论：诺奖得主拆透散户的 5 个非理性">
+                  前景理论：诺奖得主拆透散户的 5 个非理性 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

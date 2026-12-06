@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;causality-bias-trading-trap&#x2F;   引子  事后因果的本质：我们太擅长解释了  财经媒体卖的是什么：叙事，不是分析  「因为美元涨所以黄金跌」有多靠谱  市场真正的驱动力是什么  因果思维对交易决策的实际危害  「为什么涨了」和「下一步怎么走」是两个完全不同的问题  关注价格结构，而不是为">
+<meta property="og:type" content="article">
+<meta property="og:title" content="你真的想知道市场涨跌的原因吗：因果思维是交易最大的陷阱">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260309-causality-bias-trading-trap/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;causality-bias-trading-trap&#x2F;   引子  事后因果的本质：我们太擅长解释了  财经媒体卖的是什么：叙事，不是分析  「因为美元涨所以黄金跌」有多靠谱  市场真正的驱动力是什么  因果思维对交易决策的实际危害  「为什么涨了」和「下一步怎么走」是两个完全不同的问题  关注价格结构，而不是为">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-03-09T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.809Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="交易心理">
+<meta property="article:tag" content="美股">
+<meta property="article:tag" content="黄金">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260309-causality-bias-trading-trap/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260309-causality-bias-trading-trap/","path":"交易/20260309-causality-bias-trading-trap/","title":"你真的想知道市场涨跌的原因吗：因果思维是交易最大的陷阱"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>你真的想知道市场涨跌的原因吗：因果思维是交易最大的陷阱 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%95%E5%AD%90"><span class="nav-number">1.</span> <span class="nav-text">引子</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8B%E5%90%8E%E5%9B%A0%E6%9E%9C%E7%9A%84%E6%9C%AC%E8%B4%A8%EF%BC%9A%E6%88%91%E4%BB%AC%E5%A4%AA%E6%93%85%E9%95%BF%E8%A7%A3%E9%87%8A%E4%BA%86"><span class="nav-number">2.</span> <span class="nav-text">事后因果的本质：我们太擅长解释了</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B4%A2%E7%BB%8F%E5%AA%92%E4%BD%93%E5%8D%96%E7%9A%84%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9A%E5%8F%99%E4%BA%8B%EF%BC%8C%E4%B8%8D%E6%98%AF%E5%88%86%E6%9E%90"><span class="nav-number">3.</span> <span class="nav-text">财经媒体卖的是什么：叙事，不是分析</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E3%80%8C%E5%9B%A0%E4%B8%BA%E7%BE%8E%E5%85%83%E6%B6%A8%E6%89%80%E4%BB%A5%E9%BB%84%E9%87%91%E8%B7%8C%E3%80%8D%E6%9C%89%E5%A4%9A%E9%9D%A0%E8%B0%B1"><span class="nav-number">4.</span> <span class="nav-text">「因为美元涨所以黄金跌」有多靠谱</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%82%E5%9C%BA%E7%9C%9F%E6%AD%A3%E7%9A%84%E9%A9%B1%E5%8A%A8%E5%8A%9B%E6%98%AF%E4%BB%80%E4%B9%88"><span class="nav-number">5.</span> <span class="nav-text">市场真正的驱动力是什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%A0%E6%9E%9C%E6%80%9D%E7%BB%B4%E5%AF%B9%E4%BA%A4%E6%98%93%E5%86%B3%E7%AD%96%E7%9A%84%E5%AE%9E%E9%99%85%E5%8D%B1%E5%AE%B3"><span class="nav-number">6.</span> <span class="nav-text">因果思维对交易决策的实际危害</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E3%80%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E6%B6%A8%E4%BA%86%E3%80%8D%E5%92%8C%E3%80%8C%E4%B8%8B%E4%B8%80%E6%AD%A5%E6%80%8E%E4%B9%88%E8%B5%B0%E3%80%8D%E6%98%AF%E4%B8%A4%E4%B8%AA%E5%AE%8C%E5%85%A8%E4%B8%8D%E5%90%8C%E7%9A%84%E9%97%AE%E9%A2%98"><span class="nav-number">7.</span> <span class="nav-text">「为什么涨了」和「下一步怎么走」是两个完全不同的问题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%B3%E6%B3%A8%E4%BB%B7%E6%A0%BC%E7%BB%93%E6%9E%84%EF%BC%8C%E8%80%8C%E4%B8%8D%E6%98%AF%E4%B8%BA%E8%B5%B0%E5%8A%BF%E6%89%BE%E7%90%86%E7%94%B1"><span class="nav-number">8.</span> <span class="nav-text">关注价格结构，而不是为走势找理由</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%A6%82%E4%BD%95%E4%BB%8E%E6%A0%B9%E6%9C%AC%E4%B8%8A%E6%94%B9%E5%8F%98%E4%BD%A0%E7%9A%84%E5%88%86%E6%9E%90%E6%A1%86%E6%9E%B6"><span class="nav-number">9.</span> <span class="nav-text">如何从根本上改变你的分析框架</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">10.</span> <span class="nav-text">总结</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#K%E7%BA%BF%E6%A8%A1%E6%8B%9F%E5%A4%8D%E7%9B%98%E8%AE%AD%E7%BB%83"><span class="nav-number">10.1.</span> <span class="nav-text">K线模拟复盘训练</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">10.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">11.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#15%E5%B9%B4%E4%BA%A4%E6%98%93%E7%BB%8F%E9%AA%8C%E6%80%BB%E7%BB%93%E7%9A%84%E4%BA%A4%E6%98%93%E5%A4%A7%E5%BF%8C%EF%BC%9A%E8%BF%99%E4%BA%9B%E7%A6%81%E5%8C%BA%EF%BC%8C%E4%B8%80%E6%9D%A1%E9%83%BD%E4%B8%8D%E8%83%BD%E7%A2%B0"><span class="nav-number">11.1.</span> <span class="nav-text">15年交易经验总结的交易大忌：这些禁区，一条都不能碰</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%91%86%E8%84%B1%E6%8A%95%E8%B5%84%E9%99%B7%E9%98%B1%EF%BC%9A%E5%A6%82%E4%BD%95%E8%A7%84%E9%81%BF%E9%9F%AD%E8%8F%9C%E8%A2%AB%E6%94%B6%E5%89%B2%E7%9A%84%E5%91%BD%E8%BF%90"><span class="nav-number">11.2.</span> <span class="nav-text">摆脱投资陷阱：如何规避韭菜被收割的命运</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A7%A3%E8%AF%BB%E5%B7%B4%E8%8F%B2%E7%89%B9%E3%80%8A%E6%BB%9A%E9%9B%AA%E7%90%83%E3%80%8B%EF%BC%9A%E4%BB%8E15%E5%B9%B4%E4%BA%A4%E6%98%93%E7%BB%8F%E5%8E%86%E5%87%BA%E5%8F%91%E7%9C%8B%E4%BB%96%E7%9A%84%E6%8A%95%E8%B5%84%E5%93%B2%E5%AD%A6"><span class="nav-number">11.3.</span> <span class="nav-text">解读巴菲特《滚雪球》：从15年交易经历出发看他的投资哲学</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9%E9%9D%A0%E8%B0%B1%E7%9A%84%E5%A4%96%E6%B1%87%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0%EF%BC%9A%E7%9B%91%E7%AE%A1%E9%82%A3%E4%BA%9B%E4%BA%8B%E4%BD%A0%E5%BF%85%E9%A1%BB%E6%90%9E%E6%B8%85%E6%A5%9A"><span class="nav-number">11.4.</span> <span class="nav-text">如何选择靠谱的外汇交易平台：监管那些事你必须搞清楚</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%E7%94%A8%E9%94%99%E4%BA%86%EF%BC%9A%E6%AD%A3%E7%A1%AE%E5%BA%94%E7%94%A8%E6%95%88%E6%9E%9C%E5%80%8D%E5%A2%9E"><span class="nav-number">11.5.</span> <span class="nav-text">技术分析用错了：正确应用效果倍增</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%95%B0%E5%AD%97%E8%B4%A7%E5%B8%81%E5%B8%82%E5%9C%BA%E4%BA%A4%E6%98%93%E5%8E%9F%E5%88%99%E4%B8%8E%E7%89%B9%E5%BE%81%EF%BC%9A%E5%92%8C%E4%BC%A0%E7%BB%9F%E5%B8%82%E5%9C%BA%E6%9C%89%E5%93%AA%E4%BA%9B%E6%9C%AC%E8%B4%A8%E4%B8%8D%E5%90%8C"><span class="nav-number">11.6.</span> <span class="nav-text">数字货币市场交易原则与特征：和传统市场有哪些本质不同</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260309-causality-bias-trading-trap/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="你真的想知道市场涨跌的原因吗：因果思维是交易最大的陷阱 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          你真的想知道市场涨跌的原因吗：因果思维是交易最大的陷阱
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-03-09 12:00:00" itemprop="dateCreated datePublished" datetime="2026-03-09T12:00:00+08:00">2026-03-09</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>6.6k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>6 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/causality-bias-trading-trap/">https://www.xtradingtime.com/articles/causality-bias-trading-trap/</a></p>
+</blockquote>
+<ul>
+<li><p>引子</p>
+</li>
+<li><p>事后因果的本质：我们太擅长解释了</p>
+</li>
+<li><p>财经媒体卖的是什么：叙事，不是分析</p>
+</li>
+<li><p>「因为美元涨所以黄金跌」有多靠谱</p>
+</li>
+<li><p>市场真正的驱动力是什么</p>
+</li>
+<li><p>因果思维对交易决策的实际危害</p>
+</li>
+<li><p>「为什么涨了」和「下一步怎么走」是两个完全不同的问题</p>
+</li>
+<li><p>关注价格结构，而不是为走势找理由</p>
+</li>
+<li><p>如何从根本上改变你的分析框架</p>
+</li>
+<li><p>总结</p>
+</li>
+</ul>
+<p></p>
+<p>每次大跌之后，你打开财经新闻，总能找到一个完美的解释。每次大涨之后，同样有一个冠冕堂皇的理由在等着你。但你有没有想过：这些解释，到底在帮你赚钱，还是在帮你制造幻觉？</p>
+<h2 id="引子"><a href="#引子" class="headerlink" title="引子"></a>引子</h2><p>2023年3月，硅谷银行倒闭。</p>
+<p>事发当天，美股大跌，各路媒体立刻给出了标准答案：「因为硅谷银行爆雷，市场恐慌性抛售，所以美股大跌。」</p>
+<p>听起来非常合理，对不对？</p>
+<p>但问题来了：在硅谷银行事件发酵的前两周，美股已经悄悄下跌了4%。那时候媒体怎么说？「因为美联储加息预期升温，市场提前消化压力。」</p>
+<p>然后SVB真正爆雷，市场先跌了一天，然后强势反弹，三天后回到了比SVB爆雷前还高的位置。</p>
+<p>现在这个「因果」该怎么解释？「因为市场认为联储会暂停加息，所以反弹」，又一个完美的答案。</p>
+<p>这就是财经媒体的运作方式。任何结果，都有一个配套的原因。任何原因，都可以解释任何结果。</p>
+<p>你以为自己在理解市场，其实你只是在消费叙事。</p>
+<h2 id="事后因果的本质：我们太擅长解释了"><a href="#事后因果的本质：我们太擅长解释了" class="headerlink" title="事后因果的本质：我们太擅长解释了"></a>事后因果的本质：我们太擅长解释了</h2><p>人类大脑有一个根深蒂固的本能：把已发生的事件串成一条因果链。</p>
+<p>这不是缺陷，这是进化赋予我们的生存能力。原始人看到草丛晃动，大脑立刻建立因果链：「草动了，可能是猛兽，跑」。这个反射能力救了无数条命。</p>
+<p>但这个能力搬到金融市场上，就成了危险的障碍。</p>
+<p>心理学家把这种现象叫做「后见之明偏误」（Hindsight Bias）。研究发现，一件事发生之后，人们会下意识地认为这件事「本来就应该发生」，并且能够快速构建出一套「合理的逻辑」来支撑这个信念。</p>
+<p>更麻烦的是：这套事后构建的逻辑，会被大脑储存为「经验」，成为你下次做决策的依据。</p>
+<p>举个具体的例子。</p>
+<p>某一天黄金暴涨2%。你打开新闻，标题写着：「美元指数大跌，推动黄金大涨」。你点头，觉得学到了一个规律：美元跌，黄金涨。</p>
+<p>三个月后，美元指数再次大跌。你想起了这个「规律」，果断买入黄金。</p>
+<p>结果黄金横盘了两周，毫无动静。</p>
+<p>你困惑了：「这次美元也跌了，黄金怎么没涨？」</p>
+<p>然后你去找原因，很快又找到了：「因为市场担心衰退，避险需求下降，所以黄金没有跟随美元走」。</p>
+<p>一个新的解释，完美覆盖了之前那个「规律」的失效。</p>
+<p>这就是事后因果的本质：永远正确，但永远没用。</p>
+<h2 id="财经媒体卖的是什么：叙事，不是分析"><a href="#财经媒体卖的是什么：叙事，不是分析" class="headerlink" title="财经媒体卖的是什么：叙事，不是分析"></a>财经媒体卖的是什么：叙事，不是分析</h2><p>你有没有想过，财经媒体给出的那些「原因」，是怎么生产出来的？</p>
+<p>答案很简单：先等结果出来，再找理由。</p>
+<p>这不是阴谋论，这是商业模式。读者需要解释，媒体提供解释，解释越流畅越好听越能吸引阅读量。至于这个解释有没有预测价值，那不是媒体关心的问题，媒体关心的是今天的点击率。</p>
+<p>更深一层的问题是：金融市场上每时每刻都有数十万甚至数百万个变量在同步变动。美元汇率、利率预期、地缘政治、企业盈利、资金流向、情绪指数、大宗商品、债券收益率曲线……任何一个时间点，市场上「正在发生」的事情多到数不清。</p>
+<p>当行情发生的时候，你只需要从这堆变量里挑一个「最显眼的」，说它是原因，就完成了一篇分析报道。</p>
+<p>而且，无论你选哪个，都能讲出一套自洽的逻辑。</p>
+<p>美元涨了？「强美元压制风险资产，所以股市下跌。」 美元跌了？「美元走弱，流动性宽松，利好股市上涨。」 美元不动？「市场在等待更多信号，震荡整理。」</p>
+<p>一套解释框架，可以适配任何结果。这不是分析，这是语言游戏。</p>
+<h2 id="「因为美元涨所以黄金跌」有多靠谱"><a href="#「因为美元涨所以黄金跌」有多靠谱" class="headerlink" title="「因为美元涨所以黄金跌」有多靠谱"></a>「因为美元涨所以黄金跌」有多靠谱</h2><p>我们来认真看看「美元与黄金负相关」这个广泛流传的规律。</p>
+<p>这个相关性确实存在。从历史数据上看，美元指数和黄金价格之间确实有统计上的负相关关系，大概在-0.3到-0.5之间（满分是-1，即完全负相关）。</p>
+<p>但请注意两件事：</p>
+<p>第一，相关性不等于因果性。</p>
+<p>美元和黄金都受到一个共同的底层因素影响：市场对美国经济和货币政策的预期。当市场预期美联储要降息，美元下跌，同时黄金上涨，但这不是「美元跌导致黄金涨」，而是「同一个预期同时驱动了两个资产」。你看到的是相关，真正的驱动力是第三个变量。</p>
+<p>把相关性当作因果关系来交易，就像看到「冰淇淋销量上升，溺水事件也增加」，然后得出结论「吃冰淇淋导致溺水」，实际上两者都是夏天气温升高的结果。</p>
+<p>第二，相关性会随时间变化，甚至会反转。</p>
+<p>2022年，美联储激进加息，美元大涨，但黄金并没有大跌，而是在高位震荡，因为地缘政治风险（俄乌冲突）提供了额外的避险需求，打乱了原有的相关关系。</p>
+<p>2023年，美元下跌阶段，黄金大幅上涨；但在某些特定时段，美元和黄金出现了短暂的同向上涨。</p>
+<p>如果你机械地用「美元跌所以黄金涨」来交易，在某些时段会赚钱，在另一些时段会被打脸。更麻烦的是，你永远不知道自己现在处于哪个时段。</p>
+<p>这不是可以用来建立交易优势的规律。这是一个统计上勉强成立、实战中充满噪音的弱相关关系，被包装成了听起来很有道理的「因果规律」。</p>
+<h2 id="市场真正的驱动力是什么"><a href="#市场真正的驱动力是什么" class="headerlink" title="市场真正的驱动力是什么"></a>市场真正的驱动力是什么</h2><p>如果不是单一的原因驱动市场，那市场到底是怎么动的？</p>
+<p>答案不那么性感，但更接近真相：市场是所有参与者预期的实时博弈结果。</p>
+<p>把这句话拆开来看。</p>
+<p>一个资产当前的价格，不是由「这个资产值多少钱」决定的，而是由「所有愿意买和愿意卖的人，在这一刻愿意成交的最高价和最低价」决定的。</p>
+<p>每一个买家和卖家，都在用自己对未来的判断来行动。但每个人掌握的信息不同，对同一条信息的解读不同，风险偏好不同，持仓成本不同，交易周期不同。</p>
+<p>美联储加息0.25%这条信息发出来，有人认为这是鹰派信号，会卖出；有人认为这是「加息接近尾声」的信号，会买入；有人认为这在预期之内，价格不会动。这三拨人同时在市场里博弈，最终形成的价格走势，是这三种力量叠加的结果，而不是某一个「原因」决定的。</p>
+<p>更复杂的是，预期本身会影响价格，而价格变化又会改变预期。</p>
+<p>这就是市场的反身性（Reflexivity），索罗斯用了整本书来解释这个概念。当价格开始上涨，更多人看到上涨，会产生进一步上涨的预期，于是更多人买入，推动价格进一步上涨。这个正反馈循环会一直持续，直到某个临界点被打破。</p>
+<p>在这种机制下，「是什么导致市场上涨」本身就是一个错误的问题。准确的描述是：多重因素叠加了某种多头优势，博弈结果偏向买方，于是价格上涨。等这个叠加的优势消失或反转，价格就会停止或转向。</p>
+<p>没有单一原因。每个「原因」都同时是结果，每个结果都在成为下一步的原因。</p>
+<h2 id="因果思维对交易决策的实际危害"><a href="#因果思维对交易决策的实际危害" class="headerlink" title="因果思维对交易决策的实际危害"></a>因果思维对交易决策的实际危害</h2><p>说清楚了理论，我们来看因果思维在实战中会怎么伤害你。</p>
+<p>第一个危害：让你相信「找到原因&#x3D;能预测结果」。</p>
+<p>一旦你接受「美联储降息所以股市涨」这类框架，你就会开始追逐宏观事件来预测市场方向。每次重要数据公布前，你开始分析「如果数据好，市场会怎样；如果数据差，市场会怎样」。</p>
+<p>但问题在于，你不知道当前的市场预期里已经包含了多少对「好数据」的定价。有时候数据很好，但因为已经被充分预期，市场反而下跌（「Buy the rumor, sell the news」）。有时候数据很差，但因为市场预期更差，反而出现超预期的反弹。</p>
+<p>这种情况在专业交易者那里叫做「预期管理博弈」。你光盯着数据本身，永远搞不清楚这层游戏。</p>
+<p>第二个危害：让你对失败的交易做出错误归因。</p>
+<p>你做多黄金，亏损了。你开始寻找原因：「因为美元涨了，所以黄金跌了，我做多是错的。」</p>
+<p>但实际情况可能是：你的方向判断没有问题，只是进场位置不好，止损设得太近，在正常回调中被扫出去了。</p>
+<p>因果思维会让你把「时机问题」归结为「方向判断错误」，于是你下次遇到类似条件时，会对做多黄金产生心理障碍。这个错误的归因，会在你的决策系统里积累成偏见。</p>
+<p>第三个危害：让你的分析越做越复杂，但盈利能力不增反降。</p>
+<p>一旦相信因果分析有效，你就会不停往分析框架里加变量。从关注美元，到关注美联储措辞，到关注实际利率，到关注美国财政赤字，到关注中国经济数据……变量越堆越多，系统越来越复杂。</p>
+<p>但复杂性本身不产生优势。在一个噪音极多的系统里，增加变量往往会增加噪音，而不是提升信号质量。那些真正稳定盈利的交易者，往往使用的框架比你想象中简单得多，他们的优势不在于「知道更多原因」，而在于「对价格结构有更清晰的认知」。</p>
+<h2 id="「为什么涨了」和「下一步怎么走」是两个完全不同的问题"><a href="#「为什么涨了」和「下一步怎么走」是两个完全不同的问题" class="headerlink" title="「为什么涨了」和「下一步怎么走」是两个完全不同的问题"></a>「为什么涨了」和「下一步怎么走」是两个完全不同的问题</h2><p>这是很多交易者混淆的核心误区。</p>
+<p>「为什么涨了」是一个描述性问题，回答的是已经发生的事实。 「下一步怎么走」是一个预测性问题，回答的是尚未发生的可能性。</p>
+<p>这两个问题，用的是完全不同的工具。</p>
+<p>解释「为什么涨了」，你需要事后分析、归因框架、叙事逻辑。 判断「下一步怎么走」，你需要概率评估、结构分析、风险管理。</p>
+<p>财经媒体非常擅长前者，因为那是他们的核心产品。但他们对后者几乎毫无帮助，因为那需要严肃的概率分析，而不是好听的故事。</p>
+<p>交易者的问题在于，把前者当作后者在用。</p>
+<p>「美元在走强，所以做空黄金。」，这是用事后归因来指导预测，是两种工具的混用。</p>
+<p>一个更正确的问法应该是：「当前价格结构呈现出什么特征？这种特征在历史上出现后，有多大概率出现上涨，多大概率出现下跌？如果上涨我怎么做，如果下跌我怎么做？」</p>
+<p>注意，这个问法里没有「原因」。你不需要知道「为什么」，你只需要知道「是什么」和「做什么」。</p>
+<h2 id="关注价格结构，而不是为走势找理由"><a href="#关注价格结构，而不是为走势找理由" class="headerlink" title="关注价格结构，而不是为走势找理由"></a>关注价格结构，而不是为走势找理由</h2><p>说了这么多否定，我们来说点正向的：那交易者应该关注什么？</p>
+<p>价格结构。</p>
+<p>价格结构是指价格在图表上留下的客观痕迹：高点、低点、支撑、阻力、趋势线、成交量分布、波动收缩与扩张……</p>
+<p>这些东西不依赖于「原因」的解释。价格就在那里，结构就在那里，你能看到的所有参与者已经用真金白银投票的结果，都浓缩在这张图上。</p>
+<p>一个支撑位之所以有效，不是因为「某个理由让买家在那里买入」，而是因为历史上价格在那个区域被反复承接，说明在那个价格区间存在真实的买方力量。这个逻辑不依赖于任何宏观叙事，它直接来自市场本身的运作记录。</p>
+<p>当价格接近一个关键支撑位，同时成交量开始萎缩，同时出现一根典型的下影线K线，这是一个可以量化的、有统计意义的信号组合，不是因为你理解了「背后的原因」，而是因为这个组合在历史上出现过足够多次，下一步的概率分布是可以评估的。</p>
+<p>这才是交易决策的基础：概率分布，不是因果解释。</p>
+<p>你不需要知道「市场为什么会在那里反转」，你只需要知道「在这种结构下，市场有多大概率继续下跌，有多大概率反转，我能承受的风险是多少，如果反转我的收益是多少」。</p>
+<p>把这些数字算清楚，比读一百篇分析报道更有价值。</p>
+<h2 id="如何从根本上改变你的分析框架"><a href="#如何从根本上改变你的分析框架" class="headerlink" title="如何从根本上改变你的分析框架"></a>如何从根本上改变你的分析框架</h2><p>你现在可能会想：「道理我懂，但我怎么做到不去关注那些’原因’？」</p>
+<p>三个具体的操作建议。</p>
+<p>第一，停止阅读解释性财经新闻。</p>
+<p>不是叫你停止了解宏观，而是停止阅读那种「因为A所以B」的财经分析文章。你需要了解的宏观信息（利率水平、通胀数据、重要政策），直接看一手数据，看美联储官网，看经济数据网站，不要通过媒体的叙事框架来过滤这些信息。</p>
+<p>第二，建立一套基于价格结构的判断语言。</p>
+<p>把你日常说话里的「因为」换成「观察到」。</p>
+<p>不是「因为美元在走弱，我看多黄金」，而是「观察到黄金在关键支撑位出现了多根下影线，成交量收缩，我判断下跌动能减弱，在XX位置设置触发条件做多，止损在YY」。</p>
+<p>这两套语言来自于完全不同的思维系统。前者是因果思维，后者是结构思维。把语言换过来，思维就会跟着变。</p>
+<p>第三，对每一笔交易做结构性复盘，而不是原因性复盘。</p>
+<p>亏损后不要问「我为什么亏了」，要问「我的进场有没有符合预设的结构条件？我的止损设置是否合理？这次亏损是系统正常运作的概率损耗，还是我违反了自己的规则？」</p>
+<p>盈利后也一样：「这次赚到钱，是因为我的结构判断准确，还是运气成分更大？」</p>
+<p>把复盘的焦点从「找原因」换成「看规则执行」，你的交易进步速度会快很多。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>因果思维是人类认知的默认模式，它在很多场合是有用的。但在金融市场这个充满噪音、多变量叠加、参与者预期相互影响的复杂系统里，因果思维会制造幻觉，让你相信「只要找到原因，就能预测结果」。</p>
+<p>这个幻觉代价极高。</p>
+<p>真相是：市场没有单一原因。每次走势都是多重因素叠加博弈的结果。财经媒体给你的解释，是用来消费的叙事，不是用来交易的工具。</p>
+<p>专业交易者不问「市场为什么涨」，他们问「当前结构告诉我什么，概率分布是什么，我的下一步动作是什么」。</p>
+<p>从追逐原因，到关注结构。这一步转变，比学任何技术指标都重要。</p>
+<p>结尾金句：你不需要知道市场为什么动，你需要知道它动了之后你怎么做。</p>
+<p>如果这篇文章对你有帮助，点个「在看」让更多交易者看到。</p>
+<p>有问题欢迎在评论区交流，我会逐条回复。</p>
+<p>往期精选：</p>
+<ul>
+<li><p>交易世界中的概率与因果</p>
+</li>
+<li><p>放弃预测之后我的账户开始赚钱了</p>
+</li>
+<li><p>分析思维vs交易思维：为什么你分析对了还亏钱</p>
+</li>
+</ul>
+<p>免责声明：本文内容仅供学习交流，不构成任何投资建议。交易有风险，入市需谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="K线模拟复盘训练"><a href="#K线模拟复盘训练" class="headerlink" title="K线模拟复盘训练"></a>K线模拟复盘训练</h3><p>用历史行情逐根K线推演，练到你能在没有后视镜的情况下做决策</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="15年交易经验总结的交易大忌：这些禁区，一条都不能碰"><a href="#15年交易经验总结的交易大忌：这些禁区，一条都不能碰" class="headerlink" title="15年交易经验总结的交易大忌：这些禁区，一条都不能碰"></a>15年交易经验总结的交易大忌：这些禁区，一条都不能碰</h3><p>做交易这些年，我见过太多人在同一个地方翻车。不是因为他们不聪明，也不是因为他们不努力，而是因为他们碰了不该碰的东西。 引子：有些错误，代价是不可逆的 交易里有两类错误。 第一类错误，是最好不要这样做的错误。比如追涨杀跌、频繁换策略、看太多分析师意见、一天盯盘十几个小时……这些行为会拖累你的表现，但不会直接把你打出局。你还有机会复盘、改正、重新来过。 第二类错误，是绝对不能</p>
+<h3 id="摆脱投资陷阱：如何规避韭菜被收割的命运"><a href="#摆脱投资陷阱：如何规避韭菜被收割的命运" class="headerlink" title="摆脱投资陷阱：如何规避韭菜被收割的命运"></a>摆脱投资陷阱：如何规避韭菜被收割的命运</h3><p>你不是不够聪明，也不是运气太差，你只是没意识到，你在一个精心设计的系统里，而这个系统的目标，就是让你把钱交出来。 引子 我问你几个问题，如实回答就好。 你有没有因为朋友说这只股最近很猛就买进去？有没有在一根大阳线之后追进去，跌了10%才开始后悔？有没有在账户亏了30%以后，觉得再等等，总会涨回来的，然后越等越深？ 如果有，你不是个例。 A股有两亿散户，90%</p>
+<h3 id="解读巴菲特《滚雪球》：从15年交易经历出发看他的投资哲学"><a href="#解读巴菲特《滚雪球》：从15年交易经历出发看他的投资哲学" class="headerlink" title="解读巴菲特《滚雪球》：从15年交易经历出发看他的投资哲学"></a>解读巴菲特《滚雪球》：从15年交易经历出发看他的投资哲学</h3><p>巴菲特是有史以来最成功的投资者之一，没有任何争议。但这不意味着他的方法适合你。把他的方法直接套用在自己身上，可能是很多散户在投资上犯的最昂贵的错误之一。 引子 《滚雪球》是巴菲特唯一授权的传记。一千多页，从他七岁开始做生意讲到他七十多岁时的伯克希尔·哈撒韦。读完它，你会对这个人有一种发自内心的佩服，不只是因为他有钱，而是因为他几十年如一日地坚持了一套简单但极度反人性的方法论</p>
+<h3 id="如何选择靠谱的外汇交易平台：监管那些事你必须搞清楚"><a href="#如何选择靠谱的外汇交易平台：监管那些事你必须搞清楚" class="headerlink" title="如何选择靠谱的外汇交易平台：监管那些事你必须搞清楚"></a>如何选择靠谱的外汇交易平台：监管那些事你必须搞清楚</h3><p>很多人在外汇市场亏钱，不是因为技术差，而是一开始就选错了平台。这个错误本身不会让你输掉一笔交易，它会让你在系统层面上就输掉了，你的钱可能出不来，你的订单可能被操控，你投诉无门。 引子 我认识一个交易者，在某个平台做了将近两年。技术不算差，胜率有，系统也搭出来了。 但有一天他突然发现出金申请被一直挂起，客服起初说系统维护，然后说合规审核，再然后，没有再然后了。网</p>
+<h3 id="技术分析用错了：正确应用效果倍增"><a href="#技术分析用错了：正确应用效果倍增" class="headerlink" title="技术分析用错了：正确应用效果倍增"></a>技术分析用错了：正确应用效果倍增</h3><p>技术分析本身没有问题，问题在于你把它用倒了。你在用结果来预测原因，用现象来驱动决策，然后不断困惑为什么复盘时灵、实盘时废。这篇文章把三种最常见的错误用法和正确的替代方案摆在一起，让你看清楚差距在哪里。 引子 很多人学技术分析的路径是这样的： 先看到一本书或者一个视频，说均线金叉是买入信号。回去看历史K线，确实，很多金叉之后行情涨了。然后兴冲冲去实盘，按信号操作，结果发现三</p>
+<h3 id="数字货币市场交易原则与特征：和传统市场有哪些本质不同"><a href="#数字货币市场交易原则与特征：和传统市场有哪些本质不同" class="headerlink" title="数字货币市场交易原则与特征：和传统市场有哪些本质不同"></a>数字货币市场交易原则与特征：和传统市场有哪些本质不同</h3><p>把做股票的方法直接套用到加密货币，结果往往是亏到怀疑人生。不是技术不行，是你进错了战场，却拿着一张错误的地图在走。 引子 有个在A股做了十年的老股民，2021年牛市高峰入场加密货币。 他有一套成熟的操作逻辑：等缩量横盘，等均线金叉，等MACD底背离。这套方法在A股让他赚了不少，进场时信心满满。 然后他发现，这里的行情就像一个喝醉了的人在走路，方向是有的，但每一步都充满</p>
+<p>配套免费工具</p>
+<p>K线模拟复盘训练</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E4%BA%A4%E6%98%93%E5%BF%83%E7%90%86/" rel="tag"># 交易心理</a>
+              <a href="/tags/%E9%BB%84%E9%87%91/" rel="tag"># 黄金</a>
+              <a href="/tags/%E7%BE%8E%E8%82%A1/" rel="tag"># 美股</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260309-chart-patterns-human-psychology-collective/" rel="prev" title="图表形态是人性的集合">
+                  <i class="fa fa-angle-left"></i> 图表形态是人性的集合
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260309-capital-requirements-market-entry/" rel="next" title="参与一个市场需要准备多少资金：不只是入场门槛的问题">
+                  参与一个市场需要准备多少资金：不只是入场门槛的问题 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

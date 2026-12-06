@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;signal-quality-score-position-tiers&#x2F;   一、仓位公式解决了「亏多少」，没解决「这一笔配不配用满」  二、先划清边界：站内已有的几张表各管什么  三、五项质量维度，每项只判 0 或 1  四、为什么是二值，不是 0 到 5 分  五、阈值必须用自己的品种量出来  六、三档映射：满">
+<meta property="og:type" content="article">
+<meta property="og:title" content="同样的入场信号该不该下同样的仓位：五项质量分只判 0 或 1，映射三档仓位">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260916-signal-quality-score-position-tiers/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;signal-quality-score-position-tiers&#x2F;   一、仓位公式解决了「亏多少」，没解决「这一笔配不配用满」  二、先划清边界：站内已有的几张表各管什么  三、五项质量维度，每项只判 0 或 1  四、为什么是二值，不是 0 到 5 分  五、阈值必须用自己的品种量出来  六、三档映射：满">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-16T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.882Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="仓位管理">
+<meta property="article:tag" content="图表形态">
+<meta property="article:tag" content="止损">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260916-signal-quality-score-position-tiers/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260916-signal-quality-score-position-tiers/","path":"交易/20260916-signal-quality-score-position-tiers/","title":"同样的入场信号该不该下同样的仓位：五项质量分只判 0 或 1，映射三档仓位"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>同样的入场信号该不该下同样的仓位：五项质量分只判 0 或 1，映射三档仓位 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%BB%93%E4%BD%8D%E5%85%AC%E5%BC%8F%E8%A7%A3%E5%86%B3%E4%BA%86%E3%80%8C%E4%BA%8F%E5%A4%9A%E5%B0%91%E3%80%8D%EF%BC%8C%E6%B2%A1%E8%A7%A3%E5%86%B3%E3%80%8C%E8%BF%99%E4%B8%80%E7%AC%94%E9%85%8D%E4%B8%8D%E9%85%8D%E7%94%A8%E6%BB%A1%E3%80%8D"><span class="nav-number">1.</span> <span class="nav-text">一、仓位公式解决了「亏多少」，没解决「这一笔配不配用满」</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%85%88%E5%88%92%E6%B8%85%E8%BE%B9%E7%95%8C%EF%BC%9A%E7%AB%99%E5%86%85%E5%B7%B2%E6%9C%89%E7%9A%84%E5%87%A0%E5%BC%A0%E8%A1%A8%E5%90%84%E7%AE%A1%E4%BB%80%E4%B9%88"><span class="nav-number">2.</span> <span class="nav-text">二、先划清边界：站内已有的几张表各管什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E4%BA%94%E9%A1%B9%E8%B4%A8%E9%87%8F%E7%BB%B4%E5%BA%A6%EF%BC%8C%E6%AF%8F%E9%A1%B9%E5%8F%AA%E5%88%A4-0-%E6%88%96-1"><span class="nav-number">3.</span> <span class="nav-text">三、五项质量维度，每项只判 0 或 1</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E4%BA%8C%E5%80%BC%EF%BC%8C%E4%B8%8D%E6%98%AF-0-%E5%88%B0-5-%E5%88%86"><span class="nav-number">4.</span> <span class="nav-text">四、为什么是二值，不是 0 到 5 分</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E9%98%88%E5%80%BC%E5%BF%85%E9%A1%BB%E7%94%A8%E8%87%AA%E5%B7%B1%E7%9A%84%E5%93%81%E7%A7%8D%E9%87%8F%E5%87%BA%E6%9D%A5"><span class="nav-number">5.</span> <span class="nav-text">五、阈值必须用自己的品种量出来</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E4%B8%89%E6%A1%A3%E6%98%A0%E5%B0%84%EF%BC%9A%E6%BB%A1%E5%88%86%E3%80%81%E7%BC%BA%E4%B8%80%E9%A1%B9%E3%80%81%E5%85%B6%E4%BD%99"><span class="nav-number">6.</span> <span class="nav-text">六、三档映射：满分、缺一项、其余</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E6%89%93%E5%88%86%E5%BF%85%E9%A1%BB%E5%9C%A8%E4%B8%8B%E5%8D%95%E5%89%8D%E5%AE%8C%E6%88%90%EF%BC%8C%E8%80%8C%E4%B8%94%E8%A6%81%E8%AE%B0%E5%8E%9F%E5%A7%8B%E6%95%B0%E5%80%BC"><span class="nav-number">7.</span> <span class="nav-text">七、打分必须在下单前完成，而且要记原始数值</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E3%80%81%E3%80%8C%E4%B8%8D%E5%81%9A%E3%80%8D%E8%BF%99%E4%B8%80%E6%A1%A3%E5%BF%85%E9%A1%BB%E7%9C%9F%E7%9A%84%E5%AD%98%E5%9C%A8"><span class="nav-number">8.</span> <span class="nav-text">八、「不做」这一档必须真的存在</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B9%9D%E3%80%81%E7%94%A8-50-%E7%AC%94%E5%8E%86%E5%8F%B2%E4%BA%A4%E6%98%93%E9%AA%8C%E8%AF%81%E8%BF%99%E5%BC%A0%E8%A1%A8%EF%BC%8C%E8%83%BD%E5%BE%97%E5%88%B0%E4%BB%80%E4%B9%88%E5%92%8C%E5%BE%97%E4%B8%8D%E5%88%B0%E4%BB%80%E4%B9%88"><span class="nav-number">9.</span> <span class="nav-text">九、用 50 笔历史交易验证这张表，能得到什么和得不到什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E3%80%81%E5%88%A4%E6%8D%AE%E6%B8%85%E5%8D%95"><span class="nav-number">10.</span> <span class="nav-text">十、判据清单</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%93%E4%BD%8D%E8%AE%A1%E7%AE%97%E5%AE%9E%E9%AA%8C%E5%AE%A4"><span class="nav-number">10.1.</span> <span class="nav-text">仓位计算实验室</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">10.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">11.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">12.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E5%B9%B4%E6%B2%A1%E7%A8%B3%E5%AE%9A%E7%9B%88%E5%88%A9%E6%80%8E%E4%B9%88%E9%87%8D%E6%96%B0%E5%BC%80%E5%A7%8B%EF%BC%9A%E5%9B%9B%E4%B8%AA%E9%98%B6%E6%AE%B5%EF%BC%8C%E6%AF%8F%E9%98%B6%E6%AE%B5%E6%9C%89%E6%AF%95%E4%B8%9A%E6%9D%A1%E4%BB%B6"><span class="nav-number">12.1.</span> <span class="nav-text">三年没稳定盈利怎么重新开始：四个阶段，每阶段有毕业条件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E8%AE%A1%E5%88%92%E6%80%8E%E4%B9%88%E5%86%99%EF%BC%9A%E5%BC%80%E4%BB%93%E5%89%8D%E5%BF%85%E9%A1%BB%E8%90%BD%E7%BA%B8%E7%9A%84-5-%E4%B8%AA%E6%A0%B8%E5%BF%83%E6%A8%A1%E5%9D%97%E4%B8%8E%E6%89%A7%E8%A1%8C%E6%B8%85%E5%8D%95"><span class="nav-number">12.2.</span> <span class="nav-text">交易计划怎么写：开仓前必须落纸的 5 个核心模块与执行清单</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8C%89%E6%B3%A2%E5%8A%A8%E7%8E%87%E7%BC%A9%E6%94%BE%E4%BB%93%E4%BD%8D%EF%BC%9A%E4%B8%80%E4%B8%AA%E5%85%AC%E5%BC%8F%EF%BC%8C%E4%BA%94%E4%B8%AA%E5%93%81%E7%A7%8D%E5%AE%9E%E6%B5%8B%EF%BC%8C%E5%85%AD%E6%88%90%E6%97%B6%E9%97%B4%E4%B8%8D%E6%94%B9%E4%BB%93%E4%BD%8D"><span class="nav-number">12.3.</span> <span class="nav-text">按波动率缩放仓位：一个公式，五个品种实测，六成时间不改仓位</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%9A%E5%93%81%E7%A7%8D%E5%90%8C%E6%97%B6%E5%BC%80%E4%BB%93%E7%9A%84%E4%BB%93%E4%BD%8D%E6%80%8E%E4%B9%88%E7%AE%97%EF%BC%9A%E7%94%A8%E9%A3%8E%E9%99%A9%E9%A2%84%E7%AE%97%E6%B1%A0%EF%BC%8C4-%E4%B8%AA%E7%9B%B8%E5%85%B3%E5%93%81%E7%A7%8D%E7%AD%89%E4%BA%8E-3-69-%E7%AC%94%E7%9A%84%E9%A3%8E%E9%99%A9"><span class="nav-number">12.4.</span> <span class="nav-text">多品种同时开仓的仓位怎么算：用风险预算池，4 个相关品种等于 3.69 笔的风险</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BF%9E%E4%BA%8F%E6%9C%9F%E7%94%A8%E5%A4%9A%E5%A4%A7%E4%BB%93%E4%BD%8D%E6%81%A2%E5%A4%8D%EF%BC%9A1-4-%E4%BB%93%E8%B7%91%E6%BB%A1-20-%E7%AC%94%EF%BC%8C%E6%9C%80%E5%9D%8F%E6%83%85%E5%86%B5%E5%8F%AA%E5%86%8D%E4%BA%8F-5"><span class="nav-number">12.5.</span> <span class="nav-text">连亏期用多大仓位恢复：1&#x2F;4 仓跑满 20 笔，最坏情况只再亏 5%</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%93%E4%BD%8D%E4%B9%9F%E8%AF%A5%E5%88%86369%E7%AD%89%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E9%87%8D%E4%BB%93%E4%B8%8D%E4%B8%80%E5%AE%9A%E4%BA%8F%EF%BC%8C%E8%BD%BB%E4%BB%93%E4%B8%8D%E4%B8%80%E5%AE%9A%E8%B5%9A"><span class="nav-number">12.6.</span> <span class="nav-text">仓位也该分369等：为什么重仓不一定亏，轻仓不一定赚</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260916-signal-quality-score-position-tiers/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="同样的入场信号该不该下同样的仓位：五项质量分只判 0 或 1，映射三档仓位 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          同样的入场信号该不该下同样的仓位：五项质量分只判 0 或 1，映射三档仓位
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-16 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-16T12:00:00+08:00">2026-09-16</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>7.2k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>7 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/signal-quality-score-position-tiers/">https://www.xtradingtime.com/articles/signal-quality-score-position-tiers/</a></p>
+</blockquote>
+<ul>
+<li><p>一、仓位公式解决了「亏多少」，没解决「这一笔配不配用满」</p>
+</li>
+<li><p>二、先划清边界：站内已有的几张表各管什么</p>
+</li>
+<li><p>三、五项质量维度，每项只判 0 或 1</p>
+</li>
+<li><p>四、为什么是二值，不是 0 到 5 分</p>
+</li>
+<li><p>五、阈值必须用自己的品种量出来</p>
+</li>
+<li><p>六、三档映射：满分、缺一项、其余</p>
+</li>
+<li><p>七、打分必须在下单前完成，而且要记原始数值</p>
+</li>
+<li><p>八、「不做」这一档必须真的存在</p>
+</li>
+<li><p>九、用 50 笔历史交易验证这张表，能得到什么和得不到什么</p>
+</li>
+<li><p>十、判据清单</p>
+</li>
+</ul>
+<p>同一个形态，这个月出现了两次。第一次收在关键位上方，逆向影线很短，成交量比前几根明显放大，止损位就在下方不远处，上一级周期同向。第二次形状几乎一样，但收盘缩回了原区间，影线占了大半根，成交量比平时还小，上一级周期正在反向走。多数人这两笔下同一个仓位，背后有个没说出口的假设：两笔胜算一样。这篇给一张五项质量分表，每项只判 0 或 1，分数映射到三档仓位，并把「为什么是二值」「为什么是三档」「阈值凭什么是这个数」逐个讲清楚。</p>
+<h2 id="一、仓位公式解决了「亏多少」，没解决「这一笔配不配用满」"><a href="#一、仓位公式解决了「亏多少」，没解决「这一笔配不配用满」" class="headerlink" title="一、仓位公式解决了「亏多少」，没解决「这一笔配不配用满」"></a>一、仓位公式解决了「亏多少」，没解决「这一笔配不配用满」</h2><p>站内一笔交易该用多少仓位给的是核心公式：仓位由账户风险额度除以止损距离反推，它把「三成仓」这种没有信息量的说法换成了有明确风险含义的数。但公式里有个参数是拍下来的：风险额度取多少。绝大多数人把它定成常数，每笔都按同一比例算。公式回答了「亏多少」，没有回答「这一笔值不值得用满这个额度」。</p>
+<p>按波动率缩放仓位在这个额度外面乘了一层系数，管的是市场环境的胀缩，和信号本身长什么样无关。这篇补的是另一层：同一个品种、同一个波动环境、同一个形态，信号本身的成色好坏应该反映到仓位上。</p>
+<p>这个想法本身不新。高质量交易的真相讲过四重对齐和 A 级 B 级 C 级机会，仓位也该分369等讲过机会分级和仓位分级要匹配，交易信号是提醒不是命令讲过仓位大小是位置层面的事。三篇回答的都是「该不该分级」，答案是该。这篇回答下一个：怎么把分级做成一张两个人填能填出同一结果的表。 说「位置极佳」「信号不够明确」，每个人心里的尺子不一样，同一个人在赚钱和亏钱时尺子还会变。表要能对抗这一点，才有资格定仓位。</p>
+<h2 id="二、先划清边界：站内已有的几张表各管什么"><a href="#二、先划清边界：站内已有的几张表各管什么" class="headerlink" title="二、先划清边界：站内已有的几张表各管什么"></a>二、先划清边界：站内已有的几张表各管什么</h2><p>站内已有好几套打分和判定的东西，容易混。拿只评执行的表去定仓位，或者拿单形态的通过门槛去当质量分，都会得出错的仓位。</p>
+<p>和执行打分的边界最要紧。 那张表只打执行不打信号，事后打，用途是复盘纪律。这张表反过来：只打信号不打执行，下单之前打完。两张表的分数不能加也不能比。一笔执行满分的交易完全可以质量分很低，那说明你严格按规则做了一笔本来就不该做的单子。</p>
+<p>和盘前三道题是相乘关系，不是替代关系。 那三道题算「今天的你」能承受多大档位，和信号无关；这张表算「这个信号」值多大档位，和你睡得好不好无关。两个系数独立，下单取更小那档。满分信号出现在你连亏第四笔那天，仓位仍要按今天的档位压下来。</p>
+<p>和形态判定表、涨停打分表的边界是输出不同。 那几张表回答的都是做不做，这张表假设你已拿到一个成立的信号，问它成色如何。形态不成立的东西根本进不了表，不是在表里得零分。涨停表还是 A股专用，这张表的五个维度在任何有 K 线和成交量的品种上都能算。</p>
+<h2 id="三、五项质量维度，每项只判-0-或-1"><a href="#三、五项质量维度，每项只判-0-或-1" class="headerlink" title="三、五项质量维度，每项只判 0 或 1"></a>三、五项质量维度，每项只判 0 或 1</h2><p>每一项的判定结果只有两种：得 1 分，或者得 0 分。没有 0.5，没有「勉强算」。</p>
+<p>第一项，收盘位置。 收在形态所指的关键方向上得 1 分，收盘价又缩回形态发生前那个区间里得 0 分。盘中冲出去又收回来和冲出去并守住是两件事。这项不需要阈值，区间边界在你画形态时就标出来了。</p>
+<p>第二项，逆向影线占比。 逆向影线指和你交易方向相反的那一端：做多看上影线，做空看下影线。它的长度除以整根全幅，比例低于你自己量出来的阈值得 1 分，否则 0 分。判的是有没有明显的反向压力。</p>
+<p>第三项，量能倍数。 这根 K 线的成交量除以前面 N 根的平均成交量。N 和倍数阈值都要自己量，做法见下节。判的是这个动作背后有没有真实的参与。</p>
+<p>第四项，到止损位的距离。 从计划入场价到计划止损位，这段距离占价格的百分比。判定是一个区间不是一条线：太近会被日常噪声扫掉，太远盈亏比会塌掉，两头都是 0 分。落在你自己量出来的区间里才得 1 分。 这项是把交易信号是提醒不是命令里「位置决定赔率」量化成可判定的条件。</p>
+<p>第五项，多周期一致性。 上一级周期同向得 1 分，反向或方向不明得 0 分。哪个算上一级周期要提前写死，不能这笔看日线下笔看 4 小时。方向不明也判 0 分，否则震荡期里所有信号都会在这项上白拿一分。</p>
+<p>五项满分 5 分。</p>
+<h2 id="四、为什么是二值，不是-0-到-5-分"><a href="#四、为什么是二值，不是-0-到-5-分" class="headerlink" title="四、为什么是二值，不是 0 到 5 分"></a>四、为什么是二值，不是 0 到 5 分</h2><p>这是这张表最容易被改坏的地方。几乎每个人第一次看到都会想：影线占比明明是连续的数，判成 0 或 1 太粗糙，不如按程度给 0 到 2 分。不要这么改。理由只有一个，但它足够：二值判定是为了让分数可复核。 也就是同一根 K 线、同一份数据，换个人来打，或者你自己一个月后再打，得出的分必须一样。</p>
+<p>判定「影线占比是不是低于某个数」，两个人算出来一定一样，它只涉及读数和比较。判定「这根影线算长还是算中等」，两个人经常不一样，它涉及一个没写下来的参照系。分程度看起来更精细，实际上是把没写下来的东西塞进了分数里。</p>
+<p>严重的地方在于这不是随机误差，是有方向的误差。想做这一笔时你会把中等判成偏好，犹豫时会把同样的中等判成偏低。程度分给了这种倾斜一个合法的出口，而且因为只体现为半分的差别，事后回看完全看不出哪一笔被自己抬过分。</p>
+<p>二值堵死的正是这个出口。一项要么满足要么不满足，想抬分只能去改阈值，而改阈值是必须写下来、会影响后面所有交易的动作，代价大得多，也容易被自己抓到。附带好处是二值让这张表可以回算：原始数值都记着（第七节讲），阈值改了历史交易能重打；记成「这根影线给 1.5 分」的话，阈值一改就什么也算不了。</p>
+<h2 id="五、阈值必须用自己的品种量出来"><a href="#五、阈值必须用自己的品种量出来" class="headerlink" title="五、阈值必须用自己的品种量出来"></a>五、阈值必须用自己的品种量出来</h2><p>第二、三、四项都需要阈值。不要抄任何通用数字，包括不要抄这篇文章里的数字，这篇也不会给。</p>
+<p>理由是分布差异。影线占比和量能倍数的分布，在外汇、黄金、美股、A股、加密货币上差别非常大：外汇主要货币对的日内影线普遍偏短，加密货币动辄占掉大半根；A股有涨跌停板，量能倍数的分布形状和没有涨跌停的品种完全不同。</p>
+<p>把别的品种的阈值搬过来，结果只有两种，都是废的：太松，几乎每个信号这项都得 1 分，这项等于不存在；太紧，几乎没有信号能拿到这分，这项变成固定扣分。 两种情况下这项都不再区分任何东西，但你看不出来，因为表照样在出分。</p>
+<p>正确做法是从自己的数据里量，五步。</p>
+<p>第一步，取样本，只取同类样本。 打开你实际交易的品种和周期，往回取近 100 根 K 线，只挑出符合你这个信号形态的那些。如果只挑出五六根，就往回多取，取到 30 根以上为止。拿全部 K 线去量是常见错误，量出来的是这个品种的普遍形态，不是你这个信号的形态。</p>
+<p>第二步，把要量的数算成一列。 影线占比是逆向影线除以全幅，量能倍数是该根成交量除以前 N 根均量，用表格软件拉公式就行。N 先固定成一个数，比如跟你判断趋势那条均线的周期一致，不要在这步纠结。</p>
+<p>第三步，排序看分布。 把这列从小到大排，看中位数和四分之一分位在哪。阈值起点取在让大约三分之一到一半的同类样本能通过的位置。 让九成通过，这项不筛任何东西；只有一成通过，这项会把绝大部分信号打成缺项，最后你会因为没单可做而把整张表扔掉。</p>
+<p>第四步，第四项的区间两端各量一次。 下界看噪声：把近 100 根 K 线的单根振幅算出来取一个偏高的分位数，止损距离至少要盖过它，否则日常波动就能碰到。上界看盈亏比：用这个信号历史上实际能走到的幅度，除以你要求的最低盈亏比。两个数都来自你自己的记录。</p>
+<p>第五步，写下来，记下量的日期和样本区间。 品种的波动特征会变，阈值不是永久的。但改阈值必须是有记录的动作，不是某笔交易前临时松一格。复量周期要固定，比如每季度一次，到点就量，不是觉得最近打分不顺手就去量。</p>
+<h2 id="六、三档映射：满分、缺一项、其余"><a href="#六、三档映射：满分、缺一项、其余" class="headerlink" title="六、三档映射：满分、缺一项、其余"></a>六、三档映射：满分、缺一项、其余</h2><p>5 分，给足额风险。 足额指你在仓位公式里设定的标准风险百分比。最高档只做到「用满」不做「超配」，理由第九节讲。</p>
+<p>4 分，给一半风险。 把标准风险百分比除以二代进同一个公式重算头寸。注意是改风险额度再重算，不是把算出来的头寸直接砍半，止损距离不同时两者结果不一样。</p>
+<p>3 分及以下，不做。</p>
+<p>为什么是三档，而不是分数除以五乘风险百分比这样的连续映射。 连续映射看起来更数学，但有一个致命后果：它让每个分数都有仓位，于是「不做」这个选项在事实上消失了。 2 分对应 40% 的风险额度，1 分对应 20%，听起来都在控制风险，实际上你每天都在下单。低质量信号的问题不是仓位大小，是它的期望值本身可能就是负的。给一个负期望的机会配 20% 的仓位，不是把风险降低五倍，是把亏损速度降低五倍。</p>
+<p>第二个后果更隐蔽。连续映射在边界上制造找补的空间：分数只差一点就能上一档时，人会回头重看那个差一点的维度，找理由把它判过去。这在三档制下也会发生，但三档制把代价放到了明面上，从「一半」跳到「足额」是个自己能感觉到的动作。连续映射下把 3.5 分挪成 3.7 分几乎无感，而这种微调会一路累积。</p>
+<p>三档设计的全部理由就是这条：让改判有感觉。 它牺牲精度，换的是这张表能不能被自己诚实地执行。在信号质量这个本来就估不准的量上，精度也是假的。</p>
+<h2 id="七、打分必须在下单前完成，而且要记原始数值"><a href="#七、打分必须在下单前完成，而且要记原始数值" class="headerlink" title="七、打分必须在下单前完成，而且要记原始数值"></a>七、打分必须在下单前完成，而且要记原始数值</h2><p>第一条，打分必须在下单之前完成，事后补分等于没打。 原因不是纪律，是信息污染：人在知道结果之后重建当时的判断，几乎不可能不受影响。赚了的那笔你会想起「当时那根影线其实挺干净的」，亏了的那笔你会想起「量好像是有点缩」。用这种补出来的分去做第九节的验证，结论一定是「这张表很好用」，因为分和结果的关系是你事后造出来的。 操作上把打分嵌进下单流程：五项填完才允许挂单，没有分的交易算违规，这条可以放进执行打分表的信号判定那项去考核。</p>
+<p>第二条，记原始数值，不只记 0 或 1。 字段至少包含：五项各自的原始数值、当时用的五个阈值、0&#x2F;1 结果、总分、实际下的仓位档。理由是阈值会调，调完之后你需要把历史交易重打一遍。只记 0&#x2F;1 的记录在阈值变化后彻底作废，你只能从调整那天重新攒样本；记了原始数值的可以直接用新阈值重算。考虑到下节会讲样本量有多难攒，这个字段价值很高。</p>
+<h2 id="八、「不做」这一档必须真的存在"><a href="#八、「不做」这一档必须真的存在" class="headerlink" title="八、「不做」这一档必须真的存在"></a>八、「不做」这一档必须真的存在</h2><p>打分表跑一段时间之后最常见的坏掉方式不是打错分，是**「不做」这一档从来没被触发过**。每笔进来的信号都是 4 分或 5 分，表看起来在运转，仓位也在分档，实际已经不筛任何东西了。</p>
+<p>一套五项二值的表，如果长期没有信号落进不做档，唯一的解释是阈值全都定松了。 不可能有一个品种的信号在五个独立维度上同时长期保持高水准。真实市场里低质量信号远多于高质量信号，这张表如果在正确工作，不做档应该是三档里最频繁的那一档。</p>
+<p>自检标准按月核对。把这个月所有触发过信号的记录拿出来，是所有触发的信号，不是所有下单的交易。 陷阱在于：只统计已下单的交易，不做档的样本按定义就是零，自检永远显示正常。所以必须记录那些打了分但没下单的信号。</p>
+<p>然后看三档分布：</p>
+<ul>
+<li><p>不做档占比连续两个月为零，直接判定阈值失效，立即回头收紧。 不需要再看别的证据。</p>
+</li>
+<li><p>不做档占比长期低于两成，视为警报，逐项去查谁在白送分：把五项各自的通过率列出来，明显偏高的那项就是松掉的。</p>
+</li>
+<li><p>满分档占比长期高于一半，是同一个问题的另一种表现。</p>
+</li>
+</ul>
+<p>收紧的方法回到第五节：把那项阈值移到让更少同类样本通过的位置，再用原始数值把历史记录重打一遍。</p>
+<p>反过来，不做档占掉九成以上、连续几个月无单可做，是定得太紧，往回放。但这个方向的错误没那么危险，它的代价是少做，而少做在样本不足时是安全的犯错方向。</p>
+<h2 id="九、用-50-笔历史交易验证这张表，能得到什么和得不到什么"><a href="#九、用-50-笔历史交易验证这张表，能得到什么和得不到什么" class="headerlink" title="九、用 50 笔历史交易验证这张表，能得到什么和得不到什么"></a>九、用 50 笔历史交易验证这张表，能得到什么和得不到什么</h2><p>验证方法很直接：把自己至少 50 笔历史交易按这张表补打一遍，用当时的原始数据打，不看结果。 然后分成满分组和缺一项组比较期望值，分不开就说明这五项维度选错了或者阈值全错，表要重做。</p>
+<p>但这个验证能回答的问题有边界，比多数人想的窄得多。站内同一个信号的历史胜率为什么不能直接用把这件事完整算过，直接引它的结论。按单侧 α&#x3D;0.05、power&#x3D;0.80 的双样本比例检验，基准胜率取 50%：</p>
+<p>读法是：每组 50 笔时，只有当满分组和缺一项组的真实胜率差距超过 23.9 个百分点，你才有八成把握认出它。 比如满分组 50% 对缺一项组 26%，这种量级 50 笔能发现。</p>
+<p>所以 50 笔的复核只能做一件事：发现「这五项维度选得很离谱」这种大问题。 维度完全没有区分能力甚至选反了，两组差距会大到 50 笔就能看出来。这个用途成立，也值得做。50 笔不能做的事则有两件。</p>
+<p>第一，不能用来微调阈值。 把影线阈值挪动一格带来的胜率变化通常只有几个百分点，50 笔对此完全没有分辨力，你看到的差异基本上是抽样噪声。按这种噪声调阈值是在拟合这 50 笔的走势，调完之后在新数据上多半更差。阈值的调整依据是第五节的分布量法和第八节的档位分布自检，不是 50 笔的胜率对比。</p>
+<p>第二，不能用来证明「满分组比缺一项组好 5 个百分点」这种结论。 要可靠分辨 10 个百分点，每组就需要 305 笔，合计 610 笔同类信号记录；5 个百分点要求的量还要再翻几倍。散户手里几乎不可能有。</p>
+<p>这直接决定了第六节那个设计选择：满分档只给足额风险，不给超配，三档是「用满、减半、不做」而不是「加倍、用满、减半」。超配要求证据表明满分组显著优于其他组，而那需要每组三百笔以上。这张表可信的是它的否决能力，不是加仓能力。 筛掉差信号需要的差距大、样本量要求低，结论站得住；挑出该重仓的信号需要的差距小、样本量要求高，结论站不住。</p>
+<p>想支撑更强的结论，路径也清楚：按第七节的字段一直记，攒到每组三位数再来做这个比较。在那之前，这张表就按三档用。</p>
+<h2 id="十、判据清单"><a href="#十、判据清单" class="headerlink" title="十、判据清单"></a>十、判据清单</h2><ul>
+<li><p>五项各判 0 或 1：收盘位置、逆向影线占比、量能倍数、到止损位的距离、多周期一致性，不设中间分。</p>
+</li>
+<li><p>三档映射：5 分足额风险，4 分一半，3 分及以下不做。不用连续函数，不设超配档。</p>
+</li>
+<li><p>两个系数取小的那个：这张表给信号档位，盘前三道题给状态档位，下单按更低那档。</p>
+</li>
+<li><p>阈值自己量：按第五节五步，起点取在让三分之一到一半同类样本通过的位置。外来的通用数字不要抄。</p>
+</li>
+<li><p>下单前打完分，记原始数值：五项具体数值、当时的五个阈值、0&#x2F;1 结果、总分、仓位档。事后补分不进验证样本。</p>
+</li>
+<li><p>每月核对档位分布：统计所有触发过的信号，不是只统计已下单的。不做档连续两月为零即判定阈值失效。</p>
+</li>
+<li><p>50 笔复核只做否决：用它发现维度选错这种大问题，不用它微调阈值，也不用它论证几个百分点的优势。</p>
+</li>
+</ul>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="仓位计算实验室"><a href="#仓位计算实验室" class="headerlink" title="仓位计算实验室"></a>仓位计算实验室</h3><p>输入本金、止损距离和可承受亏损，直接算出这一笔该开多大</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>加仓的三个时机与仓位递减</p>
+<p>只在回调结束、整理突破、新关键位突破这三个时机加，量要一次比一次少。加完立刻上移止损，让整体风险不超过加仓之前，做不到就说明加多了。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="三年没稳定盈利怎么重新开始：四个阶段，每阶段有毕业条件"><a href="#三年没稳定盈利怎么重新开始：四个阶段，每阶段有毕业条件" class="headerlink" title="三年没稳定盈利怎么重新开始：四个阶段，每阶段有毕业条件"></a>三年没稳定盈利怎么重新开始：四个阶段，每阶段有毕业条件</h3><p>重新开始不等于换一套方法从头学，那样只会把三年变成四年。可执行的重启方案分四个阶段，每个阶段有明确的进入仓位和毕业条件：阶段零盘点历史数据算六个数，阶段一用 0.25% 单笔风险跑 30 笔测执行率，阶段二升到 0.5% 跑 100 笔看 t 值，阶段三回到 1% 累计到 208 笔完成验证。这篇给全每个阶段的时长、仓位、毕业条件和退回规则。</p>
+<h3 id="交易计划怎么写：开仓前必须落纸的-5-个核心模块与执行清单"><a href="#交易计划怎么写：开仓前必须落纸的-5-个核心模块与执行清单" class="headerlink" title="交易计划怎么写：开仓前必须落纸的 5 个核心模块与执行清单"></a>交易计划怎么写：开仓前必须落纸的 5 个核心模块与执行清单</h3><p>写交易计划不是写盘面预测日记，而是在头脑最冷静时把入场条件、结构止损、固定风险手数、分批退出和熔断红线白纸黑字锁死。本文用百笔期望漏损模型拆解临场拍脑袋如何把正期望策略拖成亏损，并给出开仓前5大核心模块与盘前执行模板。</p>
+<h3 id="按波动率缩放仓位：一个公式，五个品种实测，六成时间不改仓位"><a href="#按波动率缩放仓位：一个公式，五个品种实测，六成时间不改仓位" class="headerlink" title="按波动率缩放仓位：一个公式，五个品种实测，六成时间不改仓位"></a>按波动率缩放仓位：一个公式，五个品种实测，六成时间不改仓位</h3><p>同样一句「每笔只 risk 2%」，在高波动期和低波动期实际承担的风险完全不同。这篇给出一个三行公式，把仓位按当前波动率相对自己历史波动率的位置自动缩放，并附上五个品种 2021 年到 2026 年的实测分布。最反直觉的一条是：这套规则六成左右的时间根本不动你的仓位，系数中位数就是 1.00，真正缩到一半以下只占 0.2% 到 2.1% 的时间。文中同时说清楚它必然慢半拍的失效场景。</p>
+<h3 id="多品种同时开仓的仓位怎么算：用风险预算池，4-个相关品种等于-3-69-笔的风险"><a href="#多品种同时开仓的仓位怎么算：用风险预算池，4-个相关品种等于-3-69-笔的风险" class="headerlink" title="多品种同时开仓的仓位怎么算：用风险预算池，4 个相关品种等于 3.69 笔的风险"></a>多品种同时开仓的仓位怎么算：用风险预算池，4 个相关品种等于 3.69 笔的风险</h3><p>多品种同时持仓时，「每笔都是 1%」这个算法会严重低估真实风险。四笔相关系数 0.8 的持仓，合计风险不是 4 笔独立仓位的 2.00R，而是 3.69R，接近满额叠加。正确做法是设一个风险预算池，按相关性折算后的有效风险扣减，并在持仓移到保本后释放预算。这篇给出折算系数表、预算池的三步扣减算法、相关性分组的合并规则和四条硬上限。</p>
+<h3 id="连亏期用多大仓位恢复：1-4-仓跑满-20-笔，最坏情况只再亏-5"><a href="#连亏期用多大仓位恢复：1-4-仓跑满-20-笔，最坏情况只再亏-5" class="headerlink" title="连亏期用多大仓位恢复：1&#x2F;4 仓跑满 20 笔，最坏情况只再亏 5%"></a>连亏期用多大仓位恢复：1&#x2F;4 仓跑满 20 笔，最坏情况只再亏 5%</h3><p>连亏之后降仓是共识，降到多少、降多久、什么条件才能升回去，几乎没人给数。这篇把恢复期的仓位定死在常态的 1&#x2F;4，并算清楚它对应的三个数：跑满 20 笔观察样本需要多长时间、这 20 笔的最大可能回撤是多少、以及为什么半仓在这里是不够安全的。附三条升档条件和两种会让这套仓位失效的情况。</p>
+<h3 id="仓位也该分369等：为什么重仓不一定亏，轻仓不一定赚"><a href="#仓位也该分369等：为什么重仓不一定亏，轻仓不一定赚" class="headerlink" title="仓位也该分369等：为什么重仓不一定亏，轻仓不一定赚"></a>仓位也该分369等：为什么重仓不一定亏，轻仓不一定赚</h3><p>很多交易者习惯把重仓和亏损直接划等号，觉得只要仓位重就危险。这个判断本身就有问题，真正导致亏损的从来不是重仓本身，而是不恰当的重仓。这篇文章讲清楚一套按机会质量分级、仓位跟着分级走的仓位管理框架，配合真实的杠杆保证金案例，帮你理解为什么仓位不该是一个固定数字，而应该是一套跟着机会等级动态变化的规则。</p>
+<p>配套免费工具</p>
+<p>仓位计算实验室</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/%E5%9B%BE%E8%A1%A8%E5%BD%A2%E6%80%81/" rel="tag"># 图表形态</a>
+              <a href="/tags/%E4%BB%93%E4%BD%8D%E7%AE%A1%E7%90%86/" rel="tag"># 仓位管理</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260916-signal-winrate-bucket-sample-size/" rel="prev" title="同一个信号的历史胜率为什么不能直接用：每桶 20 笔只够发现 35.8 个百分点的差距">
+                  <i class="fa fa-angle-left"></i> 同一个信号的历史胜率为什么不能直接用：每桶 20 笔只够发现 35.8 个百分点的差距
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260916-progress-stop-loss-no-profit-by-bar-n/" rel="next" title="进度止损：第 N 根 K 线收盘还没赚到 X 就平掉，连吃八次成本差 3.3 倍">
+                  进度止损：第 N 根 K 线收盘还没赚到 X 就平掉，连吃八次成本差 3.3 倍 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

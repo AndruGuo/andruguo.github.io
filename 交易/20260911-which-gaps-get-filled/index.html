@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;which-gaps-get-filled&#x2F;   一、四类缺口的分类判据  二、四类的回补倾向，按顺序排  三、回补这个动作本身怎么判定  四、三种结构上不会被回补的缺口  第一种：除权除息缺口  第二种：一字板缺口  第三种：价值重估造成的缺口  五、如果一定要用缺口做交易  六、A股特有的两个注意点  七、失效">
+<meta property="og:type" content="article">
+<meta property="og:title" content="缺口什么情况下会回补：先分四类，四条判据决定它补不补">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260911-which-gaps-get-filled/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;which-gaps-get-filled&#x2F;   一、四类缺口的分类判据  二、四类的回补倾向，按顺序排  三、回补这个动作本身怎么判定  四、三种结构上不会被回补的缺口  第一种：除权除息缺口  第二种：一字板缺口  第三种：价值重估造成的缺口  五、如果一定要用缺口做交易  六、A股特有的两个注意点  七、失效">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-11T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.875Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="K线">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="图表形态">
+<meta property="article:tag" content="期货">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260911-which-gaps-get-filled/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260911-which-gaps-get-filled/","path":"交易/20260911-which-gaps-get-filled/","title":"缺口什么情况下会回补：先分四类，四条判据决定它补不补"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>缺口什么情况下会回补：先分四类，四条判据决定它补不补 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%9B%9B%E7%B1%BB%E7%BC%BA%E5%8F%A3%E7%9A%84%E5%88%86%E7%B1%BB%E5%88%A4%E6%8D%AE"><span class="nav-number">1.</span> <span class="nav-text">一、四类缺口的分类判据</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%9B%9B%E7%B1%BB%E7%9A%84%E5%9B%9E%E8%A1%A5%E5%80%BE%E5%90%91%EF%BC%8C%E6%8C%89%E9%A1%BA%E5%BA%8F%E6%8E%92"><span class="nav-number">2.</span> <span class="nav-text">二、四类的回补倾向，按顺序排</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%9B%9E%E8%A1%A5%E8%BF%99%E4%B8%AA%E5%8A%A8%E4%BD%9C%E6%9C%AC%E8%BA%AB%E6%80%8E%E4%B9%88%E5%88%A4%E5%AE%9A"><span class="nav-number">3.</span> <span class="nav-text">三、回补这个动作本身怎么判定</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%B8%89%E7%A7%8D%E7%BB%93%E6%9E%84%E4%B8%8A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E5%9B%9E%E8%A1%A5%E7%9A%84%E7%BC%BA%E5%8F%A3"><span class="nav-number">4.</span> <span class="nav-text">四、三种结构上不会被回补的缺口</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E7%A7%8D%EF%BC%9A%E9%99%A4%E6%9D%83%E9%99%A4%E6%81%AF%E7%BC%BA%E5%8F%A3"><span class="nav-number">4.1.</span> <span class="nav-text">第一种：除权除息缺口</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E7%A7%8D%EF%BC%9A%E4%B8%80%E5%AD%97%E6%9D%BF%E7%BC%BA%E5%8F%A3"><span class="nav-number">4.2.</span> <span class="nav-text">第二种：一字板缺口</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E7%A7%8D%EF%BC%9A%E4%BB%B7%E5%80%BC%E9%87%8D%E4%BC%B0%E9%80%A0%E6%88%90%E7%9A%84%E7%BC%BA%E5%8F%A3"><span class="nav-number">4.3.</span> <span class="nav-text">第三种：价值重估造成的缺口</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%A6%82%E6%9E%9C%E4%B8%80%E5%AE%9A%E8%A6%81%E7%94%A8%E7%BC%BA%E5%8F%A3%E5%81%9A%E4%BA%A4%E6%98%93"><span class="nav-number">5.</span> <span class="nav-text">五、如果一定要用缺口做交易</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81A%E8%82%A1%E7%89%B9%E6%9C%89%E7%9A%84%E4%B8%A4%E4%B8%AA%E6%B3%A8%E6%84%8F%E7%82%B9"><span class="nav-number">6.</span> <span class="nav-text">六、A股特有的两个注意点</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E5%A4%B1%E6%95%88%E5%9C%BA%E6%99%AF"><span class="nav-number">7.</span> <span class="nav-text">七、失效场景</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">8.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#K%E7%BA%BF%E6%A8%A1%E6%8B%9F%E5%A4%8D%E7%9B%98%E8%AE%AD%E7%BB%83"><span class="nav-number">8.1.</span> <span class="nav-text">K线模拟复盘训练</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">8.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">9.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">10.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B2%9B%E5%BD%A2%E5%8F%8D%E8%BD%AC%E8%A6%81%E6%BB%A1%E8%B6%B3%E4%BB%80%E4%B9%88%E6%9D%A1%E4%BB%B6%EF%BC%9A%E4%BA%94%E6%9D%A1%E5%88%A4%E6%8D%AE%EF%BC%8C%E7%BC%BA%E5%8F%A3%E5%BF%85%E9%A1%BB%E4%B8%A4%E8%BE%B9%E9%83%BD%E6%9C%89"><span class="nav-number">10.1.</span> <span class="nav-text">岛形反转要满足什么条件：五条判据，缺口必须两边都有</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9C%86%E5%BC%A7%E5%BA%95%E6%80%8E%E4%B9%88%E5%88%A4%E5%AE%9A%EF%BC%9A%E4%BA%94%E6%9D%A1%E5%88%A4%E6%8D%AE%EF%BC%8C%E6%97%B6%E9%97%B4%E4%B8%8D%E5%A4%9F-40-%E4%B8%AA%E4%BA%A4%E6%98%93%E6%97%A5%E5%B0%B1%E4%B8%8D%E7%AE%97"><span class="nav-number">10.2.</span> <span class="nav-text">圆弧底怎么判定：五条判据，时间不够 40 个交易日就不算</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%9E%E6%B2%A1%E5%BD%A2%E6%80%81%E7%9A%84%E5%85%AD%E4%B8%AA%E6%88%90%E7%AB%8B%E6%9D%A1%E4%BB%B6%EF%BC%9A%E5%B7%AE%E4%B8%80%E4%B8%AA%E5%B0%B1%E5%8F%AA%E6%98%AF%E6%99%AE%E9%80%9A%E7%9A%84%E4%B8%A4%E6%A0%B9-K-%E7%BA%BF"><span class="nav-number">10.3.</span> <span class="nav-text">吞没形态的六个成立条件：差一个就只是普通的两根 K 线</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%95%BF%E4%B8%8B%E5%BD%B1%E7%BA%BF%E5%A4%9A%E9%95%BF%E6%89%8D%E7%AE%97%E4%BF%A1%E5%8F%B7%EF%BC%9A%E5%9B%9B%E6%9D%A1%E9%87%8F%E5%8C%96%E6%A0%87%E5%87%86%EF%BC%8C%E5%8A%A0%E4%B8%80%E6%9D%A1%E4%BD%8D%E7%BD%AE%E5%89%8D%E6%8F%90"><span class="nav-number">10.4.</span> <span class="nav-text">长下影线多长才算信号：四条量化标准，加一条位置前提</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%80%E4%B9%88%E7%AE%97%E9%87%8F%E4%BB%B7%E8%83%8C%E7%A6%BB%EF%BC%9A%E4%B8%89%E6%9D%A1%E5%88%A4%E6%8D%AE%EF%BC%8C%E4%BB%A5%E5%8F%8A%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%AF%A5%E7%94%A8%E5%A4%A9%E6%95%B0%E6%9D%A5%E6%95%B0"><span class="nav-number">10.5.</span> <span class="nav-text">什么算量价背离：三条判据，以及为什么不该用天数来数</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B4%97%E7%9B%98%E8%BF%98%E6%98%AF%E5%87%BA%E8%B4%A7%EF%BC%9A%E4%BA%94%E4%B8%AA%E5%8C%BA%E5%88%AB%EF%BC%8C%E6%AF%8F%E4%B8%AA%E9%83%BD%E8%83%BD%E5%9C%A8%E7%9B%98%E9%9D%A2%E4%B8%8A%E9%87%8F%E5%87%BA%E6%9D%A5"><span class="nav-number">10.6.</span> <span class="nav-text">洗盘还是出货：五个区别，每个都能在盘面上量出来</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260911-which-gaps-get-filled/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="缺口什么情况下会回补：先分四类，四条判据决定它补不补 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          缺口什么情况下会回补：先分四类，四条判据决定它补不补
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-11 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-11T12:00:00+08:00">2026-09-11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4.4k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/which-gaps-get-filled/">https://www.xtradingtime.com/articles/which-gaps-get-filled/</a></p>
+</blockquote>
+<ul>
+<li><p>一、四类缺口的分类判据</p>
+</li>
+<li><p>二、四类的回补倾向，按顺序排</p>
+</li>
+<li><p>三、回补这个动作本身怎么判定</p>
+</li>
+<li><p>四、三种结构上不会被回补的缺口</p>
+</li>
+<li><p>第一种：除权除息缺口</p>
+</li>
+<li><p>第二种：一字板缺口</p>
+</li>
+<li><p>第三种：价值重估造成的缺口</p>
+</li>
+<li><p>五、如果一定要用缺口做交易</p>
+</li>
+<li><p>六、A股特有的两个注意点</p>
+</li>
+<li><p>七、失效场景</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>缺口必补这句话之所以听起来永远正确，是因为它没有时间限制。今天不补明天补，明天不补明年补，十年不补也还能说「还没补而已」。要把这句话变成能用的东西，只需要补上两件事：一个分类，一个时间窗口。这篇给四类缺口的分类判据，以及判断回补的具体标准。</p>
+<p>站内的缺口理论的谬误那篇已经把「缺口必补」为什么是正确的废话讲透了，还给了一个 2003 年铜期货的真实案例说明迷信这句话的代价。这篇不重复那个论证，只做分类和判定，回答一个更靠前的问题：眼前这个缺口属于哪一类，这一类的处理方式是什么。</p>
+<h2 id="一、四类缺口的分类判据"><a href="#一、四类缺口的分类判据" class="headerlink" title="一、四类缺口的分类判据"></a>一、四类缺口的分类判据</h2><p>表里的量能倍数用的是统一口径，1.5 倍是温和放量的下沿，3 倍是巨量的门槛，三档的完整划分在放量到底放多少才算放量里。</p>
+<p>四条判据里，位置是第一位的，量能是第二位的。只看跳空幅度没法分类，因为四类缺口的幅度区间有重叠。</p>
+<p>分类的顺序应该是：先看这个缺口出现在什么结构位置，再用量能确认，最后用后三根K线的行为做验证。第四条是事后判据，它的作用是修正前面的判断，而不是用来实时决策。</p>
+<h2 id="二、四类的回补倾向，按顺序排"><a href="#二、四类的回补倾向，按顺序排" class="headerlink" title="二、四类的回补倾向，按顺序排"></a>二、四类的回补倾向，按顺序排</h2><p>普通缺口的回补倾向最高。 它出现在震荡区间内部，本身就是流动性稀薄造成的，没有方向含义。区间震荡的特性决定了价格会来回扫，回补只是时间问题。</p>
+<p>突破缺口的回补倾向最低。 它是形态突破的伴生物，缺口下沿通常直接变成新的支撑。如果它被快速回补，那不是「缺口回补了」，是突破失败了，这是两个完全不同的结论，对应的动作也完全不同。</p>
+<p>持续缺口居中偏低。 趋势中段的跳空说明趋势还在加速，短期不会回补，但在趋势结束后的回调里经常被补掉。</p>
+<p>竭尽缺口的回补倾向高，而且通常补得很快。 它出现在力竭的位置，跳空之后往往就是反转。</p>
+<p>这里必须说一件事：我不打算给你四个精确的回补百分比。 市面上流传的那些数字来源不一，口径也不统一，有的按一周算有的按一年算，抄过来只会给你一个虚假的确定感。</p>
+<p>要数字就自己量，方法如下：打开你交易的品种，往回翻 250 个交易日，把所有幅度超过 1% 的缺口标出来，逐个按上面四条判据分类，然后记录每个缺口在 20 个交易日内有没有被回补。样本不足 50 个就继续往回翻。算出来的四个比例才是你能用的数字，因为它来自你真正要交易的那个品种。</p>
+<h2 id="三、回补这个动作本身怎么判定"><a href="#三、回补这个动作本身怎么判定" class="headerlink" title="三、回补这个动作本身怎么判定"></a>三、回补这个动作本身怎么判定</h2><p>这一步几乎没人讲，但它决定了前面所有统计的口径。</p>
+<p>一个向上跳空的缺口，下沿是前一日的最高价，上沿是跳空当日的最低价。价格回落的时候，三种情况要分开：</p>
+<p>触及下沿：盘中最低价碰到缺口上沿，算试探，不算回补。</p>
+<p>部分回补：收盘价落进缺口区间内部，算实质性回补。这一档是最有交易意义的一档，因为它说明缺口对应的那个价格真空已经被重新交易过。</p>
+<p>完全回补：价格跌破缺口下沿，也就是穿透了整个缺口。这时缺口在结构上已经作废。</p>
+<p>建议统一用第二档做统计口径，也就是收盘价进入缺口区间算回补。用盘中触及会高估回补率，用完全穿透会低估。</p>
+<p>这和其他所有判定里「只认收盘价」的规矩是同一套逻辑，真突破要同时满足五个条件那篇的第一条就是这个。</p>
+<h2 id="四、三种结构上不会被回补的缺口"><a href="#四、三种结构上不会被回补的缺口" class="headerlink" title="四、三种结构上不会被回补的缺口"></a>四、三种结构上不会被回补的缺口</h2><h3 id="第一种：除权除息缺口"><a href="#第一种：除权除息缺口" class="headerlink" title="第一种：除权除息缺口"></a>第一种：除权除息缺口</h3><p>这是最常被误判的一种。一只股票 10 转 5 之后，股价从 30 元变成 20 元，K线上出现一个 10 元的巨大缺口。</p>
+<p>这不是技术缺口，它不代表任何交易行为，也永远不会被「回补」，因为回补需要股价涨回 30 元，那是 50% 的涨幅，和缺口本身毫无关系。</p>
+<p>处理方式：所有技术分析一律用前复权数据。用前复权之后，这类缺口会自动消失。如果你的图上出现了一个幅度异常大的缺口，第一件事是查这一天有没有分红送转，而不是去分析它。</p>
+<h3 id="第二种：一字板缺口"><a href="#第二种：一字板缺口" class="headerlink" title="第二种：一字板缺口"></a>第二种：一字板缺口</h3><p>连续涨停或跌停形成的缺口，缺口区间内根本没有成交。这种缺口的回补不取决于技术因素，取决于打开涨跌停需要多大的资金。</p>
+<p>处理方式：一字板期间的缺口不参与任何统计，等板打开后从第一根有正常换手的K线重新开始分析。</p>
+<h3 id="第三种：价值重估造成的缺口"><a href="#第三种：价值重估造成的缺口" class="headerlink" title="第三种：价值重估造成的缺口"></a>第三种：价值重估造成的缺口</h3><p>重大资产重组、业绩爆雷、被并购要约，这类消息造成的跳空对应的是价值的重新定价。技术上的缺口回补逻辑建立在「价格偏离价值」的前提上，价值本身变了，这个前提就不存在。</p>
+<p>识别方法：查跳空当日有没有公告。有重大事项公告的跳空，按新的基准重新开始分析，不要套用缺口回补的框架。</p>
+<h2 id="五、如果一定要用缺口做交易"><a href="#五、如果一定要用缺口做交易" class="headerlink" title="五、如果一定要用缺口做交易"></a>五、如果一定要用缺口做交易</h2><p>第一条规矩是给时间窗口。 建议用 20 个交易日。超过 20 个交易日没有回补的缺口，从交易计划里删掉，不要挂在那里等三个月。没有时间窗口的缺口策略，本质上是一个永远不会被证伪的信仰。</p>
+<p>第二条规矩是只做突破缺口和普通缺口，不做另外两类。</p>
+<p>突破缺口的用法是把缺口下沿当支撑，价格回踩不破就是加仓位置，收盘跌破就认定突破失败离场。这个用法的好处是止损位极其明确。</p>
+<p>普通缺口的用法是在震荡区间里做回补，缺口出现后在缺口另一侧挂单等回补，目标位就是缺口填平。这个用法只在确认的震荡区间里有效，一旦区间被突破就立刻失效。</p>
+<p>有一类缺口组合是例外，两侧方向相反且价格区间重叠的两个缺口构成岛形反转，那是一个有独立判据的形态，五条标准在岛形反转要满足什么条件里。</p>
+<p>持续缺口和竭尽缺口不建议单独交易，因为这两类只能事后分清。它们的区别在于后续走势，而后续走势正是你想预测的东西，这是个循环。</p>
+<p>第三条规矩是仓位。 缺口交易的失败率不低，建议从 1&#x2F;4 仓起步，单笔风险控制在账户的 1%，止损位换算成股数的四步算法在止损应该设多少个点里。</p>
+<h2 id="六、A股特有的两个注意点"><a href="#六、A股特有的两个注意点" class="headerlink" title="六、A股特有的两个注意点"></a>六、A股特有的两个注意点</h2><p>涨跌幅限制会制造大量伪缺口。 主板 10%、创业板科创板 20%、主板 ST 股自 2026 年 7 月 6 日起从 5% 放宽到 10%。在限制边缘的跳空，幅度是被规则约束的，不能和无涨跌幅限制的品种横向比较。</p>
+<p>集合竞价造成的缺口和真实的跳空不完全一样。 A股每天只有一次开盘集合竞价，隔夜信息全部在这一刻释放，所以A股的日线缺口出现频率高于连续交易的品种。这意味着照搬海外统计的缺口回补比例会有偏差，这也是前面建议自己统计的原因之一。</p>
+<h2 id="七、失效场景"><a href="#七、失效场景" class="headerlink" title="七、失效场景"></a>七、失效场景</h2><p>指数缺口的含义不同。指数的跳空是成分股加权的结果，它的回补取决于权重股，而不是指数本身有什么技术含义。</p>
+<p>上市不满 60 个交易日的新股不适用，缺乏量能基准。</p>
+<p>期货合约换月日不适用，换月造成的价格断层不是缺口。</p>
+<p>日内周期上要重设幅度门槛。日线上的 2% 门槛，在 5 分钟周期上要按该周期的平均波动重算，否则一天能标出几十个缺口。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>缺口这个东西之所以让人着迷，是因为它在图上是一个显眼的空白，看起来像是市场欠了一笔账。但价格没有义务还账。</p>
+<p>把「会不会补」换成「它是哪一类，我给它多长时间」，这个问题就从玄学变成了可以执行的规则。四条分类判据不难用，难的是接受其中的第二条结论：突破缺口被回补，不叫缺口补上了，叫你的突破判断错了。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。交易有风险，入市须谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="K线模拟复盘训练"><a href="#K线模拟复盘训练" class="headerlink" title="K线模拟复盘训练"></a>K线模拟复盘训练</h3><p>用历史行情逐根K线推演，练到你能在没有后视镜的情况下做决策</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>缺口的四种类型</p>
+<p>普通、突破、持续、衰竭。持续和衰竭在跳空当时长得一模一样，只能看后续三根来区分，所以跳空当天不要重仓追。做法上，普通和衰竭做回补，突破缺口做支撑。</p>
+<p>开盘的四种形态</p>
+<p>跳空后延续、跳空后回补、平开后走趋势、平开后震荡。开盘半小时就能看出当天的性格，而开盘价本身是日内最实用的分界线之一。</p>
+<p>缺口交易的完整系统</p>
+<p>突破缺口做支撑、缺口回踩做进场、衰竭缺口做回补，先判断类型再决定做法，而类型只能看跳空后三根。「缺口迟早会补」这句话不能一概而论，突破缺口很多长期不补。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="岛形反转要满足什么条件：五条判据，缺口必须两边都有"><a href="#岛形反转要满足什么条件：五条判据，缺口必须两边都有" class="headerlink" title="岛形反转要满足什么条件：五条判据，缺口必须两边都有"></a>岛形反转要满足什么条件：五条判据，缺口必须两边都有</h3><p>岛形反转的名字里就写着判定标准，一块被水隔开的陆地，两边都得是水。只有一侧缺口的不是岛形反转，是普通的竭尽缺口。这篇给五条可测判据：两侧缺口方向相反、两个缺口的价格区间必须重叠、岛身控制在 10 根K线以内、出岛缺口当日量能达到岛身日均量的 2 倍、以及两个缺口各自的幅度下限。附三种最常见的假岛形和A股特有的失效场景。</p>
+<h3 id="圆弧底怎么判定：五条判据，时间不够-40-个交易日就不算"><a href="#圆弧底怎么判定：五条判据，时间不够-40-个交易日就不算" class="headerlink" title="圆弧底怎么判定：五条判据，时间不够 40 个交易日就不算"></a>圆弧底怎么判定：五条判据，时间不够 40 个交易日就不算</h3><p>圆弧底是所有底部形态里最慢的一个，也是最容易被提前认定的一个。判定要过五条：形态总跨度至少 40 个交易日、最低点要低于左右端点连线中点 5% 以上、左右两个端点的价差不超过 10%、成交量走出对应的 U 形、突破左端水平线时放量到 5 日均量 1.5 倍。这篇给出每条判据的测法，以及圆弧底和杯柄形态的分界。</p>
+<h3 id="吞没形态的六个成立条件：差一个就只是普通的两根-K-线"><a href="#吞没形态的六个成立条件：差一个就只是普通的两根-K-线" class="headerlink" title="吞没形态的六个成立条件：差一个就只是普通的两根 K 线"></a>吞没形态的六个成立条件：差一个就只是普通的两根 K 线</h3><p>两根 K 线一根包住另一根，这只是吞没形态的入场券，不是成立条件。真正能用的吞没要同时满足六条：实体完全包含、颜色相反、第二根实体至少是第一根的 1.5 倍、第一根实体不能太小、位置在趋势末端、以及量能和次根确认。这篇给出每条的具体阈值和阈值的来历，并说明为什么同样一个看涨吞没出现在上涨中途和下跌末端，一个是继续持有一个才是买点。</p>
+<h3 id="长下影线多长才算信号：四条量化标准，加一条位置前提"><a href="#长下影线多长才算信号：四条量化标准，加一条位置前提" class="headerlink" title="长下影线多长才算信号：四条量化标准，加一条位置前提"></a>长下影线多长才算信号：四条量化标准，加一条位置前提</h3><p>「这根线下影很长，是不是要反弹了」，这句话本身就有问题，因为「很长」不是标准。这篇给出四条可量化的判据：下影线占整根 K 线全长的比例、下影线的绝对幅度、实体的大小上限、以及当日成交量的最低要求；再加一条位置前提，说明为什么同样一根长下影出现在上涨末端时是危险信号。文末讲清长下影线、锤子线、蜻蜓十字星三者的边界在哪。</p>
+<h3 id="什么算量价背离：三条判据，以及为什么不该用天数来数"><a href="#什么算量价背离：三条判据，以及为什么不该用天数来数" class="headerlink" title="什么算量价背离：三条判据，以及为什么不该用天数来数"></a>什么算量价背离：三条判据，以及为什么不该用天数来数</h3><p>量价背离是被说得最随意的一个词，随便找两根K线就能说成背离。真正成立的量价背离要过三条：必须是两个可比的摆动点而不是两天、后一个摆动点的量能比前一个低 30% 以上、两个摆动点间隔在 5 到 60 根K线之间。这篇顺带回答那个最常被问的问题，看几天才能下结论，答案是不数天数数摆动点，并给出背离确认和背离失效各自的触发条件。</p>
+<h3 id="洗盘还是出货：五个区别，每个都能在盘面上量出来"><a href="#洗盘还是出货：五个区别，每个都能在盘面上量出来" class="headerlink" title="洗盘还是出货：五个区别，每个都能在盘面上量出来"></a>洗盘还是出货：五个区别，每个都能在盘面上量出来</h3><p>同样一段下跌，说是洗盘就该加仓，说是出货就该跑路，判断错一次的代价极大。这两者的区别不在于跌了多少，而在于五个可以量的维度：发生位置对应的累计涨幅、下跌段的量能比、20 日线守不守得住、反弹三日的收复比例、以及整段调整的时间长度。这篇给出每个维度的阈值和测法，并说清楚三种五个维度都给不出结论的情形该怎么办。</p>
+<p>配套免费工具</p>
+<p>K线模拟复盘训练</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/K%E7%BA%BF/" rel="tag"># K线</a>
+              <a href="/tags/%E5%9B%BE%E8%A1%A8%E5%BD%A2%E6%80%81/" rel="tag"># 图表形态</a>
+              <a href="/tags/%E6%9C%9F%E8%B4%A7/" rel="tag"># 期货</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260911-which-limit-up-can-chase/" rel="prev" title="什么样的涨停板可以追：一张四维打分表，六分以上才考虑">
+                  <i class="fa fa-angle-left"></i> 什么样的涨停板可以追：一张四维打分表，六分以上才考虑
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260911-when-to-withdraw-profits/" rel="next" title="出金规则怎么定：三个考量，两个可以算，一张按账户规模分档的表">
+                  出金规则怎么定：三个考量，两个可以算，一张按账户规模分档的表 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

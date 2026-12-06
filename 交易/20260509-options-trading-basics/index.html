@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;options-trading-basics&#x2F;   一、什么是期权  期权的定义  期权 vs 期货  二、期权的 5 大基础概念  概念 1：看涨期权（Call）  概念 2：看跌期权（Put）  概念 3：行权价（Strike Price）  概念 4：到期日（Expiration）  概念 5：隐含波动率（I">
+<meta property="og:type" content="article">
+<meta property="og:title" content="期权交易入门：散户必须懂的 5 大概念 + 4 个实战策略">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260509-options-trading-basics/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;options-trading-basics&#x2F;   一、什么是期权  期权的定义  期权 vs 期货  二、期权的 5 大基础概念  概念 1：看涨期权（Call）  概念 2：看跌期权（Put）  概念 3：行权价（Strike Price）  概念 4：到期日（Expiration）  概念 5：隐含波动率（I">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-05-09T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.835Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="合约">
+<meta property="article:tag" content="期货">
+<meta property="article:tag" content="杠杆">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260509-options-trading-basics/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260509-options-trading-basics/","path":"交易/20260509-options-trading-basics/","title":"期权交易入门：散户必须懂的 5 大概念 + 4 个实战策略"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>期权交易入门：散户必须懂的 5 大概念 + 4 个实战策略 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%BB%80%E4%B9%88%E6%98%AF%E6%9C%9F%E6%9D%83"><span class="nav-number">1.</span> <span class="nav-text">一、什么是期权</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%9F%E6%9D%83%E7%9A%84%E5%AE%9A%E4%B9%89"><span class="nav-number">1.1.</span> <span class="nav-text">期权的定义</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%9F%E6%9D%83-vs-%E6%9C%9F%E8%B4%A7"><span class="nav-number">1.2.</span> <span class="nav-text">期权 vs 期货</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%9C%9F%E6%9D%83%E7%9A%84-5-%E5%A4%A7%E5%9F%BA%E7%A1%80%E6%A6%82%E5%BF%B5"><span class="nav-number">2.</span> <span class="nav-text">二、期权的 5 大基础概念</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A6%82%E5%BF%B5-1%EF%BC%9A%E7%9C%8B%E6%B6%A8%E6%9C%9F%E6%9D%83%EF%BC%88Call%EF%BC%89"><span class="nav-number">2.1.</span> <span class="nav-text">概念 1：看涨期权（Call）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A6%82%E5%BF%B5-2%EF%BC%9A%E7%9C%8B%E8%B7%8C%E6%9C%9F%E6%9D%83%EF%BC%88Put%EF%BC%89"><span class="nav-number">2.2.</span> <span class="nav-text">概念 2：看跌期权（Put）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A6%82%E5%BF%B5-3%EF%BC%9A%E8%A1%8C%E6%9D%83%E4%BB%B7%EF%BC%88Strike-Price%EF%BC%89"><span class="nav-number">2.3.</span> <span class="nav-text">概念 3：行权价（Strike Price）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A6%82%E5%BF%B5-4%EF%BC%9A%E5%88%B0%E6%9C%9F%E6%97%A5%EF%BC%88Expiration%EF%BC%89"><span class="nav-number">2.4.</span> <span class="nav-text">概念 4：到期日（Expiration）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A6%82%E5%BF%B5-5%EF%BC%9A%E9%9A%90%E5%90%AB%E6%B3%A2%E5%8A%A8%E7%8E%87%EF%BC%88IV%EF%BC%89"><span class="nav-number">2.5.</span> <span class="nav-text">概念 5：隐含波动率（IV）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%814-%E4%B8%AA%E6%95%A3%E6%88%B7%E5%AE%9E%E6%88%98%E7%AD%96%E7%95%A5"><span class="nav-number">3.</span> <span class="nav-text">三、4 个散户实战策略</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AD%96%E7%95%A5-1%EF%BC%9A%E4%BF%9D%E6%8A%A4%E6%80%A7%E7%9C%8B%E8%B7%8C%EF%BC%88Protective-Put%EF%BC%89"><span class="nav-number">3.1.</span> <span class="nav-text">策略 1：保护性看跌（Protective Put）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AD%96%E7%95%A5-2%EF%BC%9A%E5%A4%87%E5%85%91%E7%9C%8B%E6%B6%A8%EF%BC%88Covered-Call%EF%BC%89"><span class="nav-number">3.2.</span> <span class="nav-text">策略 2：备兑看涨（Covered Call）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AD%96%E7%95%A5-3%EF%BC%9A%E5%9E%82%E7%9B%B4%E4%BB%B7%E5%B7%AE%EF%BC%88Vertical-Spread%EF%BC%89"><span class="nav-number">3.3.</span> <span class="nav-text">策略 3：垂直价差（Vertical Spread）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AD%96%E7%95%A5-4%EF%BC%9A%E8%B7%A8%E5%BC%8F%E7%AD%96%E7%95%A5%EF%BC%88Straddle%EF%BC%89"><span class="nav-number">3.4.</span> <span class="nav-text">策略 4：跨式策略（Straddle）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E5%81%9A%E6%9C%9F%E6%9D%83%E7%9A%84-5-%E4%B8%AA%E5%B8%B8%E8%A7%81%E5%9D%91"><span class="nav-number">4.</span> <span class="nav-text">四、做期权的 5 个常见坑</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9D%91-1%EF%BC%9A%E4%B9%B0%E8%BF%9C%E6%9C%9F-OTM-%E6%9C%9F%E6%9D%83"><span class="nav-number">4.1.</span> <span class="nav-text">坑 1：买远期 OTM 期权</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9D%91-2%EF%BC%9A%E5%BF%BD%E7%95%A5%E6%97%B6%E9%97%B4%E8%A1%B0%E5%87%8F"><span class="nav-number">4.2.</span> <span class="nav-text">坑 2：忽略时间衰减</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9D%91-3%EF%BC%9A%E5%BF%BD%E7%95%A5-IV"><span class="nav-number">4.3.</span> <span class="nav-text">坑 3：忽略 IV</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9D%91-4%EF%BC%9A%E6%BB%A1%E4%BB%93%E5%8D%95%E4%B8%80%E6%9C%9F%E6%9D%83"><span class="nav-number">4.4.</span> <span class="nav-text">坑 4：满仓单一期权</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9D%91-5%EF%BC%9A%E4%B8%8D%E6%87%82%E5%A4%8D%E6%9D%82%E7%AD%96%E7%95%A5%E7%A1%AC%E4%B8%8A"><span class="nav-number">4.5.</span> <span class="nav-text">坑 5：不懂复杂策略硬上</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%95%A3%E6%88%B7%E6%9C%9F%E6%9D%83%E7%9A%84-30-%E5%A4%A9%E5%85%A5%E9%97%A8"><span class="nav-number">5.</span> <span class="nav-text">五、散户期权的 30 天入门</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-1-7-%E5%A4%A9%EF%BC%9A%E6%A6%82%E5%BF%B5%E5%AD%A6%E4%B9%A0"><span class="nav-number">5.1.</span> <span class="nav-text">第 1-7 天：概念学习</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-8-14-%E5%A4%A9%EF%BC%9A%E6%A8%A1%E6%8B%9F"><span class="nav-number">5.2.</span> <span class="nav-text">第 8-14 天：模拟</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-15-21-%E5%A4%A9%EF%BC%9A%E8%A7%82%E5%AF%9F"><span class="nav-number">5.3.</span> <span class="nav-text">第 15-21 天：观察</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-22-30-%E5%A4%A9%EF%BC%9A%E6%9E%81%E5%B0%8F%E5%AE%9E%E7%9B%98"><span class="nav-number">5.4.</span> <span class="nav-text">第 22-30 天：极小实盘</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">6.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E8%AF%86%E5%88%AB%E7%BB%83%E4%B9%A0"><span class="nav-number">6.1.</span> <span class="nav-text">支撑阻力识别练习</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">6.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">7.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%9F%E6%9D%83%E7%9A%84%E6%9D%A0%E6%9D%86%E5%92%8C%E5%90%88%E7%BA%A6%E7%9A%84%E6%9D%A0%E6%9D%86%E4%B8%8D%E6%98%AF%E4%B8%80%E5%9B%9E%E4%BA%8B%EF%BC%9A%E4%B8%80%E4%B8%AA%E6%98%AF%E4%BD%A0%E8%AE%BE%E7%9A%84%E5%B8%B8%E6%95%B0%EF%BC%8C%E4%B8%80%E4%B8%AA%E6%98%AF%E7%AE%97%E5%87%BA%E6%9D%A5%E7%9A%84%E5%8F%98%E9%87%8F"><span class="nav-number">7.1.</span> <span class="nav-text">期权的杠杆和合约的杠杆不是一回事：一个是你设的常数，一个是算出来的变量</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8A%A0%E5%AF%86%E6%B0%B8%E7%BB%AD%E5%90%88%E7%BA%A6%E5%AE%8C%E5%85%A8%E6%8C%87%E5%8D%97%EF%BC%9A%E6%9D%A0%E6%9D%86%E6%9C%BA%E5%88%B6-%E8%B5%84%E9%87%91%E8%B4%B9%E7%8E%87-%E7%88%86%E4%BB%93%E9%81%BF%E5%9D%91"><span class="nav-number">7.2.</span> <span class="nav-text">加密永续合约完全指南：杠杆机制 + 资金费率 + 爆仓避坑</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#A-%E8%82%A1-ETF-%E6%9C%9F%E6%9D%83%E4%B8%8E%E7%BE%8E%E8%82%A1%E4%B8%AA%E8%82%A1%E6%9C%9F%E6%9D%83-5-%E5%A4%A7%E5%8C%BA%E5%88%AB%EF%BC%9A%E8%A1%8C%E6%9D%83%E6%96%B9%E5%BC%8F%E3%80%81%E4%BF%9D%E8%AF%81%E9%87%91%E5%BC%BA%E5%B9%B3%E4%B8%8E%E6%B5%81%E5%8A%A8%E6%80%A7%E5%AF%B9%E7%85%A7"><span class="nav-number">7.3.</span> <span class="nav-text">A 股 ETF 期权与美股个股期权 5 大区别：行权方式、保证金强平与流动性对照</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8C%E6%A0%B7%E7%9C%8B%E6%B6%A8%EF%BC%8C%E4%B9%B0%E6%AD%A3%E8%82%A1%E3%80%81%E4%B9%B0call%E3%80%81%E5%8D%96put%E8%AF%A5%E9%80%89%E5%93%AA%E4%B8%AA%EF%BC%9A%E5%9B%9B%E4%B8%AA%E6%9D%A1%E4%BB%B6%E5%86%B3%E5%AE%9A"><span class="nav-number">7.4.</span> <span class="nav-text">同样看涨，买正股、买call、卖put该选哪个：四个条件决定</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%9F%E6%9D%83%E9%9A%90%E5%90%AB%E6%B3%A2%E5%8A%A8%E7%8E%87-IV-Rank-%E6%80%8E%E4%B9%88%E7%9C%8B%EF%BC%9A%E9%AB%98%E4%BD%8E%E9%98%88%E5%80%BC%E6%9F%A5%E6%B3%95%E4%B8%8E%E4%B9%B0%E6%96%B9%E5%8D%96%E6%96%B9%E5%88%86%E6%B0%B4%E5%B2%AD"><span class="nav-number">7.5.</span> <span class="nav-text">期权隐含波动率 IV Rank 怎么看：高低阈值查法与买方卖方分水岭</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%9F%E6%9D%83%E6%B5%81%E5%8A%A8%E6%80%A7%E7%9A%84%E5%9B%9B%E4%B8%AA%E5%88%A4%E6%8D%AE%EF%BC%9A%E4%B8%8B%E5%8D%95%E5%89%8D-30-%E7%A7%92%E5%88%A4%E6%96%AD%E8%BF%99%E5%BC%A0%E5%90%88%E7%BA%A6%E8%83%BD%E4%B8%8D%E8%83%BD%E7%A2%B0"><span class="nav-number">7.6.</span> <span class="nav-text">期权流动性的四个判据：下单前 30 秒判断这张合约能不能碰</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260509-options-trading-basics/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="期权交易入门：散户必须懂的 5 大概念 + 4 个实战策略 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          期权交易入门：散户必须懂的 5 大概念 + 4 个实战策略
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-05-09 12:00:00" itemprop="dateCreated datePublished" datetime="2026-05-09T12:00:00+08:00">2026-05-09</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4.6k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/options-trading-basics/">https://www.xtradingtime.com/articles/options-trading-basics/</a></p>
+</blockquote>
+<ul>
+<li><p>一、什么是期权</p>
+</li>
+<li><p>期权的定义</p>
+</li>
+<li><p>期权 vs 期货</p>
+</li>
+<li><p>二、期权的 5 大基础概念</p>
+</li>
+<li><p>概念 1：看涨期权（Call）</p>
+</li>
+<li><p>概念 2：看跌期权（Put）</p>
+</li>
+<li><p>概念 3：行权价（Strike Price）</p>
+</li>
+<li><p>概念 4：到期日（Expiration）</p>
+</li>
+<li><p>概念 5：隐含波动率（IV）</p>
+</li>
+<li><p>三、4 个散户实战策略</p>
+</li>
+<li><p>策略 1：保护性看跌（Protective Put）</p>
+</li>
+<li><p>策略 2：备兑看涨（Covered Call）</p>
+</li>
+<li><p>策略 3：垂直价差（Vertical Spread）</p>
+</li>
+<li><p>策略 4：跨式策略（Straddle）</p>
+</li>
+<li><p>四、做期权的 5 个常见坑</p>
+</li>
+<li><p>坑 1：买远期 OTM 期权</p>
+</li>
+<li><p>坑 2：忽略时间衰减</p>
+</li>
+<li><p>坑 3：忽略 IV</p>
+</li>
+<li><p>坑 4：满仓单一期权</p>
+</li>
+<li><p>坑 5：不懂复杂策略硬上</p>
+</li>
+<li><p>五、散户期权的 30 天入门</p>
+</li>
+<li><p>第 1-7 天：概念学习</p>
+</li>
+<li><p>第 8-14 天：模拟</p>
+</li>
+<li><p>第 15-21 天：观察</p>
+</li>
+<li><p>第 22-30 天：极小实盘</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>期权（Options）是金融市场最复杂的衍生品，但用对了能成为散户的”风险保险”和”杠杆神器”。今天拆透期权的 5 大基础概念（看涨 &#x2F; 看跌 &#x2F; 行权价 &#x2F; 到期日 &#x2F; 隐含波动率）、4 个散户实战策略（保护性看跌 &#x2F; 备兑看涨 &#x2F; 价差策略 &#x2F; 跨式策略）、以及散户做期权必踩的 5 个坑。读完你会知道：期权不是赌博，是高级散户的必备工具。</p>
+<h2 id="一、什么是期权"><a href="#一、什么是期权" class="headerlink" title="一、什么是期权"></a>一、什么是期权</h2><h3 id="期权的定义"><a href="#期权的定义" class="headerlink" title="期权的定义"></a>期权的定义</h3><p>期权：</p>
+<ul>
+<li><p>给购买者权利（不是义务）</p>
+</li>
+<li><p>在未来特定时间（到期日）</p>
+</li>
+<li><p>以特定价格（行权价）</p>
+</li>
+<li><p>买入或卖出标的资产</p>
+</li>
+</ul>
+<p>核心特点：</p>
+<ul>
+<li><p>买方：付权利金（保险费）</p>
+</li>
+<li><p>卖方：收权利金（保险公司）</p>
+</li>
+<li><p>不对称的权利义务</p>
+</li>
+</ul>
+<h3 id="期权-vs-期货"><a href="#期权-vs-期货" class="headerlink" title="期权 vs 期货"></a>期权 vs 期货</h3><p>结论：</p>
+<ul>
+<li><p>期权 &#x3D; 风险保险 + 灵活工具</p>
+</li>
+<li><p>期货 &#x3D; 单纯方向交易</p>
+</li>
+</ul>
+<h2 id="二、期权的-5-大基础概念"><a href="#二、期权的-5-大基础概念" class="headerlink" title="二、期权的 5 大基础概念"></a>二、期权的 5 大基础概念</h2><h3 id="概念-1：看涨期权（Call）"><a href="#概念-1：看涨期权（Call）" class="headerlink" title="概念 1：看涨期权（Call）"></a>概念 1：看涨期权（Call）</h3><p>定义：</p>
+<ul>
+<li><p>买方有权利在到期日以行权价买入标的</p>
+</li>
+<li><p>适合：看好标的上涨</p>
+</li>
+</ul>
+<p>例子：</p>
+<ul>
+<li><p>标的：BTC，当前价 65000</p>
+</li>
+<li><p>期权：1 个月到期，行权价 70000 的看涨</p>
+</li>
+<li><p>权利金：500（每张）</p>
+</li>
+</ul>
+<p>结果：</p>
+<ul>
+<li><p>BTC 涨到 80000 → 买方行权，赚 (80000-70000-500)&#x3D;9500</p>
+</li>
+<li><p>BTC 跌到 60000 → 买方放弃，亏 500</p>
+</li>
+</ul>
+<h3 id="概念-2：看跌期权（Put）"><a href="#概念-2：看跌期权（Put）" class="headerlink" title="概念 2：看跌期权（Put）"></a>概念 2：看跌期权（Put）</h3><p>定义：</p>
+<ul>
+<li><p>买方有权利在到期日以行权价卖出标的</p>
+</li>
+<li><p>适合：看跌标的 &#x2F; 对冲多头持仓</p>
+</li>
+</ul>
+<p>例子：</p>
+<ul>
+<li><p>标的：股票，当前价 100</p>
+</li>
+<li><p>期权：3 个月到期，行权价 90 的看跌</p>
+</li>
+<li><p>权利金：3</p>
+</li>
+</ul>
+<p>结果：</p>
+<ul>
+<li><p>股票跌到 80 → 买方行权，赚 (90-80-3)&#x3D;7</p>
+</li>
+<li><p>股票涨到 120 → 买方放弃，亏 3</p>
+</li>
+</ul>
+<p>上面两个例子都站在买方一边，同一张合约还有卖方，买看涨、买看跌、卖看涨、卖看跌四个位置的最大盈亏各不相同，我们团队的课程站 TradeLearn 在四个基本位置里放在一起讲了。</p>
+<h3 id="概念-3：行权价（Strike-Price）"><a href="#概念-3：行权价（Strike-Price）" class="headerlink" title="概念 3：行权价（Strike Price）"></a>概念 3：行权价（Strike Price）</h3><p>定义：期权约定的”买入 &#x2F; 卖出价格”。</p>
+<p>3 种状态：</p>
+<p>实值期权（ITM）：</p>
+<ul>
+<li><p>看涨：行权价 &lt; 标的价</p>
+</li>
+<li><p>看跌：行权价 &gt; 标的价</p>
+</li>
+<li><p>已经”赚钱”</p>
+</li>
+</ul>
+<p>平值期权（ATM）：</p>
+<ul>
+<li><p>行权价 ≈ 标的价</p>
+</li>
+<li><p>接近”打平”</p>
+</li>
+</ul>
+<p>虚值期权（OTM）：</p>
+<ul>
+<li><p>看涨：行权价 &gt; 标的价</p>
+</li>
+<li><p>看跌：行权价 &lt; 标的价</p>
+</li>
+<li><p>还没”赚钱”</p>
+</li>
+</ul>
+<p>散户选择：</p>
+<ul>
+<li><p>ITM：高确定性 &#x2F; 低杠杆</p>
+</li>
+<li><p>ATM：平衡</p>
+</li>
+<li><p>OTM：高杠杆 &#x2F; 低确定性</p>
+</li>
+</ul>
+<h3 id="概念-4：到期日（Expiration）"><a href="#概念-4：到期日（Expiration）" class="headerlink" title="概念 4：到期日（Expiration）"></a>概念 4：到期日（Expiration）</h3><p>定义：期权的有效期限。</p>
+<p>常见到期：</p>
+<ul>
+<li><p>周期权：1-2 周</p>
+</li>
+<li><p>月期权：1 月</p>
+</li>
+<li><p>季度期权：3 月</p>
+</li>
+<li><p>年期权：1 年</p>
+</li>
+</ul>
+<p>散户选择：</p>
+<ul>
+<li><p>短期：高杠杆 &#x2F; 高风险</p>
+</li>
+<li><p>长期：低杠杆 &#x2F; 低风险</p>
+</li>
+<li><p>推荐：1-3 月（平衡）</p>
+</li>
+</ul>
+<h3 id="概念-5：隐含波动率（IV）"><a href="#概念-5：隐含波动率（IV）" class="headerlink" title="概念 5：隐含波动率（IV）"></a>概念 5：隐含波动率（IV）</h3><p>定义：期权价格反映的预期波动率。</p>
+<p>理解：</p>
+<ul>
+<li><p>IV 高 → 期权贵</p>
+</li>
+<li><p>IV 低 → 期权便宜</p>
+</li>
+<li><p>是期权定价的核心因子</p>
+</li>
+</ul>
+<p>散户实战：</p>
+<ul>
+<li><p>大事件前 IV 高（不买入）</p>
+</li>
+<li><p>大事件后 IV 暴跌（“波动率压缩”）</p>
+</li>
+<li><p>选 IV 低时买入</p>
+</li>
+</ul>
+<h2 id="三、4-个散户实战策略"><a href="#三、4-个散户实战策略" class="headerlink" title="三、4 个散户实战策略"></a>三、4 个散户实战策略</h2><h3 id="策略-1：保护性看跌（Protective-Put）"><a href="#策略-1：保护性看跌（Protective-Put）" class="headerlink" title="策略 1：保护性看跌（Protective Put）"></a>策略 1：保护性看跌（Protective Put）</h3><p>操作：</p>
+<ul>
+<li><p>持有现货</p>
+</li>
+<li><p>买入相应数量的看跌期权</p>
+</li>
+<li><p>锁定下方风险</p>
+</li>
+</ul>
+<p>例子：</p>
+<ul>
+<li><p>持仓 100 股 苹果（每股 200）</p>
+</li>
+<li><p>买入 1 张 90 天到期、行权价 180 的看跌</p>
+</li>
+<li><p>权利金 500</p>
+</li>
+</ul>
+<p>结果：</p>
+<ul>
+<li><p>苹果涨到 250 → 现货赚 5000，期权亏 500，净赚 4500</p>
+</li>
+<li><p>苹果跌到 150 → 现货亏 5000，期权赚 (180-150)*100-500&#x3D;2500，净亏 2500</p>
+</li>
+</ul>
+<p>适合：</p>
+<ul>
+<li><p>大幅持仓</p>
+</li>
+<li><p>担心下跌但不愿卖</p>
+</li>
+<li><p>短期事件风险（财报 &#x2F; 数据）</p>
+</li>
+</ul>
+<h3 id="策略-2：备兑看涨（Covered-Call）"><a href="#策略-2：备兑看涨（Covered-Call）" class="headerlink" title="策略 2：备兑看涨（Covered Call）"></a>策略 2：备兑看涨（Covered Call）</h3><p>操作：</p>
+<ul>
+<li><p>持有现货</p>
+</li>
+<li><p>卖出相应数量的看涨期权</p>
+</li>
+<li><p>收取权利金</p>
+</li>
+</ul>
+<p>例子：</p>
+<ul>
+<li><p>持仓 100 股股票（每股 100）</p>
+</li>
+<li><p>卖出 1 张 30 天到期、行权价 110 的看涨</p>
+</li>
+<li><p>收权利金 300</p>
+</li>
+</ul>
+<p>结果：</p>
+<ul>
+<li><p>股票涨到 105 → 现货赚 500，期权未行权，赚 300，总赚 800</p>
+</li>
+<li><p>股票涨到 120 → 现货赚 1000（被锁在 110），期权赚 300，总赚 1300（错过 1000-300&#x3D;700 上涨）</p>
+</li>
+<li><p>股票跌到 90 → 现货亏 1000，期权赚 300，净亏 700</p>
+</li>
+</ul>
+<p>适合：</p>
+<ul>
+<li><p>中性 &#x2F; 略看涨</p>
+</li>
+<li><p>想增加额外收入</p>
+</li>
+<li><p>长期持仓</p>
+</li>
+</ul>
+<h3 id="策略-3：垂直价差（Vertical-Spread）"><a href="#策略-3：垂直价差（Vertical-Spread）" class="headerlink" title="策略 3：垂直价差（Vertical Spread）"></a>策略 3：垂直价差（Vertical Spread）</h3><p>操作：</p>
+<ul>
+<li><p>同时买入和卖出同到期的期权</p>
+</li>
+<li><p>不同行权价</p>
+</li>
+</ul>
+<p>牛市看涨价差：</p>
+<ul>
+<li><p>买入低行权价看涨</p>
+</li>
+<li><p>卖出高行权价看涨</p>
+</li>
+</ul>
+<p>例子：</p>
+<ul>
+<li><p>标的 100</p>
+</li>
+<li><p>买入行权价 100 看涨（权利金 5）</p>
+</li>
+<li><p>卖出行权价 110 看涨（权利金 2）</p>
+</li>
+<li><p>净支付：3</p>
+</li>
+</ul>
+<p>结果：</p>
+<ul>
+<li><p>标的涨到 120：赚 (110-100-3)&#x3D;7</p>
+</li>
+<li><p>标的跌到 80：亏 3</p>
+</li>
+<li><p>最大盈利和亏损都被锁定</p>
+</li>
+</ul>
+<p>适合：</p>
+<ul>
+<li><p>看好但不强烈看好</p>
+</li>
+<li><p>控制风险</p>
+</li>
+<li><p>比单一买入便宜</p>
+</li>
+</ul>
+<h3 id="策略-4：跨式策略（Straddle）"><a href="#策略-4：跨式策略（Straddle）" class="headerlink" title="策略 4：跨式策略（Straddle）"></a>策略 4：跨式策略（Straddle）</h3><p>操作：</p>
+<ul>
+<li><p>同时买入相同行权价的看涨 + 看跌</p>
+</li>
+<li><p>押注大幅波动（任一方向）</p>
+</li>
+</ul>
+<p>例子：</p>
+<ul>
+<li><p>标的 100</p>
+</li>
+<li><p>买入行权价 100 看涨（权利金 5）</p>
+</li>
+<li><p>买入行权价 100 看跌（权利金 5）</p>
+</li>
+<li><p>总权利金：10</p>
+</li>
+</ul>
+<p>结果：</p>
+<ul>
+<li><p>标的涨到 120：赚 (20-10)&#x3D;10</p>
+</li>
+<li><p>标的跌到 80：赚 (20-10)&#x3D;10</p>
+</li>
+<li><p>标的在 90-110 之间：亏</p>
+</li>
+</ul>
+<p>适合：</p>
+<ul>
+<li><p>财报前 &#x2F; 重大事件前</p>
+</li>
+<li><p>看好大波动但不知方向</p>
+</li>
+<li><p>IV 较低时</p>
+</li>
+</ul>
+<h2 id="四、做期权的-5-个常见坑"><a href="#四、做期权的-5-个常见坑" class="headerlink" title="四、做期权的 5 个常见坑"></a>四、做期权的 5 个常见坑</h2><h3 id="坑-1：买远期-OTM-期权"><a href="#坑-1：买远期-OTM-期权" class="headerlink" title="坑 1：买远期 OTM 期权"></a>坑 1：买远期 OTM 期权</h3><p>典型错误：</p>
+<ul>
+<li><p>觉得”便宜”</p>
+</li>
+<li><p>买远期虚值（如 BTC 100000 的看涨）</p>
+</li>
+<li><p>99% 概率归零</p>
+</li>
+</ul>
+<p>正确做法：</p>
+<ul>
+<li><p>远期 OTM 是赌博</p>
+</li>
+<li><p>买近期 ATM 或 ITM</p>
+</li>
+</ul>
+<h3 id="坑-2：忽略时间衰减"><a href="#坑-2：忽略时间衰减" class="headerlink" title="坑 2：忽略时间衰减"></a>坑 2：忽略时间衰减</h3><p>典型错误：</p>
+<ul>
+<li><p>不知道”Theta 衰减”</p>
+</li>
+<li><p>期权每天都在贬值</p>
+</li>
+<li><p>短期期权特别厉害</p>
+</li>
+</ul>
+<p>正确做法：</p>
+<ul>
+<li><p>期权 &#x3D; 时间敏感</p>
+</li>
+<li><p>远期或长持有</p>
+</li>
+<li><p>不要在到期前 1-2 周买</p>
+</li>
+</ul>
+<h3 id="坑-3：忽略-IV"><a href="#坑-3：忽略-IV" class="headerlink" title="坑 3：忽略 IV"></a>坑 3：忽略 IV</h3><p>典型错误：</p>
+<ul>
+<li><p>大事件前买 IV 高的期权</p>
+</li>
+<li><p>事件后 IV 暴跌</p>
+</li>
+<li><p>期权大幅贬值</p>
+</li>
+</ul>
+<p>正确做法：</p>
+<ul>
+<li><p>看 IV 历史百分位</p>
+</li>
+<li><p>高百分位时不买</p>
+</li>
+<li><p>低百分位时买</p>
+</li>
+</ul>
+<h3 id="坑-4：满仓单一期权"><a href="#坑-4：满仓单一期权" class="headerlink" title="坑 4：满仓单一期权"></a>坑 4：满仓单一期权</h3><p>典型错误：</p>
+<ul>
+<li><p>看好就 100% 资金买期权</p>
+</li>
+<li><p>一次失败 → 100% 亏</p>
+</li>
+</ul>
+<p>正确做法：</p>
+<ul>
+<li><p>期权 ≤ 5-10% 总资金</p>
+</li>
+<li><p>当作”保险” 或”放大器”</p>
+</li>
+<li><p>不当作”主仓”</p>
+</li>
+</ul>
+<h3 id="坑-5：不懂复杂策略硬上"><a href="#坑-5：不懂复杂策略硬上" class="headerlink" title="坑 5：不懂复杂策略硬上"></a>坑 5：不懂复杂策略硬上</h3><p>典型错误：</p>
+<ul>
+<li><p>听说”铁鹰”很赚</p>
+</li>
+<li><p>不懂结构硬上</p>
+</li>
+<li><p>一次大亏</p>
+</li>
+</ul>
+<p>正确做法：</p>
+<ul>
+<li><p>先掌握基础（看涨 &#x2F; 看跌 &#x2F; 价差）</p>
+</li>
+<li><p>再学复杂策略</p>
+</li>
+<li><p>模拟充分</p>
+</li>
+</ul>
+<h2 id="五、散户期权的-30-天入门"><a href="#五、散户期权的-30-天入门" class="headerlink" title="五、散户期权的 30 天入门"></a>五、散户期权的 30 天入门</h2><h3 id="第-1-7-天：概念学习"><a href="#第-1-7-天：概念学习" class="headerlink" title="第 1-7 天：概念学习"></a>第 1-7 天：概念学习</h3><ul>
+<li><p>5 大概念</p>
+</li>
+<li><p>看涨 &#x2F; 看跌 &#x2F; 行权价 &#x2F; 到期 &#x2F; IV</p>
+</li>
+<li><p>看 5 个 YouTube 教程</p>
+</li>
+</ul>
+<h3 id="第-8-14-天：模拟"><a href="#第-8-14-天：模拟" class="headerlink" title="第 8-14 天：模拟"></a>第 8-14 天：模拟</h3><ul>
+<li><p>用券商模拟账户</p>
+</li>
+<li><p>做保护性看跌 &#x2F; 备兑看涨</p>
+</li>
+<li><p>记录盈亏</p>
+</li>
+</ul>
+<h3 id="第-15-21-天：观察"><a href="#第-15-21-天：观察" class="headerlink" title="第 15-21 天：观察"></a>第 15-21 天：观察</h3><ul>
+<li><p>跟踪 1-2 个标的</p>
+</li>
+<li><p>看期权链每日变化</p>
+</li>
+<li><p>理解 IV &#x2F; Theta</p>
+</li>
+</ul>
+<h3 id="第-22-30-天：极小实盘"><a href="#第-22-30-天：极小实盘" class="headerlink" title="第 22-30 天：极小实盘"></a>第 22-30 天：极小实盘</h3><ul>
+<li><p>1000-5000 美元小资金</p>
+</li>
+<li><p>只做基础策略</p>
+</li>
+<li><p>严格止损</p>
+</li>
+</ul>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>期权不是赌博，是高级散户的必备工具。</p>
+<p>核心要点：</p>
+<ul>
+<li><p>5 大基础概念（看涨&#x2F;看跌&#x2F;行权价&#x2F;到期&#x2F;IV）</p>
+</li>
+<li><p>4 个实战策略（保护性看跌&#x2F;备兑看涨&#x2F;价差&#x2F;跨式）</p>
+</li>
+<li><p>5 个常见坑要避开</p>
+</li>
+<li><p>30 天入门计划</p>
+</li>
+</ul>
+<p>最重要的认知：</p>
+<ul>
+<li><p>期权可以是保险</p>
+</li>
+<li><p>期权可以是杠杆</p>
+</li>
+<li><p>但期权 ≤ 5-10% 总资金</p>
+</li>
+<li><p>不要把期权当赌场</p>
+</li>
+</ul>
+<p>把期权用透，你的工具箱多了一个高级武器。</p>
+<p>衍生品系列阅读组合：</p>
+<ul>
+<li><p>螺纹钢期货完全指南</p>
+</li>
+<li><p>期权交易入门（本篇）</p>
+</li>
+</ul>
+<p>把这 2 篇连起来，你拥有了完整的”衍生品交易知识库”。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="支撑阻力识别练习"><a href="#支撑阻力识别练习" class="headerlink" title="支撑阻力识别练习"></a>支撑阻力识别练习</h3><p>随机给你一段真实行情，先画你的关键位，再看它后面到底怎么走</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="期权的杠杆和合约的杠杆不是一回事：一个是你设的常数，一个是算出来的变量"><a href="#期权的杠杆和合约的杠杆不是一回事：一个是你设的常数，一个是算出来的变量" class="headerlink" title="期权的杠杆和合约的杠杆不是一回事：一个是你设的常数，一个是算出来的变量"></a>期权的杠杆和合约的杠杆不是一回事：一个是你设的常数，一个是算出来的变量</h3><p>从加密永续合约转过来的人，习惯把期权当成「另一种高杠杆」，这个理解从根上就错了。合约的杠杆是你在界面上设的常数，期权的有效杠杆是 Delta 乘标的价除权利金算出来的变量：同一张 30 天平值 call，标的 90 时是 24.2 倍，标的 115 时只剩 7.1 倍。更要命的是爆仓机制完全不同，合约触及强平价就出局，买方期权只会归零但一直在场上，而持有成本的方向正好相反。这篇用 Black-Scholes 把同一笔看涨的九种行情算完，重点讲那个最反直觉的结论：标的只跌 5% 的时候，买 call 亏 81%，比 10 倍合约的 50% 还惨。</p>
+<h3 id="加密永续合约完全指南：杠杆机制-资金费率-爆仓避坑"><a href="#加密永续合约完全指南：杠杆机制-资金费率-爆仓避坑" class="headerlink" title="加密永续合约完全指南：杠杆机制 + 资金费率 + 爆仓避坑"></a>加密永续合约完全指南：杠杆机制 + 资金费率 + 爆仓避坑</h3><p>加密永续合约的日均交易量比现货大 5-10 倍，是加密圈最大的市场。但 99% 的散户做永续合约都是亏损的。问题不是永续合约本身，是散户没搞懂 3 个核心机制：杠杆原理、资金费率、清算机制。本文从 0 到 1 拆透永续合约的完整规则、5 种永续策略对比、以及散户做永续必踩的 7 个致命坑。读完你会知道：永续不是赌博工具，是高级交易者的精密武器。</p>
+<h3 id="A-股-ETF-期权与美股个股期权-5-大区别：行权方式、保证金强平与流动性对照"><a href="#A-股-ETF-期权与美股个股期权-5-大区别：行权方式、保证金强平与流动性对照" class="headerlink" title="A 股 ETF 期权与美股个股期权 5 大区别：行权方式、保证金强平与流动性对照"></a>A 股 ETF 期权与美股个股期权 5 大区别：行权方式、保证金强平与流动性对照</h3><p>同样叫期权，A 股场内 50ETF 期权与美股个股期权遵循两套截然不同的合约条款：欧式与美式决定卖方是否随时被提前指派，10,000 份与 100 股让同样买一张的资金量级反直觉，到期日一边不主动提交指令实值直接作废、另一边实值 0.01 美元默认按例外行权。本文逐条核实交易所公开条款，并给出等比保证金精算、3 项隐藏制度细节与按处境导读路线。</p>
+<h3 id="同样看涨，买正股、买call、卖put该选哪个：四个条件决定"><a href="#同样看涨，买正股、买call、卖put该选哪个：四个条件决定" class="headerlink" title="同样看涨，买正股、买call、卖put该选哪个：四个条件决定"></a>同样看涨，买正股、买call、卖put该选哪个：四个条件决定</h3><p>看涨一个标的，至少有三种下注方式：直接买正股、买入看涨期权、卖出看跌期权。三者方向一致，但风险结构完全不同。本文用同一组理论定价把三条盈亏曲线摆在一起，算清各自的最大亏损、最大盈利和盈亏平衡点，再给出决定选哪个的四个条件：你对兑现时间的判断、你对波动率高低的判断、你能承受的最坏情况、以及你是不是真的想持有这只标的。</p>
+<h3 id="期权隐含波动率-IV-Rank-怎么看：高低阈值查法与买方卖方分水岭"><a href="#期权隐含波动率-IV-Rank-怎么看：高低阈值查法与买方卖方分水岭" class="headerlink" title="期权隐含波动率 IV Rank 怎么看：高低阈值查法与买方卖方分水岭"></a>期权隐含波动率 IV Rank 怎么看：高低阈值查法与买方卖方分水岭</h3><p>做期权只看涨跌方向不看隐含波动率，极易陷入猜对大涨依然亏钱的IV Crush陷阱。本文用Black-Scholes精确核算财报次日暴涨2%反亏43.6%的真相，拆解IV Rank与IV Percentile尖峰扭曲差异，给出4档阈值分水岭、乘数风控与下单前四步排查清单。</p>
+<h3 id="期权流动性的四个判据：下单前-30-秒判断这张合约能不能碰"><a href="#期权流动性的四个判据：下单前-30-秒判断这张合约能不能碰" class="headerlink" title="期权流动性的四个判据：下单前 30 秒判断这张合约能不能碰"></a>期权流动性的四个判据：下单前 30 秒判断这张合约能不能碰</h3><p>散户在期权上亏的钱，有相当一部分不是方向判断错，是成交摩擦。一张买卖价差占权利金 23% 的合约，你买进卖出一个来回就先输掉两成多，方向做对了也白做。这篇用 2026-09-18 收盘的真实期权链快照做对照：同一个到期日，SPY 平值看涨期权的买卖价差只占权利金 0.8%，小盘股 PLAB 的同类合约占 23.3%，相差 29 倍；把它做成两腿垂直价差，SPY 一个来回蒸发建仓成本的 2.2%，PLAB 蒸发 28.6%。四个判据分别是买卖价差占权利金的比例、未平仓量、成交量、报价深度，每一条都给出能当场查、能当场算的口径和红线。</p>
+<p>配套免费工具</p>
+<p>支撑阻力识别练习</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%9D%A0%E6%9D%86/" rel="tag"># 杠杆</a>
+              <a href="/tags/%E6%9C%9F%E8%B4%A7/" rel="tag"># 期货</a>
+              <a href="/tags/%E5%90%88%E7%BA%A6/" rel="tag"># 合约</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260509-order-block-identification/" rel="prev" title="ICT 订单块（Order Block）怎么找：4 个有效筛选条件与回踩入场图解">
+                  <i class="fa fa-angle-left"></i> ICT 订单块（Order Block）怎么找：4 个有效筛选条件与回踩入场图解
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260509-opening-30min-strategy/" rel="next" title="开盘 30 分钟的 5 个交易窗口：日内黄金时段拆解">
+                  开盘 30 分钟的 5 个交易窗口：日内黄金时段拆解 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

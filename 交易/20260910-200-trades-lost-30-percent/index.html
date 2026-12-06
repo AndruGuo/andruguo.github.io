@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;200-trades-lost-30-percent&#x2F;   一、第一步：把 -30% 拆成单笔平均  二、第二步：A 股往返成本是 0.102%  三、第三步：两个数摆在一起  四、两条分界线：59 笔和 147 笔  五、换成你自己的亏损幅度  六、还有一块没算：滑点和价差  七、降到多少：用配额而不是靠自觉">
+<meta property="og:type" content="article">
+<meta property="og:title" content="半年200笔亏30%是不是频率太高：算完成本占比，59笔和147笔是两条分界线">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260910-200-trades-lost-30-percent/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;200-trades-lost-30-percent&#x2F;   一、第一步：把 -30% 拆成单笔平均  二、第二步：A 股往返成本是 0.102%  三、第三步：两个数摆在一起  四、两条分界线：59 笔和 147 笔  五、换成你自己的亏损幅度  六、还有一块没算：滑点和价差  七、降到多少：用配额而不是靠自觉">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-10T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.863Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="仓位管理">
+<meta property="article:tag" content="止损">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-200-trades-lost-30-percent/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260910-200-trades-lost-30-percent/","path":"交易/20260910-200-trades-lost-30-percent/","title":"半年200笔亏30%是不是频率太高：算完成本占比，59笔和147笔是两条分界线"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>半年200笔亏30%是不是频率太高：算完成本占比，59笔和147笔是两条分界线 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E6%8A%8A-30-%E6%8B%86%E6%88%90%E5%8D%95%E7%AC%94%E5%B9%B3%E5%9D%87"><span class="nav-number">1.</span> <span class="nav-text">一、第一步：把 -30% 拆成单笔平均</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9AA-%E8%82%A1%E5%BE%80%E8%BF%94%E6%88%90%E6%9C%AC%E6%98%AF-0-102"><span class="nav-number">2.</span> <span class="nav-text">二、第二步：A 股往返成本是 0.102%</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E7%AC%AC%E4%B8%89%E6%AD%A5%EF%BC%9A%E4%B8%A4%E4%B8%AA%E6%95%B0%E6%91%86%E5%9C%A8%E4%B8%80%E8%B5%B7"><span class="nav-number">3.</span> <span class="nav-text">三、第三步：两个数摆在一起</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%B8%A4%E6%9D%A1%E5%88%86%E7%95%8C%E7%BA%BF%EF%BC%9A59-%E7%AC%94%E5%92%8C-147-%E7%AC%94"><span class="nav-number">4.</span> <span class="nav-text">四、两条分界线：59 笔和 147 笔</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%8D%A2%E6%88%90%E4%BD%A0%E8%87%AA%E5%B7%B1%E7%9A%84%E4%BA%8F%E6%8D%9F%E5%B9%85%E5%BA%A6"><span class="nav-number">5.</span> <span class="nav-text">五、换成你自己的亏损幅度</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E8%BF%98%E6%9C%89%E4%B8%80%E5%9D%97%E6%B2%A1%E7%AE%97%EF%BC%9A%E6%BB%91%E7%82%B9%E5%92%8C%E4%BB%B7%E5%B7%AE"><span class="nav-number">6.</span> <span class="nav-text">六、还有一块没算：滑点和价差</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E9%99%8D%E5%88%B0%E5%A4%9A%E5%B0%91%EF%BC%9A%E7%94%A8%E9%85%8D%E9%A2%9D%E8%80%8C%E4%B8%8D%E6%98%AF%E9%9D%A0%E8%87%AA%E8%A7%89"><span class="nav-number">7.</span> <span class="nav-text">七、降到多少：用配额而不是靠自觉</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E3%80%81%E8%BF%99%E5%A5%97%E7%AE%97%E6%B3%95%E4%B8%8D%E9%80%82%E7%94%A8%E7%9A%84%E5%9B%9B%E7%A7%8D%E6%83%85%E5%86%B5"><span class="nav-number">8.</span> <span class="nav-text">八、这套算法不适用的四种情况</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">9.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9A%8F%E6%9C%BA%E6%BC%AB%E6%AD%A5%E6%A8%A1%E6%8B%9F"><span class="nav-number">9.1.</span> <span class="nav-text">随机漫步模拟</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%E6%97%A5%E8%AE%B0"><span class="nav-number">9.2.</span> <span class="nav-text">交易复盘日记</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">9.3.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">10.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">11.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E5%B9%B4%E5%81%9A%E5%A4%9A%E5%B0%91%E7%AC%94%E4%BA%A4%E6%98%93%E7%AE%97%E5%90%88%E7%90%86%EF%BC%9A%E7%94%A8%E6%88%90%E6%9C%AC%E5%8F%8D%E6%8E%A8%EF%BC%8C100-%E7%AC%94%E5%B9%B4%E6%88%90%E6%9C%AC-9-7-%EF%BC%8C1000-%E7%AC%94%E5%90%83%E6%8E%89-64-%E5%87%80%E5%80%BC"><span class="nav-number">11.1.</span> <span class="nav-text">一年做多少笔交易算合理：用成本反推，100 笔年成本 9.7%，1000 笔吃掉 64% 净值</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E5%A4%A9%E6%9C%80%E5%A4%9A%E5%81%9A%E5%87%A0%E7%AC%94%EF%BC%9A%E6%8C%89%E5%91%A8%E6%9C%9F%E5%AE%9A%E4%B8%8A%E9%99%90%EF%BC%8C%E8%B6%85%E8%BF%87%E8%BF%99%E4%B8%AA%E6%95%B0%E5%B0%B1%E6%98%AF%E8%BF%87%E5%BA%A6%E4%BA%A4%E6%98%93%E7%9A%84%E4%B8%89%E6%9D%A1%E5%88%A4%E6%8D%AE"><span class="nav-number">11.2.</span> <span class="nav-text">一天最多做几笔：按周期定上限，超过这个数就是过度交易的三条判据</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8D%8A%E5%B9%B4%E4%BA%8F20-%E7%9A%84%E6%8E%92%E6%9F%A5%E6%B8%85%E5%8D%95%EF%BC%9A%E5%85%88%E6%8A%8A%E4%BA%8F%E6%8D%9F%E6%8B%86%E6%88%90%E4%B8%A4%E4%B8%AA%E6%95%B0%EF%BC%8C%E5%86%8D%E9%80%90%E8%A1%8C%E6%89%93%E5%8B%BE%E6%89%BE%E7%97%85%E7%81%B6"><span class="nav-number">11.3.</span> <span class="nav-text">半年亏20%的排查清单：先把亏损拆成两个数，再逐行打勾找病灶</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%B3%E6%B3%A8%E4%BA%86100%E4%B8%AA%E5%A4%A7%E4%BD%AC%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E6%98%AF%E4%BA%8F%E6%88%90%E7%8B%97"><span class="nav-number">11.4.</span> <span class="nav-text">关注了100个大佬，为什么还是亏成狗</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%80%81%E6%81%B6%E9%AD%94%E4%B8%BA%E4%BB%80%E4%B9%88%E7%97%85%E6%80%81%E4%BB%8B%E6%84%8F%E4%BA%A4%E6%98%93%E7%A3%A8%E6%8D%9F%EF%BC%9F%E4%BB%8E-120-%E4%B8%87-U-%E9%99%8D%E5%88%B0-15-%E4%B8%87-U-%E7%9A%84-5-%E6%8B%9B%E6%88%90%E6%9C%AC%E6%8E%A7%E5%88%B6%E4%B8%8E%E7%9B%AF%E7%9B%98%E4%B9%A0%E6%83%AF"><span class="nav-number">11.5.</span> <span class="nav-text">老恶魔为什么病态介意交易磨损？从 120 万 U 降到 15 万 U 的 5 招成本控制与盯盘习惯</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%80%E4%B9%88%E5%8F%AB%E3%80%8C%E7%82%B9%E5%B7%AE%E3%80%8D%EF%BC%8C%E7%82%B9%E5%B7%AE%E5%A4%9A%E5%B0%91%E7%AE%97%E6%AD%A3%E5%B8%B8"><span class="nav-number">11.6.</span> <span class="nav-text">什么叫「点差」，点差多少算正常</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-200-trades-lost-30-percent/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="半年200笔亏30%是不是频率太高：算完成本占比，59笔和147笔是两条分界线 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          半年200笔亏30%是不是频率太高：算完成本占比，59笔和147笔是两条分界线
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-10 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-10T12:00:00+08:00">2026-09-10</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>3.8k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>3 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/200-trades-lost-30-percent/">https://www.xtradingtime.com/articles/200-trades-lost-30-percent/</a></p>
+</blockquote>
+<ul>
+<li><p>一、第一步：把 -30% 拆成单笔平均</p>
+</li>
+<li><p>二、第二步：A 股往返成本是 0.102%</p>
+</li>
+<li><p>三、第三步：两个数摆在一起</p>
+</li>
+<li><p>四、两条分界线：59 笔和 147 笔</p>
+</li>
+<li><p>五、换成你自己的亏损幅度</p>
+</li>
+<li><p>六、还有一块没算：滑点和价差</p>
+</li>
+<li><p>七、降到多少：用配额而不是靠自觉</p>
+</li>
+<li><p>八、这套算法不适用的四种情况</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>「半年做了两百笔亏了三成，是不是我做得太频繁了」，这个问题不需要猜，它可以算到小数点后一位。算法只用两个输入：你的交易笔数和 A 股的往返成本率。算完之后你会得到一个具体的百分比，告诉你这三成亏损里有多少是手续费，多少才是真的看错了。这篇把两百笔这个案例从头算一遍，并给出可以套用在自己账户上的公式。</p>
+<p>先给结论：两百笔亏三成这个组合里，成本占了 61% 到 68%。真正由判断失误造成的亏损只有 9.6 个百分点，平均每笔 0.048%。</p>
+<h2 id="一、第一步：把-30-拆成单笔平均"><a href="#一、第一步：把-30-拆成单笔平均" class="headerlink" title="一、第一步：把 -30% 拆成单笔平均"></a>一、第一步：把 -30% 拆成单笔平均</h2><p>两百笔亏三成，算术平均每笔是 −30% ÷ 200 &#x3D; −0.15%。按复利口径算是 −0.178%（0.7 的 200 次方根减一），两个数差别不大，下面统一用 −0.15%。</p>
+<p>这个数第一眼就该让人警觉。一笔真正方向看错、吃到止损的交易，损失通常在本金的 2% 到 8% 之间。平均只亏 0.15%，意味着亏损不是由大幅看错造成的，而是由某种每笔都在发生的固定支出造成的。</p>
+<p>把总亏损拆成「笔数」和「单笔平均」这一步，半年亏20%的排查清单里有完整的八行排查表。这篇只顺着其中的成本这一支往下算。</p>
+<h2 id="二、第二步：A-股往返成本是-0-102"><a href="#二、第二步：A-股往返成本是-0-102" class="headerlink" title="二、第二步：A 股往返成本是 0.102%"></a>二、第二步：A 股往返成本是 0.102%</h2><p>这个数的前提是单笔委托金额不低于两万元。低于两万，佣金的 5 元最低门槛会把实际费率顶起来，五千元一笔的往返成本会涨到 0.252%，是这个数的 2.47 倍（详见五千块能不能练交易）。</p>
+<h2 id="三、第三步：两个数摆在一起"><a href="#三、第三步：两个数摆在一起" class="headerlink" title="三、第三步：两个数摆在一起"></a>三、第三步：两个数摆在一起</h2><p>单笔成本 0.102%，单笔平均亏损 0.15%，前者占后者的 68%。</p>
+<p>换成总额：</p>
+<p>两个口径都指向同一件事：这三成亏损里，六到七成是交易所和券商收走的，不是市场拿走的。</p>
+<p>剔除成本之后，真正由判断造成的亏损是 30% − 20.4% &#x3D; 9.6%，摊到两百笔上是每笔 −0.048%。</p>
+<p>每笔 −0.048% 是什么概念？这个数已经非常接近零。**它意味着你的判断本身基本是中性的，接近随机掷硬币，既没有正期望也没有明显的负期望。**问题不在看得准不准，在于你让这枚硬币掷了两百次，每次都要交 0.102% 的过路费。</p>
+<h2 id="四、两条分界线：59-笔和-147-笔"><a href="#四、两条分界线：59-笔和-147-笔" class="headerlink" title="四、两条分界线：59 笔和 147 笔"></a>四、两条分界线：59 笔和 147 笔</h2><p>把上面的算法通用化。成本占总亏损的比例 &#x3D; 0.102% × 笔数 ÷ 总亏损幅度。</p>
+<p>按 30% 亏损反推：</p>
+<p>三条线的读法：</p>
+<p>59 笔以内，成本占比不到两成，频率不是病灶，别在这上面浪费时间，直接去查方法和仓位。</p>
+<p>59 到 147 笔之间，成本是次因，降频有用但不够，两头都要改。</p>
+<p>147 笔以上，成本已经占了亏损的一半以上，频率本身就是首要病灶，在降频之前做任何方法优化都是在给一个漏水的桶换水龙头。</p>
+<p>294 笔是临界点：半年做到 294 笔，即使你的判断完全中性、胜率和盈亏比刚好打平，账户也会亏掉 30%。半年约 121 个交易日，294 笔折合每天 2.4 笔。</p>
+<h2 id="五、换成你自己的亏损幅度"><a href="#五、换成你自己的亏损幅度" class="headerlink" title="五、换成你自己的亏损幅度"></a>五、换成你自己的亏损幅度</h2><p>两条线会随总亏损幅度平移，公式是一样的：</p>
+<p>可忽略线 &#x3D; 总亏损 × 0.2 ÷ 0.102%，主因线 &#x3D; 总亏损 × 0.5 ÷ 0.102%。</p>
+<p>把你自己的两个数（半年笔数、总亏损幅度）代进去，三十秒就能定位。</p>
+<h2 id="六、还有一块没算：滑点和价差"><a href="#六、还有一块没算：滑点和价差" class="headerlink" title="六、还有一块没算：滑点和价差"></a>六、还有一块没算：滑点和价差</h2><p>0.102% 是显性成本，账单上看得见。看不见的那块是买卖价差和滑点。</p>
+<p>A 股主板最小报价单位是 0.01 元。一只 10 元的股票，一个报价跳动就是 0.1%。如果你习惯用市价单，往返多付一到两个跳动是常态，也就是额外的 0.1% 到 0.2%。</p>
+<p>加上之后，单笔真实成本可能落在 0.2% 到 0.3%。两百笔对应 40% 到 60%，已经超过了你实际亏损的 30%。</p>
+<p>这个结果不荒谬，它给出一条重要判据：**如果算出来的成本大于实际亏损，说明你的毛判断是正的，只是被成本吃光了。**这类账户只要把频率砍下来就会转正，方法完全不用动。</p>
+<h2 id="七、降到多少：用配额而不是靠自觉"><a href="#七、降到多少：用配额而不是靠自觉" class="headerlink" title="七、降到多少：用配额而不是靠自觉"></a>七、降到多少：用配额而不是靠自觉</h2><p>按可忽略线反推，半年 59 笔，折合每月约 10 笔、每周约 2.4 笔。</p>
+<p>一条可执行的规则是每周下单配额 3 笔，用完即止。半年约 26 周对应 78 笔，累计成本 7.96%，占 30% 亏损的 26.5%，落在可接受范围内。</p>
+<p>配额制比「我要少做一点」有效得多，因为它是可计数的。执行方式很简单：在交易日志第一列写周编号，第二列写这周的第几笔，写到第 4 笔的时候手会停一下。</p>
+<p>减少下单次数的另一半工作是提高每笔的门槛，这一步靠下单前必须过一遍的检查清单来做，清单过不了的不占配额也不下单。如果降频之后仍然每天忍不住，那是日内亏损限额没有设，每日最大亏损限额怎么定里有具体做法。</p>
+<h2 id="八、这套算法不适用的四种情况"><a href="#八、这套算法不适用的四种情况" class="headerlink" title="八、这套算法不适用的四种情况"></a>八、这套算法不适用的四种情况</h2><p>融资融券账户要另加利息，年化通常在 5% 到 8%，按持仓天数摊到每笔上，成本会显著高于 0.102%。</p>
+<p>港股、美股、期货、加密的费率结构完全不同。美股多数券商零佣金但价差和平台费另算，期货按手收费而不是按金额，加密的费率在万分之几到千分之几之间。套这套算法之前要先把自己的往返成本率算出来。</p>
+<p>佣金不是万 2.5 的要重算。已经降到万 1 或者免五的账户，成本地板会明显下移，三条分界线全部右移。</p>
+<p>单笔金额低于两万的要用 0.252% 而不是 0.102%，三条分界线会缩短到原来的四成。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>两百笔亏三成这件事，最大的误导在于它看起来像一个「水平问题」，于是人会去换方法、换指标、换老师。</p>
+<p>算完之后才发现，这三成里真正属于水平的部分只有 9.6 个百分点，剩下的两成是被一笔一笔的手续费磨掉的。磨掉它的不是判断，是次数。</p>
+<p>先把次数降下来，再谈判断。顺序反了，改多少方法都没用。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。文中费率为常见水平，实际以券商合同和最新政策为准。交易有风险，入市须谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="随机漫步模拟"><a href="#随机漫步模拟" class="headerlink" title="随机漫步模拟"></a>随机漫步模拟</h3><p>看看纯随机的曲线能有多像”趋势”，这一眼能治好很多过度解读</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>配套复盘工具</p>
+<h3 id="交易复盘日记"><a href="#交易复盘日记" class="headerlink" title="交易复盘日记"></a>交易复盘日记</h3><p>道理看懂了，手还是不听话。把每一笔的理由和情绪记下来，一周之后你自己就能看出问题出在哪。</p>
+<p>免费注册即可开始记录</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>一笔交易的完整成本</p>
+<p>手续费、滑点、机会成本、注意力成本。手续费单看很小，一天三笔一年就是本金的 36%，这意味着策略每年要先赚到这么多才能打平。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="一年做多少笔交易算合理：用成本反推，100-笔年成本-9-7-，1000-笔吃掉-64-净值"><a href="#一年做多少笔交易算合理：用成本反推，100-笔年成本-9-7-，1000-笔吃掉-64-净值" class="headerlink" title="一年做多少笔交易算合理：用成本反推，100 笔年成本 9.7%，1000 笔吃掉 64% 净值"></a>一年做多少笔交易算合理：用成本反推，100 笔年成本 9.7%，1000 笔吃掉 64% 净值</h3><p>一年该做多少笔，不用凭感觉，用成本可以直接算出上限。A 股往返显性成本 0.102%，做 100 笔的年成本是 9.7%，做 1000 笔是 64%，按真实成本 0.25% 算 1000 笔剩不到一成本金。这篇给出笔数与成本的完整对照表、按年目标收益反推年笔数上限的公式、和信号密度约束怎么取最小值，以及为什么线性口径的 102% 是算错的。</p>
+<h3 id="一天最多做几笔：按周期定上限，超过这个数就是过度交易的三条判据"><a href="#一天最多做几笔：按周期定上限，超过这个数就是过度交易的三条判据" class="headerlink" title="一天最多做几笔：按周期定上限，超过这个数就是过度交易的三条判据"></a>一天最多做几笔：按周期定上限，超过这个数就是过度交易的三条判据</h3><p>「一天做几笔算多」没有统一答案，但有统一算法。这篇按四种交易周期给出单日和单月的笔数上限，并说明每个数字是怎么从信号质量和注意力两个约束推出来的。判断过度交易不靠感觉，给三条可算的判据：交易成本占毛利的比例、计划外交易的占比、同一品种同方向的当日重复开仓次数。附一个能把年度成本算到 49% 的频率示例。</p>
+<h3 id="半年亏20-的排查清单：先把亏损拆成两个数，再逐行打勾找病灶"><a href="#半年亏20-的排查清单：先把亏损拆成两个数，再逐行打勾找病灶" class="headerlink" title="半年亏20%的排查清单：先把亏损拆成两个数，再逐行打勾找病灶"></a>半年亏20%的排查清单：先把亏损拆成两个数，再逐行打勾找病灶</h3><p>半年亏20%这个结果本身不含任何诊断信息，把它拆成「交易笔数」和「平均每笔R值」两个数之后，病灶的范围立刻缩小一半。这篇给出拆解公式、一张八行的症状排查表（每行配一个自查动作、一个阈值和一篇深入文章）、按修改成本排序的排查顺序、三种最常见的组合病症，以及排查完之后用30天验证是否改对了的方法。</p>
+<h3 id="关注了100个大佬，为什么还是亏成狗"><a href="#关注了100个大佬，为什么还是亏成狗" class="headerlink" title="关注了100个大佬，为什么还是亏成狗"></a>关注了100个大佬，为什么还是亏成狗</h3><p>关注了100个大佬，为什么还是亏成狗 你关注了多少个交易博主？ 20个？50个？100个？ 每天早上打开手机，这个说做多，那个说做空。A大佬说比特币要到12万，B大佬说要跌回6万。你觉得A说得有道理，又觉得B的分析也不差。最后你两边都信了一点，做了个不多不空的单子，然后两边都亏了。 你不是在做交易，你是在做综合别人意见的统计工作。而且这项工作的最终结果，就是亏钱。 你关注的噪音越多</p>
+<h3 id="老恶魔为什么病态介意交易磨损？从-120-万-U-降到-15-万-U-的-5-招成本控制与盯盘习惯"><a href="#老恶魔为什么病态介意交易磨损？从-120-万-U-降到-15-万-U-的-5-招成本控制与盯盘习惯" class="headerlink" title="老恶魔为什么病态介意交易磨损？从 120 万 U 降到 15 万 U 的 5 招成本控制与盯盘习惯"></a>老恶魔为什么病态介意交易磨损？从 120 万 U 降到 15 万 U 的 5 招成本控制与盯盘习惯</h3><p>拆解《老恶魔谈合约》第五部分最具实操含金量的交易磨损账单：精算 1 万 U 开 10 倍合约每天 2 轮做 100 天，纯吃单无返佣手续费高达 20,000 U（吃掉两倍本金）vs 严格挂单加返佣仅 2,500 U（直省 17,500 U），复原原文 15 万 U 对比 120 万 U 的 8 倍差距，并梳理 5 招降耗习惯、电脑看盘手机下单物理隔离与防带单杀猪盘清单。</p>
+<h3 id="什么叫「点差」，点差多少算正常"><a href="#什么叫「点差」，点差多少算正常" class="headerlink" title="什么叫「点差」，点差多少算正常"></a>什么叫「点差」，点差多少算正常</h3><p>点差是同一品种买入价和卖出价之间的差，是你每开一笔单就要先付出的成本。判断点差是否正常，看5个判据：和同品种同时段的基准比、占止损距离的比例、时段是否符合规律、点差加佣金的总成本、成交时报价是否一致。数字没有行业统一标准，关键是学会自己量、自己比。</p>
+<p>配套免费工具</p>
+<p>随机漫步模拟</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/%E4%BB%93%E4%BD%8D%E7%AE%A1%E7%90%86/" rel="tag"># 仓位管理</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260910-a-share-call-auction-rules/" rel="prev" title="集合竞价怎么看：三个时段的规则不一样，只有一段的挂单是真的">
+                  <i class="fa fa-angle-left"></i> 集合竞价怎么看：三个时段的规则不一样，只有一段的挂单是真的
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260911-wrote-rules-but-cant-follow/" rel="next" title="写了规则却做不到：把违规逐笔打标，四种分布指向四种完全不同的原因">
+                  写了规则却做不到：把违规逐笔打标，四种分布指向四种完全不同的原因 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

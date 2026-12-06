@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;ma-institutional&#x2F;   一、散户用均线最经典的方法，也是亏钱最经典的方法  问题出在哪？  二、均线不是信号灯，是GPS  那入场信号从哪来？  三、机构如何利用散户的均线交叉  散户看到的  机构看到的  这不是阴谋论  四、数据证明：均线过滤后胜率提升25%  怎么做到的？  五、正确的均线使用">
+<meta property="og:type" content="article">
+<meta property="og:title" content="庄家怕你这样用均线：机构视角下的均线实战">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260224-ma-institutional/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;ma-institutional&#x2F;   一、散户用均线最经典的方法，也是亏钱最经典的方法  问题出在哪？  二、均线不是信号灯，是GPS  那入场信号从哪来？  三、机构如何利用散户的均线交叉  散户看到的  机构看到的  这不是阴谋论  四、数据证明：均线过滤后胜率提升25%  怎么做到的？  五、正确的均线使用">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-02-24T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.799Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="K线">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="图表形态">
+<meta property="article:tag" content="止损">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260224-ma-institutional/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260224-ma-institutional/","path":"交易/20260224-ma-institutional/","title":"庄家怕你这样用均线：机构视角下的均线实战"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>庄家怕你这样用均线：机构视角下的均线实战 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%95%A3%E6%88%B7%E7%94%A8%E5%9D%87%E7%BA%BF%E6%9C%80%E7%BB%8F%E5%85%B8%E7%9A%84%E6%96%B9%E6%B3%95%EF%BC%8C%E4%B9%9F%E6%98%AF%E4%BA%8F%E9%92%B1%E6%9C%80%E7%BB%8F%E5%85%B8%E7%9A%84%E6%96%B9%E6%B3%95"><span class="nav-number">1.</span> <span class="nav-text">一、散户用均线最经典的方法，也是亏钱最经典的方法</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%97%AE%E9%A2%98%E5%87%BA%E5%9C%A8%E5%93%AA%EF%BC%9F"><span class="nav-number">1.1.</span> <span class="nav-text">问题出在哪？</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%9D%87%E7%BA%BF%E4%B8%8D%E6%98%AF%E4%BF%A1%E5%8F%B7%E7%81%AF%EF%BC%8C%E6%98%AFGPS"><span class="nav-number">2.</span> <span class="nav-text">二、均线不是信号灯，是GPS</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%82%A3%E5%85%A5%E5%9C%BA%E4%BF%A1%E5%8F%B7%E4%BB%8E%E5%93%AA%E6%9D%A5%EF%BC%9F"><span class="nav-number">2.1.</span> <span class="nav-text">那入场信号从哪来？</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E6%9C%BA%E6%9E%84%E5%A6%82%E4%BD%95%E5%88%A9%E7%94%A8%E6%95%A3%E6%88%B7%E7%9A%84%E5%9D%87%E7%BA%BF%E4%BA%A4%E5%8F%89"><span class="nav-number">3.</span> <span class="nav-text">三、机构如何利用散户的均线交叉</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%95%A3%E6%88%B7%E7%9C%8B%E5%88%B0%E7%9A%84"><span class="nav-number">3.1.</span> <span class="nav-text">散户看到的</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%BA%E6%9E%84%E7%9C%8B%E5%88%B0%E7%9A%84"><span class="nav-number">3.2.</span> <span class="nav-text">机构看到的</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BF%99%E4%B8%8D%E6%98%AF%E9%98%B4%E8%B0%8B%E8%AE%BA"><span class="nav-number">3.3.</span> <span class="nav-text">这不是阴谋论</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%95%B0%E6%8D%AE%E8%AF%81%E6%98%8E%EF%BC%9A%E5%9D%87%E7%BA%BF%E8%BF%87%E6%BB%A4%E5%90%8E%E8%83%9C%E7%8E%87%E6%8F%90%E5%8D%8725"><span class="nav-number">4.</span> <span class="nav-text">四、数据证明：均线过滤后胜率提升25%</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%80%8E%E4%B9%88%E5%81%9A%E5%88%B0%E7%9A%84%EF%BC%9F"><span class="nav-number">4.1.</span> <span class="nav-text">怎么做到的？</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%AD%A3%E7%A1%AE%E7%9A%84%E5%9D%87%E7%BA%BF%E4%BD%BF%E7%94%A8%E6%A1%86%E6%9E%B6"><span class="nav-number">5.</span> <span class="nav-text">五、正确的均线使用框架</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E7%9C%8B%E5%9D%87%E7%BA%BF%E6%96%B9%E5%90%91%EF%BC%8C%E7%A1%AE%E8%AE%A4%E8%B6%8B%E5%8A%BF"><span class="nav-number">5.1.</span> <span class="nav-text">第一步：看均线方向，确认趋势</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E7%AD%89%E4%BB%B7%E6%A0%BC%E5%9B%9E%E8%B8%A9%E5%88%B0%E5%9D%87%E7%BA%BF%E9%99%84%E8%BF%91"><span class="nav-number">5.2.</span> <span class="nav-text">第二步：等价格回踩到均线附近</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5%EF%BC%9A%E7%AD%89%E7%9C%8B%E6%B6%A8K%E7%BA%BF%E7%A1%AE%E8%AE%A4"><span class="nav-number">5.3.</span> <span class="nav-text">第三步：等看涨K线确认</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E5%9B%9B%E6%AD%A5%EF%BC%9A%E8%AE%BE%E6%AD%A2%E6%8D%9F%E5%92%8C%E6%AD%A2%E7%9B%88"><span class="nav-number">5.4.</span> <span class="nav-text">第四步：设止损和止盈</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%95%B4%E4%B8%AA%E8%BF%87%E7%A8%8B%E7%9A%84%E9%80%BB%E8%BE%91"><span class="nav-number">5.5.</span> <span class="nav-text">整个过程的逻辑</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E4%B8%8D%E5%90%8C%E5%9D%87%E7%BA%BF%E5%8F%82%E6%95%B0%E7%9A%84%E9%80%89%E6%8B%A9"><span class="nav-number">6.</span> <span class="nav-text">六、不同均线参数的选择</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%9F%AD%E6%9C%9F%E5%9D%87%E7%BA%BF%EF%BC%9AMA5-MA10"><span class="nav-number">6.1.</span> <span class="nav-text">短期均线：MA5&#x2F;MA10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%AD%E6%9C%9F%E5%9D%87%E7%BA%BF%EF%BC%9AMA20-MA50"><span class="nav-number">6.2.</span> <span class="nav-text">中期均线：MA20&#x2F;MA50</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%95%BF%E6%9C%9F%E5%9D%87%E7%BA%BF%EF%BC%9AMA100-MA200"><span class="nav-number">6.3.</span> <span class="nav-text">长期均线：MA100&#x2F;MA200</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E8%AE%B0%E4%BD%8F%E4%B8%89%E6%9D%A1%E8%A1%8C%E5%8A%A8%E6%8C%87%E4%BB%A4"><span class="nav-number">7.</span> <span class="nav-text">七、记住三条行动指令</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9E%E6%93%8D%E6%B8%85%E5%8D%95"><span class="nav-number">8.</span> <span class="nav-text">实操清单</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E8%AF%86%E5%88%AB%E7%BB%83%E4%B9%A0"><span class="nav-number">8.1.</span> <span class="nav-text">支撑阻力识别练习</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">8.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">9.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">10.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%90%E6%B3%A2%E9%82%A3%E5%A5%91%E5%9B%9E%E6%92%A4%EF%BC%9A90-%E6%95%A3%E6%88%B7%E8%B8%A9%E7%9A%84%E5%9D%91%E5%92%8C%E6%AD%A3%E7%A1%AE%E7%94%A8%E6%B3%95"><span class="nav-number">10.1.</span> <span class="nav-text">斐波那契回撤：90%散户踩的坑和正确用法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#MACD%E9%87%91%E5%8F%89%E6%98%AF%E9%99%B7%E9%98%B1%EF%BC%9A90-%E6%95%A3%E6%88%B7%E4%B8%8D%E7%9F%A5%E9%81%93%E7%9A%84%E7%9C%9F%E7%9B%B8"><span class="nav-number">10.2.</span> <span class="nav-text">MACD金叉是陷阱：90%散户不知道的真相</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#K%E7%BA%BF%E5%BD%A2%E6%80%81%E7%9A%84%E7%9C%9F%E7%9B%B8%EF%BC%9A%E4%BD%A0%E7%9C%8B%E5%88%B0%E7%9A%84%E5%8F%AF%E8%83%BD%E6%98%AF%E9%99%B7%E9%98%B1"><span class="nav-number">10.3.</span> <span class="nav-text">K线形态的真相：你看到的可能是陷阱</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%86%E7%A0%B4%E5%81%87%E7%AA%81%E7%A0%B4%EF%BC%9A%E4%B8%BB%E5%8A%9B%E7%8C%8E%E6%9D%80%E6%95%A3%E6%88%B7%E7%9A%84%E5%9B%9B%E6%AD%A5%E6%93%8D%E7%9B%98%E6%9C%AF"><span class="nav-number">10.4.</span> <span class="nav-text">识破假突破：主力猎杀散户的四步操盘术</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8C%87%E6%A0%87%E8%B6%8A%E5%A4%9A%E8%B6%8A%E5%A5%BD%EF%BC%9F%E6%81%B0%E6%81%B0%E7%9B%B8%E5%8F%8D%EF%BC%9A%E5%88%87%E8%AE%B0%E9%9A%8F%E6%84%8F%E5%8F%A0%E5%8A%A0%E6%8A%80%E6%9C%AF%E6%8C%87%E6%A0%87"><span class="nav-number">10.5.</span> <span class="nav-text">指标越多越好？恰恰相反：切记随意叠加技术指标</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4%E7%A7%8D%E4%B8%8D%E5%90%8C%E7%9A%84%E4%BA%A4%E6%98%93%E7%AD%96%E7%95%A5%EF%BC%9A%E6%96%B9%E5%90%91%E4%B8%8E%E6%B3%A2%E5%8A%A8%E7%9A%84%E7%AD%96%E7%95%A5%E7%9F%A9%E9%98%B5"><span class="nav-number">10.6.</span> <span class="nav-text">4种不同的交易策略：方向与波动的策略矩阵</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260224-ma-institutional/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="庄家怕你这样用均线：机构视角下的均线实战 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          庄家怕你这样用均线：机构视角下的均线实战
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-02-24 12:00:00" itemprop="dateCreated datePublished" datetime="2026-02-24T12:00:00+08:00">2026-02-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4.9k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/ma-institutional/">https://www.xtradingtime.com/articles/ma-institutional/</a></p>
+</blockquote>
+<ul>
+<li><p>一、散户用均线最经典的方法，也是亏钱最经典的方法</p>
+</li>
+<li><p>问题出在哪？</p>
+</li>
+<li><p>二、均线不是信号灯，是GPS</p>
+</li>
+<li><p>那入场信号从哪来？</p>
+</li>
+<li><p>三、机构如何利用散户的均线交叉</p>
+</li>
+<li><p>散户看到的</p>
+</li>
+<li><p>机构看到的</p>
+</li>
+<li><p>这不是阴谋论</p>
+</li>
+<li><p>四、数据证明：均线过滤后胜率提升25%</p>
+</li>
+<li><p>怎么做到的？</p>
+</li>
+<li><p>五、正确的均线使用框架</p>
+</li>
+<li><p>第一步：看均线方向，确认趋势</p>
+</li>
+<li><p>第二步：等价格回踩到均线附近</p>
+</li>
+<li><p>第三步：等看涨K线确认</p>
+</li>
+<li><p>第四步：设止损和止盈</p>
+</li>
+<li><p>整个过程的逻辑</p>
+</li>
+<li><p>六、不同均线参数的选择</p>
+</li>
+<li><p>短期均线：MA5&#x2F;MA10</p>
+</li>
+<li><p>中期均线：MA20&#x2F;MA50</p>
+</li>
+<li><p>长期均线：MA100&#x2F;MA200</p>
+</li>
+<li><p>七、记住三条行动指令</p>
+</li>
+<li><p>实操清单</p>
+</li>
+</ul>
+<p>金叉出来了，你准备买。庄家也看到了。他不是准备跟你一起买，他在等你排好队。均线金叉买、死叉卖这套方法，不是不对，是太对了，对到所有散户都在用，对到庄家可以利用它来收割你。视频讲了错误用法和正确框架，这篇文章把机构如何利用散户的均线交叉、正确的均线使用逻辑、以及实战中均线框架的搭建方法全部补上。</p>
+<h2 id="一、散户用均线最经典的方法，也是亏钱最经典的方法"><a href="#一、散户用均线最经典的方法，也是亏钱最经典的方法" class="headerlink" title="一、散户用均线最经典的方法，也是亏钱最经典的方法"></a>一、散户用均线最经典的方法，也是亏钱最经典的方法</h2><p>先看一段真实走势。</p>
+<p>价格从150一路跌到128。标准的下跌趋势，均线全部向下。</p>
+<p>然后出现了一小段反弹，价格从128涨到137。MA5上穿了MA20。金叉出现了。</p>
+<p>散户看到金叉：“信号来了！买！”</p>
+<p>于是在137附近入场做多。</p>
+<p>然后呢？价格涨到141犹豫了一下，开始掉头。一路跌到114。</p>
+<p>从买入价137到最终被套在114，亏了23个点。</p>
+<p>这个场景你是不是特别眼熟？</p>
+<h3 id="问题出在哪？"><a href="#问题出在哪？" class="headerlink" title="问题出在哪？"></a>问题出在哪？</h3><p>问题不在均线，均线确实出现了金叉。问题在于：这个金叉发生在下跌趋势之中。</p>
+<p>MA20一直在向下。价格在MA20下方运行了十几根K线。这说明什么？说明中期趋势是向下的。在下跌趋势中出现的短暂反弹、短暂金叉，大概率只是下跌中途的喘息。</p>
+<p>散户的错误在于：把一个下跌趋势中的小反弹当成了趋势反转。</p>
+<p>下跌趋势中的金叉，不是买入信号，是诱多陷阱。均线方向才是真相，交叉只是表象。</p>
+<h2 id="二、均线不是信号灯，是GPS"><a href="#二、均线不是信号灯，是GPS" class="headerlink" title="二、均线不是信号灯，是GPS"></a>二、均线不是信号灯，是GPS</h2><p>这是整篇文章最核心的一句话。</p>
+<p>大多数人把均线当成”信号灯”，红灯停（死叉不做），绿灯行（金叉就买）。</p>
+<p>但均线的真正作用是GPS，它告诉你方向，不告诉你何时出发。</p>
+<p>均线向上 &#x3D; 趋势向上 &#x3D; 只做多，不做空。 均线向下 &#x3D; 趋势向下 &#x3D; 只做空，不做多。 均线走平 &#x3D; 没有趋势 &#x3D; 观望，不交易。</p>
+<p>就这么简单。均线解决的是方向问题，不是入场问题。</p>
+<p>你不会因为GPS告诉你”往北走”就立刻起步，你还要看红绿灯、看路况、看有没有坑。均线也一样：它告诉你方向之后，具体何时入场需要其他工具来确认。</p>
+<h3 id="那入场信号从哪来？"><a href="#那入场信号从哪来？" class="headerlink" title="那入场信号从哪来？"></a>那入场信号从哪来？</h3><p>从价格行为来。也就是K线形态。</p>
+<p>吞没形态、锤子线、Pin Bar、十字星，这些K线形态才是真正的入场信号。它们告诉你”在这个位置，多头（或空头）正在接管力量”。</p>
+<p>均线给方向，K线给信号。 两者配合，才是完整的决策。</p>
+<p>如果你把均线当信号灯用，你就是在帮庄家排队。因为庄家知道散户会在哪里买入，他在那里等着收割你。</p>
+<h2 id="三、机构如何利用散户的均线交叉"><a href="#三、机构如何利用散户的均线交叉" class="headerlink" title="三、机构如何利用散户的均线交叉"></a>三、机构如何利用散户的均线交叉</h2><p>同一根均线，散户和机构看到的东西完全不同。</p>
+<h3 id="散户看到的"><a href="#散户看到的" class="headerlink" title="散户看到的"></a>散户看到的</h3><p>“金叉出现了！教科书上说金叉是买入信号！买！”</p>
+<p>于是散户在金叉位置挂了大量买单。</p>
+<h3 id="机构看到的"><a href="#机构看到的" class="headerlink" title="机构看到的"></a>机构看到的</h3><p>“很好，大量散户在这个位置挂了买单。这就是流动性。”</p>
+<p>什么是流动性？就是”我想卖的时候，有人接盘”。</p>
+<p>机构手里的仓位很大，大到不可能一次性卖出去。他们需要有人来接盘。而散户的金叉买单，恰好提供了这些接盘的流动性。</p>
+<p>所以机构的操作是：</p>
+<ul>
+<li><p>让价格小幅反弹，触发金叉</p>
+</li>
+<li><p>散户看到金叉蜂拥而入</p>
+</li>
+<li><p>机构把自己的仓位卖给散户</p>
+</li>
+<li><p>散户买入之后，机构反手砸盘</p>
+</li>
+<li><p>散户的止损被打掉，又提供了一波做空的流动性</p>
+</li>
+</ul>
+<p>你以为你在跟着技术指标做交易。实际上你在跟着庄家设好的剧本走。</p>
+<h3 id="这不是阴谋论"><a href="#这不是阴谋论" class="headerlink" title="这不是阴谋论"></a>这不是阴谋论</h3><p>你可能觉得”庄家看到散户的单子”这种说法太阴谋论了。但实际上，这是市场微观结构的基本原理。</p>
+<p>机构有订单流数据，他们确实能看到不同价位的挂单密集度。在金叉&#x2F;死叉附近的买卖单堆积，对机构来说就像一张藏宝图，告诉他们”散户在这里”。</p>
+<h2 id="四、数据证明：均线过滤后胜率提升25"><a href="#四、数据证明：均线过滤后胜率提升25" class="headerlink" title="四、数据证明：均线过滤后胜率提升25%"></a>四、数据证明：均线过滤后胜率提升25%</h2><p>不是只讲逻辑，数据也支持。</p>
+<p>统计显示，把均线从”交易信号”变成”趋势过滤器”之后，胜率从42%提升到67%。直接提升了25个百分点。</p>
+<h3 id="怎么做到的？"><a href="#怎么做到的？" class="headerlink" title="怎么做到的？"></a>怎么做到的？</h3><p>之前（42%胜率）：见到金叉就买，见到死叉就卖。不管均线方向是什么。</p>
+<p>之后（67%胜率）：只在均线方向一致的时候交易。均线向上时只找做多机会、均线向下时只找做空机会。逆均线方向的所有交叉信号，全部忽略。</p>
+<p>被忽略掉的那些信号，大多数是假信号。它们发生在趋势不对的时候，成功率本来就很低。过滤掉它们之后，剩下的信号质量大幅提升。</p>
+<p>均线的价值不在于它告诉你什么时候买，而在于它告诉你什么时候不该买。过滤掉垃圾信号，剩下的就是高概率机会。</p>
+<h2 id="五、正确的均线使用框架"><a href="#五、正确的均线使用框架" class="headerlink" title="五、正确的均线使用框架"></a>五、正确的均线使用框架</h2><p>把前面说的整合成一个实战框架：</p>
+<h3 id="第一步：看均线方向，确认趋势"><a href="#第一步：看均线方向，确认趋势" class="headerlink" title="第一步：看均线方向，确认趋势"></a>第一步：看均线方向，确认趋势</h3><p>打开图表，观察20日均线（MA20）的方向。</p>
+<ul>
+<li><p>MA20向上走 → 只找做多机会</p>
+</li>
+<li><p>MA20向下走 → 只找做空机会</p>
+</li>
+<li><p>MA20走平 → 不交易，等待方向明确</p>
+</li>
+</ul>
+<p>不要用5日均线（MA5）判断趋势。 MA5太灵敏，一个小波动就会改变方向。MA20更稳定，代表的是中期趋势。</p>
+<h3 id="第二步：等价格回踩到均线附近"><a href="#第二步：等价格回踩到均线附近" class="headerlink" title="第二步：等价格回踩到均线附近"></a>第二步：等价格回踩到均线附近</h3><p>确认趋势之后，不要追高。等价格回调到MA20附近。</p>
+<p>为什么？因为：</p>
+<ul>
+<li><p>在均线附近买入，止损空间小（价格距离均线近）</p>
+</li>
+<li><p>均线本身是动态支撑，回踩到均线附近反弹的概率更高</p>
+</li>
+<li><p>避免在趋势途中高位追入</p>
+</li>
+</ul>
+<h3 id="第三步：等看涨K线确认"><a href="#第三步：等看涨K线确认" class="headerlink" title="第三步：等看涨K线确认"></a>第三步：等看涨K线确认</h3><p>价格到了MA20附近之后，不是碰到均线就买。</p>
+<p>等一根明确的看涨K线出现：</p>
+<ul>
+<li><p>看涨吞没：大阳线完全覆盖前一根阴线</p>
+</li>
+<li><p>锤子线：长下影线，说明买盘在下方有强力支撑</p>
+</li>
+<li><p>Pin Bar：长影线+小实体，拒绝继续下跌</p>
+</li>
+</ul>
+<p>看到这些信号，才考虑入场。</p>
+<h3 id="第四步：设止损和止盈"><a href="#第四步：设止损和止盈" class="headerlink" title="第四步：设止损和止盈"></a>第四步：设止损和止盈</h3><ul>
+<li><p>止损设在入场K线的最低点下方</p>
+</li>
+<li><p>止盈至少按1:2盈亏比</p>
+</li>
+</ul>
+<h3 id="整个过程的逻辑"><a href="#整个过程的逻辑" class="headerlink" title="整个过程的逻辑"></a>整个过程的逻辑</h3><ul>
+<li><p>均线给方向：你知道该做多还是做空</p>
+</li>
+<li><p>回踩给位置：你知道在哪个价位关注</p>
+</li>
+<li><p>K线给信号：你知道什么时候真正动手</p>
+</li>
+</ul>
+<p>三层过滤，层层递进。每过一层，假信号就被过滤掉一批。 最终留下来的，就是高概率机会。</p>
+<p>均线给方向，K线给信号，这才是机构害怕的用法。因为你不再按照他们的剧本行动了。</p>
+<h2 id="六、不同均线参数的选择"><a href="#六、不同均线参数的选择" class="headerlink" title="六、不同均线参数的选择"></a>六、不同均线参数的选择</h2><p>视频讲了核心框架，这里补充均线参数的选择。</p>
+<h3 id="短期均线：MA5-MA10"><a href="#短期均线：MA5-MA10" class="headerlink" title="短期均线：MA5&#x2F;MA10"></a>短期均线：MA5&#x2F;MA10</h3><p>用途：观察短期动能。MA5在MA10上方说明短期多头占优。</p>
+<p>注意：这两条均线太灵敏了，不适合直接用来判断趋势方向。它们更适合作为精确入场的微调工具，在大趋势已经确认的前提下，用短期均线的交叉来精细调整入场时机。</p>
+<h3 id="中期均线：MA20-MA50"><a href="#中期均线：MA20-MA50" class="headerlink" title="中期均线：MA20&#x2F;MA50"></a>中期均线：MA20&#x2F;MA50</h3><p>用途：判断中期趋势方向。这是实战中最常用的两条均线。</p>
+<ul>
+<li><p>MA20：大约代表一个月的价格平均。反应速度适中。</p>
+</li>
+<li><p>MA50：大约代表两个半月的价格平均。更稳定但也更滞后。</p>
+</li>
+</ul>
+<p>推荐：如果只用一条均线，选MA20。它是”反应速度”和”稳定性”之间的最佳平衡点。</p>
+<h3 id="长期均线：MA100-MA200"><a href="#长期均线：MA100-MA200" class="headerlink" title="长期均线：MA100&#x2F;MA200"></a>长期均线：MA100&#x2F;MA200</h3><p>用途：判断大趋势方向。MA200是华尔街最关注的均线，价格在MA200上方被认为是牛市，下方被认为是熊市。</p>
+<p>实战建议：用MA200判断大方向，用MA20判断中期趋势，用K线形态找入场点。三层嵌套，从宏观到微观逐级确认。</p>
+<h2 id="七、记住三条行动指令"><a href="#七、记住三条行动指令" class="headerlink" title="七、记住三条行动指令"></a>七、记住三条行动指令</h2><p>最后总结三条立刻可以执行的行动指令：</p>
+<p>第一：均线只判方向，不给信号。均线向上只做多，均线向下只做空。不要反着来。</p>
+<p>第二：逆均线方向的交叉全部忽略。下跌趋势中的金叉、上涨趋势中的死叉，都是陷阱。看到就跳过。</p>
+<p>第三：入场信号来自价格行为。吞没形态、锤子线、Pin Bar，这些才是你扣扳机的依据。均线不是扳机。</p>
+<p>当你的分析框架从”跟着信号走”变成”理解信号背后的逻辑”，你就从韭菜变成了猎人。庄家最怕的不是你懂技术，而是你懂他们怎么利用技术。</p>
+<h2 id="实操清单"><a href="#实操清单" class="headerlink" title="实操清单"></a>实操清单</h2><ul>
+<li><p>打开你常用品种的日线图，画出MA20。观察最近3个月均线的方向变化</p>
+</li>
+<li><p>找到最近一次”下跌趋势中出现金叉”的案例，记录金叉后价格的走势</p>
+</li>
+<li><p>找到一次”上涨趋势中回踩MA20后反弹”的案例，对比两者的胜率差异</p>
+</li>
+<li><p>在模拟盘中只用正确框架交易一周：先看MA方向 → 等回踩 → 等K线确认 → 入场</p>
+</li>
+<li><p>统计一个月的结果，对比之前”金叉就买死叉就卖”的胜率</p>
+</li>
+</ul>
+<p>完整视频版：点击观看视频</p>
+<p>觉得有用？点个「在看」+「收藏」，下次找得到。</p>
+<p>评论区聊聊：你之前用均线金叉死叉亏过钱吗？被套在哪了？</p>
+<p>免责声明：本文内容仅供学习交流，不构成任何投资建议。交易有风险，入市需谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="支撑阻力识别练习"><a href="#支撑阻力识别练习" class="headerlink" title="支撑阻力识别练习"></a>支撑阻力识别练习</h3><p>随机给你一段真实行情，先画你的关键位，再看它后面到底怎么走</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>均线回踩的三种变体</p>
+<p>触碰即弹、刺穿后收回、贴着走。第二种才是最常见的形式，影线穿到均线下方但收盘拉回。三个决定质量的因素里，均线斜率的权重最高。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="斐波那契回撤：90-散户踩的坑和正确用法"><a href="#斐波那契回撤：90-散户踩的坑和正确用法" class="headerlink" title="斐波那契回撤：90%散户踩的坑和正确用法"></a>斐波那契回撤：90%散户踩的坑和正确用法</h3><p>当一个机会被所有人都看懂的时候，它大概率不再是机会了。主力最擅长的就是制造假突破，在所有人看到机会的地方设下陷阱。斐波那契工具就是这样，人人都知道0.618，人人都在那个位置挂单，然后人人都被收割。视频讲了核心三步，这篇文章把斐波那契的底层逻辑、画法细节、致命误区、以及真正能赚钱的组合用法全部补上。 一、斐波那契到底是什么？先破一个迷信 很多人把斐波那契当成神秘的自然密码，黄金分</p>
+<h3 id="MACD金叉是陷阱：90-散户不知道的真相"><a href="#MACD金叉是陷阱：90-散户不知道的真相" class="headerlink" title="MACD金叉是陷阱：90%散户不知道的真相"></a>MACD金叉是陷阱：90%散户不知道的真相</h3><p>金叉买、死叉卖、顶背离做空、底背离抄底，这套说辞你一定听过。问题是，这恰恰是主力最希望你相信的东西。不是说MACD没用，而是你学到的用法，从第一天就是错的。视频讲了核心逻辑，这篇文章把视频里没展开的细节、不同周期的对比、以及MACD和其他指标的组合方法全部补上。 一、MACD到底是什么？先把底层逻辑搞清楚 MACD全称是Moving Average Convergence Diver</p>
+<h3 id="K线形态的真相：你看到的可能是陷阱"><a href="#K线形态的真相：你看到的可能是陷阱" class="headerlink" title="K线形态的真相：你看到的可能是陷阱"></a>K线形态的真相：你看到的可能是陷阱</h3><p>你学了十几种 K 线形态，背得滚瓜烂熟。锤子线看到就做多，吞没形态看到就翻仓。但实战中这些形态的胜率可能连 50% 都不到。不是形态骗了你，是你用错了形态。更残酷的是：某些形态可能是机构故意画给你看的。 形态不会骗人，但使用形态的人会被骗 先问一个问题：有没有一种 K 线形态出现了就一定会涨？ 这就像问有没有一种天气预报能 100% 保证明天不下雨。 答案当然是没有。 K</p>
+<h3 id="识破假突破：主力猎杀散户的四步操盘术"><a href="#识破假突破：主力猎杀散户的四步操盘术" class="headerlink" title="识破假突破：主力猎杀散户的四步操盘术"></a>识破假突破：主力猎杀散户的四步操盘术</h3><p>每次到关键支撑位，你的止损都会被精准触发，然后价格立刻反转拉回来。你以为是运气不好？不，这是主力精心设计的猎杀。你的止损单，就是主力想要的筹码。看完视频的朋友再来看这篇文字版，我把主力操盘的四步底层逻辑全部拆开讲透。 一、你的止损单，是主力的提款机 先还原一个场景。 价格一路下跌，终于到了你画好的关键支撑位。你心里想：到支撑位了，该止跌了吧？于是你买入做多，止损设在支撑位下方。</p>
+<h3 id="指标越多越好？恰恰相反：切记随意叠加技术指标"><a href="#指标越多越好？恰恰相反：切记随意叠加技术指标" class="headerlink" title="指标越多越好？恰恰相反：切记随意叠加技术指标"></a>指标越多越好？恰恰相反：切记随意叠加技术指标</h3><p>你的图表上挂了多少个指标？五个？八个？还是更多？如果你以为指标越多、信号越可靠，那你正在犯一个让无数散户亏钱的错误，指标堆砌，不是分析，是自我欺骗。 引子 有一种交易者，我见过太多次了。 他们的图表，打开来是这个样子的：K线上面挂着布林带，下面第一个副图是MACD，第二个副图是KD随机指标，第三个是RSI，有时候还要再加一个威廉指标，或者CCI，或者顺势指标。价格本身已经被各</p>
+<h3 id="4种不同的交易策略：方向与波动的策略矩阵"><a href="#4种不同的交易策略：方向与波动的策略矩阵" class="headerlink" title="4种不同的交易策略：方向与波动的策略矩阵"></a>4种不同的交易策略：方向与波动的策略矩阵</h3><p>大多数散户只会用一种策略，然后在所有市场状态下硬套。趋势市用趋势策略，这没错；但震荡市还用趋势策略，就是在白白送钱。 问题不是你的策略不好，是你搞不清楚当前市场应该用哪种策略。 引子 我见过太多这样的交易者。 他们学了趋势跟踪，每次看到行情起来都追进去，结果十次有七次是在追高点；或者他们学了区间交易，结果碰到真正的单边行情，在阻力位做空被止损扫掉，再做再被扫。 他们不</p>
+<p>配套免费工具</p>
+<p>支撑阻力识别练习</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/K%E7%BA%BF/" rel="tag"># K线</a>
+              <a href="/tags/%E5%9B%BE%E8%A1%A8%E5%BD%A2%E6%80%81/" rel="tag"># 图表形态</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260224-macd-golden-cross/" rel="prev" title="MACD金叉是陷阱：90%散户不知道的真相">
+                  <i class="fa fa-angle-left"></i> MACD金叉是陷阱：90%散户不知道的真相
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260224-leverage-double-edged/" rel="next" title="杠杆是把双刃剑：从100倍到2倍的降杠杆递进法">
+                  杠杆是把双刃剑：从100倍到2倍的降杠杆递进法 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

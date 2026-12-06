@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;ai-predict-stock-price-accuracy&#x2F;   引子：同一个模型，为什么写代码很准，预测涨跌很飘  原因一：价格里的信号占比太低  原因二：预测一旦被大量使用，就会改变价格  原因三：模型的训练数据，可能已经包含了答案  原因四：模型看不到实时信息，也不了解你  一些公开的AI交易实验说明了什">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI预测股价准不准：AI能写代码却预测不了涨跌，四个结构性原因和五个验证问题">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20261015-ai-predict-stock-price-accuracy/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;ai-predict-stock-price-accuracy&#x2F;   引子：同一个模型，为什么写代码很准，预测涨跌很飘  原因一：价格里的信号占比太低  原因二：预测一旦被大量使用，就会改变价格  原因三：模型的训练数据，可能已经包含了答案  原因四：模型看不到实时信息，也不了解你  一些公开的AI交易实验说明了什">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-10-15T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.887Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="K线">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="交易心理">
+<meta property="article:tag" content="回测">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20261015-ai-predict-stock-price-accuracy/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20261015-ai-predict-stock-price-accuracy/","path":"交易/20261015-ai-predict-stock-price-accuracy/","title":"AI预测股价准不准：AI能写代码却预测不了涨跌，四个结构性原因和五个验证问题"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>AI预测股价准不准：AI能写代码却预测不了涨跌，四个结构性原因和五个验证问题 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%95%E5%AD%90%EF%BC%9A%E5%90%8C%E4%B8%80%E4%B8%AA%E6%A8%A1%E5%9E%8B%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E5%86%99%E4%BB%A3%E7%A0%81%E5%BE%88%E5%87%86%EF%BC%8C%E9%A2%84%E6%B5%8B%E6%B6%A8%E8%B7%8C%E5%BE%88%E9%A3%98"><span class="nav-number">1.</span> <span class="nav-text">引子：同一个模型，为什么写代码很准，预测涨跌很飘</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8E%9F%E5%9B%A0%E4%B8%80%EF%BC%9A%E4%BB%B7%E6%A0%BC%E9%87%8C%E7%9A%84%E4%BF%A1%E5%8F%B7%E5%8D%A0%E6%AF%94%E5%A4%AA%E4%BD%8E"><span class="nav-number">2.</span> <span class="nav-text">原因一：价格里的信号占比太低</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8E%9F%E5%9B%A0%E4%BA%8C%EF%BC%9A%E9%A2%84%E6%B5%8B%E4%B8%80%E6%97%A6%E8%A2%AB%E5%A4%A7%E9%87%8F%E4%BD%BF%E7%94%A8%EF%BC%8C%E5%B0%B1%E4%BC%9A%E6%94%B9%E5%8F%98%E4%BB%B7%E6%A0%BC"><span class="nav-number">3.</span> <span class="nav-text">原因二：预测一旦被大量使用，就会改变价格</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8E%9F%E5%9B%A0%E4%B8%89%EF%BC%9A%E6%A8%A1%E5%9E%8B%E7%9A%84%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE%EF%BC%8C%E5%8F%AF%E8%83%BD%E5%B7%B2%E7%BB%8F%E5%8C%85%E5%90%AB%E4%BA%86%E7%AD%94%E6%A1%88"><span class="nav-number">4.</span> <span class="nav-text">原因三：模型的训练数据，可能已经包含了答案</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8E%9F%E5%9B%A0%E5%9B%9B%EF%BC%9A%E6%A8%A1%E5%9E%8B%E7%9C%8B%E4%B8%8D%E5%88%B0%E5%AE%9E%E6%97%B6%E4%BF%A1%E6%81%AF%EF%BC%8C%E4%B9%9F%E4%B8%8D%E4%BA%86%E8%A7%A3%E4%BD%A0"><span class="nav-number">5.</span> <span class="nav-text">原因四：模型看不到实时信息，也不了解你</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E4%BA%9B%E5%85%AC%E5%BC%80%E7%9A%84AI%E4%BA%A4%E6%98%93%E5%AE%9E%E9%AA%8C%E8%AF%B4%E6%98%8E%E4%BA%86%E4%BB%80%E4%B9%88"><span class="nav-number">6.</span> <span class="nav-text">一些公开的AI交易实验说明了什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E4%B8%AA%E9%97%AE%E9%A2%98%EF%BC%9A%E7%9C%8B%E5%88%B0%E4%B8%80%E6%9D%A1AI%E9%A2%84%E6%B5%8B%EF%BC%8C%E6%80%8E%E4%B9%88%E5%BD%93%E5%9C%BA%E5%88%A4%E6%96%AD"><span class="nav-number">7.</span> <span class="nav-text">五个问题：看到一条AI预测，怎么当场判断</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%82%A3%E4%B9%88AI%E5%9C%A8%E4%BA%A4%E6%98%93%E9%87%8C%E5%88%B0%E5%BA%95%E8%83%BD%E5%B9%B2%E4%BB%80%E4%B9%88"><span class="nav-number">8.</span> <span class="nav-text">那么AI在交易里到底能干什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E4%B8%AA%E5%B8%B8%E8%A7%81%E7%9A%84%E5%BF%83%E7%90%86%E9%99%B7%E9%98%B1"><span class="nav-number">9.</span> <span class="nav-text">一个常见的心理陷阱</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">10.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9A%8F%E6%9C%BA%E6%BC%AB%E6%AD%A5%E6%A8%A1%E6%8B%9F"><span class="nav-number">10.1.</span> <span class="nav-text">随机漫步模拟</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%E6%97%A5%E8%AE%B0"><span class="nav-number">10.2.</span> <span class="nav-text">交易复盘日记</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">10.3.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">11.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%80%8E%E4%B9%88%E7%94%A8AI%E5%88%86%E6%9E%90%E4%B8%80%E5%8F%AA%E8%82%A1%E7%A5%A8%EF%BC%9A%E4%BA%94%E6%9D%A1%E5%8F%AF%E7%9B%B4%E6%8E%A5%E5%A4%8D%E5%88%B6%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%8C%E9%99%84%E5%90%84%E8%87%AA%E7%9A%84%E7%94%A8%E9%80%94%E5%92%8C%E5%B1%80%E9%99%90"><span class="nav-number">11.1.</span> <span class="nav-text">怎么用AI分析一只股票：五条可直接复制的提示词，附各自的用途和局限</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%94%A8AI%E5%81%9A%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%EF%BC%9A%E5%AE%83%E8%83%BD%E6%8F%AA%E5%87%BA%E4%BB%80%E4%B9%88%EF%BC%8C%E5%81%9A%E4%B8%8D%E5%88%B0%E4%BB%80%E4%B9%88%EF%BC%8C%E9%99%844%E6%9D%A1%E5%8F%AF%E7%9B%B4%E6%8E%A5%E6%8A%84%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D"><span class="nav-number">11.2.</span> <span class="nav-text">用AI做交易复盘：它能揪出什么，做不到什么，附4条可直接抄的提示词</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#AI%E9%80%89%E8%82%A1%E7%9A%84%E8%BE%B9%E7%95%8C%EF%BC%9A%E4%B8%89%E4%BB%B6%E5%8F%AF%E4%BB%A5%E4%BA%A4%E7%BB%99%E5%AE%83%E7%9A%84%E4%BA%8B%EF%BC%8C%E4%B8%89%E4%BB%B6%E5%AE%83%E4%B8%80%E5%AE%9A%E5%81%9A%E4%B8%8D%E4%BA%86"><span class="nav-number">11.3.</span> <span class="nav-text">AI选股的边界：三件可以交给它的事，三件它一定做不了</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#AI-%E8%BE%85%E5%8A%A9%E4%BA%A4%E6%98%93%E5%B7%A5%E5%85%B7%EF%BC%9A%E8%AE%A9-ChatGPT-Claude-%E6%88%90%E4%B8%BA%E4%BD%A0%E7%9A%84%E2%80%9C%E4%BA%A4%E6%98%93%E5%89%AF%E9%A9%BE"><span class="nav-number">11.4.</span> <span class="nav-text">AI 辅助交易工具：让 ChatGPT&#x2F;Claude 成为你的“交易副驾</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AF%94%E7%89%B9%E7%9A%87%E6%98%AF%E8%B0%81%EF%BC%9F%E4%BB%8E%E7%88%86%E4%BB%93%E8%B4%9F%E5%80%BA%E5%88%B0%E8%87%AA%E8%BF%B0-1-%E4%B8%87%E7%BF%BB%E8%87%B3-5000-%E4%B8%87%EF%BC%9A%E7%BB%8F%E5%8E%86%E7%9C%9F%E7%9B%B8%E3%80%81%E5%B9%B8%E5%AD%98%E8%80%85%E5%81%8F%E5%B7%AE%E4%B8%8E%E6%99%AE%E9%80%9A%E4%BA%BA%E8%83%BD%E5%AD%A6%E4%BB%80%E4%B9%88"><span class="nav-number">11.5.</span> <span class="nav-text">比特皇是谁？从爆仓负债到自述 1 万翻至 5000 万：经历真相、幸存者偏差与普通人能学什么</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%80%81%E6%81%B6%E9%AD%94%E6%98%AF%E8%B0%81%EF%BC%9F%E4%BB%8E%E8%B4%9F%E5%80%BA-60-%E4%B8%87%E5%88%B0%E5%B8%81%E5%9C%88%E5%90%88%E7%BA%A6%E5%A4%A7%E4%BD%AC%EF%BC%9A%E5%AE%9E%E7%9B%98%E4%BA%89%E8%AE%AE%E3%80%81%E7%BD%91%E8%B4%B7%E8%AD%A6%E7%A4%BA%E4%B8%8E%E6%99%AE%E9%80%9A%E4%BA%BA%E8%83%BD%E5%AD%A6%E4%BB%80%E4%B9%88"><span class="nav-number">11.6.</span> <span class="nav-text">老恶魔是谁？从负债 60 万到币圈合约大佬：实盘争议、网贷警示与普通人能学什么</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20261015-ai-predict-stock-price-accuracy/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="AI预测股价准不准：AI能写代码却预测不了涨跌，四个结构性原因和五个验证问题 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          AI预测股价准不准：AI能写代码却预测不了涨跌，四个结构性原因和五个验证问题
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-10-15 12:00:00" itemprop="dateCreated datePublished" datetime="2026-10-15T12:00:00+08:00">2026-10-15</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4.6k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/ai-predict-stock-price-accuracy/">https://www.xtradingtime.com/articles/ai-predict-stock-price-accuracy/</a></p>
+</blockquote>
+<ul>
+<li><p>引子：同一个模型，为什么写代码很准，预测涨跌很飘</p>
+</li>
+<li><p>原因一：价格里的信号占比太低</p>
+</li>
+<li><p>原因二：预测一旦被大量使用，就会改变价格</p>
+</li>
+<li><p>原因三：模型的训练数据，可能已经包含了答案</p>
+</li>
+<li><p>原因四：模型看不到实时信息，也不了解你</p>
+</li>
+<li><p>一些公开的AI交易实验说明了什么</p>
+</li>
+<li><p>五个问题：看到一条AI预测，怎么当场判断</p>
+</li>
+<li><p>那么AI在交易里到底能干什么</p>
+</li>
+<li><p>一个常见的心理陷阱</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>AI预测股价准不准，答案先放前面：目前没有公开的、经过独立验证的证据，说明通用大模型能稳定预测股价涨跌。它能写出像样的代码，是因为代码有对错的标准答案；股价没有。这篇文章给出四个结构性原因，解释为什么这两件事难度完全不同，再给一张检验表和五个问题，让你看到任何一条AI预测时，能当场判断它值不值得参考。</p>
+<h2 id="引子：同一个模型，为什么写代码很准，预测涨跌很飘"><a href="#引子：同一个模型，为什么写代码很准，预测涨跌很飘" class="headerlink" title="引子：同一个模型，为什么写代码很准，预测涨跌很飘"></a>引子：同一个模型，为什么写代码很准，预测涨跌很飘</h2><p>很多人用过AI写代码、改文章、做总结，感受是这个东西确实很强。于是自然会问：既然这么强，让它看看明天大盘怎么走，行不行？</p>
+<p>先看一张对照表，它回答了大部分疑问：</p>
+<p>这张表里最关键的是前面几行，下面拆开讲。读完之后，用下面这五个问题检验任何一条AI预测：</p>
+<p>每个问题的可信答案和危险信号，见后文完整检验表。</p>
+<h2 id="原因一：价格里的信号占比太低"><a href="#原因一：价格里的信号占比太低" class="headerlink" title="原因一：价格里的信号占比太低"></a>原因一：价格里的信号占比太低</h2><p>代码任务里，输入和输出之间的对应关系很明确，同样的需求写出来的结构大同小异。模型学的是这种稳定的对应关系。</p>
+<p>价格不是这样。一根日K线的涨跌，来自消息、资金流、情绪、对冲盘、被动调仓等大量来源，其中真正可以提前判断的部分占比很小，剩下的接近随机。这不是模型不够大的问题，是数据本身的信噪比低。</p>
+<p>一个直观的说法： 即使一个模型把方向判断到了略高于一半的准确率，扣掉手续费、滑点和冲击成本后，往往就没有利润了。方向对一点点，和能赚钱，中间隔着交易成本这道墙。</p>
+<p>这也是为什么靠一次预测准确来证明模型有效，说服力很弱。抛硬币连续猜对五次的概率并不低，你需要的是足够多的样本、扣费后的净收益，以及样本外的稳定表现。可以对照回测的常见陷阱，看看一份AI预测战绩缺了哪几项。</p>
+<h2 id="原因二：预测一旦被大量使用，就会改变价格"><a href="#原因二：预测一旦被大量使用，就会改变价格" class="headerlink" title="原因二：预测一旦被大量使用，就会改变价格"></a>原因二：预测一旦被大量使用，就会改变价格</h2><p>代码写出来，不会因为很多人用了同一个写法而变得不能运行。价格不一样。</p>
+<p>如果一个模型真的能稳定发现某种可赚钱的规律，使用它的人会越来越多，大家在同一方向上抢单，价格会提前反映这个规律，规律本身随之消失或者变弱。市场上的规律是有保质期的。</p>
+<p>这件事有一个直接的推论：公开的、人人都能调用的通用模型，给出的预测天然最不容易有超额收益。 如果存在一个能稳定赚钱的预测，持有者没有动机免费公开它。</p>
+<p>所以当你看到有人说「某个AI预测准确率很高」，要问的是：这个结果是在多少人使用、多大资金规模的条件下得到的。小资金、短周期、少数人用的时候能跑通，不代表放大之后还能成立。</p>
+<h2 id="原因三：模型的训练数据，可能已经包含了答案"><a href="#原因三：模型的训练数据，可能已经包含了答案" class="headerlink" title="原因三：模型的训练数据，可能已经包含了答案"></a>原因三：模型的训练数据，可能已经包含了答案</h2><p>这是最容易被忽略、也最具迷惑性的一条。</p>
+<p>大语言模型是用海量文本训练出来的，其中包括历史新闻、财报电话会议、研报、论坛讨论。如果你拿一段过去的新闻，让模型预测第二天的涨跌，模型有可能并不是在「推理」，而是在「回忆」：它在训练时见过这段新闻，也见过后来发生了什么。</p>
+<p>学界把这类问题叫前视偏差（lookahead bias）。2025年12月发布的一篇论文（Gao、Jiang和Yan，arXiv编号2512.23847）提出了一种检验办法：估计某条提示词出现在训练语料中的可能性，再看这个可能性与预测准确率是否正相关；如果越可能见过，预测越准，就说明准确率里掺了记忆。</p>
+<p>这个领域的结论并不统一。另有研究（He等人，arXiv编号2502.21206）主张用严格按时间切分的模型来消除这类泄漏，并且发现在新闻选股任务上，这种偏差相对有限。所以比较稳妥的说法是：前视偏差确实是风险，大小因任务和模型而异，但凡是用历史数据测试通用大模型，都应该先问一句，模型的训练截止时间和测试区间是什么关系。</p>
+<p>对普通人来说，这条的实用意义很直接：如果一份AI预测的「历史战绩」是让模型回看过去的行情得出的，它的参考价值需要打很大的折扣。 真正有说服力的只有一种：在模型训练截止之后、未来尚未发生的时候提前公布预测，并且持续记录。</p>
+<h2 id="原因四：模型看不到实时信息，也不了解你"><a href="#原因四：模型看不到实时信息，也不了解你" class="headerlink" title="原因四：模型看不到实时信息，也不了解你"></a>原因四：模型看不到实时信息，也不了解你</h2><p>通用聊天模型默认没有实时行情，除非接入了检索或数据工具。它给出的价位、估值、财务数字，如果没有明确的数据来源，都有可能是过期的或生成出来的。关于这一点，可以看AI选股的边界，里面把它能做和不能做的事拆成了两张清单。</p>
+<p>此外，它不知道你的持仓成本、可承受的亏损、资金周期。同一个「看涨」结论，对满仓的人和空仓的人意义完全不同。</p>
+<h2 id="一些公开的AI交易实验说明了什么"><a href="#一些公开的AI交易实验说明了什么" class="headerlink" title="一些公开的AI交易实验说明了什么"></a>一些公开的AI交易实验说明了什么</h2><p>2025年下半年，一家名为nof1的机构组织了一次公开实验，叫Alpha Arena：让多个大模型各自管理一个小额账户，在加密货币永续合约上交易，起始资金每个1万美元，只给数值型行情数据，不给新闻。据媒体报道，第一赛季结束时，阿里的Qwen3 Max排名第一，账户约1.22万美元，而GPT-5排在最后，只剩约4100美元。</p>
+<p>这个结果能说明的事很有限：</p>
+<ul>
+<li><p>它说明同样的任务，不同模型的结果可以相差很大。</p>
+</li>
+<li><p>它没有说明排第一的模型更懂行情。赛季很短，样本很少，结果里有多少是风格碰巧适应了那段行情、有多少是运气，无法分开。</p>
+</li>
+<li><p>它也说明了另一点：不少模型在这个任务上亏了钱。</p>
+</li>
+</ul>
+<p>另一类案例是策略设计。可以看我让DeepSeek设计一套交易策略，一位交易员用真实历史数据回测了AI给出的策略，结果几乎不触发信号，放宽条件后变成负期望，而AI自己对「能不能赚钱」的回答是编造的。</p>
+<h2 id="五个问题：看到一条AI预测，怎么当场判断"><a href="#五个问题：看到一条AI预测，怎么当场判断" class="headerlink" title="五个问题：看到一条AI预测，怎么当场判断"></a>五个问题：看到一条AI预测，怎么当场判断</h2><p>这是本文的核心检验表。看到任何AI预测或AI荐股的结果，依次问：</p>
+<p>五个问题里，第一个和第四个最关键。回答不了，这条预测基本可以当成一个话题来看，而不是一个依据。</p>
+<h2 id="那么AI在交易里到底能干什么"><a href="#那么AI在交易里到底能干什么" class="headerlink" title="那么AI在交易里到底能干什么"></a>那么AI在交易里到底能干什么</h2><p>说它预测不准，不代表它没用。更合适的位置是做不需要预测的工作：</p>
+<ul>
+<li><p>整理和结构化。 把一份很长的财报或公告提炼成要点，列出需要核对的数字。</p>
+</li>
+<li><p>复盘辅助。 把你自己的交易记录发给它，让它找出重复出现的行为模式，比如总是在亏损后加大仓位。这类用法可以参考AI复盘提示词。</p>
+</li>
+<li><p>写和改代码。 这恰好是它擅长的，比如帮你写回测脚本。但写出的脚本要自己跑、自己核对，一个小小的前视错误就足以让回测漂亮得不真实。</p>
+</li>
+<li><p>检查你的判断。 让它列出你方案里可能被忽略的反面情形。</p>
+</li>
+</ul>
+<p>这几项的共同点是：结果可以由你自己核对，不依赖它对未来的判断。</p>
+<h2 id="一个常见的心理陷阱"><a href="#一个常见的心理陷阱" class="headerlink" title="一个常见的心理陷阱"></a>一个常见的心理陷阱</h2><p>人们愿意相信AI能预测，部分原因不是技术，而是心理：把决策交给一个「看起来很聪明」的东西，亏了钱可以怪它，赚了钱觉得自己选对了工具。这是把责任外包。</p>
+<p>交易里真正能决定长期结果的，是你的仓位、止损和执行纪律，这些都需要你自己负责。很多人亏钱不是因为预测不准，而是因为预测对了也没有拿住，或者预测错了也不肯认错。把预测外包给AI，并不能解决这两件事。</p>
+<p>没有标准答案的问题，再强的模型也只能给出一个听起来合理的猜测。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>回到标题：AI预测股价准不准，为什么能写代码却不能预测涨跌。</p>
+<p>四个结构性原因：价格里的信号占比低，预测被使用后会改变价格，训练数据可能已经包含答案，模型看不到实时信息也不了解你。再加五个检验问题，覆盖事前记录、样本、净收益、训练截止时间和数据来源。</p>
+<p>AI是一个好用的工具，用在整理、复盘、写代码上，价值是实在的。把它放到预测涨跌的位置上，要求它给出一个确定的答案，则是在让一个擅长回答「有标准答案的问题」的工具，去回答一个没有标准答案的问题。</p>
+<p>很多人使用AI荐股，最后的卡点并不是模型不够准，而是自己有没有能力执行并复盘。如果你想知道自己在下单时有多容易冲动，可以先做个自测。</p>
+<p>免责声明：本文仅为交易知识分享，不构成任何投资建议。文中所提公开实验和研究仅用于说明观点，数据以原始来源为准，不代表对任何模型或产品的评价。市场有风险，交易需谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="随机漫步模拟"><a href="#随机漫步模拟" class="headerlink" title="随机漫步模拟"></a>随机漫步模拟</h3><p>看看纯随机的曲线能有多像”趋势”，这一眼能治好很多过度解读</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>配套复盘工具</p>
+<h3 id="交易复盘日记"><a href="#交易复盘日记" class="headerlink" title="交易复盘日记"></a>交易复盘日记</h3><p>道理看懂了，手还是不听话。把每一笔的理由和情绪记下来，一周之后你自己就能看出问题出在哪。</p>
+<p>免费注册即可开始记录</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="怎么用AI分析一只股票：五条可直接复制的提示词，附各自的用途和局限"><a href="#怎么用AI分析一只股票：五条可直接复制的提示词，附各自的用途和局限" class="headerlink" title="怎么用AI分析一只股票：五条可直接复制的提示词，附各自的用途和局限"></a>怎么用AI分析一只股票：五条可直接复制的提示词，附各自的用途和局限</h3><p>把股票代码丢给AI问它怎么样，得到的多半是一段没有出处的漂亮话。真正好用的提示词有一个共同结构：把资料喂进去、禁止它超出资料范围回答、要求标注出处、并且明确禁止它给买卖建议。这篇给出五条打磨过的提示词，每条说清它让AI做什么、为什么这么写、输出应该长什么样、以及它在什么情况下会失效，另附三个测试提示词是否可用的动作。</p>
+<h3 id="用AI做交易复盘：它能揪出什么，做不到什么，附4条可直接抄的提示词"><a href="#用AI做交易复盘：它能揪出什么，做不到什么，附4条可直接抄的提示词" class="headerlink" title="用AI做交易复盘：它能揪出什么，做不到什么，附4条可直接抄的提示词"></a>用AI做交易复盘：它能揪出什么，做不到什么，附4条可直接抄的提示词</h3><p>把交易记录丢给AI让它帮你复盘，能得到什么？实测下来它在识别行为模式和戳穿自我合理化这两件事上确实有用，但在判断行情和给出交易建议上完全不能信。这篇说清楚边界在哪，给出四条经过打磨的提示词，以及喂数据时最容易犯的三个错。</p>
+<h3 id="AI选股的边界：三件可以交给它的事，三件它一定做不了"><a href="#AI选股的边界：三件可以交给它的事，三件它一定做不了" class="headerlink" title="AI选股的边界：三件可以交给它的事，三件它一定做不了"></a>AI选股的边界：三件可以交给它的事，三件它一定做不了</h3><p>把股票代码丢给DeepSeek或者ChatGPT，问它能不能买，得到的答案通常写得很像样。问题是这份答案里哪些部分可信，哪些部分是生成出来的。这篇不谈AI选股靠不靠谱这种没法证伪的问题，改成两组具体清单：AI在选股环节确实能做好的三件事，以及它在结构上就做不到的三件事，每件都给出当场能验证的动作和一条可执行的使用规则。</p>
+<h3 id="AI-辅助交易工具：让-ChatGPT-Claude-成为你的“交易副驾"><a href="#AI-辅助交易工具：让-ChatGPT-Claude-成为你的“交易副驾" class="headerlink" title="AI 辅助交易工具：让 ChatGPT&#x2F;Claude 成为你的“交易副驾"></a>AI 辅助交易工具：让 ChatGPT&#x2F;Claude 成为你的“交易副驾</h3><p>AI 大模型已经能做基础的市场分析、策略代码生成、复盘日志整理。但 90% 的散户还在用 AI 做“翻译”和“问问题”，错过了 AI 在交易里最强大的 5 个用法。本文拆透 AI 在交易里的 5 大场景（市场分析&#x2F;策略编程&#x2F;复盘整理&#x2F;新闻摘要&#x2F;心态教练）、推荐工具组合、以及散户用 AI 必须避开的 4 个坑。</p>
+<h3 id="比特皇是谁？从爆仓负债到自述-1-万翻至-5000-万：经历真相、幸存者偏差与普通人能学什么"><a href="#比特皇是谁？从爆仓负债到自述-1-万翻至-5000-万：经历真相、幸存者偏差与普通人能学什么" class="headerlink" title="比特皇是谁？从爆仓负债到自述 1 万翻至 5000 万：经历真相、幸存者偏差与普通人能学什么"></a>比特皇是谁？从爆仓负债到自述 1 万翻至 5000 万：经历真相、幸存者偏差与普通人能学什么</h3><p>客观还原比特皇公开微博与问答中的真实经历时间线：辟谣网传 4 万翻 1 亿等失实传言，精算其自述四个一千万耗时与中途 70% 到 80% 深度回撤背后残酷的回本倍数，拆解他亲口警示的幸存者偏差，并列出普通人可借鉴与严禁模仿的对照清单。</p>
+<h3 id="老恶魔是谁？从负债-60-万到币圈合约大佬：实盘争议、网贷警示与普通人能学什么"><a href="#老恶魔是谁？从负债-60-万到币圈合约大佬：实盘争议、网贷警示与普通人能学什么" class="headerlink" title="老恶魔是谁？从负债 60 万到币圈合约大佬：实盘争议、网贷警示与普通人能学什么"></a>老恶魔是谁？从负债 60 万到币圈合约大佬：实盘争议、网贷警示与普通人能学什么</h3><p>客观起底币圈合约交易者「老恶魔」的真实脉络与信息边界：严格区分 2025.3.28 原帖自述（2017 入市、大学网贷教训、银行贷 60 万承压、2021 首个百万、2023-24 三次千万回撤）与网传 35 天 17 万翻 1 亿等未核实战绩，用复利归零概率模型验证其「不提现归零率逼近 100%」警示，并给出普通人该学 3 项与绝不能抄 3 项清单。</p>
+<p>配套免费工具</p>
+<p>随机漫步模拟</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E4%BA%A4%E6%98%93%E5%BF%83%E7%90%86/" rel="tag"># 交易心理</a>
+              <a href="/tags/K%E7%BA%BF/" rel="tag"># K线</a>
+              <a href="/tags/%E5%9B%9E%E6%B5%8B/" rel="tag"># 回测</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20261015-btc-bull-or-bear-market-six-indicators/" rel="prev" title="怎么判断BTC是牛市还是熊市：六个指标投票，每个指标怎么看、什么算多什么算空">
+                  <i class="fa fa-angle-left"></i> 怎么判断BTC是牛市还是熊市：六个指标投票，每个指标怎么看、什么算多什么算空
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20261016-quant-dump-do-quants-cause-retail-losses/" rel="next" title="什么是量化砸盘：量化是不是散户亏钱的原因，五个特征分辨是不是量化在砸">
+                  什么是量化砸盘：量化是不是散户亏钱的原因，五个特征分辨是不是量化在砸 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

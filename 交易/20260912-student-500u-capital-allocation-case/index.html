@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;student-500u-capital-allocation-case&#x2F;   一、先定分母再谈倍数：同一个账户流传的 3 套口径  二、真正该抄的是分仓表：为什么最激进的钱给得最少？  三、算清 20U 滚仓的数学门槛：连过 4 段生还率仅 0.84%  四、0.84% 恰恰证明了 4% 隔舱的价值，以及 50">
+<meta property="og:type" content="article">
+<meta property="og:title" content="小资金 4% 风险隔舱与滚仓口径拆解：为什么单笔 50 倍绝不能押上全部本金">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260912-student-500u-capital-allocation-case/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;student-500u-capital-allocation-case&#x2F;   一、先定分母再谈倍数：同一个账户流传的 3 套口径  二、真正该抄的是分仓表：为什么最激进的钱给得最少？  三、算清 20U 滚仓的数学门槛：连过 4 段生还率仅 0.84%  四、0.84% 恰恰证明了 4% 隔舱的价值，以及 50">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-12T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.879Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="仓位管理">
+<meta property="article:tag" content="合约">
+<meta property="article:tag" content="滚仓">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-student-500u-capital-allocation-case/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260912-student-500u-capital-allocation-case/","path":"交易/20260912-student-500u-capital-allocation-case/","title":"小资金 4% 风险隔舱与滚仓口径拆解：为什么单笔 50 倍绝不能押上全部本金"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>小资金 4% 风险隔舱与滚仓口径拆解：为什么单笔 50 倍绝不能押上全部本金 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E5%AE%9A%E5%88%86%E6%AF%8D%E5%86%8D%E8%B0%88%E5%80%8D%E6%95%B0%EF%BC%9A%E5%90%8C%E4%B8%80%E4%B8%AA%E8%B4%A6%E6%88%B7%E6%B5%81%E4%BC%A0%E7%9A%84-3-%E5%A5%97%E5%8F%A3%E5%BE%84"><span class="nav-number">1.</span> <span class="nav-text">一、先定分母再谈倍数：同一个账户流传的 3 套口径</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E7%9C%9F%E6%AD%A3%E8%AF%A5%E6%8A%84%E7%9A%84%E6%98%AF%E5%88%86%E4%BB%93%E8%A1%A8%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%80%E6%BF%80%E8%BF%9B%E7%9A%84%E9%92%B1%E7%BB%99%E5%BE%97%E6%9C%80%E5%B0%91%EF%BC%9F"><span class="nav-number">2.</span> <span class="nav-text">二、真正该抄的是分仓表：为什么最激进的钱给得最少？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E7%AE%97%E6%B8%85-20U-%E6%BB%9A%E4%BB%93%E7%9A%84%E6%95%B0%E5%AD%A6%E9%97%A8%E6%A7%9B%EF%BC%9A%E8%BF%9E%E8%BF%87-4-%E6%AE%B5%E7%94%9F%E8%BF%98%E7%8E%87%E4%BB%85-0-84"><span class="nav-number">3.</span> <span class="nav-text">三、算清 20U 滚仓的数学门槛：连过 4 段生还率仅 0.84%</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%810-84-%E6%81%B0%E6%81%B0%E8%AF%81%E6%98%8E%E4%BA%86-4-%E9%9A%94%E8%88%B1%E7%9A%84%E4%BB%B7%E5%80%BC%EF%BC%8C%E4%BB%A5%E5%8F%8A-50-%E5%80%8D%E5%88%86%E4%BA%AB%E5%8D%A1%E7%9A%84%E7%9C%9F%E7%9B%B8"><span class="nav-number">4.</span> <span class="nav-text">四、0.84% 恰恰证明了 4% 隔舱的价值，以及 50 倍分享卡的真相</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%8B%86%E5%AE%8C%E8%BF%99%E7%AC%94%E8%B4%A6%EF%BC%9A%E4%BB%80%E4%B9%88%E8%83%BD%E5%A4%8D%E5%88%B6%EF%BC%8C%E4%BB%80%E4%B9%88%E7%BB%9D%E4%B8%8D%E8%83%BD%E7%85%A7%E6%8A%84"><span class="nav-number">5.</span> <span class="nav-text">五、拆完这笔账：什么能复制，什么绝不能照抄</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">6.</span> <span class="nav-text">写在最后</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="nav-number">7.</span> <span class="nav-text">常见问题</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%B0%8F%E8%B5%84%E9%87%91%E5%8F%AA%E6%9C%89-500U%EF%BC%88%E7%BA%A6%E5%87%A0%E5%8D%83%E5%85%83%E4%BA%BA%E6%B0%91%E5%B8%81%EF%BC%89%EF%BC%8C%E5%86%8D%E5%88%86%E4%BB%93%E6%88%90-7-%E5%88%B0-8-%E4%BB%BD%E6%98%AF%E4%B8%8D%E6%98%AF%E5%A4%AA%E6%95%A3%E3%80%81%E6%A0%B9%E6%9C%AC%E8%B5%9A%E4%B8%8D%E5%88%B0%E9%92%B1%EF%BC%9F"><span class="nav-number">7.1.</span> <span class="nav-text">1. 小资金只有 500U（约几千元人民币），再分仓成 7 到 8 份是不是太散、根本赚不到钱？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E6%BB%9A%E4%BB%93-4-%E6%AE%B5%E7%94%9F%E8%BF%98%E7%8E%87%E5%8F%AA%E6%9C%89-0-84-%EF%BC%8C%E9%82%A3%E6%98%AF%E4%B8%8D%E6%98%AF%E8%AF%B4%E6%98%8E%E6%BB%9A%E4%BB%93%E7%AD%96%E7%95%A5%E5%AE%8C%E5%85%A8%E4%B8%8D%E8%83%BD%E7%94%A8%EF%BC%9F"><span class="nav-number">7.2.</span> <span class="nav-text">2. 滚仓 4 段生还率只有 0.84%，那是不是说明滚仓策略完全不能用？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-U-%E6%9C%AC%E4%BD%8D-50-%E5%80%8D%E5%92%8C%E5%B8%81%E6%9C%AC%E4%BD%8D-40-%E5%A4%9A%E5%80%8D%E4%B8%BA%E4%BB%80%E4%B9%88%E6%95%B0%E5%AD%97%E4%B8%8D%E4%B8%80%E6%A0%B7%EF%BC%9F"><span class="nav-number">7.3.</span> <span class="nav-text">3. U 本位 50 倍和币本位 40 多倍为什么数字不一样？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-OKX-%E6%94%B6%E7%9B%8A%E5%88%86%E4%BA%AB%E5%8D%A1%E4%B8%8A%E5%86%99%E7%9D%80-462-88-%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%AF%B4%E4%BB%B7%E6%A0%BC%E5%8F%8D%E5%90%91%E8%B7%8C-2-%E5%B0%B1%E5%8F%AF%E8%83%BD%E7%88%86%E4%BB%93%EF%BC%9F"><span class="nav-number">7.4.</span> <span class="nav-text">4. OKX 收益分享卡上写着 +462.88%，为什么说价格反向跌 2% 就可能爆仓？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B5%84%E9%87%91%E7%AE%A1%E7%90%86%E8%AE%A1%E7%AE%97%E5%99%A8"><span class="nav-number">7.5.</span> <span class="nav-text">资金管理计算器</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">7.6.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">8.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">9.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B5%84%E9%87%91%E6%9B%B2%E7%BA%BF%E7%AE%A1%E7%90%86%E6%80%8E%E4%B9%88%E5%8A%A0%E8%BF%9B%E7%B3%BB%E7%BB%9F%EF%BC%9A%E5%9B%9E%E6%92%A4%E6%9C%9F%E8%87%AA%E5%8A%A8%E5%87%8F%E4%BB%93%E7%9A%84%E4%BB%A3%E4%BB%B7%E6%98%AF%E7%89%BA%E7%89%B2-22-5-%E7%9A%84%E6%9C%9F%E6%9C%9B"><span class="nav-number">9.1.</span> <span class="nav-text">资金曲线管理怎么加进系统：回撤期自动减仓的代价是牺牲 22.5% 的期望</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8A%A0%E8%B5%84%E9%87%91%E4%B8%80%E6%AC%A1%E5%8A%A0%E5%A4%9A%E5%B0%91%EF%BC%9A%E4%B8%89%E6%9D%A1%E4%B8%8A%E9%99%90%E5%8F%96%E6%9C%80%E5%B0%8F%E5%80%BC%EF%BC%8C%E5%A4%96%E5%8A%A0%E4%B8%80%E6%9D%A1%E5%BF%85%E9%A1%BB%E5%90%8C%E6%97%B6%E5%86%99%E5%A5%BD%E7%9A%84%E9%99%8D%E6%A1%A3%E8%A7%84%E5%88%99"><span class="nav-number">9.2.</span> <span class="nav-text">加资金一次加多少：三条上限取最小值，外加一条必须同时写好的降档规则</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%8F%E4%BB%93%E5%81%9A%E7%9F%AD%E7%BA%BF%E5%90%83%E5%88%A9%E6%81%AF%EF%BC%8C%E5%A4%A7%E8%B5%84%E9%87%91%E4%B8%93%E7%AD%89%E5%B8%A6%E8%A1%80%E7%9A%84%E7%AD%B9%E7%A0%81%EF%BC%9A%E7%8E%B0%E9%87%91%E5%82%A8%E5%A4%87%E6%8A%84%E5%BA%95%E7%AD%96%E7%95%A5%E6%80%8E%E4%B9%88%E8%90%BD%E5%9C%B0"><span class="nav-number">9.3.</span> <span class="nav-text">小仓做短线吃利息，大资金专等带血的筹码：现金储备抄底策略怎么落地</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8C%E6%97%B6%E7%9B%AF%E7%9A%84%E5%93%81%E7%A7%8D%E8%B6%8A%E5%A4%9A%EF%BC%8C%E4%BA%A4%E6%98%93%E8%B4%A8%E9%87%8F%E5%8F%8D%E8%80%8C%E8%B6%8A%E5%B7%AE%EF%BC%9A%E4%B8%80%E4%B8%AA%E8%A2%AB%E5%BF%BD%E8%A7%86%E7%9A%84%E8%B5%84%E9%87%91%E7%AE%A1%E7%90%86%E9%99%B7%E9%98%B1"><span class="nav-number">9.4.</span> <span class="nav-text">同时盯的品种越多，交易质量反而越差：一个被忽视的资金管理陷阱</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%80%81%E6%81%B6%E9%AD%94%E8%B5%84%E9%87%91%E7%AE%A1%E7%90%86%E6%80%8E%E4%B9%88%E5%81%9A%E7%9A%84%EF%BC%9A5-%E5%88%B0-10-%E4%BB%BD%E6%9C%AC%E9%87%91%E5%88%87%E5%88%86%E3%80%813-%E5%80%8D%E5%BC%BA%E5%88%B6%E6%8F%90%E7%8E%B0%E4%B8%8E%E5%8F%8D%E5%BD%92%E9%9B%B6%E6%95%B0%E5%AD%A6"><span class="nav-number">9.5.</span> <span class="nav-text">老恶魔资金管理怎么做的：5 到 10 份本金切分、3 倍强制提现与反归零数学</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8C%89%E6%B3%A2%E5%8A%A8%E7%8E%87%E7%BC%A9%E6%94%BE%E4%BB%93%E4%BD%8D%EF%BC%9A%E4%B8%80%E4%B8%AA%E5%85%AC%E5%BC%8F%EF%BC%8C%E4%BA%94%E4%B8%AA%E5%93%81%E7%A7%8D%E5%AE%9E%E6%B5%8B%EF%BC%8C%E5%85%AD%E6%88%90%E6%97%B6%E9%97%B4%E4%B8%8D%E6%94%B9%E4%BB%93%E4%BD%8D"><span class="nav-number">9.6.</span> <span class="nav-text">按波动率缩放仓位：一个公式，五个品种实测，六成时间不改仓位</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-student-500u-capital-allocation-case/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="小资金 4% 风险隔舱与滚仓口径拆解：为什么单笔 50 倍绝不能押上全部本金 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          小资金 4% 风险隔舱与滚仓口径拆解：为什么单笔 50 倍绝不能押上全部本金
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-12 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-12T12:00:00+08:00">2026-09-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>5.9k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>5 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/student-500u-capital-allocation-case/">https://www.xtradingtime.com/articles/student-500u-capital-allocation-case/</a></p>
+</blockquote>
+<ul>
+<li><p>一、先定分母再谈倍数：同一个账户流传的 3 套口径</p>
+</li>
+<li><p>二、真正该抄的是分仓表：为什么最激进的钱给得最少？</p>
+</li>
+<li><p>三、算清 20U 滚仓的数学门槛：连过 4 段生还率仅 0.84%</p>
+</li>
+<li><p>四、0.84% 恰恰证明了 4% 隔舱的价值，以及 50 倍分享卡的真相</p>
+</li>
+<li><p>五、拆完这笔账：什么能复制，什么绝不能照抄</p>
+</li>
+<li><p>写在最后</p>
+</li>
+<li><p>常见问题</p>
+</li>
+<li><ol>
+<li>小资金只有 500U（约几千元人民币），再分仓成 7 到 8 份是不是太散、根本赚不到钱？</li>
+</ol>
+</li>
+<li><ol start="2">
+<li>滚仓 4 段生还率只有 0.84%，那是不是说明滚仓策略完全不能用？</li>
+</ol>
+</li>
+<li><ol start="3">
+<li>U 本位 50 倍和币本位 40 多倍为什么数字不一样？</li>
+</ol>
+</li>
+<li><ol start="4">
+<li>OKX 收益分享卡上写着 +462.88%，为什么说价格反向跌 2% 就可能爆仓？</li>
+</ol>
+</li>
+</ul>
+<p>一个 500U（泰达币 USDT，锚定美元计价的加密稳定币）的小资金合约账户在短短几天内滚到约 2,800U，传到外面却变成了「5 天翻 40 倍」。把原始交易记录摊开对账就会发现，账户整体增长其实是 5.6 倍；真正翻了近 50 倍的，是账户里一笔仅动用 20U（占初始总本金 4%）的狗狗币（DOGE）滚仓单。这个案例里最值得带走的根本不是那笔不到 1% 概率撞出来的 50 倍结果，而是把 500U 合理切块的分仓结构，以及「把最激进的动作锁死在 4% 风险隔舱里」这条生存约束。</p>
+<h2 id="一、先定分母再谈倍数：同一个账户流传的-3-套口径"><a href="#一、先定分母再谈倍数：同一个账户流传的-3-套口径" class="headerlink" title="一、先定分母再谈倍数：同一个账户流传的 3 套口径"></a>一、先定分母再谈倍数：同一个账户流传的 3 套口径</h2><p>拿别人的战绩截图对照自己账户时，最容易栽在「用单笔倍数幻想账户倍数」。在这份历史学员群记录里，实际上有三个完全不同的口径在同时流传：</p>
+<ul>
+<li><p>全账户 U 本位口径（5.6 倍）：分母是投入的全部初始本金 500U，终点按当时流传的整数约数 2,800U 核算（净赚 2,300U，收益率 +460%）。</p>
+</li>
+<li><p>单笔滚仓 U 本位口径（50 倍）：分母仅为 DOGE 滚仓那一笔最初投入的 20U，滚到约 1,000U（净赚 980U，占总利润 42.6%），但它只动用了总本金的 4%。</p>
+</li>
+<li><p>DOGE 币本位口径（40 多倍）：币本位核算的不是折合多少美元，而是手里持有 DOGE 枚数的翻倍幅度（后期截图显示持有约 3,955.6 枚 DOGE，折合 1,021.96 美元；相比稍早时点截图的 3,255.6 枚多了约 700 枚，正是滚仓加仓带来的币数增加）。</p>
+</li>
+</ul>
+<p>把三个口径和其余 96% 基础仓位摆进同一张账本，再对照下方配图右侧封装的一手账户曲线与分仓原话档案，全貌一目了然：</p>
+<p>核对原始截图时有三处诚实细节必须提前交代，绝不粉饰误差：第一，一周资产曲线左端显示的 365.87 美元是七天前那一刻账户页面上的余额，不是 500U 初始本金本身（本金系分批转入）；第二，留存的两张账户页面截图余额分别为 2,493.75 美元（当日收益 +976.09 美元、涨幅 +64.31%，日内中段历经两次深 V 回撤）与 2,743.36 美元（周收益 +814.78 美元、涨幅 +115.93%），正文沿用 2,800U 整数近似是为了贴合原案流传口径；第三，学员原话「大饼和以太分配了 100u」在中文里既可读作各 100U 也可读作合计 100U，本文按各 100U（主流合计 200U）拆表，若按合计 100U 算则主流占 20%、山寨占 80%，但核心风控结论方向完全一致。</p>
+<h2 id="二、真正该抄的是分仓表：为什么最激进的钱给得最少？"><a href="#二、真正该抄的是分仓表：为什么最激进的钱给得最少？" class="headerlink" title="二、真正该抄的是分仓表：为什么最激进的钱给得最少？"></a>二、真正该抄的是分仓表：为什么最激进的钱给得最少？</h2><p>按照学员在群里亲口写下的配置，把 500U 拆成四个功能舱位（说明：原话中「其他山寨币 20u 左右」是常规小仓档位，并未专设「滚仓试验仓」名目，DOGE 滚仓正是在这一轻仓档里长出来的，本文将其单列是为了凸显风险隔舱结构）：</p>
+<ul>
+<li><p>比特币（BTC）压舱仓 100U（20%）：波动相对较小，稳住账户底盘；</p>
+</li>
+<li><p>以太坊（ETH）弹性仓 100U（20%）：主流币种组合合计占 40%，避免山寨普跌时账户失控；</p>
+</li>
+<li><p>普通山寨组合 280U（56%）：约 300U 山寨池拆分给 6 到 7 个标的（如 ONDO、莱特币 LTC、LINK 等），每个主流山寨控制在 40U 到 50U（占总本金 8% 到 10%），与站内 一只股票最多占总仓位多少 推导的 10% 到 12.5% 常态单标上限跨市场高度吻合；</p>
+</li>
+<li><p>高危滚仓试验仓 20U（4%）：比普通山寨单仓还要再砍一半，从设计第一天起就按「随时可能归零」准备。</p>
+</li>
+</ul>
+<p>对比绝大多数小资金新手拿到 500U 就盯着当下最火的单一小币种全仓一把梭哈，这种分仓结构真正买到的不是短期暴利，而是明天继续坐在牌桌上的生存权。表中任何一个单仓哪怕彻底爆掉，账户依然留存九成以上本金。关于重仓赌单边行情的长期期望坍塌，可见 要么大赚要么爆亏：一波流交易的真实风险。</p>
+<h2 id="三、算清-20U-滚仓的数学门槛：连过-4-段生还率仅-0-84"><a href="#三、算清-20U-滚仓的数学门槛：连过-4-段生还率仅-0-84" class="headerlink" title="三、算清 20U 滚仓的数学门槛：连过 4 段生还率仅 0.84%"></a>三、算清 20U 滚仓的数学门槛：连过 4 段生还率仅 0.84%</h2><p>浮盈滚仓听着像优雅复利，但它在数学上背着沉重代价：每用浮盈加码一段，整体等效杠杆抬高一级，仓位能扛住的反向回撤（等效爆仓距离）就收窄一截。</p>
+<p>假设初始第 1 段容错为 5.00%，后续每段等效杠杆上提 1.6 倍，爆仓距离将依次收缩至 5.00%、3.12%、1.95%、1.22%。对于日内上下摆动 10% 司空见惯的 meme 币（迷因币 &#x2F; 社区情绪币，如 DOGE），基于日均 10% 波幅构建的边界首触概率教学模型（单段持有期标准差参数 6.25%）可以清晰算出每一段的被扫概率与累计生还率：</p>
+<p>连续闯过 4 关不被波动扫出局的概率只有 0.84%，不到百分之一。也就是说，把一模一样的滚仓手法跑 100 次，约有 99 次会在中途某一段直接终结。再看收益端有多苛刻：要把 20U 滚到 1,000U（50 倍），拆成 4 段每段需要大涨 165.9%，拆成 5 段每段需涨 118.7%，拆成 6 段每段仍需涨 91.9%。段数少则单段涨幅要求极高，段数多则连乘生还率继续腰斩，这是一道两头都在极限收紧的题。关于滚仓推进与动态止损上移的实操细则，可延伸参阅 滚仓实战手册。</p>
+<p>更贴近实盘真相的是，当事人自己在当天群聊里也坦承了两处操作失误：一是关键节点前把预留子弹提前打出去遭遇诱多，二是 LTC 提前出手被插针扫到、被迫把止损位前移一级；而在止损纪律上，他对 U 本位严格做到「以损定仓、进场时把止损与分批止盈位一次设死不动」，对币本位则是在多次差价拉低成本均价后才敢略放宽止损。容错逐段收窄时，任何一次按捺不住的提前出手都会立刻放大被扫风险。</p>
+<h2 id="四、0-84-恰恰证明了-4-隔舱的价值，以及-50-倍分享卡的真相"><a href="#四、0-84-恰恰证明了-4-隔舱的价值，以及-50-倍分享卡的真相" class="headerlink" title="四、0.84% 恰恰证明了 4% 隔舱的价值，以及 50 倍分享卡的真相"></a>四、0.84% 恰恰证明了 4% 隔舱的价值，以及 50 倍分享卡的真相</h2><p>把前两节连起来看，你会发现「称赞分仓表」与「算出 0.84% 生还率」非但不矛盾，反而是一体两面：正因为滚仓的生还率低到不足 1%，它才只能装进占总本金 4% 的独立风险隔舱里。</p>
+<p>同样面对 99.16% 的中途归零概率，仓位占比直接改写账户结局：</p>
+<ul>
+<li><p>放进 4% 隔舱（20U）：失败后账户从 500U 变成 480U，只掉 4% 皮毛，第二天照常执行主仓系统；</p>
+</li>
+<li><p>放进 20% 偏重仓（100U）：失败一次账户蒸发五分之一，剩下 400U 需要赚 25% 才能爬回原点；</p>
+</li>
+<li><p>押上 100% 一把梭哈（500U）：99.16% 概率直接出局，连下一次上桌的机会都彻底归零。</p>
+</li>
+</ul>
+<p>同时也要给上方配图右侧那张欧易（OKX）ONDOUSDT 永续合约 50.00x +462.88% 收益分享卡泼一盆清醒冷水：卡片下方写着开仓均价 1.0035、标记价格 1.0965，标的本身实际只上涨了约 9.27%（精确 9.268%，乘 50 倍约 463.4%，因界面开仓均价精度截断与标记价微小刷新差，页面显示为 462.88%）。反过来算更吓人：50 倍杠杆下，只要价格反向波动大约 2%，这笔保证金就瞬间归零。关于合约杠杆倍数与日均波幅的安全换算，可对照 杠杆开多少倍算安全 与 合约开多少倍杠杆；关于为何绝不能用保证金百分比评估账户真实盈利，推荐继续读下篇 回报率的分母陷阱与宏观判据。</p>
+<h2 id="五、拆完这笔账：什么能复制，什么绝不能照抄"><a href="#五、拆完这笔账：什么能复制，什么绝不能照抄" class="headerlink" title="五、拆完这笔账：什么能复制，什么绝不能照抄"></a>五、拆完这笔账：什么能复制，什么绝不能照抄</h2><ul>
+<li><p>可以 100% 复制的 4 条规则：主流与山寨四六开稳住账户波动；山寨资金拆散至 6 到 7 份把单币最大影响压在 10% 以内；把高赔率低胜率的试验仓锁在总资金个位数比例、开仓前即默认接受归零；先写死止损价与离场计划再谈进场（原群聊记录中也是先给出 DOGE 0.209 与窄损 0.2126 止损位，才谈顺势加仓，且同期挂着「做空无止损被轧空亏 10 倍」的反面警钟）。</p>
+</li>
+<li><p>绝不能当成可复制路径的两件事：一是那笔 0.84% 概率撞中的 50 倍滚仓战果；二是外部提示选标的（该案例里 DOGE、ONDO、LTC、LINK 标的与参考止损均属外部输入，换个行情周期完全不可照搬）。顺序永远不能颠倒：先靠分仓保住 96% 的底盘，才有资格拿 4% 去试错高赔率机会。</p>
+</li>
+</ul>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>把一个 5.6 倍的稳健分仓账户包装成「5 天 40 倍」，只会误导新手拿全部身家去赌不到 1% 的运气。真正能让你穿越牛熊的铁律朴素到只有八个字：先定分母，再谈倍数。只要每一次晒单和每一次开仓前都先问清楚「这笔钱占我总本金的百分之几、归零后明天还能不能正常交易」，你就已经绕开了小资金最致命的归零陷阱。</p>
+<h2 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h2><h3 id="1-小资金只有-500U（约几千元人民币），再分仓成-7-到-8-份是不是太散、根本赚不到钱？"><a href="#1-小资金只有-500U（约几千元人民币），再分仓成-7-到-8-份是不是太散、根本赚不到钱？" class="headerlink" title="1. 小资金只有 500U（约几千元人民币），再分仓成 7 到 8 份是不是太散、根本赚不到钱？"></a>1. 小资金只有 500U（约几千元人民币），再分仓成 7 到 8 份是不是太散、根本赚不到钱？</h3><p>很多小资金交易者正是因为嫌分仓赚得慢，才习惯每次全仓押单一高波动币种，结果一两次反向插针就把本金清零。分仓的核心目的不是追求单次翻倍，而是建立「单笔错、账户不死」的容错底盘。哪怕本金不大，通过主流加分散山寨加 4% 风险隔舱，依然能在趋势行情里实现稳健倍数增长，同时避免反复充值爆仓的死循环。</p>
+<h3 id="2-滚仓-4-段生还率只有-0-84-，那是不是说明滚仓策略完全不能用？"><a href="#2-滚仓-4-段生还率只有-0-84-，那是不是说明滚仓策略完全不能用？" class="headerlink" title="2. 滚仓 4 段生还率只有 0.84%，那是不是说明滚仓策略完全不能用？"></a>2. 滚仓 4 段生还率只有 0.84%，那是不是说明滚仓策略完全不能用？</h3><p>不是完全不能用，而是必须严格限定使用场景与资金上限。滚仓本质上是用极小的可控本金（如总资金的 2% 到 5%）去换取罕见单边趋势下的超高非线性赔率。只要你把它严格装在「归零也不伤元气」的独立风险隔舱里、绝不动用主仓保证金去补仓救火，它就是一种数学上风险有底、收益无顶的合理尝试；一旦拿重仓或全仓去滚仓，就立刻变成高概率自杀。</p>
+<h3 id="3-U-本位-50-倍和币本位-40-多倍为什么数字不一样？"><a href="#3-U-本位-50-倍和币本位-40-多倍为什么数字不一样？" class="headerlink" title="3. U 本位 50 倍和币本位 40 多倍为什么数字不一样？"></a>3. U 本位 50 倍和币本位 40 多倍为什么数字不一样？</h3><p>因为两者记账锚不同。U 本位以稳定币 USDT 计价，衡量的是这笔仓位折合美元的净值增长倍数；币本位以所持加密货币枚数（如 DOGE 枚数）作为保证金与结算单位，衡量的是手里币的数量翻了多少倍。在标的价格本身同步大涨的单边行情里，币数增加叠加币价上涨会让 U 本位折算倍数高于币本位枚数增幅，两者不能直接混为一谈。</p>
+<h3 id="4-OKX-收益分享卡上写着-462-88-，为什么说价格反向跌-2-就可能爆仓？"><a href="#4-OKX-收益分享卡上写着-462-88-，为什么说价格反向跌-2-就可能爆仓？" class="headerlink" title="4. OKX 收益分享卡上写着 +462.88%，为什么说价格反向跌 2% 就可能爆仓？"></a>4. OKX 收益分享卡上写着 +462.88%，为什么说价格反向跌 2% 就可能爆仓？</h3><p>因为那笔持仓采用了 50 倍杠杆。理论爆仓距离约等于 1 除以杠杆倍数再扣除维持保证金率，50 倍杠杆对应的反向容错空间不到 2%。高倍杠杆是完全对称的双向放大器，标的涨 9.27% 能把保证金回报率放大到 +462.88%，一旦入场点稍有偏差反向插针 2%，同样会把逐仓保证金瞬间打穿。</p>
+<p>免责声明：本文内容仅供资金管理、仓位配置与数学概率教育参考，不构成任何证券、加密货币或衍生品买卖建议。文中引用的历史群聊与交易账户截图仅用于拆解口径差异与分仓逻辑，本文未对上述历史资料做独立真实性核查，亦不代表可复现的投资业绩；4 段滚仓 0.84% 生还率为基于日均 10% 波幅的教学概率模型测算。高倍滚仓与加密货币合约交易具有极高本金全损风险，切勿盲目模仿，且在部分司法管辖区不受法律保护或受严格限制，入市须谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="资金管理计算器"><a href="#资金管理计算器" class="headerlink" title="资金管理计算器"></a>资金管理计算器</h3><p>把账户拆成可承受的份数，看清楚连亏几笔之后你还剩多少子弹</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>滚仓实操四步</p>
+<p>建底仓、顺势加仓、上移止损、让它走完。三个关键数字：初始仓位 10% 到 20%、止损放关键支撑下方 2% 到 3%、单次加仓不超过已有仓位的 30%。加仓和移止损必须是同一个动作的两个部分，不能省也不能延后。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="资金曲线管理怎么加进系统：回撤期自动减仓的代价是牺牲-22-5-的期望"><a href="#资金曲线管理怎么加进系统：回撤期自动减仓的代价是牺牲-22-5-的期望" class="headerlink" title="资金曲线管理怎么加进系统：回撤期自动减仓的代价是牺牲 22.5% 的期望"></a>资金曲线管理怎么加进系统：回撤期自动减仓的代价是牺牲 22.5% 的期望</h3><p>资金曲线过滤器不是免费的保险。在单笔结果相互独立的前提下，它不改变期望值的正负，只降低敞口，所以它必然牺牲长期收益：一个在 30% 的时间里把仓位降到 1&#x2F;4 的过滤器，长期期望只剩 77.5%。换来的是回撤压缩，8 连亏回撤从 7.73% 降到 4.90%。这篇给出三档触发规则、代价与收益的完整换算表、以及判断你的系统值不值得装这个过滤器的两条前提。</p>
+<h3 id="加资金一次加多少：三条上限取最小值，外加一条必须同时写好的降档规则"><a href="#加资金一次加多少：三条上限取最小值，外加一条必须同时写好的降档规则" class="headerlink" title="加资金一次加多少：三条上限取最小值，外加一条必须同时写好的降档规则"></a>加资金一次加多少：三条上限取最小值，外加一条必须同时写好的降档规则</h3><p>允许加资金和加多少是两个问题。前者是是非题，后者是计算题。这篇给出三条同时生效的上限：账户规模增幅不超过 50%、加完之后单笔止损的绝对金额不超过已验证金额的 1.5 倍、加进去的钱亏光不影响 12 个月生活开支，三条取最小值。附完整的绝对金额对照表、一次性大额资金的分批注入法、以及和加资金必须成对写的降档规则。</p>
+<h3 id="小仓做短线吃利息，大资金专等带血的筹码：现金储备抄底策略怎么落地"><a href="#小仓做短线吃利息，大资金专等带血的筹码：现金储备抄底策略怎么落地" class="headerlink" title="小仓做短线吃利息，大资金专等带血的筹码：现金储备抄底策略怎么落地"></a>小仓做短线吃利息，大资金专等带血的筹码：现金储备抄底策略怎么落地</h3><p>很多人把所有资金都押在当下看起来有机会的行情里，结果真正的黄金坑出现时反而没有子弹。这篇文章拆解一套资金配置纪律：小仓位做短线维持手感和现金流，大部分资金按兵不动，专等极端恐慌抛售的带血筹码出现。结合一个真实案例，讲清楚这种纪律怎么落地执行，以及什么程度的下跌才配得上真正重仓进场。</p>
+<h3 id="同时盯的品种越多，交易质量反而越差：一个被忽视的资金管理陷阱"><a href="#同时盯的品种越多，交易质量反而越差：一个被忽视的资金管理陷阱" class="headerlink" title="同时盯的品种越多，交易质量反而越差：一个被忽视的资金管理陷阱"></a>同时盯的品种越多，交易质量反而越差：一个被忽视的资金管理陷阱</h3><p>分散到多个品种能降低风险，这个想法听起来很合理，但对大多数散户来说，它其实是一个隐蔽的资金管理陷阱。一位实盘交易员从同时交易四五个品种，收窄到只专注两个最熟悉的标的，交易质量反而显著提升。拆解「品种越多越安全」这个错觉背后的注意力稀释机制，附一个三分钟自我诊断方法。</p>
+<h3 id="老恶魔资金管理怎么做的：5-到-10-份本金切分、3-倍强制提现与反归零数学"><a href="#老恶魔资金管理怎么做的：5-到-10-份本金切分、3-倍强制提现与反归零数学" class="headerlink" title="老恶魔资金管理怎么做的：5 到 10 份本金切分、3 倍强制提现与反归零数学"></a>老恶魔资金管理怎么做的：5 到 10 份本金切分、3 倍强制提现与反归零数学</h3><p>深度拆解《老恶魔谈合约》排在第一位的资金管理框架：精确测算 10 万元总本金一把梭哈（单轮归零率 50%）与切分 5 份（连败清零率 3.13%）及 10 份（0.10%）的生存概率落差，复盘 1 万做到 5 万强制提现 3 万、5 万攒到 20 万重划 8 份的抽水算术，并划清与传统 1% 风控线的适用边界。</p>
+<h3 id="按波动率缩放仓位：一个公式，五个品种实测，六成时间不改仓位"><a href="#按波动率缩放仓位：一个公式，五个品种实测，六成时间不改仓位" class="headerlink" title="按波动率缩放仓位：一个公式，五个品种实测，六成时间不改仓位"></a>按波动率缩放仓位：一个公式，五个品种实测，六成时间不改仓位</h3><p>同样一句「每笔只 risk 2%」，在高波动期和低波动期实际承担的风险完全不同。这篇给出一个三行公式，把仓位按当前波动率相对自己历史波动率的位置自动缩放，并附上五个品种 2021 年到 2026 年的实测分布。最反直觉的一条是：这套规则六成左右的时间根本不动你的仓位，系数中位数就是 1.00，真正缩到一半以下只占 0.2% 到 2.1% 的时间。文中同时说清楚它必然慢半拍的失效场景。</p>
+<p>配套免费工具</p>
+<p>资金管理计算器</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E4%BB%93%E4%BD%8D%E7%AE%A1%E7%90%86/" rel="tag"># 仓位管理</a>
+              <a href="/tags/%E5%90%88%E7%BA%A6/" rel="tag"># 合约</a>
+              <a href="/tags/%E6%BB%9A%E4%BB%93/" rel="tag"># 滚仓</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260912-student-trading-with-living-expenses/" rel="prev" title="大学生用生活费炒股的三条硬拦截：其中一条是算出来的，不是心态问题">
+                  <i class="fa fa-angle-left"></i> 大学生用生活费炒股的三条硬拦截：其中一条是算出来的，不是心态问题
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260912-strategy-decay-early-signals/" rel="next" title="策略开始失效的四个提前信号：都在盈亏变化之前出现，最早的能提前 30 笔">
+                  策略开始失效的四个提前信号：都在盈亏变化之前出现，最早的能提前 30 笔 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

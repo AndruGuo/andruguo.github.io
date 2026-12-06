@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;take-profit-fixed-vs-dynamic&#x2F;   一、三类年份精确数学对比：同一套 40% 胜率买点，三种止盈收益差多大？  二、固定止盈 vs 动态止盈核心利弊全维度对照  三、拿不准行情结构？最适合多数人的「50%+50% 混合出场」实操框架   散户学交易，把绝大多数精力都花在了找「绝佳买点」上">
+<meta property="og:type" content="article">
+<meta property="og:title" content="固定止盈 vs 动态止盈怎么选：R 倍数目标、ATR 追踪与混合出场对比">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260226-take-profit-fixed-vs-dynamic/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;take-profit-fixed-vs-dynamic&#x2F;   一、三类年份精确数学对比：同一套 40% 胜率买点，三种止盈收益差多大？  二、固定止盈 vs 动态止盈核心利弊全维度对照  三、拿不准行情结构？最适合多数人的「50%+50% 混合出场」实操框架   散户学交易，把绝大多数精力都花在了找「绝佳买点」上">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-02-26T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.803Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="交易心理">
+<meta property="article:tag" content="均线">
+<meta property="article:tag" content="止损">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260226-take-profit-fixed-vs-dynamic/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260226-take-profit-fixed-vs-dynamic/","path":"交易/20260226-take-profit-fixed-vs-dynamic/","title":"固定止盈 vs 动态止盈怎么选：R 倍数目标、ATR 追踪与混合出场对比"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>固定止盈 vs 动态止盈怎么选：R 倍数目标、ATR 追踪与混合出场对比 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%B8%89%E7%B1%BB%E5%B9%B4%E4%BB%BD%E7%B2%BE%E7%A1%AE%E6%95%B0%E5%AD%A6%E5%AF%B9%E6%AF%94%EF%BC%9A%E5%90%8C%E4%B8%80%E5%A5%97-40-%E8%83%9C%E7%8E%87%E4%B9%B0%E7%82%B9%EF%BC%8C%E4%B8%89%E7%A7%8D%E6%AD%A2%E7%9B%88%E6%94%B6%E7%9B%8A%E5%B7%AE%E5%A4%9A%E5%A4%A7%EF%BC%9F"><span class="nav-number">1.</span> <span class="nav-text">一、三类年份精确数学对比：同一套 40% 胜率买点，三种止盈收益差多大？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%9B%BA%E5%AE%9A%E6%AD%A2%E7%9B%88-vs-%E5%8A%A8%E6%80%81%E6%AD%A2%E7%9B%88%E6%A0%B8%E5%BF%83%E5%88%A9%E5%BC%8A%E5%85%A8%E7%BB%B4%E5%BA%A6%E5%AF%B9%E7%85%A7"><span class="nav-number">2.</span> <span class="nav-text">二、固定止盈 vs 动态止盈核心利弊全维度对照</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E6%8B%BF%E4%B8%8D%E5%87%86%E8%A1%8C%E6%83%85%E7%BB%93%E6%9E%84%EF%BC%9F%E6%9C%80%E9%80%82%E5%90%88%E5%A4%9A%E6%95%B0%E4%BA%BA%E7%9A%84%E3%80%8C50-50-%E6%B7%B7%E5%90%88%E5%87%BA%E5%9C%BA%E3%80%8D%E5%AE%9E%E6%93%8D%E6%A1%86%E6%9E%B6"><span class="nav-number">3.</span> <span class="nav-text">三、拿不准行情结构？最适合多数人的「50%+50% 混合出场」实操框架</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E8%A7%84%E5%88%99%E5%8D%A1%E7%89%87"><span class="nav-number">3.1.</span> <span class="nav-text">交易规则卡片</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%E6%97%A5%E8%AE%B0"><span class="nav-number">3.2.</span> <span class="nav-text">交易复盘日记</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">3.3.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">4.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E7%AC%94%E4%BA%A4%E6%98%93%E5%88%B0%E5%BA%95%E8%AF%A5%E8%AE%BE%E5%87%A0%E6%AC%A1%E6%AD%A2%E6%8D%9F%EF%BC%9F%E4%B8%89%E5%B1%82%E6%AD%A2%E6%8D%9F%E4%BD%93%E7%B3%BB%E6%8B%86%E8%A7%A3%EF%BC%8C%E4%BB%8E%E5%85%A5%E5%9C%BA%E5%88%B0%E9%94%81%E5%AE%9A%E7%9B%88%E5%88%A9"><span class="nav-number">4.1.</span> <span class="nav-text">一笔交易到底该设几次止损？三层止损体系拆解，从入场到锁定盈利</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B5%AE%E7%9B%88%E5%9B%9E%E5%90%90%E5%A4%9A%E5%B0%91%E5%BF%85%E9%A1%BB%E8%B5%B0%EF%BC%9A%E6%8C%89%E7%AD%96%E7%95%A5%E5%88%86%E4%B8%89%E6%A1%A3%EF%BC%8C%E5%A4%96%E5%8A%A0%E4%B8%80%E4%B8%AA%E4%BB%8E%E8%87%AA%E5%B7%B1%E8%AE%B0%E5%BD%95%E9%87%8C%E9%87%8F%E5%87%BA%E8%BF%99%E6%9D%A1%E7%BA%BF%E7%9A%84%E6%96%B9%E6%B3%95"><span class="nav-number">4.2.</span> <span class="nav-text">浮盈回吐多少必须走：按策略分三档，外加一个从自己记录里量出这条线的方法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Bit%E6%B5%AA%E6%B5%AA-4808-%E5%BC%A0%E4%BA%A4%E5%89%B2%E5%8D%95%E6%B7%B1%E5%BA%A6%E6%8B%86%E8%A7%A3%EF%BC%9A96-7-%E7%9A%84%E5%8D%95%E5%AD%90%E9%83%BD%E5%9C%A8%E6%89%93%E5%B9%B3%E5%BE%AE%E4%BA%8F%EF%BC%8C553-%E4%B8%87-U-%E5%88%A9%E6%B6%A6%E5%88%B0%E5%BA%95%E6%80%8E%E4%B9%88%E8%B5%9A%E5%87%BA%E6%9D%A5%E7%9A%84%EF%BC%9F"><span class="nav-number">4.3.</span> <span class="nav-text">Bit浪浪 4808 张交割单深度拆解：96.7% 的单子都在打平微亏，553 万 U 利润到底怎么赚出来的？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%80%81%E6%81%B6%E9%AD%94%E7%9F%AD%E7%BA%BF%E5%8D%95-vs-%E4%B8%AD%E7%BA%BF%E5%8D%95%E6%80%8E%E4%B9%88%E6%89%93%EF%BC%9A%E5%8F%AA%E5%81%9A%E4%B8%BB%E6%B5%81%E5%B8%81%E3%80%813-%E6%AD%A2%E6%8D%9F%E4%B8%8E%E6%8B%BF%E4%BD%8F%E7%BF%BB%E5%80%8D%E8%B6%8B%E5%8A%BF%E7%9A%84%E5%BF%83%E6%B3%95"><span class="nav-number">4.4.</span> <span class="nav-text">老恶魔短线单 vs 中线单怎么打：只做主流币、3% 止损与拿住翻倍趋势的心法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%80%E4%B9%88%E8%A1%8C%E6%83%85%E8%AF%A5%E6%8A%8A%E6%89%8B%E6%94%BE%E4%B8%8B%EF%BC%9A%E5%9B%9B%E4%B8%AA%E8%BF%9E%E7%BB%AD%E6%80%A7%E5%88%A4%E6%8D%AE%EF%BC%8C%E4%BB%A5%E5%8F%8A%E4%B8%BA%E4%BB%80%E4%B9%88%E6%95%88%E7%8E%87%E6%AF%94-0-3-%E8%BF%99%E6%9D%A1%E7%BA%BF%E5%BF%85%E9%A1%BB%E4%BD%9C%E5%BA%9F"><span class="nav-number">4.5.</span> <span class="nav-text">什么行情该把手放下：四个连续性判据，以及为什么效率比 0.3 这条线必须作废</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8C%E4%B8%80%E4%B8%AA%E4%BF%A1%E5%8F%B7%E7%9A%84%E5%8E%86%E5%8F%B2%E8%83%9C%E7%8E%87%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%83%BD%E7%9B%B4%E6%8E%A5%E7%94%A8%EF%BC%9A%E6%AF%8F%E6%A1%B6-20-%E7%AC%94%E5%8F%AA%E5%A4%9F%E5%8F%91%E7%8E%B0-35-8-%E4%B8%AA%E7%99%BE%E5%88%86%E7%82%B9%E7%9A%84%E5%B7%AE%E8%B7%9D"><span class="nav-number">4.6.</span> <span class="nav-text">同一个信号的历史胜率为什么不能直接用：每桶 20 笔只够发现 35.8 个百分点的差距</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260226-take-profit-fixed-vs-dynamic/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="固定止盈 vs 动态止盈怎么选：R 倍数目标、ATR 追踪与混合出场对比 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          固定止盈 vs 动态止盈怎么选：R 倍数目标、ATR 追踪与混合出场对比
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-02-26 12:00:00" itemprop="dateCreated datePublished" datetime="2026-02-26T12:00:00+08:00">2026-02-26</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>3.8k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>3 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/take-profit-fixed-vs-dynamic/">https://www.xtradingtime.com/articles/take-profit-fixed-vs-dynamic/</a></p>
+</blockquote>
+<ul>
+<li><p>一、三类年份精确数学对比：同一套 40% 胜率买点，三种止盈收益差多大？</p>
+</li>
+<li><p>二、固定止盈 vs 动态止盈核心利弊全维度对照</p>
+</li>
+<li><p>三、拿不准行情结构？最适合多数人的「50%+50% 混合出场」实操框架</p>
+</li>
+</ul>
+<p>散户学交易，把绝大多数精力都花在了找「绝佳买点」上，却往往在最直接把账面数字变成真钱的环节随心所欲：今天赚够 10% 觉得挺好就卖了，明天看别人喊大牛市就咬牙死拿，结果利润坐了整趟过山车又打回保本。</p>
+<p>著名交易员布鲁斯·柯夫纳有一句极其扎心的名言：进场之前先想清离场（详见 柯夫纳先定离场原则 与 止盈位设定实操）。实战里主流的客观出场架构只有三大类：固定止盈（如挂死 2.0R 或阻力位全平）、动态追踪止盈（如均线或 ATR 破位才走）、以及 50% 固定 + 50% 动态混合出场。它们之间没有绝对的谁更高级，选错市场环境就会立刻吃大亏。</p>
+<h2 id="一、三类年份精确数学对比：同一套-40-胜率买点，三种止盈收益差多大？"><a href="#一、三类年份精确数学对比：同一套-40-胜率买点，三种止盈收益差多大？" class="headerlink" title="一、三类年份精确数学对比：同一套 40% 胜率买点，三种止盈收益差多大？"></a>一、三类年份精确数学对比：同一套 40% 胜率买点，三种止盈收益差多大？</h2><p>我们不用空洞形容词站队，直接建一套完全透明的 50 笔账单模型来实算：假设进场系统固定为 20 笔盈利单 + 30 笔 -1.0R 止损单（总计 50 笔，胜率固定 40.0%）。盈利单按最大潜在盈利（MFE）分为三档：常规小波段 2.2R、中级波段 3.6R、年度大牛主升浪 7.0R。</p>
+<p>设定三种清晰客观的出场规则：</p>
+<ul>
+<li><p>策略 A · 固定 2.0R 目标全平：只要触及 2.0R 立刻全仓兑现，不恋战也不吃回吐。</p>
+</li>
+<li><p>策略 B · 纯动态追踪出场：不设天花板，从峰值回吐 1.2R 触发追踪保护线离场（故三档波段分别实收 1.0R、2.4R 与 5.8R）。</p>
+</li>
+<li><p>策略 C · 50% 固定 2.0R + 50% 动态追踪（混合出场）：半仓在 2.0R 稳稳落袋，另半仓交给动态追踪去博尾浪。</p>
+</li>
+</ul>
+<p>看看这三种规则在 震荡枯水年、常规混合年、强单边趋势年 三种市场结构下的精确净回报（单位均为 R 倍数）：</p>
+<p>这张三行情矩阵把 交易盈亏同源底层逻辑 和 胜率与赔率权衡 暴露得清清楚楚：</p>
+<ul>
+<li><p>固定 2.0R 像稳健领薪水：无论市场怎么折腾，只要能摸到 2.0R 照单全收，震荡年狂甩动态追踪 15.8R；代价是把大趋势年所有 7.0R 的肥尾利润统统亲手截断。</p>
+</li>
+<li><p>纯动态追踪像靠大单提成：遇到单边大牛年一飞冲天狂揽 +27.2R（几乎是固定止盈的 3 倍！），但碰到缺乏主升浪的震荡年，17 笔原本摸到 2.2R 的好单子生生回吐回 1.0R 才走，整年净账甚至转负 -5.8R。</p>
+</li>
+<li><p>50%+50% 混合出场是最强全天候防线：震荡年依然守住正收益 +2.1R（不会亏钱），常规年拿下 +10.7R（与纯动态仅差 0.7R），大趋势年也能吃到 +18.6R，同时把盘中浮盈回吐的情绪折磨直接砍掉一半！</p>
+</li>
+</ul>
+<h2 id="二、固定止盈-vs-动态止盈核心利弊全维度对照"><a href="#二、固定止盈-vs-动态止盈核心利弊全维度对照" class="headerlink" title="二、固定止盈 vs 动态止盈核心利弊全维度对照"></a>二、固定止盈 vs 动态止盈核心利弊全维度对照</h2><p>在决定采用哪一套出场方案前，先把两种极端体系的底层适配条件放在同一张面板里逐项拆解：</p>
+<p>什么情况下毫不犹豫选「固定止盈」？</p>
+<ul>
+<li><p>明确震荡箱体与均值回归策略：比如 震荡区间高抛低吸策略，价格本来就是在上沿压力带和下沿支撑带之间折返，摸到箱体另一侧保守目标位立刻全平，绝不能指望它次次走出单边主升。</p>
+</li>
+<li><p>日内短线与固定赔率刷样本阶段：需要极高执行确定性、快速落袋复利，避免尾盘跳空与反复折返损耗心态（搭配 多少倍盈亏比才能稳定盈利 与 盈亏比设定指南）。</p>
+</li>
+</ul>
+<p>什么情况下坚决采用「动态追踪止盈」？</p>
+<ul>
+<li><p>右侧突破与中长线趋势跟随策略：如 海龟交易法则 与 箱体突破策略，策略本身胜率偏低（往往在 35% 到 45%），全部超额收益高度依赖少数几笔 5R 到 10R 的年度肥尾行情，一旦设死固定止盈反而把策略的赚钱心脏挖掉了。</p>
+</li>
+<li><p>主流工具选择：常用 ATR 2.5 到 3.0 倍吊灯止损、趋势线实体有效破位 或 10&#x2F;20 日唐奇安通道下沿，并且严守「保护线只随新高抬升、绝不倒退」铁律（配合 有计划地让利润奔跑）。</p>
+</li>
+</ul>
+<h2 id="三、拿不准行情结构？最适合多数人的「50-50-混合出场」实操框架"><a href="#三、拿不准行情结构？最适合多数人的「50-50-混合出场」实操框架" class="headerlink" title="三、拿不准行情结构？最适合多数人的「50%+50% 混合出场」实操框架"></a>三、拿不准行情结构？最适合多数人的「50%+50% 混合出场」实操框架</h2><p>真正在实盘里，绝大多数交易者面对的最大难题在于：开仓那一刻，没人能提前知道今年接下来会走成震荡枯水年还是单边趋势年，并且极容易陷入 拿不住盈利单的浮盈回吐焦虑。</p>
+<p>这套 50% 固定 + 50% 动态混合出场 4 步流程，兼顾了确定性与爆发力，能直接套进你的日常下单卡片（延伸参考 掌握盈利单出场细节）：</p>
+<ul>
+<li><p>阶段 1 · 开仓即双轨标注：下单瞬间同时写明两个出场坐标：第一目标位（通常为 1.5R 到 2.0R 或最近清晰水平阻力带），以及底仓追踪规则（如 2.5 倍 ATR 吊灯线或均线破位）。</p>
+</li>
+<li><p>阶段 2 · 脱离成本不急着贴死保本：盈利在 0.5R 到 1.0R 之间时切忌过早将止损挪到开仓价，避免被常规回踩白白扫出局（详证实测见 推保本止损何时移最合适）。</p>
+</li>
+<li><p>阶段 3 · 触及第一目标，机械兑现 50%：价格触碰 2.0R 或前高阻力，无论当时走势看起来多强势，毫不犹豫先平半仓把利润装进口袋，同时将剩余 50% 底仓的止损平滑推升至保本位或最新抬升结构低点。</p>
+</li>
+<li><p>阶段 4 · 底仓彻底交由动态追踪：剩下这半仓在常规流动性下已有半仓盈利垫底（极端隔夜跳空或流动性枯竭滑点除外），彻底放弃猜顶念头，让趋势线、均线或 ATR 吊灯线决定它最终拿到 3R 还是 8R。</p>
+</li>
+</ul>
+<p>最后记牢一条系统一致性铁律： 你可以针对「箱体策略」固定用策略 A、针对「趋势策略」固定用策略 C，但绝不能在持仓过程中按当天心情临时把固定单改成动态单（或者嫌回吐把动态单拍脑袋全平）。选定一种与策略基因匹配的出场尺，坚持跑完至少 50 笔完整样本再根据真实数据微调，利润才不会在反复摇摆中被自己亲手漏光。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="交易规则卡片"><a href="#交易规则卡片" class="headerlink" title="交易规则卡片"></a>交易规则卡片</h3><p>把你的进场、止损、出场规则写成卡片，下单前过一遍，防止临盘改主意</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>配套复盘工具</p>
+<h3 id="交易复盘日记"><a href="#交易复盘日记" class="headerlink" title="交易复盘日记"></a>交易复盘日记</h3><p>道理看懂了，手还是不听话。把每一笔的理由和情绪记下来，一周之后你自己就能看出问题出在哪。</p>
+<p>免费注册即可开始记录</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="一笔交易到底该设几次止损？三层止损体系拆解，从入场到锁定盈利"><a href="#一笔交易到底该设几次止损？三层止损体系拆解，从入场到锁定盈利" class="headerlink" title="一笔交易到底该设几次止损？三层止损体系拆解，从入场到锁定盈利"></a>一笔交易到底该设几次止损？三层止损体系拆解，从入场到锁定盈利</h3><p>很多散户以为止损就是开仓时设的那一个价位，其实一次完整的交易从入场到离场，至少需要三层不同性质的止损共同配合。第一层初始止损防止极端行情下亏损失控，第二层预期止损在逻辑不成立时主动离场，第三层移动止损在浮盈出现后逐步锁定利润。只设一层止损，是很多交易者反复爆仓、或者把浮盈一路做回亏损的直接原因。这篇文章拆解完整的止损体系，讲清楚三层止损各自解决什么问题，以及在实盘中具体怎么配合使用。</p>
+<h3 id="浮盈回吐多少必须走：按策略分三档，外加一个从自己记录里量出这条线的方法"><a href="#浮盈回吐多少必须走：按策略分三档，外加一个从自己记录里量出这条线的方法" class="headerlink" title="浮盈回吐多少必须走：按策略分三档，外加一个从自己记录里量出这条线的方法"></a>浮盈回吐多少必须走：按策略分三档，外加一个从自己记录里量出这条线的方法</h3><p>浮盈从峰值回撤多少就该全部离场，回吐三分之一还是一半，这不是偏好问题，是由你的策略的回调分布和尾部依赖度共同决定的。这篇先给日内、波段、趋势跟踪三档的具体阈值和各自的理由，再给一个能从自己历史记录里量出这条线的算法：取50笔盈利单的中途最大回调比例，排序取75分位数，阈值必须设在它之上。另外说清一个最容易被跳过的技术细节，浮盈不到1R之前根本不该启用回吐阈值。</p>
+<h3 id="Bit浪浪-4808-张交割单深度拆解：96-7-的单子都在打平微亏，553-万-U-利润到底怎么赚出来的？"><a href="#Bit浪浪-4808-张交割单深度拆解：96-7-的单子都在打平微亏，553-万-U-利润到底怎么赚出来的？" class="headerlink" title="Bit浪浪 4808 张交割单深度拆解：96.7% 的单子都在打平微亏，553 万 U 利润到底怎么赚出来的？"></a>Bit浪浪 4808 张交割单深度拆解：96.7% 的单子都在打平微亏，553 万 U 利润到底怎么赚出来的？</h3><p>全网少见的实盘大样本量化解剖：基于 Bit浪浪 2022 年 5 月至 2024 年 6 月连续 26 个月、共 4,808 张交割单统计数据，逐层拆解其盈亏振幅分布、持仓时间、74.8 万 U 手续费结构与三阶段仓位跃迁。揭示 3.14% 趋势单赚走 517.7 万 U 净利、44% 单子 5 分钟内秒砍、0 次超 10% 扛单背后的 5 条普通人真正能照搬的硬核铁律。</p>
+<h3 id="老恶魔短线单-vs-中线单怎么打：只做主流币、3-止损与拿住翻倍趋势的心法"><a href="#老恶魔短线单-vs-中线单怎么打：只做主流币、3-止损与拿住翻倍趋势的心法" class="headerlink" title="老恶魔短线单 vs 中线单怎么打：只做主流币、3% 止损与拿住翻倍趋势的心法"></a>老恶魔短线单 vs 中线单怎么打：只做主流币、3% 止损与拿住翻倍趋势的心法</h3><p>拆解《老恶魔谈合约》第二部分全部交易技术框架：为什么他放弃高弹性山寨币只做 BTC 与 ETH 主流币，用 20 笔同 40% 胜率期望模型算清短线（1.25:1 赔率净亏 -2.0R）与中线（3.0:1 赔率净赚 +12.0R）高达 14.0R 的期望落差，并完整梳理短线 4 种形态、中线判错标准与不看指标只看 K 线加资金面的读盘法。</p>
+<h3 id="什么行情该把手放下：四个连续性判据，以及为什么效率比-0-3-这条线必须作废"><a href="#什么行情该把手放下：四个连续性判据，以及为什么效率比-0-3-这条线必须作废" class="headerlink" title="什么行情该把手放下：四个连续性判据，以及为什么效率比 0.3 这条线必须作废"></a>什么行情该把手放下：四个连续性判据，以及为什么效率比 0.3 这条线必须作废</h3><p>「最近行情不好」是个没法执行的判断，这篇把它换成四个能算出来的数字：效率比、单根贡献占比、同向连续根数、突破后回撤率。文中带五个品种 2021 年到 2026 年的日线实测分布，最重要的一条是把常见的「效率比低于 0.3 就降档」直接否掉：这五个品种里效率比低于 0.3 的时间占了 66.8% 到 73.0%，照这条线执行等于常年不交易。正确做法是用自己品种的分位数定三档，门槛落在 0.09 到 0.11 和 0.31 到 0.36 之间，三档的时间占比自然就是 25%、50%、25%。</p>
+<h3 id="同一个信号的历史胜率为什么不能直接用：每桶-20-笔只够发现-35-8-个百分点的差距"><a href="#同一个信号的历史胜率为什么不能直接用：每桶-20-笔只够发现-35-8-个百分点的差距" class="headerlink" title="同一个信号的历史胜率为什么不能直接用：每桶 20 笔只够发现 35.8 个百分点的差距"></a>同一个信号的历史胜率为什么不能直接用：每桶 20 笔只够发现 35.8 个百分点的差距</h3><p>把一个信号按市场环境分桶统计胜率，是用好交易记录的正确方向，但切完之后每桶只剩几十笔，这几十笔算出来的胜率精度差到几乎不能用。文章用二项分布的置信区间和双样本比例检验给出三张对照表，并证伪一条流传很广的门槛：每桶 20 笔根本不够，它只够发现胜率掉到 14% 以下的桶，而那种桶不用统计也知道它差。真正的结论是样本量决定了你只能回答什么问题，所以分桶统计的正确用法是做否决而不是做选择，文末给出四条可以直接在自己记录上执行的判据。</p>
+<p>配套免费工具</p>
+<p>交易规则卡片</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/%E4%BA%A4%E6%98%93%E5%BF%83%E7%90%86/" rel="tag"># 交易心理</a>
+              <a href="/tags/%E5%9D%87%E7%BA%BF/" rel="tag"># 均线</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260226-trading-addiction/" rel="prev" title="交易成瘾：你以为在交易，其实在赌博">
+                  <i class="fa fa-angle-left"></i> 交易成瘾：你以为在交易，其实在赌博
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260226-support-resistance-levels/" rel="next" title="支撑位和压力位：为什么有些有效，有些直接被跌破">
+                  支撑位和压力位：为什么有些有效，有些直接被跌破 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

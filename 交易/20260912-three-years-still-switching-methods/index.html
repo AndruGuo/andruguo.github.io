@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;three-years-still-switching-methods&#x2F;   一、先算这笔样本账  二、40 笔亏钱是什么概率  三、四条判据：问题在方法还是在诊断能力  四、换方法和换系统的区别，以及三级阶梯  五、把换方法的冲动变成一条可执行的规则  六、三种确实该换的情况  写在最后   换了五套方法还没找到">
+<meta property="og:type" content="article">
+<meta property="og:title" content="三年换了五套方法：先算样本账，每换一次就把 208 笔清零重来">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260912-three-years-still-switching-methods/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;three-years-still-switching-methods&#x2F;   一、先算这笔样本账  二、40 笔亏钱是什么概率  三、四条判据：问题在方法还是在诊断能力  四、换方法和换系统的区别，以及三级阶梯  五、把换方法的冲动变成一条可执行的规则  六、三种确实该换的情况  写在最后   换了五套方法还没找到">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-12T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.880Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="回测">
+<meta property="article:tag" content="支撑阻力">
+<meta property="article:tag" content="止损">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-three-years-still-switching-methods/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260912-three-years-still-switching-methods/","path":"交易/20260912-three-years-still-switching-methods/","title":"三年换了五套方法：先算样本账，每换一次就把 208 笔清零重来"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>三年换了五套方法：先算样本账，每换一次就把 208 笔清零重来 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E7%AE%97%E8%BF%99%E7%AC%94%E6%A0%B7%E6%9C%AC%E8%B4%A6"><span class="nav-number">1.</span> <span class="nav-text">一、先算这笔样本账</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%8140-%E7%AC%94%E4%BA%8F%E9%92%B1%E6%98%AF%E4%BB%80%E4%B9%88%E6%A6%82%E7%8E%87"><span class="nav-number">2.</span> <span class="nav-text">二、40 笔亏钱是什么概率</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%9B%9B%E6%9D%A1%E5%88%A4%E6%8D%AE%EF%BC%9A%E9%97%AE%E9%A2%98%E5%9C%A8%E6%96%B9%E6%B3%95%E8%BF%98%E6%98%AF%E5%9C%A8%E8%AF%8A%E6%96%AD%E8%83%BD%E5%8A%9B"><span class="nav-number">3.</span> <span class="nav-text">三、四条判据：问题在方法还是在诊断能力</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%8D%A2%E6%96%B9%E6%B3%95%E5%92%8C%E6%8D%A2%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8C%BA%E5%88%AB%EF%BC%8C%E4%BB%A5%E5%8F%8A%E4%B8%89%E7%BA%A7%E9%98%B6%E6%A2%AF"><span class="nav-number">4.</span> <span class="nav-text">四、换方法和换系统的区别，以及三级阶梯</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%8A%8A%E6%8D%A2%E6%96%B9%E6%B3%95%E7%9A%84%E5%86%B2%E5%8A%A8%E5%8F%98%E6%88%90%E4%B8%80%E6%9D%A1%E5%8F%AF%E6%89%A7%E8%A1%8C%E7%9A%84%E8%A7%84%E5%88%99"><span class="nav-number">5.</span> <span class="nav-text">五、把换方法的冲动变成一条可执行的规则</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E4%B8%89%E7%A7%8D%E7%A1%AE%E5%AE%9E%E8%AF%A5%E6%8D%A2%E7%9A%84%E6%83%85%E5%86%B5"><span class="nav-number">6.</span> <span class="nav-text">六、三种确实该换的情况</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">7.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E8%A7%84%E5%88%99%E5%8D%A1%E7%89%87"><span class="nav-number">7.1.</span> <span class="nav-text">交易规则卡片</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%E6%97%A5%E8%AE%B0"><span class="nav-number">7.2.</span> <span class="nav-text">交易复盘日记</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">7.3.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">8.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8C%E4%B8%80%E4%B8%AA%E4%BF%A1%E5%8F%B7%E7%9A%84%E5%8E%86%E5%8F%B2%E8%83%9C%E7%8E%87%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%83%BD%E7%9B%B4%E6%8E%A5%E7%94%A8%EF%BC%9A%E6%AF%8F%E6%A1%B6-20-%E7%AC%94%E5%8F%AA%E5%A4%9F%E5%8F%91%E7%8E%B0-35-8-%E4%B8%AA%E7%99%BE%E5%88%86%E7%82%B9%E7%9A%84%E5%B7%AE%E8%B7%9D"><span class="nav-number">8.1.</span> <span class="nav-text">同一个信号的历史胜率为什么不能直接用：每桶 20 笔只够发现 35.8 个百分点的差距</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A8%B3%E5%AE%9A%E7%9B%88%E5%88%A9%E7%9A%84%E6%A0%87%E5%87%86%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9A%E4%B8%8D%E6%98%AF%E8%BF%9E%E7%BB%AD%E5%87%A0%E4%B8%AA%E6%9C%88%E8%B5%9A%E9%92%B1%EF%BC%8C%E6%98%AF-208-%E7%AC%94%E5%8A%A0-t-%E5%80%BC%E8%BF%87-1-96"><span class="nav-number">8.2.</span> <span class="nav-text">稳定盈利的标准是什么：不是连续几个月赚钱，是 208 笔加 t 值过 1.96</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BF%9E%E4%BA%8F%E4%B9%8B%E5%90%8E%E8%A6%81%E4%B8%8D%E8%A6%81%E6%8D%A2%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F%EF%BC%9A%E5%9B%9B%E6%9D%A1%E5%88%A4%E6%8D%AE%EF%BC%8C%E6%8D%A2%E7%9A%84%E4%BB%A3%E4%BB%B7%E6%98%AF%E6%A0%B7%E6%9C%AC%E6%B8%85%E9%9B%B6"><span class="nav-number">8.3.</span> <span class="nav-text">连亏之后要不要换交易系统：四条判据，换的代价是样本清零</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%8F%E4%BA%86%E4%B8%89%E5%B9%B4%E8%BF%98%E6%B2%A1%E7%A8%B3%E5%AE%9A%E7%9B%88%E5%88%A9%E8%A6%81%E4%B8%8D%E8%A6%81%E6%94%BE%E5%BC%83%EF%BC%9A%E4%B8%89%E6%9D%A1%E5%88%A4%E6%8D%AE%E5%85%88%E7%A1%AE%E8%AE%A4%E4%BD%A0%E8%BF%99%E4%B8%89%E5%B9%B4%E5%88%B0%E5%BA%95%E5%81%9A%E8%BF%87%E4%BB%80%E4%B9%88"><span class="nav-number">8.4.</span> <span class="nav-text">亏了三年还没稳定盈利要不要放弃：三条判据先确认你这三年到底做过什么</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E4%B8%AA%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F%E9%9C%80%E8%A6%81%E5%9B%9E%E6%B5%8B%E5%A4%9A%E5%B0%91%E7%AC%94%E6%89%8D%E7%AE%97%E6%9C%89%E6%95%88%EF%BC%9A%E5%85%AC%E5%BC%8F-n-%E2%89%A5-1-96%CF%83-E-%C2%B2%EF%BC%8C%E9%99%84%E5%9B%9B%E6%A1%A3%E6%9C%9F%E6%9C%9B%E5%80%BC%E5%AF%B9%E7%85%A7%E8%A1%A8"><span class="nav-number">8.5.</span> <span class="nav-text">一个交易系统需要回测多少笔才算有效：公式 n ≥ (1.96σ&#x2F;E)²，附四档期望值对照表</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AD%96%E7%95%A5%E5%BC%80%E5%A7%8B%E5%A4%B1%E6%95%88%E7%9A%84%E5%9B%9B%E4%B8%AA%E6%8F%90%E5%89%8D%E4%BF%A1%E5%8F%B7%EF%BC%9A%E9%83%BD%E5%9C%A8%E7%9B%88%E4%BA%8F%E5%8F%98%E5%8C%96%E4%B9%8B%E5%89%8D%E5%87%BA%E7%8E%B0%EF%BC%8C%E6%9C%80%E6%97%A9%E7%9A%84%E8%83%BD%E6%8F%90%E5%89%8D-30-%E7%AC%94"><span class="nav-number">8.6.</span> <span class="nav-text">策略开始失效的四个提前信号：都在盈亏变化之前出现，最早的能提前 30 笔</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-three-years-still-switching-methods/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="三年换了五套方法：先算样本账，每换一次就把 208 笔清零重来 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          三年换了五套方法：先算样本账，每换一次就把 208 笔清零重来
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-12 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-12T12:00:00+08:00">2026-09-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4.3k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/three-years-still-switching-methods/">https://www.xtradingtime.com/articles/three-years-still-switching-methods/</a></p>
+</blockquote>
+<ul>
+<li><p>一、先算这笔样本账</p>
+</li>
+<li><p>二、40 笔亏钱是什么概率</p>
+</li>
+<li><p>三、四条判据：问题在方法还是在诊断能力</p>
+</li>
+<li><p>四、换方法和换系统的区别，以及三级阶梯</p>
+</li>
+<li><p>五、把换方法的冲动变成一条可执行的规则</p>
+</li>
+<li><p>六、三种确实该换的情况</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>换了五套方法还没找到那套对的，通常不是因为第六套还没遇到。把三年的交易记录按方法切开算一遍就知道：如果每套方法平均只跑了四十几笔，那么这五套里没有任何一套被验证过，也没有任何一套被证伪过。你三年积累的不是五次试错，是五个未完成的实验。</p>
+<p>先给结论：换方法的真实成本是样本清零，而不是学费和时间。 算清这笔账之后，多数人会发现自己缺的不是方法，是让一套方法跑完的耐心，以及在它跑完之前不下结论的能力。</p>
+<h2 id="一、先算这笔样本账"><a href="#一、先算这笔样本账" class="headerlink" title="一、先算这笔样本账"></a>一、先算这笔样本账</h2><p>要确认一套期望值 0.2R 的系统真的正期望，需要约 208 笔，这个数来自 n ≥ (1.96σ&#x2F;E)²，推导见回测样本量要多少。</p>
+<p>现在把三年切开算。假设你做波段，平均每周 2 笔，一年约 104 笔，三年 312 笔。</p>
+<p>t 值算法是 E × √n ÷ σ，代入 E &#x3D; 0.2R、σ &#x3D; 1.47R。</p>
+<p>三年只用一套方法的人，即使这套方法很普通，他也已经知道了它行不行；三年换八套的人，八套都不知道。 前者手里有一个确定的答案，后者手里有八个悬案。</p>
+<p>这张表还有一层更扎心的读法：换方法这个动作本身，是自己制造「方法无效」这个结论的最有效手段。 因为在 40 笔的样本上，一套真正正期望的系统有相当大的概率正在亏钱，你看到它亏钱，于是换掉，于是它永远没机会证明自己。</p>
+<h2 id="二、40-笔亏钱是什么概率"><a href="#二、40-笔亏钱是什么概率" class="headerlink" title="二、40 笔亏钱是什么概率"></a>二、40 笔亏钱是什么概率</h2><p>上一节的判断需要一个具体的数支撑。胜率 40%、盈亏比 2、每笔期望 0.2R 的系统，跑 40 笔的累计盈亏均值是 8R，标准差是 1.47 × √40 &#x3D; 9.30R。</p>
+<p>40 笔跑完仍然亏钱的概率约 19.5%。 也就是五套好系统里会有一套在四十笔的时候看起来像坏系统。</p>
+<p>把连亏也算进来会更清楚。同一套系统在 50 笔样本里出现一次 5 连亏的概率是 83.5%，出现 8 连亏的概率是 27.1%，完整概率表见一套正常系统最多连亏多少笔。也就是说，任何一套方法，你用它跑 50 笔，八成以上会撞上一次 5 连亏。 如果你的换方法触发条件是「连亏五笔就怀疑」，那么你换掉每一套方法都是必然事件，和方法本身没关系。</p>
+<h2 id="三、四条判据：问题在方法还是在诊断能力"><a href="#三、四条判据：问题在方法还是在诊断能力" class="headerlink" title="三、四条判据：问题在方法还是在诊断能力"></a>三、四条判据：问题在方法还是在诊断能力</h2><p>把三年的记录按方法切开，逐条过下面四问。四条里有三条以上答「是」，问题不在方法上。</p>
+<p>判据一：有没有任何一套方法跑够过 100 笔。</p>
+<p>100 笔的 t 值只有 1.36，仍不显著，但它至少能排除「纯运气」这一层。连 100 笔都没有任何一套跑到过，说明你的换方法触发条件太松。 这条是四条里最硬的一条，因为它只需要数数，不需要判断。</p>
+<p>判据二：每次换方法的时候，有没有留下一份书面的失效诊断。</p>
+<p>诊断至少要包含三样：这套方法跑了多少笔、期望值多少、连亏是集中在某一类行情还是均匀分布。没有诊断的换方法不叫试错，叫逃跑。 五次逃跑不会积累成一次经验，因为你根本不知道每次是在逃什么。</p>
+<p>判据三：五套方法的亏损，是不是发生在同一个环节。</p>
+<p>把五套方法的亏损单按环节归类：进场太早、止损太紧、盈利单提前跑、连亏后加仓。如果五套方法亏在同一个环节，那么问题就在那个环节上，换第六套还是会亏在那里。 这一条查出来的东西通常最值钱。</p>
+<p>判据四：每次换方法之前，是不是刚经历一次回撤。</p>
+<p>在记录上标出每次换方法的时点，看它和账户最大回撤点的距离。如果每次换方法都发生在回撤谷底附近，那么驱动决策的是回撤，不是对方法的判断。 这种情况下，你换的不是方法，是情绪的出口。</p>
+<h2 id="四、换方法和换系统的区别，以及三级阶梯"><a href="#四、换方法和换系统的区别，以及三级阶梯" class="headerlink" title="四、换方法和换系统的区别，以及三级阶梯"></a>四、换方法和换系统的区别，以及三级阶梯</h2><p>上面说的是「问题在不在方法上」，接下来是「确实该换的时候怎么换」。这一层站内已经有完整答案，本篇不重复：连亏之后要不要换交易系统给了四条判据和换之前必须先试的三级阶梯，代价从小到大是换标的、调参数、改执行。</p>
+<p>这里只补一条那篇没展开的：三级阶梯的意义在于它们不清零样本。</p>
+<p>换标的：同一套逻辑换到另一个品种上，样本可以合并统计，因为系统规则没变。</p>
+<p>调参数：止损从 3% 改到 5%，样本严格说要分开统计，但两段的信号来源相同，可以对照着看。</p>
+<p>改执行：只改自己的执行方式不改规则，样本完全可以合并。</p>
+<p>只有换系统这一级才会真正清零。 所以那三级阶梯不只是「代价更小」，是「代价更小且不打断计数」，这是它们排在换系统前面的真正原因。</p>
+<h2 id="五、把换方法的冲动变成一条可执行的规则"><a href="#五、把换方法的冲动变成一条可执行的规则" class="headerlink" title="五、把换方法的冲动变成一条可执行的规则"></a>五、把换方法的冲动变成一条可执行的规则</h2><p>判断清楚之后，需要一条写死的规则挡住下次冲动。下面这条可以直接抄。</p>
+<p>一套方法在跑满 100 笔之前，不许换，只许停。</p>
+<p>停手的触发条件用站内统一口径：连亏 5 笔冷却、8 笔降仓到 1&#x2F;4、13 笔停用进入诊断，回撤 8% 减半、15% 停手、25% 停用。三档熔断的依据见连亏到第几笔必须停手，回撤三档见账户回撤到多少该停手。</p>
+<p>停手和换方法的区别是：停手不清零计数，换方法清零。 停手期间这套方法的 100 笔计数保留，恢复之后接着往下数。这一个区别，就是三年能不能得出一个确定结论的全部差别。</p>
+<p>跑满 100 笔之后再判断，判断的依据是期望值和执行率两个数，不是最近的盈亏感受。 执行率不足 80% 的话，这 100 笔反映的是你和系统的混合表现，此时换方法是在改一个你并没有真正执行过的东西，违规的分布诊断见写了规则却做不到。</p>
+<h2 id="六、三种确实该换的情况"><a href="#六、三种确实该换的情况" class="headerlink" title="六、三种确实该换的情况"></a>六、三种确实该换的情况</h2><p>上面全是拦着你别换，这里说清楚什么时候真的该换，免得走到另一个极端。</p>
+<p>第一种：这套方法的前提条件在市场上已经不存在了。 比如依赖北向资金日频数据的策略，2024-08 起北向资金停止日频披露之后，这套逻辑的输入端没了，不是失效，是不再可算。这种情况下换是唯一选择，且不必等笔数。</p>
+<p>第二种：这套方法的信号密度让你永远攒不出样本。 每 40 根日线才出一个信号的策略，一年 6 笔，攒到 208 笔要 33 年。这类策略不是不好，是在你的时间尺度上不可验证，换成信号密度高一档的同类逻辑是理性的。换算表见回测要用多长时间的数据。</p>
+<p>第三种：跑满 208 笔，t 值仍为负。 这是唯一一个「已验证为无效」的结论。有这个结论的人换方法，和没有这个结论的人换方法，是两件完全不同的事。 前者是结束一个实验并带走结论，后者是中断一个实验并带走困惑。</p>
+<p>三年换五套的人，绝大多数一次都没到过第三种情况。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>换方法之所以有吸引力，是因为它给人一种「我在解决问题」的感觉，而这种感觉的成本在当下是看不见的。学一套新方法要花两个月，这个成本你看得见；把已经跑了 60 笔的计数归零，这个成本不在任何账单上，但它才是真正的大头。</p>
+<p>三年时间足够把任何一套主流方法验证到统计显著，前提是你只验证一套。 这句话反过来说更有用：如果三年之后你手上一个确定结论都没有，那么消耗掉这三年的不是市场，是每一次「这套好像不行，换一套试试」。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。t 值与概率计算基于单笔收益独立同分布的假设，实际交易中相关性会使所需样本进一步增大。交易有风险，入市须谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="交易规则卡片"><a href="#交易规则卡片" class="headerlink" title="交易规则卡片"></a>交易规则卡片</h3><p>把你的进场、止损、出场规则写成卡片，下单前过一遍，防止临盘改主意</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>配套复盘工具</p>
+<h3 id="交易复盘日记"><a href="#交易复盘日记" class="headerlink" title="交易复盘日记"></a>交易复盘日记</h3><p>道理看懂了，手还是不听话。把每一笔的理由和情绪记下来，一周之后你自己就能看出问题出在哪。</p>
+<p>免费注册即可开始记录</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="同一个信号的历史胜率为什么不能直接用：每桶-20-笔只够发现-35-8-个百分点的差距"><a href="#同一个信号的历史胜率为什么不能直接用：每桶-20-笔只够发现-35-8-个百分点的差距" class="headerlink" title="同一个信号的历史胜率为什么不能直接用：每桶 20 笔只够发现 35.8 个百分点的差距"></a>同一个信号的历史胜率为什么不能直接用：每桶 20 笔只够发现 35.8 个百分点的差距</h3><p>把一个信号按市场环境分桶统计胜率，是用好交易记录的正确方向，但切完之后每桶只剩几十笔，这几十笔算出来的胜率精度差到几乎不能用。文章用二项分布的置信区间和双样本比例检验给出三张对照表，并证伪一条流传很广的门槛：每桶 20 笔根本不够，它只够发现胜率掉到 14% 以下的桶，而那种桶不用统计也知道它差。真正的结论是样本量决定了你只能回答什么问题，所以分桶统计的正确用法是做否决而不是做选择，文末给出四条可以直接在自己记录上执行的判据。</p>
+<h3 id="稳定盈利的标准是什么：不是连续几个月赚钱，是-208-笔加-t-值过-1-96"><a href="#稳定盈利的标准是什么：不是连续几个月赚钱，是-208-笔加-t-值过-1-96" class="headerlink" title="稳定盈利的标准是什么：不是连续几个月赚钱，是 208 笔加 t 值过 1.96"></a>稳定盈利的标准是什么：不是连续几个月赚钱，是 208 笔加 t 值过 1.96</h3><p>用「连续几个月盈利」当稳定盈利的判据，会把绝大多数真正有效的系统判死。一套每笔期望 0.2R、每月做 21 笔的系统，单月亏损概率是 26.3%，连续六个月都盈利的概率只有 16.0%。真正的判据是样本量加期望值显著性：约 208 笔、t 值过 1.96。这篇给出月度盈亏的完整概率表、两类判据的误判率对照，以及按不同交易频率达到 208 笔分别要多久。</p>
+<h3 id="连亏之后要不要换交易系统：四条判据，换的代价是样本清零"><a href="#连亏之后要不要换交易系统：四条判据，换的代价是样本清零" class="headerlink" title="连亏之后要不要换交易系统：四条判据，换的代价是样本清零"></a>连亏之后要不要换交易系统：四条判据，换的代价是样本清零</h3><p>换交易系统最容易被忽略的成本不是学习时间，是统计样本归零。一个胜率 40%、盈亏比 2 的系统，每笔期望 0.2R，单笔收益标准差约 1.47R，要让期望值的 t 值过 1.96 需要约 208 笔交易。换一次系统，这 208 笔从头开始。这篇给出该换和不该换的四条判据，以及在换系统之前必须先试的三级阶梯：换标的、调参数、改执行，代价从小到大排列。</p>
+<h3 id="亏了三年还没稳定盈利要不要放弃：三条判据先确认你这三年到底做过什么"><a href="#亏了三年还没稳定盈利要不要放弃：三条判据先确认你这三年到底做过什么" class="headerlink" title="亏了三年还没稳定盈利要不要放弃：三条判据先确认你这三年到底做过什么"></a>亏了三年还没稳定盈利要不要放弃：三条判据先确认你这三年到底做过什么</h3><p>做了三年还在亏，「要不要彻底放弃」这个问题几乎人人都问过，但绝大多数人问得太早。这篇给三条能证伪的判据：有没有可查的实盘样本、这三年跑的是一套系统还是好几套、执行率达标的前提下期望值是不是仍然为负。三条都成立才轮到谈放弃，而且那时候该放弃的通常也不是交易本身。附唯一真正指向彻底退出的那类情况。</p>
+<h3 id="一个交易系统需要回测多少笔才算有效：公式-n-≥-1-96σ-E-²，附四档期望值对照表"><a href="#一个交易系统需要回测多少笔才算有效：公式-n-≥-1-96σ-E-²，附四档期望值对照表" class="headerlink" title="一个交易系统需要回测多少笔才算有效：公式 n ≥ (1.96σ&#x2F;E)²，附四档期望值对照表"></a>一个交易系统需要回测多少笔才算有效：公式 n ≥ (1.96σ&#x2F;E)²，附四档期望值对照表</h3><p>回测五十笔就下结论是自欺，一百笔也远远不够。所需样本量有一个可以直接算的公式，它只依赖两个数：单笔期望值和单笔标准差。这篇给出公式的来源、标准差怎么算、以及期望值 0.1R 到 0.5R 四档下所需笔数的完整对照表。核心结论是平方关系：期望值降一半，样本量需求变四倍。文末给出样本量之外必须同时满足的四个条件。</p>
+<h3 id="策略开始失效的四个提前信号：都在盈亏变化之前出现，最早的能提前-30-笔"><a href="#策略开始失效的四个提前信号：都在盈亏变化之前出现，最早的能提前-30-笔" class="headerlink" title="策略开始失效的四个提前信号：都在盈亏变化之前出现，最早的能提前 30 笔"></a>策略开始失效的四个提前信号：都在盈亏变化之前出现，最早的能提前 30 笔</h3><p>等资金曲线掉下来再判断策略失效，已经晚了一到两个月，因为盈亏是滞后指标。真正的提前信号藏在四个领先量里：入场后 5 根 K 线的平均最大浮盈、信号触发频率、平均持仓时间、滑点与成交质量。这四个量的方差比最终盈亏小得多，三十笔左右就能看出趋势。这篇给出四个信号的算法、异常阈值、各自提前多久，以及和事后判定那套五条判据的分工。</p>
+<p>配套免费工具</p>
+<p>交易规则卡片</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/%E5%9B%9E%E6%B5%8B/" rel="tag"># 回测</a>
+              <a href="/tags/%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B/" rel="tag"># 支撑阻力</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260912-tonghuashun-conditional-screening/" rel="prev" title="同花顺条件选股：三条路径的区别，加四个让结果对不上的口径">
+                  <i class="fa fa-angle-left"></i> 同花顺条件选股：三条路径的区别，加四个让结果对不上的口径
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260912-this-time-is-different/" rel="next" title="「这次不一样」的四个句式特征：把破例单单独打标，两个月就能算出它的期望值">
+                  「这次不一样」的四个句式特征：把破例单单独打标，两个月就能算出它的期望值 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

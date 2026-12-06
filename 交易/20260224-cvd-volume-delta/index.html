@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;cvd-volume-delta&#x2F;  你可能在社交媒体上见过这种图：一条叫做CVD（Cumulative Volume Delta，累积成交量增量）的曲线叠加在K线图上，有人指着它说”看，CVD在上涨但价格在下跌，这是背离信号，要反转了”。 然后你照着做了，亏了。 不是CVD不好用，是你用的方法错了。更准确地说，是">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CVD累积成交量增量：订单流分析的正确用法">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260224-cvd-volume-delta/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;cvd-volume-delta&#x2F;  你可能在社交媒体上见过这种图：一条叫做CVD（Cumulative Volume Delta，累积成交量增量）的曲线叠加在K线图上，有人指着它说”看，CVD在上涨但价格在下跌，这是背离信号，要反转了”。 然后你照着做了，亏了。 不是CVD不好用，是你用的方法错了。更准确地说，是">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-02-24T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.798Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="K线">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="流动性">
+<meta property="article:tag" content="突破">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260224-cvd-volume-delta/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260224-cvd-volume-delta/","path":"交易/20260224-cvd-volume-delta/","title":"CVD累积成交量增量：订单流分析的正确用法"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>CVD累积成交量增量：订单流分析的正确用法 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E8%AF%86%E5%88%AB%E7%BB%83%E4%B9%A0"><span class="nav-number">1.</span> <span class="nav-text">支撑阻力识别练习</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">3.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">4.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E4%BD%9C%E7%94%A8%E7%9A%84%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BB%B7%E6%A0%BC%E4%BC%9A%E5%9C%A8%E8%BF%99%E9%87%8C%E5%81%9C%E4%B8%8B%E6%9D%A5"><span class="nav-number">4.1.</span> <span class="nav-text">支撑阻力作用的底层原理：为什么价格会在这里停下来</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A6%82%E4%BD%95%E9%AB%98%E6%95%88%E5%AF%BB%E6%89%BE%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E4%BD%8D%EF%BC%88%E5%AE%8C%E6%95%B4%E7%89%88%EF%BC%89"><span class="nav-number">4.2.</span> <span class="nav-text">如何高效寻找支撑阻力位（完整版）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A6%82%E4%BD%95%E8%AF%86%E5%88%AB%E5%B8%82%E5%9C%BA%E5%8A%A8%E8%83%BD%EF%BC%9A%E8%B6%8B%E5%8A%BF%E7%9A%84%E7%87%83%E6%96%99%E5%9C%A8%E5%93%AA%E9%87%8C"><span class="nav-number">4.3.</span> <span class="nav-text">如何识别市场动能：趋势的燃料在哪里</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E5%9C%A8%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F%E4%B8%AD%E7%9A%84%E9%87%8D%E8%A6%81%E4%BD%9C%E7%94%A8"><span class="nav-number">4.4.</span> <span class="nav-text">支撑阻力在交易系统中的重要作用</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#90-%E4%BA%A4%E6%98%93%E8%80%85%E4%BD%BF%E7%94%A8%E8%B6%8B%E5%8A%BF%E7%BA%BF%E7%9A%84%E8%AF%AF%E5%8C%BA"><span class="nav-number">4.5.</span> <span class="nav-text">90%交易者使用趋势线的误区</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%A7%E9%81%93%E8%87%B3%E7%AE%80%EF%BC%9A%E4%B8%89%E6%9D%BF%E6%96%A7%E4%BA%A4%E6%98%93%E5%AE%9E%E6%88%98%E6%89%8B%E5%86%8C"><span class="nav-number">4.6.</span> <span class="nav-text">大道至简：三板斧交易实战手册</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260224-cvd-volume-delta/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="CVD累积成交量增量：订单流分析的正确用法 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          CVD累积成交量增量：订单流分析的正确用法
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-02-24 12:00:00" itemprop="dateCreated datePublished" datetime="2026-02-24T12:00:00+08:00">2026-02-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>5.9k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>5 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/cvd-volume-delta/">https://www.xtradingtime.com/articles/cvd-volume-delta/</a></p>
+</blockquote>
+<p>你可能在社交媒体上见过这种图：一条叫做CVD（Cumulative Volume Delta，累积成交量增量）的曲线叠加在K线图上，有人指着它说”看，CVD在上涨但价格在下跌，这是背离信号，要反转了”。</p>
+<p>然后你照着做了，亏了。</p>
+<p>不是CVD不好用，是你用的方法错了。更准确地说，是你在错误的时间周期上，用了错误的方式去解读CVD。</p>
+<p>CVD是一个非常强大的订单流分析工具，但它有严格的使用条件和限制。今天这篇文章，我们把CVD的原理、正确用法和常见误区讲清楚，同时讲一讲和CVD密切相关的Volume Profile（成交量分布）工具中的POC（控制点）和高低量节点。</p>
+<p>一、先搞清楚CVD是什么：从订单簿说起</p>
+<p>要理解CVD，你必须先理解订单簿和Delta。</p>
+<p>订单簿（Order Book &#x2F; Depth of Market） 是什么？它是一个实时的”排队表”，左边是想买的人（Bid），右边是想卖的人（Ask&#x2F;Offer）。</p>
+<p>当你挂一个限价买单，你的订单就排在Bid那一列里等待成交。当你发出一个市价买单，你就会”吃掉”Ask那一列中最优价格的卖单。</p>
+<p>Delta &#x3D; 主动买入量 - 主动卖出量。</p>
+<p>这里的”主动买入”和”主动卖出”指的是市价单。市价买单（主动去吃Ask上的限价卖单）叫做主动买入。市价卖单（主动去打Bid上的限价买单）叫做主动卖出。</p>
+<p>在一根K线的每个价格层级上，你都可以计算出一个Delta值。比如在64.08这个价位，有5手主动卖出、0手主动买入，Delta &#x3D; -5。在64.10这个价位，有11手主动买入、2手主动卖出，Delta &#x3D; +9。</p>
+<p>把一根K线所有价位的Delta加起来，就是这根K线的总Delta。比如一根K线的总Delta是+803，说明在这根K线的生命周期内，主动买入比主动卖出多了803手。</p>
+<p>CVD就是把每根K线的Delta值一根一根累加起来，形成一条连续的曲线。</p>
+<p>CVD衡量的是”激进方”的立场变化，市场上主动出击的那一方，到底是买方更积极还是卖方更积极。</p>
+<p>二、为什么CVD只在短周期有效</p>
+<p>这是CVD最重要的使用原则，也是大多数人犯错的根源。</p>
+<p>CVD是一个日内工具，不适合用在日线以上的时间周期。</p>
+<p>为什么？</p>
+<p>第一，市场条件在不断变化。 流动性、参与者结构、市场叙事，这些都是动态变化的。上周一的流动性和这周一的流动性可能完全不同。如果你把一周的Delta累加在一起，你混合了完全不同的市场条件，得出的结论是模糊的。</p>
+<p>第二，大资金会在跨天的时间尺度上重新布局。 一个大玩家在周一大量卖出，在周三又大量买入。如果你看日线级别的CVD，这两笔操作可能互相抵消了。但在日内级别，它们各自是非常清晰的信号。</p>
+<p>第三，CVD的核心优势在于”即时性”。 CVD最有价值的信息是”此刻市场上发生了什么”，有一方在激进地买入或卖出，而价格没有相应地响应。这种”即时信息”在日内有效，跨天后就过时了。</p>
+<p>把CVD用在日线或周线上，就像拿今天的天气预报去预测下个月的天气，数据过期了。</p>
+<p>这也是你在社交媒体上看到的那些”日线CVD背离”经常失效的原因。它们不是CVD的正确用法。</p>
+<p>三、CVD的两种核心信号：吸收和耗竭</p>
+<p>在日内（5分钟、15分钟、30分钟）时间框架下，CVD有两种最重要的信号模式。</p>
+<p>信号一：吸收（Absorption），假突破的预警。</p>
+<p>这是CVD最强大的信号。</p>
+<p>什么是吸收？价格创新低（或新高），但CVD反向创新高（或新低）。</p>
+<p>具体场景：价格在一个阻力位前面做了两次测试。第一次测试时，价格触及阻力位回落。第二次测试时，价格再次接近阻力位（可能略高或等高），但这一次的CVD比第一次高很多，说明有大量的市价买单涌入这个阻力位，但价格并没有有效突破。</p>
+<p>这意味着什么？</p>
+<p>在阻力位上方，有一股强大的限价卖单力量在”吸收”所有的市价买单。买方越买越多（CVD上升），但价格纹丝不动（甚至开始回落）。这些被困在高位的买方，它们的止损通常设在阻力位下方不远处。</p>
+<p>一旦价格开始下跌，这些买方的止损被触发，它们被迫平仓（卖出），这些止损单会进一步推动价格下跌，形成一波快速的下杀。</p>
+<p>吸收 &#x3D; 限价订单吞噬了市价订单。大量主动买入，但价格不涨。这些买方马上就要变成被迫的卖方。</p>
+<p>这就是为什么吸收信号经常预示着假突破：价格看起来要突破了，但实际上买方的力量全部被卖方的限价单”吃掉”了。</p>
+<p>信号二：耗竭（Exhaustion），动能衰减的信号。</p>
+<p>耗竭信号和吸收相反：价格创新高，但CVD创较低的高点。</p>
+<p>价格在涨，但主动买入的力量在减弱。这意味着价格的上涨不是靠市价买单推动的，而是靠限价卖单的撤退，卖方不卖了，所以价格”漂”上去了。</p>
+<p>这种上涨是脆弱的。一旦有新的卖方进场，价格就会快速回落。</p>
+<p>健康的趋势需要市价订单和限价订单”同向配合”。CVD和价格背离，说明两方没有达成共识，趋势可能在衰竭。</p>
+<p>四、CVD最实用的用法：在趋势回调中寻找入场点</p>
+<p>除了识别假突破和趋势反转，CVD还有一个非常实用的应用场景：在已确立的趋势中，利用回调期间的CVD背离来寻找入场点。</p>
+<p>假设市场处于下降趋势中。价格在下跌过程中出现了一个小幅回调，价格向上反弹了一些。</p>
+<p>在这个回调期间，你观察CVD，发现CVD大幅上升，说明有大量的市价买单在回调中涌入。但价格只反弹了一点点，根本没有改变下降趋势的结构。</p>
+<p>这意味着什么？</p>
+<p>这些在回调中激进买入的人，它们的头寸现在全部处于亏损状态（因为趋势继续下跌）。它们迟早需要平仓（卖出），而它们的平仓会给下跌趋势增加额外的燃料。</p>
+<p>这就是CVD在趋势跟踪中的用法： 等趋势中的回调出现CVD吸收信号（大量反向市价单涌入但价格不反转），然后顺着原趋势方向入场。这些被困的反向交易者平仓时，会加速你的盈利方向。</p>
+<p>最好的入场时机：对手方重仓抵抗了，但抵抗失败了。它们的止损就是你的利润来源。</p>
+<p>五、单根K线的Delta背离：高级筛选技巧</p>
+<p>除了CVD曲线层面的分析，还有一种更微观的Delta应用：单根K线的Delta背离（Single Bar Delta Divergence）。</p>
+<p>什么意思？一根K线收阳线（价格上涨），但这根K线的Delta是负数（主动卖出大于主动买入）。或者反过来，K线收阴线，但Delta是正数。</p>
+<p>这说明什么？</p>
+<p>K线收阳但Delta为负，意味着价格上涨不是靠主动买入推动的，可能是卖方撤了限价单，或者是低流动性下的”漂移”。这种上涨是虚假的。</p>
+<p>使用注意事项：</p>
+<ul>
+<li><p>不是每一个单K线Delta背离都值得交易，大多数都是噪音</p>
+</li>
+<li><p>只关注”明显的”背离：K线实体较大+Delta值较大的反向</p>
+</li>
+<li><p>最好结合关键价位使用：在支撑&#x2F;阻力位上出现大阳线但Delta强烈为负，那是一个需要盯紧的信号</p>
+</li>
+</ul>
+<p>六、Volume Profile的POC和高低量节点</p>
+<p>讲完CVD，我们再讲一个与之密切相关的工具：Volume Profile（成交量分布图）。这个工具和CVD配合使用，可以大幅提升你的交易精度。</p>
+<p>POC（Point of Control，控制点） 是Volume Profile中成交量最集中的价格水平。它代表了在某个时间段内，多空双方最活跃交锋的位置。</p>
+<p>POC的意义： 它是一个强大的磁力位。价格倾向于在POC附近停留，因为这里是流动性最充裕的地方。</p>
+<p>高量节点（HVN, High Volume Node）： 成交量密集的区域。价格进入高量节点后，倾向于在其中来回震荡，因为大量的历史交易在这里发生过，多空双方在这个区域都有大量头寸，价格不容易快速穿过。</p>
+<p>低量节点（LVN, Low Volume Node）： 成交量稀薄的区域。这是价格”加速区”，价格一旦进入低量节点，因为没有什么历史交易量（也就是没有什么挂单），价格会快速穿过这个区域。</p>
+<p>高量节点 &#x3D; 价格的”泥地”，走得慢。低量节点 &#x3D; 价格的”高速公路”，走得快。</p>
+<p>实战应用：</p>
+<p>当价格在一个高量节点的边缘（比如上边缘），你就知道：</p>
+<ul>
+<li><p>如果价格能突破这个边缘，下一个目标大概率是穿过低量节点，快速到达下一个高量节点</p>
+</li>
+<li><p>如果价格无法突破，它会回到高量节点内部继续震荡</p>
+</li>
+</ul>
+<p>这给你的交易提供了清晰的目标和预期。你不再是盲目地猜”价格能走多远”，而是基于成交量分布来做客观的预判。</p>
+<p>七、CVD + Volume Profile的组合拳</p>
+<p>CVD和Volume Profile各有所长，组合使用效果更好。</p>
+<p>场景一：在高量节点边缘做突破交易。</p>
+<p>价格处于高量节点的上边缘。你观察CVD，发现在这个位置出现了大量的主动卖出但价格没有跌回去（吸收信号）。这说明卖方的抵抗正在被瓦解，突破的概率在增加。一旦突破确认，价格会快速穿过低量节点到达下一个高量节点，这就是你的利润空间。</p>
+<p>场景二：在POC附近做回调交易。</p>
+<p>趋势运行中价格回调到POC附近。你看CVD，发现回调过程中出现了反向的Delta大幅增加但价格在POC附近得到支撑。这些反向交易者被困住了，趋势大概率继续。入场做多，止损放在POC下方，目标是趋势的新高。</p>
+<p>场景三：用低量节点设定预期。</p>
+<p>你进场做多后，看到上方有一个低量节点。你知道价格到达这个区域后会加速运行。如果价格穿过低量节点进入下一个高量节点，你可以考虑在高量节点的POC附近止盈。</p>
+<p>CVD告诉你”谁在用力”，Volume Profile告诉你”在哪里会有摩擦力”。两者结合，你就有了一张完整的战场地图。</p>
+<p>八、常见误区总结</p>
+<p>误区一：在日线上用CVD做背离分析。 已经说过了，CVD是日内工具。跨天使用，市场条件变化会让CVD的信号失效。</p>
+<p>误区二：把CVD当成趋势跟踪指标。 看到CVD在上升就做多、在下降就做空，这种用法效果很差。CVD的价值在于发现”异常”，不是跟随”趋势”。</p>
+<p>误区三：忽视交易所差异。 不同交易所的CVD数据可能差异很大。在加密市场，Bybit上的CVD可能和Binance上的完全不同。建议选择你实际交易的交易所的数据，或者选择散户参与度最高的交易所（因为散户的”失误”更容易被CVD捕捉到）。</p>
+<p>误区四：不结合价格行为。 CVD是辅助工具，不是独立的交易系统。你首先需要有自己的价格行为分析体系，然后用CVD来增加入场信号的置信度。</p>
+<p>CVD不是水晶球，它是显微镜，帮你看清当下正在发生什么，但不能告诉你未来一定会怎样。</p>
+<p>订单流分析不是什么神秘的”机构工具”，它的底层逻辑很简单：看谁在主动出击，看出击的效果好不好。CVD把这个过程数字化了，Volume Profile把价格的”地形”可视化了。</p>
+<p>学会正确使用这些工具，你的交易就多了一层维度的判断依据。但记住，工具再好也需要正确的使用方法。在对的时间框架上，用对的方式，才能发挥它们的真正价值。</p>
+<p>想了解更多订单流分析和系统化交易方法？</p>
+<p>免责声明：本文内容仅供学习交流，不构成任何投资建议。交易有风险，入市需谨慎。每位交易者应根据自身情况独立判断，对自己的交易决策负责。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="支撑阻力识别练习"><a href="#支撑阻力识别练习" class="headerlink" title="支撑阻力识别练习"></a>支撑阻力识别练习</h3><p>随机给你一段真实行情，先画你的关键位，再看它后面到底怎么走</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>订单块：机构没吃完的单子留在哪</p>
+<p>强劲下跌之前的最后一根阳线，它的最高价到最低价就是看跌订单块。两种解释都指向同一个位置：可能是没成交完的大单，也可能只是一批被套住的成本。订单块和 CHoCH 同时出现时价值最高。</p>
+<p>订单流在读什么</p>
+<p>它换掉了那个问题。不问价格会往哪走，问这个位置堆着谁的单子、被触发之后谁在接。第一个要掌握的词是流动性，它指的是止损集中区，不是传统的支撑阻力。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="支撑阻力作用的底层原理：为什么价格会在这里停下来"><a href="#支撑阻力作用的底层原理：为什么价格会在这里停下来" class="headerlink" title="支撑阻力作用的底层原理：为什么价格会在这里停下来"></a>支撑阻力作用的底层原理：为什么价格会在这里停下来</h3><p>技术分析里讲支撑阻力的文章遍地都是。但95%的内容只告诉你怎么画，没人告诉你为什么。今天这篇文章，我们不讲画线，讲原理，从订单流的角度，彻底解释清楚，为什么价格会在这里停下来。 引子：画线只是表象 很多人学支撑阻力的方式是这样的：找到前高前低，画一条线，然后等着看价格会不会在这里反弹。 这个方法本身没有大问题。但如果你不理解这条线背后发生了什么，你就无法判断：</p>
+<h3 id="如何高效寻找支撑阻力位（完整版）"><a href="#如何高效寻找支撑阻力位（完整版）" class="headerlink" title="如何高效寻找支撑阻力位（完整版）"></a>如何高效寻找支撑阻力位（完整版）</h3><p>支撑阻力位是技术分析的地基。地基打不好，建再高的楼都会塌。这篇文章把三节课的内容合并成一篇完整实操指南，从选时间框架开始，到最后给每个位置评级，手把手讲清楚。 引子 我见过太多交易者的图表，密密麻麻画了几十条线，红的蓝的绿的，看起来专业无比。但一问他们这条线为什么画在这里，大多数人说不清楚。 这是一个很普遍的问题：很多人在学技术分析时把支撑阻力当成一种感觉，这里好像是个</p>
+<h3 id="如何识别市场动能：趋势的燃料在哪里"><a href="#如何识别市场动能：趋势的燃料在哪里" class="headerlink" title="如何识别市场动能：趋势的燃料在哪里"></a>如何识别市场动能：趋势的燃料在哪里</h3><p>趋势不会无缘无故死亡，它死于动能耗尽的那一刻。学会读懂动能，你就掌握了趋势的生死密码。 引子 很多人学了很多年技术分析，却仍然有一个困惑：为什么同样是上涨趋势，有时候可以安心持仓拿很长，有时候刚进去就开始回调，甚至行情直接反转？ 答案就藏在动能里。 动能这个词，很多人听过，但大多数人对它的理解是错的。他们以为动能是某个指标数值，比如MACD柱状线的高低，RSI数值是不</p>
+<h3 id="支撑阻力在交易系统中的重要作用"><a href="#支撑阻力在交易系统中的重要作用" class="headerlink" title="支撑阻力在交易系统中的重要作用"></a>支撑阻力在交易系统中的重要作用</h3><p>很多人学了几年技术分析，交易系统里什么都有，就是没有把支撑阻力这件事真正搞清楚。结果是：入场位置选得很随意，止损放得莫名其妙，止盈更是全凭感觉。这篇文章要说的，就是支撑阻力在一个完整交易系统里到底扮演什么角色。 引子：大多数人对支撑阻力的认识停留在画线 你打开图表，拉出几条横线，标注一下这是支撑，那是阻力，然后等价格靠近这些线，再决定要不要进场。 这是大多数交易者对</p>
+<h3 id="90-交易者使用趋势线的误区"><a href="#90-交易者使用趋势线的误区" class="headerlink" title="90%交易者使用趋势线的误区"></a>90%交易者使用趋势线的误区</h3><p>趋势线是技术分析里最古老、最普遍的工具之一。几乎每一个刚接触图表的人，都会在第一周就学会画趋势线。但也正是因为它太容易上手，太多人以为自己已经掌握了它，却从来没有停下来想过：我画的这条线，到底有没有意义？ 这篇文章，我要把趋势线的三个核心误区掰开揉碎，讲清楚。如果你画了几年趋势线还是觉得它时灵时不灵，我希望读完这篇你能找到原因。 引子 我见过太多这样的操作。 某个交易者盯</p>
+<h3 id="大道至简：三板斧交易实战手册"><a href="#大道至简：三板斧交易实战手册" class="headerlink" title="大道至简：三板斧交易实战手册"></a>大道至简：三板斧交易实战手册</h3><p>叶问用咏春三板斧打赢了宫家六十四手。盈链团队用趋势、K线、支撑压力位三样工具分析市场，准确度照样不低。大道至简。你学的指标越多，赚的钱越少。这篇文章给你一套极简但完整的实战系统。</p>
+<p>配套免费工具</p>
+<p>支撑阻力识别练习</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/K%E7%BA%BF/" rel="tag"># K线</a>
+              <a href="/tags/%E7%AA%81%E7%A0%B4/" rel="tag"># 突破</a>
+              <a href="/tags/%E6%B5%81%E5%8A%A8%E6%80%A7/" rel="tag"># 流动性</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260224-cycle-chaos/" rel="prev" title="周期混乱怎么解决：多周期决策系统三步法">
+                  <i class="fa fa-angle-left"></i> 周期混乱怎么解决：多周期决策系统三步法
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260224-count-kline/" rel="next" title="学会数K线：三分钟掌握回调结束的精准信号">
+                  学会数K线：三分钟掌握回调结束的精准信号 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

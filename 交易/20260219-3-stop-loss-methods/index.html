@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;3-stop-loss-methods&#x2F;   引子：90%散户的止损方式，随便定一个数字  方法一：固定金额&#x2F;百分比止损（入门级）  操作规则  为什么新手应该从这里开始  真实案例  局限性  适用场景  常见错误  方法二：技术位止损（进阶级）  操作规则  为什么技术位止损是质的飞跃  前高前低止损">
+<meta property="og:type" content="article">
+<meta property="og:title" content="止损的3种方法：从&apos;到了就砍&apos;到&apos;结构性止损&apos;">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260219-3-stop-loss-methods/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;3-stop-loss-methods&#x2F;   引子：90%散户的止损方式，随便定一个数字  方法一：固定金额&#x2F;百分比止损（入门级）  操作规则  为什么新手应该从这里开始  真实案例  局限性  适用场景  常见错误  方法二：技术位止损（进阶级）  操作规则  为什么技术位止损是质的飞跃  前高前低止损">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-02-19T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.794Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="K线">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="止损">
+<meta property="article:tag" content="资金管理">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260219-3-stop-loss-methods/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260219-3-stop-loss-methods/","path":"交易/20260219-3-stop-loss-methods/","title":"止损的3种方法：从&apos;到了就砍&apos;到&apos;结构性止损&apos;"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>止损的3种方法：从&apos;到了就砍&apos;到&apos;结构性止损&apos; | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%95%E5%AD%90%EF%BC%9A90-%E6%95%A3%E6%88%B7%E7%9A%84%E6%AD%A2%E6%8D%9F%E6%96%B9%E5%BC%8F%EF%BC%8C%E9%9A%8F%E4%BE%BF%E5%AE%9A%E4%B8%80%E4%B8%AA%E6%95%B0%E5%AD%97"><span class="nav-number">1.</span> <span class="nav-text">引子：90%散户的止损方式，随便定一个数字</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E4%B8%80%EF%BC%9A%E5%9B%BA%E5%AE%9A%E9%87%91%E9%A2%9D-%E7%99%BE%E5%88%86%E6%AF%94%E6%AD%A2%E6%8D%9F%EF%BC%88%E5%85%A5%E9%97%A8%E7%BA%A7%EF%BC%89"><span class="nav-number">2.</span> <span class="nav-text">方法一：固定金额&#x2F;百分比止损（入门级）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%93%8D%E4%BD%9C%E8%A7%84%E5%88%99"><span class="nav-number">2.1.</span> <span class="nav-text">操作规则</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%96%B0%E6%89%8B%E5%BA%94%E8%AF%A5%E4%BB%8E%E8%BF%99%E9%87%8C%E5%BC%80%E5%A7%8B"><span class="nav-number">2.2.</span> <span class="nav-text">为什么新手应该从这里开始</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%9C%9F%E5%AE%9E%E6%A1%88%E4%BE%8B"><span class="nav-number">2.3.</span> <span class="nav-text">真实案例</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B1%80%E9%99%90%E6%80%A7"><span class="nav-number">2.4.</span> <span class="nav-text">局限性</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%80%82%E7%94%A8%E5%9C%BA%E6%99%AF"><span class="nav-number">2.5.</span> <span class="nav-text">适用场景</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E9%94%99%E8%AF%AF"><span class="nav-number">2.6.</span> <span class="nav-text">常见错误</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E4%BA%8C%EF%BC%9A%E6%8A%80%E6%9C%AF%E4%BD%8D%E6%AD%A2%E6%8D%9F%EF%BC%88%E8%BF%9B%E9%98%B6%E7%BA%A7%EF%BC%89"><span class="nav-number">3.</span> <span class="nav-text">方法二：技术位止损（进阶级）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%93%8D%E4%BD%9C%E8%A7%84%E5%88%99-1"><span class="nav-number">3.1.</span> <span class="nav-text">操作规则</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%8A%80%E6%9C%AF%E4%BD%8D%E6%AD%A2%E6%8D%9F%E6%98%AF%E8%B4%A8%E7%9A%84%E9%A3%9E%E8%B7%83"><span class="nav-number">3.2.</span> <span class="nav-text">为什么技术位止损是质的飞跃</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%89%8D%E9%AB%98%E5%89%8D%E4%BD%8E%E6%AD%A2%E6%8D%9F%E5%AE%9E%E4%BE%8B"><span class="nav-number">3.3.</span> <span class="nav-text">前高前低止损实例</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9D%87%E7%BA%BF%E6%AD%A2%E6%8D%9F%E5%AE%9E%E4%BE%8B"><span class="nav-number">3.4.</span> <span class="nav-text">均线止损实例</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%80%82%E7%94%A8%E5%9C%BA%E6%99%AF-1"><span class="nav-number">3.5.</span> <span class="nav-text">适用场景</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E9%94%99%E8%AF%AF-1"><span class="nav-number">3.6.</span> <span class="nav-text">常见错误</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E4%B8%89%EF%BC%9A%E7%BB%93%E6%9E%84%E6%80%A7%E6%AD%A2%E6%8D%9F%EF%BC%88%E9%AB%98%E7%BA%A7%EF%BC%89"><span class="nav-number">4.</span> <span class="nav-text">方法三：结构性止损（高级）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%93%8D%E4%BD%9C%E8%A7%84%E5%88%99-2"><span class="nav-number">4.1.</span> <span class="nav-text">操作规则</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E7%BB%93%E6%9E%84%E6%80%A7%E6%AD%A2%E6%8D%9F%E6%98%AF%E6%9C%80%E9%AB%98%E7%BA%A7%E7%9A%84%E6%96%B9%E6%B3%95"><span class="nav-number">4.2.</span> <span class="nav-text">为什么结构性止损是最高级的方法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%9C%9F%E5%AE%9E%E6%A1%88%E4%BE%8B-1"><span class="nav-number">4.3.</span> <span class="nav-text">真实案例</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%9A%E6%97%B6%E9%97%B4%E6%A1%86%E6%9E%B6%E7%9A%84%E8%BF%90%E7%94%A8"><span class="nav-number">4.4.</span> <span class="nav-text">多时间框架的运用</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%80%82%E7%94%A8%E5%9C%BA%E6%99%AF-2"><span class="nav-number">4.5.</span> <span class="nav-text">适用场景</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E9%94%99%E8%AF%AF-2"><span class="nav-number">4.6.</span> <span class="nav-text">常见错误</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AF%B9%E5%8F%B7%E5%85%A5%E5%BA%A7%EF%BC%9A%E4%BD%A0%E5%BA%94%E8%AF%A5%E7%94%A8%E5%93%AA%E7%A7%8D%E6%96%B9%E6%B3%95%EF%BC%9F"><span class="nav-number">5.</span> <span class="nav-text">对号入座：你应该用哪种方法？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">6.</span> <span class="nav-text">总结</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%93%E4%BD%8D%E8%AE%A1%E7%AE%97%E5%AE%9E%E9%AA%8C%E5%AE%A4"><span class="nav-number">6.1.</span> <span class="nav-text">仓位计算实验室</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">6.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">7.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BF%9B%E5%BA%A6%E6%AD%A2%E6%8D%9F%EF%BC%9A%E7%AC%AC-N-%E6%A0%B9-K-%E7%BA%BF%E6%94%B6%E7%9B%98%E8%BF%98%E6%B2%A1%E8%B5%9A%E5%88%B0-X-%E5%B0%B1%E5%B9%B3%E6%8E%89%EF%BC%8C%E8%BF%9E%E5%90%83%E5%85%AB%E6%AC%A1%E6%88%90%E6%9C%AC%E5%B7%AE-3-3-%E5%80%8D"><span class="nav-number">7.1.</span> <span class="nav-text">进度止损：第 N 根 K 线收盘还没赚到 X 就平掉，连吃八次成本差 3.3 倍</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%93%E4%BD%8D%E8%AF%A5%E7%94%A8%E5%A4%9A%E5%A4%A7%EF%BC%9F%E5%86%B3%E5%AE%9A%E4%BD%A0%E8%83%BD%E4%B8%8D%E8%83%BD%E6%B4%BB%E4%B8%8B%E6%9D%A5%E7%9A%84%E4%B8%8D%E6%98%AF%E7%9C%8B%E5%BE%97%E5%87%86%EF%BC%8C%E6%98%AF%E6%8A%BC%E5%BE%97%E5%AF%B9"><span class="nav-number">7.2.</span> <span class="nav-text">仓位该用多大？决定你能不能活下来的不是看得准，是押得对</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3%E7%A7%8D%E5%BF%85%E9%A1%BB%E6%8E%8C%E6%8F%A1%E7%9A%84%E8%AE%A2%E5%8D%95%E7%B1%BB%E5%9E%8B%EF%BC%9A%E5%B8%82%E4%BB%B7%E5%8D%95%E3%80%81%E9%99%90%E4%BB%B7%E5%8D%95%E3%80%81%E6%AD%A2%E6%8D%9F%E5%8D%95%E7%9A%84%E6%AD%A3%E7%A1%AE%E7%94%A8%E6%B3%95"><span class="nav-number">7.3.</span> <span class="nav-text">3种必须掌握的订单类型：市价单、限价单、止损单的正确用法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3%E7%A7%8D%E8%B6%85%E5%AE%9E%E7%94%A8%E7%9A%84%E6%AD%A2%E7%9B%88%E6%8A%80%E5%B7%A7%EF%BC%9A%E5%8D%B3%E5%AD%A6%E5%8D%B3%E7%94%A8"><span class="nav-number">7.4.</span> <span class="nav-text">3种超实用的止盈技巧：即学即用</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A6%82%E4%BD%95%E6%89%BE%E5%88%B0%E9%80%82%E5%90%88%E8%87%AA%E5%B7%B1%E7%9A%84%E4%BA%A4%E6%98%93%E4%BB%93%E4%BD%8D%EF%BC%9A%E4%B8%8D%E6%98%AF%E6%8A%84%E5%88%AB%E4%BA%BA%E7%9A%84%EF%BC%8C%E6%98%AF%E7%AE%97%E5%87%BA%E6%9D%A5%E7%9A%84"><span class="nav-number">7.5.</span> <span class="nav-text">如何找到适合自己的交易仓位：不是抄别人的，是算出来的</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%BA%E4%BB%AC%E4%B8%BA%E4%BD%95%E5%9C%A8%E5%B8%82%E5%9C%BA%E4%B8%AD%E4%BA%8F%E6%8D%9F%EF%BC%9A3%E6%9D%A1%E7%BB%8F%E5%8E%8615%E5%B9%B4%E6%80%BB%E7%BB%93%E5%87%BA%E7%9A%84%E6%A0%B8%E5%BF%83%E7%BB%93%E8%AE%BA"><span class="nav-number">7.6.</span> <span class="nav-text">人们为何在市场中亏损：3条经历15年总结出的核心结论</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260219-3-stop-loss-methods/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="止损的3种方法：从&apos;到了就砍&apos;到&apos;结构性止损&apos; | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          止损的3种方法：从&apos;到了就砍&apos;到&apos;结构性止损&apos;
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-02-19 12:00:00" itemprop="dateCreated datePublished" datetime="2026-02-19T12:00:00+08:00">2026-02-19</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>8.4k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>8 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/3-stop-loss-methods/">https://www.xtradingtime.com/articles/3-stop-loss-methods/</a></p>
+</blockquote>
+<ul>
+<li><p>引子：90%散户的止损方式，随便定一个数字</p>
+</li>
+<li><p>方法一：固定金额&#x2F;百分比止损（入门级）</p>
+</li>
+<li><p>操作规则</p>
+</li>
+<li><p>为什么新手应该从这里开始</p>
+</li>
+<li><p>真实案例</p>
+</li>
+<li><p>局限性</p>
+</li>
+<li><p>适用场景</p>
+</li>
+<li><p>常见错误</p>
+</li>
+<li><p>方法二：技术位止损（进阶级）</p>
+</li>
+<li><p>操作规则</p>
+</li>
+<li><p>为什么技术位止损是质的飞跃</p>
+</li>
+<li><p>前高前低止损实例</p>
+</li>
+<li><p>均线止损实例</p>
+</li>
+<li><p>适用场景</p>
+</li>
+<li><p>常见错误</p>
+</li>
+<li><p>方法三：结构性止损（高级）</p>
+</li>
+<li><p>操作规则</p>
+</li>
+<li><p>为什么结构性止损是最高级的方法</p>
+</li>
+<li><p>真实案例</p>
+</li>
+<li><p>多时间框架的运用</p>
+</li>
+<li><p>适用场景</p>
+</li>
+<li><p>常见错误</p>
+</li>
+<li><p>对号入座：你应该用哪种方法？</p>
+</li>
+<li><p>总结</p>
+</li>
+</ul>
+<p>止损是交易中最简单的动作，但90%的人做错了。不是执行力差，你很可能每次都砍了，但砍的位置不对。这就像每天都锻炼，但姿势全错，练得越多伤得越重。止损不是”到了就砍”这么简单，它至少有3种方法，每一种对应不同的交易水平。今天我把这三种方法全部拆给你看，你选一种最适合自己的，立刻用上。</p>
+<h2 id="引子：90-散户的止损方式，随便定一个数字"><a href="#引子：90-散户的止损方式，随便定一个数字" class="headerlink" title="引子：90%散户的止损方式，随便定一个数字"></a>引子：90%散户的止损方式，随便定一个数字</h2><p>我带过的学员，第一次聊止损的时候我都会问同一个问题：“你的止损位是怎么定的？”</p>
+<p>答案五花八门：</p>
+<p>“亏100块就走。””亏2%就砍。””随便画一条线，到了就出。””其实我没有止损……”</p>
+<p>最让我无语的一个回答是：“我看心情。赚钱的时候止损设紧一点，亏钱的时候设松一点。“这哥们的止损位是跟着情绪波动的，比K线还飘。</p>
+<p>问题出在哪？大多数人把止损当成了一个”数字”，而不是一个”方法”。</p>
+<p>止损位不是随便拍脑袋定的，也不是看了一本书就终身使用的。不同的方法，适用于不同的市场状态和不同的交易水平。</p>
+<p>今天我给你三种方法，从最简单到最高级。你不需要三个都学会，找到适合你当前水平的那个，先用起来。</p>
+<p>止损不是”到了就砍”这一个动作，它是一套方法论。方法选错了，砍一百次也白砍。</p>
+<h2 id="方法一：固定金额-百分比止损（入门级）"><a href="#方法一：固定金额-百分比止损（入门级）" class="headerlink" title="方法一：固定金额&#x2F;百分比止损（入门级）"></a>方法一：固定金额&#x2F;百分比止损（入门级）</h2><h3 id="操作规则"><a href="#操作规则" class="headerlink" title="操作规则"></a>操作规则</h3><p>每笔交易的最大亏损，固定为账户资金的1-2%。不管什么品种、什么行情、什么策略，亏到这个比例就走。</p>
+<p>举例：你的账户有10万块，单笔最大止损 &#x3D; 10万 × 2% &#x3D; 2000元。</p>
+<p>你做多某品种，入场价100，打算止损在97。风险 &#x3D; 3个点。那么你的最大仓位 &#x3D; 2000 ÷ 3 &#x3D; 666手（假设1手&#x3D;1元&#x2F;点）。</p>
+<p>注意，这里有一个很多人搞混的地方：固定百分比止损不是在说”止损位放在距离入场价2%的地方”，而是”这笔交易最多亏账户的2%”。 止损距离可以是3%、5%甚至10%，但通过调整仓位大小，你的实际亏损金额始终控制在账户的2%以内。</p>
+<p>这是仓位管理和止损管理的交叉点。很多新手把这两个概念混在一起，结果既没控制好仓位，也没控制好止损。</p>
+<h3 id="为什么新手应该从这里开始"><a href="#为什么新手应该从这里开始" class="headerlink" title="为什么新手应该从这里开始"></a>为什么新手应该从这里开始</h3><p>三个原因：</p>
+<p>第一，它把亏损变成了可预测的数字。 你在开仓前就知道”这笔交易最坏的结果是什么”：亏2000块。不是亏”不知道多少”，不是亏”看情况”，而是一个确定的数字。这种确定性本身就能大幅降低你的交易焦虑。</p>
+<p>第二，它强制你思考仓位。 很多新手开仓凭感觉，觉得这次机会好就重仓，觉得不太确定就轻仓。结果就是：判断对的时候仓位轻，判断错的时候仓位重。固定百分比法倒过来算仓位，把这个问题从根源上消灭了。</p>
+<p>第三，它让你活得久。 单笔最大亏2%，意味着你连续亏50笔才会亏完本金（当然实际上会更快因为本金在缩小，但量级是对的）。连续亏50笔，你得多努力才能做到？除非你完全没有交易逻辑，否则在亏完之前一定能找到问题。</p>
+<h3 id="真实案例"><a href="#真实案例" class="headerlink" title="真实案例"></a>真实案例</h3><p>我有个学员，做黄金日内交易，之前没有任何止损规则。一周之内亏了账户的35%。不是因为方向判错了多少次，而是因为有两笔交易他死扛不止损，单笔亏了15%。</p>
+<p>我让他做了一件事：接下来一个月，每笔交易最大止损2%，不管什么情况。一个月20个交易日，他做了46笔。最终成绩：胜率41%，月亏损7.2%。</p>
+<p>你可能会说：“还是亏了啊？“没错，他还是亏了。但是：</p>
+<ul>
+<li><p>之前一周亏35%，现在一个月只亏7.2%，亏损速度降了80%</p>
+</li>
+<li><p>更关键的是，他终于有了一份完整的交易记录，可以分析哪些亏损是不应该的</p>
+</li>
+<li><p>第二个月他根据记录调整了入场策略，亏损收窄到3.1%</p>
+</li>
+<li><p>第三个月开始盈利</p>
+</li>
+</ul>
+<p>活下来，才有机会变好。 固定百分比止损的意义不是让你赚钱，是让你在学会赚钱之前不被淘汰。</p>
+<p>新手阶段，止损的目标不是”止对”，而是”止住”。先把亏损关进笼子里，再慢慢优化。</p>
+<h3 id="局限性"><a href="#局限性" class="headerlink" title="局限性"></a>局限性</h3><p>固定百分比止损的最大问题：它完全不考虑市场结构。</p>
+<p>你的止损位是根据你的账户算出来的，和K线走势没有任何关系。这意味着你的止损位可能刚好在一个关键支撑位的下方（好的情况），也可能在支撑位的上方（坏的情况：还没到支撑就把你扫了，然后价格反弹）。</p>
+<p>我统计过一组数据：用固定2%止损做黄金4小时交易，被止损后价格在1小时内反弹到入场价以上的比率是38%。也就是说，超过三分之一的止损是”白砍”的，你被扫出去了，然后行情朝你原来判断的方向走了。</p>
+<p>这38%的”假止损”，就是固定百分比方法的核心缺陷。它让你活下来了，但也让你付出了很多不必要的代价。</p>
+<h3 id="适用场景"><a href="#适用场景" class="headerlink" title="适用场景"></a>适用场景</h3><ul>
+<li><p>交易经验 &lt; 6个月的新手</p>
+</li>
+<li><p>还没有稳定的技术分析能力</p>
+</li>
+<li><p>主要目标是”控制亏损速度”而不是”优化止损位置”</p>
+</li>
+</ul>
+<h3 id="常见错误"><a href="#常见错误" class="headerlink" title="常见错误"></a>常见错误</h3><p>错误一：百分比设太高。 5%、8%、10%，我见过有人单笔止损设10%的。10万块一笔亏1万，连亏3笔就去了30%。账户回血需要涨43%才能回到原点。这不是止损，这是慢性自杀。1-2%，最多不超过3%。</p>
+<p>错误二：亏了就加仓，想拉低成本。 入场100，止损97。跌到98，他不但不走，还加仓，“均价降低了，止损位不就远了吗？“不，你的总风险敞口翻倍了。你从最多亏2%变成了最多亏4%甚至更多。加仓不是止损策略，是反止损策略。</p>
+<p>错误三：不同品种用同一个百分比。 黄金日均波动1.5%，比特币日均波动3-5%。你都用2%止损，意味着做比特币几乎每天都会被止损打掉。不同品种的波动率不同，百分比需要根据品种的ATR（平均真实波幅）来调整。</p>
+<p>固定百分比止损是一把钝刀：切不准，但至少能切。在你磨出锋利的刀之前，钝刀总比没刀强。</p>
+<h2 id="方法二：技术位止损（进阶级）"><a href="#方法二：技术位止损（进阶级）" class="headerlink" title="方法二：技术位止损（进阶级）"></a>方法二：技术位止损（进阶级）</h2><h3 id="操作规则-1"><a href="#操作规则-1" class="headerlink" title="操作规则"></a>操作规则</h3><p>止损位不再根据账户资金计算，而是根据K线图上的关键技术位来确定。具体来说，最常用的三种技术位止损：</p>
+<ol>
+<li><p>前高&#x2F;前低止损：做多时，止损放在最近一个显著低点的下方。做空时，止损放在最近一个显著高点的上方。</p>
+</li>
+<li><p>均线止损：做多时，止损放在关键均线（通常是20日或50日均线）的下方。价格跌破均线 &#x3D; 趋势可能改变 &#x3D; 离场。</p>
+</li>
+<li><p>关键支撑&#x2F;阻力位止损：做多时，止损放在最近的重要支撑位下方。这个支撑位可以是前期密集成交区、整数关口、斐波那契回撤位等。</p>
+</li>
+</ol>
+<h3 id="为什么技术位止损是质的飞跃"><a href="#为什么技术位止损是质的飞跃" class="headerlink" title="为什么技术位止损是质的飞跃"></a>为什么技术位止损是质的飞跃</h3><p>因为它把止损从”我说了算”变成了”市场说了算”。</p>
+<p>固定百分比止损的逻辑是：“我最多能承受亏2000块，所以止损就放在亏2000的位置。“这跟市场完全无关，纯粹是你的主观设定。</p>
+<p>技术位止损的逻辑是：“如果价格跌破了这个支撑位，说明我的判断错了，市场结构变了，我应该离场。“这是在跟随市场的信号，不是在对抗市场。</p>
+<p>用一个比喻：固定百分比止损像在一堵墙上随便画一条线说”水涨到这里我就跑”。技术位止损是找到那堵墙本身。水要是连墙都冲垮了，你确实该跑。</p>
+<h3 id="前高前低止损实例"><a href="#前高前低止损实例" class="headerlink" title="前高前低止损实例"></a>前高前低止损实例</h3><p>做多黄金，入场价2050，前方最近的显著低点在2020。止损设在2020下方5个点，也就是2015。</p>
+<p>为什么要在前低下方留5个点的空间？因为价格经常会精准地打到前低、甚至稍微刺穿前低，然后立刻反弹。这种”假突破”行为极其常见：庄家就是要扫掉刚好把止损放在前低的那批人。多留5-10个点的缓冲，可以过滤掉大部分假突破。</p>
+<p>但也不能留太多。如果你在2020下方放50个点（止损2000），那你的止损距离太大，盈亏比会变得很差。</p>
+<p>一个实用的公式：止损 &#x3D; 前低（或前高）± 0.5倍ATR。 ATR（平均真实波幅）反映了当前品种的波动程度，用它来设缓冲比拍脑袋定5个点更科学。</p>
+<h3 id="均线止损实例"><a href="#均线止损实例" class="headerlink" title="均线止损实例"></a>均线止损实例</h3><p>均线止损的核心逻辑：均线是趋势的”温度计”。价格在均线上方，趋势偏多；价格跌破均线，趋势可能转空。</p>
+<p>最常用的均线止损是20日均线和50日均线。短线用20均线，中线用50均线。</p>
+<p>举例：你做多比特币，入场时价格在20日均线上方。止损设在20日均线下方。只要价格还在20均线上方，就持有；一旦收盘价跌破20均线，离场。</p>
+<p>注意，这里说的是收盘价跌破均线，不是盘中价。盘中价可能短暂跌破均线又拉回来，这是正常的市场噪音。只有收盘价确认跌破，才认定趋势变化。</p>
+<p>均线止损的最大优势是它会自动跟随趋势移动。价格涨了，均线也跟着涨，你的止损位自动上移，不需要手动调整。这本质上就是一个移动止损机制。</p>
+<p>均线止损的劣势：它在震荡市里会被反复扫。价格围着均线上下穿来穿去，你今天止损出场、明天重新入场、后天又被止损……来回损耗。所以，均线止损只适合趋势市。</p>
+<p>技术位止损的核心思想：你的止损位应该是一个”如果被触发，说明你的判断已经错了”的价位。</p>
+<h3 id="适用场景-1"><a href="#适用场景-1" class="headerlink" title="适用场景"></a>适用场景</h3><ul>
+<li><p>交易经验 6个月以上，能看懂基本的K线结构</p>
+</li>
+<li><p>能识别支撑位、阻力位、均线位置</p>
+</li>
+<li><p>已经过了”控制亏损”阶段，进入”优化止损”阶段</p>
+</li>
+</ul>
+<h3 id="常见错误-1"><a href="#常见错误-1" class="headerlink" title="常见错误"></a>常见错误</h3><p>错误一：止损放在技术位”上方”（做多时）。 做多，前低在2020，你把止损放在2025，在前低上方5个点。价格根本不需要突破前低就把你扫了。止损必须放在技术位的”外侧”，做多放前低下方，做空放前高上方。这个方向搞反了，技术位止损就完全失效。</p>
+<p>错误二：选错技术位。 不是任何一个低点都算”前低”。有些低点只是噪音，一根长下影线扎了一下又回来了，这不是有效的前低。有效的前低应该是多次被测试过的、或者是形成了明确反弹的价位。如果你分不清哪个低点是有效的，先把时间框架放大，日线级别的前低通常比15分钟级别的前低更可靠。</p>
+<p>错误三：止损位离太远导致仓位太重。 技术位止损有时候止损距离会很大（比如前低距离入场价有5%），这时候如果你还按正常仓位开，单笔风险可能达到5-10%。怎么办？缩小仓位。 止损距离大了，仓位就要小。这又回到了方法一的思路，总风险控制在2%以内，但止损位置由市场决定。这两种方法可以组合使用。</p>
+<p>错误四：趋势改变了还死守老的技术位。 你做多，前低在2020，止损设在2015。然后价格涨到2100又回落，形成了一个新的前低在2070。你的止损应该上移到2070下方，而不是还放在2015。技术位是动态的，你的止损也应该跟着动。</p>
+<h2 id="方法三：结构性止损（高级）"><a href="#方法三：结构性止损（高级）" class="headerlink" title="方法三：结构性止损（高级）"></a>方法三：结构性止损（高级）</h2><h3 id="操作规则-2"><a href="#操作规则-2" class="headerlink" title="操作规则"></a>操作规则</h3><p>不预设任何具体的止损价位。只要趋势结构没有被破坏，就继续持有。一旦结构被打破，立即离场。</p>
+<p>什么叫”趋势结构”？</p>
+<p>上涨趋势的定义：更高的高点（HH）+ 更高的低点（HL）。每一次上涨都比上一次高，每一次回调的底部也比上一次高。</p>
+<p>下跌趋势反过来：更低的低点（LL）+ 更低的高点（LH）。</p>
+<p>结构性止损的规则很简单：</p>
+<p>做多时：趋势结构是HH+HL。当价格跌破了最近一个HL（更高的低点），形成了一个LL（更低的低点），趋势结构被破坏。这时离场。</p>
+<p>做空时：趋势结构是LL+LH。当价格突破了最近一个LH（更低的高点），形成了一个HH（更高的高点），趋势结构被破坏。这时离场。</p>
+<h3 id="为什么结构性止损是最高级的方法"><a href="#为什么结构性止损是最高级的方法" class="headerlink" title="为什么结构性止损是最高级的方法"></a>为什么结构性止损是最高级的方法</h3><p>因为前两种方法都有一个共同的局限：它们定义了一个固定的”死线”。</p>
+<p>方法一的死线是一个金额数字，方法二的死线是一个技术价位。不管是哪种，它们都在告诉你”价格到了这里就走”，这是一个静态的判断。</p>
+<p>但市场是动态的。</p>
+<p>结构性止损完全抛弃了”价格到哪就走”的思维。它问的不是”价格到了没有”，而是”趋势还在不在”。</p>
+<p>这意味着：</p>
+<ul>
+<li><p>如果趋势一直在，即使中间有大幅回调，你也不会被扫出去</p>
+</li>
+<li><p>如果趋势真的结束了，不管价格离你的入场价多近或多远，你都会离场</p>
+</li>
+</ul>
+<p>你不再和具体的价格较劲，你只关注一件事：结构。</p>
+<h3 id="真实案例-1"><a href="#真实案例-1" class="headerlink" title="真实案例"></a>真实案例</h3><p>2024年10月到12月，比特币从65000涨到了100000以上。如果你在65000附近做多：</p>
+<p>方法一（固定2%止损）：止损在63700。10月中旬有一波回调到63000，你被扫了。然后比特币继续涨到10万。你亏了2%，踏空了35000点的上涨。</p>
+<p>方法二（前低止损）：前低在62000，止损放在61500。这次你扛过了10月的回调（最低63000没到61500），但11月初又有一波急跌到60000，你在61500被止损了。亏了5.4%。然后比特币又拉回来继续创新高。</p>
+<p>方法三（结构性止损）：你不看任何具体价位，只看高低点结构。10月回调到63000，这个低点高于9月的低点59000，结构没破，继续持有。11月急跌到60000，这个低点仍然高于8月的低点57000，虽然有点惊险但结构依然完整，继续持有。最终你持有到12月，价格突破100000，利润超过50%。</p>
+<p>同一笔交易，三种止损方法的结果：亏2%、亏5.4%、赚50%+。差距在哪里？在于你是盯着一个数字，还是盯着趋势本身。</p>
+<p>结构性止损不问”亏了多少”，只问”趋势还在不在”。只要趋势没死，你就不走。</p>
+<h3 id="多时间框架的运用"><a href="#多时间框架的运用" class="headerlink" title="多时间框架的运用"></a>多时间框架的运用</h3><p>结构性止损的高级用法：用大时间框架定趋势，小时间框架定细节。</p>
+<p>做法：</p>
+<ul>
+<li><p>日线级别确认趋势方向：日线是HH+HL的上升趋势？还是LL+LH的下降趋势？</p>
+</li>
+<li><p>4小时级别寻找入场和止损：在日线上升趋势中，用4小时级别的HL作为止损参考。</p>
+</li>
+</ul>
+<p>为什么不直接用日线级别的HL止损？因为日线级别的两个HL之间距离可能太大，跌幅可能达到10%以上。用4小时级别的HL可以更早发现结构破坏，止损距离更小。</p>
+<p>但代价是更容易被”噪音”扫出去。日线级别的趋势可能还完好，4小时级别已经”假破坏”了。这就是结构性止损的核心矛盾：时间框架越小，越灵敏但越容易被骗；时间框架越大，越迟钝但越可靠。</p>
+<p>没有完美的答案。你需要根据自己的交易风格来选择。日内交易者可能用1小时+15分钟的组合，波段交易者用日线+4小时的组合。</p>
+<h3 id="适用场景-2"><a href="#适用场景-2" class="headerlink" title="适用场景"></a>适用场景</h3><ul>
+<li><p>交易经验 1年以上</p>
+</li>
+<li><p>能清晰识别不同时间框架的趋势结构</p>
+</li>
+<li><p>能承受较大的浮动亏损（因为结构性止损的距离通常比前两种方法大）</p>
+</li>
+<li><p>主要做趋势交易（震荡市不适合结构性止损）</p>
+</li>
+</ul>
+<h3 id="常见错误-2"><a href="#常见错误-2" class="headerlink" title="常见错误"></a>常见错误</h3><p>错误一：把噪音当成结构破坏。 一根长下影线刺穿了前一个HL，但收盘价拉回来了。这算不算结构破坏？不算。看收盘价，不看影线。 影线是市场的试探行为，只有收盘价确认才是真正的结构破坏。</p>
+<p>错误二：在震荡市用结构性止损。 震荡市的特征就是没有清晰的HH+HL或LL+LH。价格在一个区间里上下跳动，高点差不多高，低点差不多低。这时候你去看”结构有没有被破坏”毫无意义，因为根本没有结构。震荡市里老老实实用方法一或方法二。</p>
+<p>错误三：结构破坏后不走。 有些人嘴上说用结构性止损，但真到了结构破坏的时候，他开始找理由不走了：“可能是假突破””再看一根K线确认一下””日线结构还没破呢”。一旦开始找理由，你就已经从”跟随系统”滑向了”跟随感觉”。结构破坏就是离场信号，没有第二种解读。</p>
+<p>错误四：不画图不标注。 结构性止损需要你在K线图上清楚地标注每一个HH、HL、LH、LL。不画出来，凭脑子想，一定会出错，你会在恐慌中把一个正常的回调误判为结构破坏。打开你的图表，画出来。</p>
+<p>结构性止损看起来模糊，实际上比前两种方法更精确，因为它衡量的是趋势本身的”健康程度”，而不是一个死板的数字。</p>
+<h2 id="对号入座：你应该用哪种方法？"><a href="#对号入座：你应该用哪种方法？" class="headerlink" title="对号入座：你应该用哪种方法？"></a>对号入座：你应该用哪种方法？</h2><p>你不需要三种都用。找到匹配你当前水平的那一种，老老实实练上50笔。</p>
+<p>如果你是新手（0-6个月）：</p>
+<ul>
+<li><p>用方法一，固定百分比止损</p>
+</li>
+<li><p>每笔最大亏损不超过账户的2%</p>
+</li>
+<li><p>核心目标：活下来 + 养成记录习惯</p>
+</li>
+</ul>
+<p>如果你是进阶者（6-18个月）：</p>
+<ul>
+<li><p>用方法二，技术位止损</p>
+</li>
+<li><p>配合方法一做仓位控制（止损位由技术位决定，仓位由总风险2%决定）</p>
+</li>
+<li><p>核心目标：降低”假止损”比率</p>
+</li>
+</ul>
+<p>如果你是有经验的交易者（1年以上）：</p>
+<ul>
+<li><p>用方法三，结构性止损</p>
+</li>
+<li><p>核心目标：在趋势交易中拿住大利润</p>
+</li>
+<li><p>但在震荡市里要”降级”到方法二</p>
+</li>
+</ul>
+<p>有一点很重要：高级方法不意味着”更好”，只意味着”更适合特定情况”。 一个做日内超短线的交易者，可能一辈子都用方法二就够了，因为日内交易的时间框架太短，结构性止损根本来不及反应。</p>
+<p>而一个做周线级别趋势交易的人，如果还在用固定百分比止损，那他会被反复扫出大趋势，永远赚不到大钱。</p>
+<p>方法和策略匹配，比方法本身更重要。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>三种止损方法，核心区别只有一个：你的止损是在听自己说话，还是在听市场说话。</p>
+<p>方法一，你在说：“我最多亏这么多。” 市场不关心你能亏多少。 方法二，你在说：“如果跌破了这个位置，说明我错了。” 你开始看市场信号了。 方法三，你在说：“只要趋势没变，我就不走。” 你完全在跟随市场。</p>
+<p>从方法一到方法三，你做的事情越来越少，但你对市场的理解越来越深。</p>
+<p>最后说一句大实话：比”用什么方法”更重要的，是”用了就执行”。 我见过太多人，三种方法都知道，但没有一种能坚持执行超过10笔。知道止损位在哪不难，到了那个位置真的砍才难。</p>
+<p>在你犹豫的时候，只需要想一件事：这笔交易不是唯一的机会。 砍掉了，明天还有下一笔。没砍掉，可能就没有明天了。</p>
+<p>止损方法可以升级，但止损执行的铁律永远不变：到了就走，没有例外。</p>
+<p>如果这篇文章对你有帮助，点个「在看」让更多交易者看到。</p>
+<p>有问题欢迎在评论区交流，我会逐条回复。</p>
+<p>你现在用的是哪种止损方法？有没有被”假止损”反复扫出去的经历？欢迎在评论区聊聊。</p>
+<p>往期精选：</p>
+<ul>
+<li><p>止盈的4个层级：从赚1%就跑，到吃满整段趋势</p>
+</li>
+<li><p>为什么你的交易系统回测赚钱，实盘却亏？</p>
+</li>
+<li><p>从亏损30%到稳定盈利，我做对了这3件事</p>
+</li>
+</ul>
+<p>免责声明：本文内容仅供学习交流，不构成任何投资建议。交易有风险，入市需谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="仓位计算实验室"><a href="#仓位计算实验室" class="headerlink" title="仓位计算实验室"></a>仓位计算实验室</h3><p>输入本金、止损距离和可承受亏损，直接算出这一笔该开多大</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="进度止损：第-N-根-K-线收盘还没赚到-X-就平掉，连吃八次成本差-3-3-倍"><a href="#进度止损：第-N-根-K-线收盘还没赚到-X-就平掉，连吃八次成本差-3-3-倍" class="headerlink" title="进度止损：第 N 根 K 线收盘还没赚到 X 就平掉，连吃八次成本差 3.3 倍"></a>进度止损：第 N 根 K 线收盘还没赚到 X 就平掉，连吃八次成本差 3.3 倍</h3><p>关于止损的讨论几乎全都在回答同一个问题：价格线画在哪。但一笔单子从入场到最终亏损，中间还有一段从来没赚过的过程被完全放过了。进度止损管的就是这一段：入场后第 N 根 K 线收盘时，浮盈仍不足 X，无条件平掉，不等价格走到止损位。这篇给出 N 和 X 分别从自己历史单子的哪个分布里取、MFE 口径的几种差异、一组连吃八次失败的成本算例，以及它和时段止损、移动止损的分工边界。</p>
+<h3 id="仓位该用多大？决定你能不能活下来的不是看得准，是押得对"><a href="#仓位该用多大？决定你能不能活下来的不是看得准，是押得对" class="headerlink" title="仓位该用多大？决定你能不能活下来的不是看得准，是押得对"></a>仓位该用多大？决定你能不能活下来的不是看得准，是押得对</h3><p>做交易的人都在琢磨方向看得准不准，却很少有人认真算过该用多大仓位。可决定你能不能活下来的，恰恰是仓位管理。这篇把仓位控制讲透：重仓为什么是致命的、单笔风险该控制在多少、怎么用止损距离反推仓位、为什么固定比例风险比固定手数好、轻仓到底好在哪。给你一套能直接上手的交易仓位计算方法，看完就知道下一单该押多少。</p>
+<h3 id="3种必须掌握的订单类型：市价单、限价单、止损单的正确用法"><a href="#3种必须掌握的订单类型：市价单、限价单、止损单的正确用法" class="headerlink" title="3种必须掌握的订单类型：市价单、限价单、止损单的正确用法"></a>3种必须掌握的订单类型：市价单、限价单、止损单的正确用法</h3><p>很多人做了一两年交易，下单的时候还是只会按市价单。这篇文章讲三种你必须搞懂的订单类型，不是理论，是每一种订单该在什么场景用、哪些错误会让你白白亏钱。 引子 你有没有碰到过这种情况： 行情突破了，你着急入场，按了市价单，结果成交价比你看到的价格高了好几个点；或者你设了一个限价单等价格回来，结果价格差了两个点没到你的位置，然后直接拉升走了，你踏空了。 再或者，你设了止损单</p>
+<h3 id="3种超实用的止盈技巧：即学即用"><a href="#3种超实用的止盈技巧：即学即用" class="headerlink" title="3种超实用的止盈技巧：即学即用"></a>3种超实用的止盈技巧：即学即用</h3><p>你的止损执行得很好，每次亏损都控制住了。但你的账户还是很难增长，因为盈利的单子总是拿不够。止盈，是交易系统里最容易被忽视、但最直接影响账户曲线的一环。这篇文章介绍3种即学即用的止盈技巧，无论你是新手还是有一定经验的交易者，都能马上用上。 引子 我接触过很多亏损交易者，止损这一关大多数人都能过，做到了亏损有上限。但一问止盈，往往只是一句感觉差不多了。 什么叫感觉差不</p>
+<h3 id="如何找到适合自己的交易仓位：不是抄别人的，是算出来的"><a href="#如何找到适合自己的交易仓位：不是抄别人的，是算出来的" class="headerlink" title="如何找到适合自己的交易仓位：不是抄别人的，是算出来的"></a>如何找到适合自己的交易仓位：不是抄别人的，是算出来的</h3><p>你有没有遇到过这种情况：看到别人分享我每次只用10%仓位，这样风险可控，然后你觉得有道理，直接照搬，结果连续三笔止损之后，账户跌了30%，整个人精神崩溃。 那不是别人的方法有问题。是你根本不该用别人的方法。 引子：仓位照搬是散户亏钱的隐形原因 交易圈里有一类信息传播速度极快：别人的仓位策略。 大神说每次最多动用账户的5%。 某某老师说仓位不超过10%是铁律。 群里</p>
+<h3 id="人们为何在市场中亏损：3条经历15年总结出的核心结论"><a href="#人们为何在市场中亏损：3条经历15年总结出的核心结论" class="headerlink" title="人们为何在市场中亏损：3条经历15年总结出的核心结论"></a>人们为何在市场中亏损：3条经历15年总结出的核心结论</h3><p>我见过太多亏损交易者了，多到一个程度：我已经可以在聊完前10分钟之后，大致判断一个人会在哪个环节出问题。不是因为我有多厉害，是因为亏钱的原因惊人地相似，不同的人、不同的市场、不同的时间，亏钱的底层原因就那么三条，翻来覆去地重演。 引子：15年里的2000个对话 2010年，我刚接触交易那一年，犯了所有新手会犯的错误，亏了不少钱。那时候我就想：如果有人能告诉我这些坑在哪里就</p>
+<p>配套免费工具</p>
+<p>仓位计算实验室</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/K%E7%BA%BF/" rel="tag"># K线</a>
+              <a href="/tags/%E8%B5%84%E9%87%91%E7%AE%A1%E7%90%86/" rel="tag"># 资金管理</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260219-30-second-trend-direction/" rel="prev" title="如何30秒判断当前趋势方向">
+                  <i class="fa fa-angle-left"></i> 如何30秒判断当前趋势方向
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260219-12-candlestick-patterns-cheatsheet/" rel="next" title="12 种常见 K 线形态图解：反转与中继信号的判定条件与入场位">
+                  12 种常见 K 线形态图解：反转与中继信号的判定条件与入场位 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

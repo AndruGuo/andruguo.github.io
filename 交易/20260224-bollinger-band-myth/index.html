@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;bollinger-band-myth&#x2F;   一、布林带到底是什么：均线加减两个标准差  二、为什么”碰轨就反做”是送钱行为  三、布林带真正有用的地方：发散和收口  四、中轨才是核心：均线的作用一个不少  五、双布林和三布林：给均线策略加一层维度  六、正确使用布林带的四条原则  七、布林带在不同市场的表现差异">
+<meta property="og:type" content="article">
+<meta property="og:title" content="布林带不是震荡指标：90%的人用错了方向">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260224-bollinger-band-myth/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;bollinger-band-myth&#x2F;   一、布林带到底是什么：均线加减两个标准差  二、为什么”碰轨就反做”是送钱行为  三、布林带真正有用的地方：发散和收口  四、中轨才是核心：均线的作用一个不少  五、双布林和三布林：给均线策略加一层维度  六、正确使用布林带的四条原则  七、布林带在不同市场的表现差异">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-02-24T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.797Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="K线">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="仓位管理">
+<meta property="article:tag" content="止损">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260224-bollinger-band-myth/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260224-bollinger-band-myth/","path":"交易/20260224-bollinger-band-myth/","title":"布林带不是震荡指标：90%的人用错了方向"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>布林带不是震荡指标：90%的人用错了方向 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%B8%83%E6%9E%97%E5%B8%A6%E5%88%B0%E5%BA%95%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9A%E5%9D%87%E7%BA%BF%E5%8A%A0%E5%87%8F%E4%B8%A4%E4%B8%AA%E6%A0%87%E5%87%86%E5%B7%AE"><span class="nav-number">1.</span> <span class="nav-text">一、布林带到底是什么：均线加减两个标准差</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E2%80%9D%E7%A2%B0%E8%BD%A8%E5%B0%B1%E5%8F%8D%E5%81%9A%E2%80%9D%E6%98%AF%E9%80%81%E9%92%B1%E8%A1%8C%E4%B8%BA"><span class="nav-number">2.</span> <span class="nav-text">二、为什么”碰轨就反做”是送钱行为</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%B8%83%E6%9E%97%E5%B8%A6%E7%9C%9F%E6%AD%A3%E6%9C%89%E7%94%A8%E7%9A%84%E5%9C%B0%E6%96%B9%EF%BC%9A%E5%8F%91%E6%95%A3%E5%92%8C%E6%94%B6%E5%8F%A3"><span class="nav-number">3.</span> <span class="nav-text">三、布林带真正有用的地方：发散和收口</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%B8%AD%E8%BD%A8%E6%89%8D%E6%98%AF%E6%A0%B8%E5%BF%83%EF%BC%9A%E5%9D%87%E7%BA%BF%E7%9A%84%E4%BD%9C%E7%94%A8%E4%B8%80%E4%B8%AA%E4%B8%8D%E5%B0%91"><span class="nav-number">4.</span> <span class="nav-text">四、中轨才是核心：均线的作用一个不少</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%8F%8C%E5%B8%83%E6%9E%97%E5%92%8C%E4%B8%89%E5%B8%83%E6%9E%97%EF%BC%9A%E7%BB%99%E5%9D%87%E7%BA%BF%E7%AD%96%E7%95%A5%E5%8A%A0%E4%B8%80%E5%B1%82%E7%BB%B4%E5%BA%A6"><span class="nav-number">5.</span> <span class="nav-text">五、双布林和三布林：给均线策略加一层维度</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E6%AD%A3%E7%A1%AE%E4%BD%BF%E7%94%A8%E5%B8%83%E6%9E%97%E5%B8%A6%E7%9A%84%E5%9B%9B%E6%9D%A1%E5%8E%9F%E5%88%99"><span class="nav-number">6.</span> <span class="nav-text">六、正确使用布林带的四条原则</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E5%B8%83%E6%9E%97%E5%B8%A6%E5%9C%A8%E4%B8%8D%E5%90%8C%E5%B8%82%E5%9C%BA%E7%9A%84%E8%A1%A8%E7%8E%B0%E5%B7%AE%E5%BC%82"><span class="nav-number">7.</span> <span class="nav-text">七、布林带在不同市场的表现差异</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E3%80%81%E4%B8%80%E4%B8%AA%E5%AE%9E%E7%94%A8%E7%9A%84%E5%B8%83%E6%9E%97%E5%B8%A6%E7%BB%84%E5%90%88%E7%AD%96%E7%95%A5%E6%80%9D%E8%B7%AF"><span class="nav-number">8.</span> <span class="nav-text">八、一个实用的布林带组合策略思路</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B9%9D%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E6%95%A3%E6%88%B7%E6%80%BB%E6%8A%8A%E8%B6%8B%E5%8A%BF%E6%8C%87%E6%A0%87%E5%BD%93%E9%9C%87%E8%8D%A1%E6%8C%87%E6%A0%87%E7%94%A8"><span class="nav-number">9.</span> <span class="nav-text">九、为什么散户总把趋势指标当震荡指标用</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E8%AF%86%E5%88%AB%E7%BB%83%E4%B9%A0"><span class="nav-number">9.1.</span> <span class="nav-text">支撑阻力识别练习</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">9.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">10.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">11.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#4%E7%A7%8D%E4%B8%8D%E5%90%8C%E7%9A%84%E4%BA%A4%E6%98%93%E7%AD%96%E7%95%A5%EF%BC%9A%E6%96%B9%E5%90%91%E4%B8%8E%E6%B3%A2%E5%8A%A8%E7%9A%84%E7%AD%96%E7%95%A5%E7%9F%A9%E9%98%B5"><span class="nav-number">11.1.</span> <span class="nav-text">4种不同的交易策略：方向与波动的策略矩阵</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AA%81%E7%A0%B4%E4%BA%A4%E6%98%93%EF%BC%9A%E5%A6%82%E4%BD%95%E5%88%86%E8%BE%A8%E7%9C%9F%E7%AA%81%E7%A0%B4%E5%92%8C%E5%81%87%E7%AA%81%E7%A0%B4"><span class="nav-number">11.2.</span> <span class="nav-text">突破交易：如何分辨真突破和假突破</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9D%87%E7%BA%BF%E7%9A%84%E7%9C%9F%E6%AD%A3%E4%BB%B7%E5%80%BC%EF%BC%9A%E5%88%AB%E5%86%8D%E8%BF%B7%E4%BF%A1%E9%87%91%E5%8F%89%E6%AD%BB%E5%8F%89%E4%BA%86"><span class="nav-number">11.3.</span> <span class="nav-text">均线的真正价值：别再迷信金叉死叉了</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AD%B9%E7%A0%81%E7%A7%AF%E7%B4%AF%EF%BC%9A%E6%9C%BA%E6%9E%84%E5%BB%BA%E4%BB%93%E7%9A%844%E4%B8%AA%E9%98%B6%E6%AE%B5%E4%BD%A0%E7%9C%8B%E6%87%82%E4%BA%86%E5%90%97"><span class="nav-number">11.4.</span> <span class="nav-text">筹码积累：机构建仓的4个阶段你看懂了吗</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8C%BA%E9%97%B4%E5%A5%97%EF%BC%9A%E9%A1%B6%E7%BA%A7%E6%93%8D%E7%9B%98%E6%89%8B%E4%B9%B0%E5%9C%A8%E8%B5%B7%E7%88%86%E7%82%B9%E7%9A%84%E7%A7%98%E5%AF%86"><span class="nav-number">11.5.</span> <span class="nav-text">区间套：顶级操盘手买在起爆点的秘密</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Pinbar%E4%BF%A1%E5%8F%B7%E4%B9%8B%E7%8E%8B%EF%BC%9A%E4%B8%80%E6%A0%B9K%E7%BA%BF%E7%9C%8B%E7%A9%BF%E4%B8%BB%E5%8A%9B%E6%84%8F%E5%9B%BE"><span class="nav-number">11.6.</span> <span class="nav-text">Pinbar信号之王：一根K线看穿主力意图</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260224-bollinger-band-myth/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="布林带不是震荡指标：90%的人用错了方向 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          布林带不是震荡指标：90%的人用错了方向
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-02-24 12:00:00" itemprop="dateCreated datePublished" datetime="2026-02-24T12:00:00+08:00">2026-02-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>6.6k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>6 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/bollinger-band-myth/">https://www.xtradingtime.com/articles/bollinger-band-myth/</a></p>
+</blockquote>
+<ul>
+<li><p>一、布林带到底是什么：均线加减两个标准差</p>
+</li>
+<li><p>二、为什么”碰轨就反做”是送钱行为</p>
+</li>
+<li><p>三、布林带真正有用的地方：发散和收口</p>
+</li>
+<li><p>四、中轨才是核心：均线的作用一个不少</p>
+</li>
+<li><p>五、双布林和三布林：给均线策略加一层维度</p>
+</li>
+<li><p>六、正确使用布林带的四条原则</p>
+</li>
+<li><p>七、布林带在不同市场的表现差异</p>
+</li>
+<li><p>八、一个实用的布林带组合策略思路</p>
+</li>
+<li><p>九、为什么散户总把趋势指标当震荡指标用</p>
+</li>
+</ul>
+<p>你打开图表，看到价格碰到了布林带下轨，二话不说直接开多。</p>
+<p>理由是什么？“超卖了啊，价格触底反弹嘛。”</p>
+<p>然后价格继续跌，不但没反弹，还一路贴着下轨往下走，止损打了三次，账户净值掉了6%。</p>
+<p>你一脸懵：不是说碰到下轨就做多吗？</p>
+<p>不好意思，你从第一步就错了。布林带不是你以为的那种”高抛低吸”的震荡指标。它的本质是一个趋势型指标，被90%的散户当成了震荡工具来用。</p>
+<p>今天我们把这件事彻底讲清楚。</p>
+<h2 id="一、布林带到底是什么：均线加减两个标准差"><a href="#一、布林带到底是什么：均线加减两个标准差" class="headerlink" title="一、布林带到底是什么：均线加减两个标准差"></a>一、布林带到底是什么：均线加减两个标准差</h2><p>很多人用了好几年布林带，其实根本不知道这三条线是怎么算出来的。</p>
+<p>简单说：</p>
+<p>中轨，就是一根移动平均线。如果参数设的是20，中轨就是20周期的简单移动平均线（SMA20）。它代表的是价格的平均成本。</p>
+<p>上轨和下轨，是中轨向上和向下各加减两个标准差。</p>
+<p>标准差是什么？统计学概念。在正态分布下，两个标准差的范围能包含大约95%-97%的数据。</p>
+<p>翻译成人话就是：绝大多数时候，价格会在上轨和下轨之间波动。</p>
+<p>只有极少数情况（大约3%-5%的时间），价格会跑到轨道外面。</p>
+<p>听起来是不是很合理？“既然95%的价格在轨道里面，那碰到上轨就做空、碰到下轨就做多，不就赚钱了吗？”</p>
+<p>这就是90%散户的思维方式。也是90%散户亏钱的原因之一。</p>
+<p>布林带的本质是”价格波动的统计边界”，不是”价格该反转的信号线”。触轨不等于反转，偏离均值不等于回归。</p>
+<h2 id="二、为什么”碰轨就反做”是送钱行为"><a href="#二、为什么”碰轨就反做”是送钱行为" class="headerlink" title="二、为什么”碰轨就反做”是送钱行为"></a>二、为什么”碰轨就反做”是送钱行为</h2><p>我们来做一个简单的思想实验。</p>
+<p>假设你现在在一个强趋势的下跌行情中。价格一路下行，均线向下倾斜，下轨不断走低。</p>
+<p>这时候价格”碰到了下轨”，按照你的”高抛低吸”逻辑，该做多了对吧？</p>
+<p>但问题是：在趋势行情中，价格可以沿着下轨一路贴着走。不是碰一下就弹回来，而是贴着不放。</p>
+<p>为什么？因为趋势的动能在持续释放，每一根K线都在重新计算标准差，下轨也在跟着移动。你以为价格”到了底部”，其实底部在不断下移。</p>
+<p>百萬Eric做过一个实测，用布林带策略连续操作100次。规则是：</p>
+<ul>
+<li><p>EMA200判断大方向</p>
+</li>
+<li><p>价格回撤到下轨做多、反弹到上轨做空</p>
+</li>
+<li><p>盈亏比1.5:1</p>
+</li>
+<li><p>每笔止损1%</p>
+</li>
+</ul>
+<p>100次交易下来的结果是什么？</p>
+<p>基本不亏不赚，略有微利。远远达不到”稳定盈利”的标准。</p>
+<p>而且在实测过程中，能明显感受到很多开仓位置不合理，有些刚好被止损打掉，有些信号明显是假的。</p>
+<p>这说明什么？单纯依赖布林带的”触轨反做”策略，根本不具备稳定盈利的能力。</p>
+<p>你如果在趋势行情中用震荡思维做布林带，相当于在高速公路上横穿马路，理论上你有可能安全通过，但概率不站在你这边。</p>
+<h2 id="三、布林带真正有用的地方：发散和收口"><a href="#三、布林带真正有用的地方：发散和收口" class="headerlink" title="三、布林带真正有用的地方：发散和收口"></a>三、布林带真正有用的地方：发散和收口</h2><p>既然”碰轨反做”不靠谱，那布林带到底怎么用？</p>
+<p>答案是：观察布林带的发散和收口，判断波动率的变化。</p>
+<p>路肖南在他的布林带详解中反复强调：布林带的分类是趋势型指标，不是震荡型指标。它最核心的功能是帮你识别市场波动率的变化。</p>
+<p>什么是发散？</p>
+<p>当价格开始大幅运动的时候，上轨往上走，下轨往下走，整个布林带像一个喇叭口一样张开。这就是发散。</p>
+<p>发散意味着什么？市场波动率突然增大了。一段新的趋势行情可能正在启动。</p>
+<p>注意一个关键细节：即使价格是往下跌的，上轨也会往上走。 很多人对此感到困惑，“价格在跌，上轨怎么反而往上走了？”</p>
+<p>因为标准差是对称的。价格波动幅度增大，向上和向下的偏差都会增大。上轨往上扩张，下轨往下扩张，这是数学上的必然结果。</p>
+<p>布林带发散 &#x3D; 波动率突增 &#x3D; 可能有新趋势启动。收口 &#x3D; 波动率收缩 &#x3D; 市场在积蓄能量。</p>
+<p>什么是收口？</p>
+<p>当行情从大幅波动转入盘整的时候，上轨和下轨开始往中间收拢，整个布林带变得越来越窄。这就是收口。</p>
+<p>收口意味着什么？市场正在调整，波动率降到了很低的水平。能量在积蓄。</p>
+<p>收口到极致的时候，一般预示着即将出现一波大行情。但方向是不确定的，可能向上突破，也可能向下破位。布林带本身不能告诉你方向，你需要结合其他工具来判断。</p>
+<p>这才是布林带最有价值的用法：通过发散和收口的交替，识别行情的”运行阶段”和”调整阶段”。</p>
+<p>发散 &#x3D; 行情在走。 收口 &#x3D; 行情在歇。</p>
+<p>你把发散当做入场的参考窗口，把收口当做等待和观望的信号，配合趋势判断工具一起使用，这比”碰轨反做”有用一万倍。</p>
+<h2 id="四、中轨才是核心：均线的作用一个不少"><a href="#四、中轨才是核心：均线的作用一个不少" class="headerlink" title="四、中轨才是核心：均线的作用一个不少"></a>四、中轨才是核心：均线的作用一个不少</h2><p>很多人只盯着上轨和下轨看，反而忽略了布林带最重要的一条线，中轨。</p>
+<p>中轨就是均线。</p>
+<p>均线能做的事情，中轨全都能做：</p>
+<p>判断方向。 中轨朝上倾斜，说明趋势偏多。中轨朝下倾斜，说明趋势偏空。中轨走平，说明行情在盘整。</p>
+<p>充当动态支撑阻力。 在上升趋势中，价格经常回踩中轨后继续上涨。中轨起到了动态支撑的作用。反之亦然。</p>
+<p>趋势跟踪的参考线。 如果你持有多头仓位，只要价格不收破中轨（收盘价不跌破），就可以继续持有。一旦收破中轨，考虑减仓或平仓。</p>
+<p>路肖南的说法是：不收破中轨就一直持有，这是趋势跟踪的一种主要方式。</p>
+<p>你看，当你用中轨来做趋势跟踪的时候，布林带的使用方式就彻底变了，从”高抛低吸”变成了”顺势持仓”。</p>
+<p>这两种思维模式的差距，不是一条线的距离，是亏损和盈利的距离。</p>
+<p>你用布林带上下轨来做反向交易，本质是震荡思维。你用中轨来做顺势持仓，本质是趋势思维。同一个指标，两种用法，两种结果。</p>
+<h2 id="五、双布林和三布林：给均线策略加一层维度"><a href="#五、双布林和三布林：给均线策略加一层维度" class="headerlink" title="五、双布林和三布林：给均线策略加一层维度"></a>五、双布林和三布林：给均线策略加一层维度</h2><p>如果一条布林带能给你趋势方向和波动率信息，那两条呢？</p>
+<p>路肖南提到了一个进阶用法：双布林通道。</p>
+<p>怎么做？在图表上叠加两条不同参数的布林带。比如一条是20周期、2倍标准差的标准布林带，另一条是20周期、1倍标准差的窄布林带。</p>
+<p>这时候你会看到四条轨道线（两个上轨、两个下轨）和两条中轨。</p>
+<p>两条中轨之间就可以产生类似均线交叉的信号，金叉和死叉。当短周期中轨上穿长周期中轨的时候，可以视为多头信号；反之为空头信号。</p>
+<p>三布林也是同理。你可以叠加三条不同参数的布林带，形成一个更完整的”波动率层级”体系：</p>
+<ul>
+<li><p>最外层：大波动区间，价格走到这里说明波动极端</p>
+</li>
+<li><p>中间层：正常波动区间</p>
+</li>
+<li><p>最内层：低波动区间，价格缩在这里说明市场异常平静</p>
+</li>
+</ul>
+<p>双布林的核心价值不是告诉你买卖点，而是让你更精确地判断波动率处于什么阶段。</p>
+<p>收口到最窄、三层轨道几乎重合的时候，就像弹簧被压到极致，后面大概率有一波大行情。至于方向，你还是需要结合其他方式判断。</p>
+<h2 id="六、正确使用布林带的四条原则"><a href="#六、正确使用布林带的四条原则" class="headerlink" title="六、正确使用布林带的四条原则"></a>六、正确使用布林带的四条原则</h2><p>说了这么多，总结一下布林带的正确打开方式：</p>
+<p>原则一：先判断趋势，再用布林带。</p>
+<p>不要拿起布林带就做。先用其他方式判断大方向，是多头趋势还是空头趋势？是运行阶段还是调整阶段？在大方向确认的前提下，再用布林带辅助操作。</p>
+<p>原则二：趋势中只做一个方向。</p>
+<p>如果你判断行情是多头，那布林带的正确用法是：逢低买入（价格回到下轨附近+反转形态），但不逢高卖出。 只在顺势方向上使用布林带的触轨信号，这才是趋势型指标的正确用法。</p>
+<p>路肖南的原话是：在看多的时候，价格触及下轨我买入，但触及上轨我不卖出。这种方式虽然也在用上下轨，但本质是顺势思维，不是震荡思维。</p>
+<p>原则三：永远不要只看布林带一个指标。</p>
+<p>任何一个指标，如果你只依赖它做交易，大概率会亏钱。布林带需要和K线形态、支撑阻力位、其他确认信号配合使用。</p>
+<p>比如：价格触及下轨的同时，恰好也在一个重要支撑位上，同时出现了看涨吞没形态，你的其他判断方式也指向多头，多重共振的条件下入场，概率才站在你这边。</p>
+<p>原则四：用发散&#x2F;收口判断阶段，用中轨做持仓管理。</p>
+<p>这是布林带最有实战价值的两个功能：</p>
+<ul>
+<li><p>发散 &#x3D; 趋势行情正在进行中</p>
+</li>
+<li><p>收口 &#x3D; 盘整阶段，等待方向选择</p>
+</li>
+<li><p>中轨 &#x3D; 动态支撑阻力 + 持仓基准线</p>
+</li>
+</ul>
+<p>做到这四条，你对布林带的理解就已经超过了市场上90%的交易者。</p>
+<p>不是布林带不好用，是绝大多数人的用法从根上就错了。把震荡工具的思维套在趋势指标上，不亏钱才奇怪。</p>
+<h2 id="七、布林带在不同市场的表现差异"><a href="#七、布林带在不同市场的表现差异" class="headerlink" title="七、布林带在不同市场的表现差异"></a>七、布林带在不同市场的表现差异</h2><p>在实际运用中，布林带在不同市场和不同时间框架上的表现差异是巨大的。</p>
+<p>在外汇市场上： 外汇市场的波动率相对稳定，布林带的发散和收口信号比较可靠。一段盘整之后的收口，往往确实预示着即将出现的方向性突破。但外汇市场经常出现”假突破”，价格冲出布林带外之后迅速回收，诱骗了一批追单者。</p>
+<p>在加密市场上： 波动率极高，布林带的上下轨经常被突破。在这种市场里，“价格超出布林带”不是什么稀罕事，可能三天两头都在发生。如果你机械地按照”超出上轨就做空”的逻辑来操作，你会被连续止损到怀疑人生。加密市场更适合用布林带的发散信号来确认动能方向，而不是用触轨信号来做反向操作。</p>
+<p>在A股市场上： 由于T+1制度和涨跌停板的限制，布林带的表现也有特殊性。涨停板会让价格”钉”在上轨上，这时候如果你认为”碰上轨了该做空”，你会亏得很惨。A股的布林带使用更依赖于中轨的支撑阻力作用，以及收口后的突破方向选择。</p>
+<p>时间框架的影响也很大。 在1分钟、5分钟这种超短线级别上，布林带的噪音非常多，发散和收口的信号不太可靠。但在4小时、日线级别上，布林带的结构信息就有参考价值了，因为更大级别的波动率变化更有意义。</p>
+<p>所以不要以为”学会了布林带就能走遍天下”。同一个指标，在不同市场、不同级别上的有效性完全不同。你需要在自己关注的市场和时间框架上做充分的回测验证。</p>
+<h2 id="八、一个实用的布林带组合策略思路"><a href="#八、一个实用的布林带组合策略思路" class="headerlink" title="八、一个实用的布林带组合策略思路"></a>八、一个实用的布林带组合策略思路</h2><p>最后给一个可以实际执行的思路，不是让你直接执行，而是给你一个方向去做测试和验证。</p>
+<p>步骤一： 用日线级别的EMA200判断大方向。价格在EMA200上方，只考虑做多；价格在EMA200下方，只考虑做空。这一步解决了”方向”的问题。</p>
+<p>步骤二： 用布林带的收口判断”等待时机”。当布林带极度收口的时候，标记为”准备区”，意味着一波行情即将启动。</p>
+<p>步骤三： 用突破收口后的第一根方向性K线确认入场。如果大方向是多头，收口后价格向上突破中轨并伴随着布林带开始发散，这就是入场信号。</p>
+<p>步骤四： 止损放在收口区间的另一侧（如果做多，止损放在收口区间的低点下方）。</p>
+<p>步骤五： 持仓管理用中轨。价格不收破中轨就持有，收破中轨就平仓。</p>
+<p>这个思路把布林带的三个核心功能都用上了：收口判断时机、发散确认动能、中轨管理持仓。而且全程是顺势的，没有任何”碰轨反做”的逆势操作。</p>
+<p>这只是一个思路框架。具体的参数（布林带周期、标准差倍数、EMA周期等）需要你在自己关注的品种上做大量的回测才能确定。</p>
+<h2 id="九、为什么散户总把趋势指标当震荡指标用"><a href="#九、为什么散户总把趋势指标当震荡指标用" class="headerlink" title="九、为什么散户总把趋势指标当震荡指标用"></a>九、为什么散户总把趋势指标当震荡指标用</h2><p>最后聊聊一个底层问题：为什么这么多人会犯这个错误？</p>
+<p>答案是：人类天然喜欢”均值回归”的思维方式。</p>
+<p>心理学上有一个概念叫”锚定效应”，当你看到价格已经涨了很多，本能反应就是”该跌了”。当你看到价格跌了很多，本能反应就是”该涨了”。</p>
+<p>布林带的上下轨恰好给了你一个视觉上的”边界”，让你觉得”到了边界就该回来了”。这完美迎合了你的均值回归直觉。</p>
+<p>但市场不是弹簧。价格不会因为到了某个统计边界就必然反弹。</p>
+<p>趋势的本质是什么？是一个方向上的力量持续大于另一个方向。在这种力量失衡的状态下，价格会持续朝一个方向走，直到力量对比发生变化。</p>
+<p>你用布林带的上下轨做反向交易，本质上是在对抗趋势。对抗趋势的结果，绝大多数时候都是被碾压。</p>
+<p>所以下次当你看到价格碰到布林带上轨的时候，不要本能地想做空。先问自己几个问题：</p>
+<ul>
+<li><p>现在是趋势行情还是盘整行情？</p>
+</li>
+<li><p>布林带是在发散还是在收口？</p>
+</li>
+<li><p>中轨的方向是朝上还是朝下？</p>
+</li>
+<li><p>有没有其他信号配合？</p>
+</li>
+</ul>
+<p>想清楚这些问题，你的交易决策质量会有质的飞跃。</p>
+<p>写在最后</p>
+<p>布林带是一个好指标。Bollinger先生发明它的初衷，是帮助交易者理解价格的波动范围和波动节奏。</p>
+<p>但好工具用错了方法，比没有工具更危险，因为它给了你一种”有理有据”的错觉，让你在错误的方向上越走越远。</p>
+<p>把布林带从”震荡指标”的框架里拿出来，放回”趋势+波动率”的框架里去理解，你会发现它的价值比你想象的大得多。</p>
+<p>免责声明：本文仅为个人交易认知分享，不构成任何投资建议。交易有风险，入市须谨慎。任何交易决策均应基于您自身的判断和风险承受能力。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="支撑阻力识别练习"><a href="#支撑阻力识别练习" class="headerlink" title="支撑阻力识别练习"></a>支撑阻力识别练习</h3><p>随机给你一段真实行情，先画你的关键位，再看它后面到底怎么走</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>布林带和 SAR 怎么选</p>
+<p>布林带判断现在是什么状态，SAR 在趋势确立后跟踪出场，不是二选一，是用在不同环节。但两者有同一个前提：先判断行情类型，再决定用不用。</p>
+<p>止损猎杀的完整机制</p>
+<p>积累、试探、扫荡、回归。四个阶段走完往往只要一两根 K 线。但插针发生的那一刻，猎杀和真跌破长得一模一样，所以正确的做法不是当场判断，是等三根看收盘。</p>
+<p>三种止损与一个时间维度</p>
+<p>结构止损逻辑最清楚，均线止损适合沿均线的行情，ATR 止损适合没有结构参考的时候。另外还有一个被忽略的维度：时间。拿了很久没动，也该走。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="4种不同的交易策略：方向与波动的策略矩阵"><a href="#4种不同的交易策略：方向与波动的策略矩阵" class="headerlink" title="4种不同的交易策略：方向与波动的策略矩阵"></a>4种不同的交易策略：方向与波动的策略矩阵</h3><p>大多数散户只会用一种策略，然后在所有市场状态下硬套。趋势市用趋势策略，这没错；但震荡市还用趋势策略，就是在白白送钱。 问题不是你的策略不好，是你搞不清楚当前市场应该用哪种策略。 引子 我见过太多这样的交易者。 他们学了趋势跟踪，每次看到行情起来都追进去，结果十次有七次是在追高点；或者他们学了区间交易，结果碰到真正的单边行情，在阻力位做空被止损扫掉，再做再被扫。 他们不</p>
+<h3 id="突破交易：如何分辨真突破和假突破"><a href="#突破交易：如何分辨真突破和假突破" class="headerlink" title="突破交易：如何分辨真突破和假突破"></a>突破交易：如何分辨真突破和假突破</h3><p>价格突破了关键阻力位，你兴奋地追进去。结果价格短暂冲高后迅速回落，止损被打，你刚出局它又开始涨。这种假突破的痛，经历过一次就够你记一辈子。但更痛的是，你下次看到突破，不敢进了，然后错过了真正的大行情。 突破交易的吸引力和陷阱 突破交易的逻辑很清晰：当价格突破某个关键位置，伴随资金涌入，市场进入新的趋势阶段。如果趋势成立，早期跟进的交易者能在短时间内获取丰厚利润。 但市场不会让你这</p>
+<h3 id="均线的真正价值：别再迷信金叉死叉了"><a href="#均线的真正价值：别再迷信金叉死叉了" class="headerlink" title="均线的真正价值：别再迷信金叉死叉了"></a>均线的真正价值：别再迷信金叉死叉了</h3><p>均线上做多，均线下做空。金叉买入，死叉卖出。你在无数个教学视频里听过这句话。你也照着做了。结果呢？趋势行情赚了一波，震荡行情来回被扫，一年下来账户几乎没变。均线不是没用，而是你把一个趋势过滤器当成了交易信号器。 均线最大的优点，被你当成了缺点 新手对均线最大的不满是什么？太慢了。 等均线给出信号的时候，行情已经走了一大截。你觉得自己总是慢半拍，于是把均线周期调短，从</p>
+<h3 id="筹码积累：机构建仓的4个阶段你看懂了吗"><a href="#筹码积累：机构建仓的4个阶段你看懂了吗" class="headerlink" title="筹码积累：机构建仓的4个阶段你看懂了吗"></a>筹码积累：机构建仓的4个阶段你看懂了吗</h3><p>筹码积累：机构建仓的4个阶段你看懂了吗 你有没有遇到过这种行情，一只股票在底部横盘了好几个月，突然有一天爆发式拉升，等你反应过来想追的时候，已经涨了30%以上？ 然后你回头去看K线图，会发现在横盘期间其实有很多蛛丝马迹。只是当时你看不懂，或者根本没注意。 这些蛛丝马迹，就是机构建仓留下的痕迹。 不管机构多聪明，只要它想在市场上建立大量头寸，就必须经历一个筹码积累的过程。这个过程无法</p>
+<h3 id="区间套：顶级操盘手买在起爆点的秘密"><a href="#区间套：顶级操盘手买在起爆点的秘密" class="headerlink" title="区间套：顶级操盘手买在起爆点的秘密"></a>区间套：顶级操盘手买在起爆点的秘密</h3><p>这里有个底，有个底，还有个底，但到底是真的底部，还是深不见底？你不能靠猜，更不能靠感觉。你需要一套科学的方法来判断当前的下跌是否已经到了终点。如果你看过我们的视频，这篇文章会帮你把区间套的底层逻辑和实操步骤彻底吃透。 一、深不见底，散户抄底的噩梦 做交易但凡有点基本常识的人都知道一个词：深不见底。 散户最喜欢干的事情就是抄底。价格跌了20%，觉得差不多到底了，冲进去。跌了30%，加</p>
+<h3 id="Pinbar信号之王：一根K线看穿主力意图"><a href="#Pinbar信号之王：一根K线看穿主力意图" class="headerlink" title="Pinbar信号之王：一根K线看穿主力意图"></a>Pinbar信号之王：一根K线看穿主力意图</h3><p>看到教科书级别的入场信号，冲进去，止损被打掉，然后行情一飞冲天。问题不在信号本身，在你用错了位置。Pinbar是K线世界里最简单也最致命的信号，前提是你知道在哪里用它，以及怎么用它。如果你看过我们的视频，这篇文章会帮你把Pinbar的完整战法彻底吃透。 一、Pinbar是什么？一场多空激战的缩影 Pinbar的核心特征极其简单：实体很小，影线很长。 具体标准：影线长度必须是实体的两倍以</p>
+<p>配套免费工具</p>
+<p>支撑阻力识别练习</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/K%E7%BA%BF/" rel="tag"># K线</a>
+              <a href="/tags/%E4%BB%93%E4%BD%8D%E7%AE%A1%E7%90%86/" rel="tag"># 仓位管理</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260224-bull-market-loss/" rel="prev" title="为什么80%的人在牛市中亏钱">
+                  <i class="fa fa-angle-left"></i> 为什么80%的人在牛市中亏钱
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260224-big-small-cycle/" rel="next" title="多周期共振怎么做：大周期定方向、小周期找买点的三步实操法">
+                  多周期共振怎么做：大周期定方向、小周期找买点的三步实操法 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

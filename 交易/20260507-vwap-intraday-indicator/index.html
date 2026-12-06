@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;vwap-intraday-indicator&#x2F;   一、VWAP 是什么，在图上怎么看  在图上怎么读这条线  二、VWAP 为什么是机构日内的核心参考  原因 1：VWAP 是机构的”考核基准”  原因 2：成交量加权反映”真实成本”  原因 3：日内重置带来”清晰的参考”  原因 4：VWAP 是大资金的”博">
+<meta property="og:type" content="article">
+<meta property="og:title" content="VWAP 怎么看、怎么用：日内交易的成本基准线">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260507-vwap-intraday-indicator/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;vwap-intraday-indicator&#x2F;   一、VWAP 是什么，在图上怎么看  在图上怎么读这条线  二、VWAP 为什么是机构日内的核心参考  原因 1：VWAP 是机构的”考核基准”  原因 2：成交量加权反映”真实成本”  原因 3：日内重置带来”清晰的参考”  原因 4：VWAP 是大资金的”博">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-05-07T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.833Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="K线">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="均线">
+<meta property="article:tag" content="趋势交易">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260507-vwap-intraday-indicator/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260507-vwap-intraday-indicator/","path":"交易/20260507-vwap-intraday-indicator/","title":"VWAP 怎么看、怎么用：日内交易的成本基准线"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>VWAP 怎么看、怎么用：日内交易的成本基准线 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81VWAP-%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%8C%E5%9C%A8%E5%9B%BE%E4%B8%8A%E6%80%8E%E4%B9%88%E7%9C%8B"><span class="nav-number">1.</span> <span class="nav-text">一、VWAP 是什么，在图上怎么看</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9C%A8%E5%9B%BE%E4%B8%8A%E6%80%8E%E4%B9%88%E8%AF%BB%E8%BF%99%E6%9D%A1%E7%BA%BF"><span class="nav-number">1.1.</span> <span class="nav-text">在图上怎么读这条线</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81VWAP-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E6%9C%BA%E6%9E%84%E6%97%A5%E5%86%85%E7%9A%84%E6%A0%B8%E5%BF%83%E5%8F%82%E8%80%83"><span class="nav-number">2.</span> <span class="nav-text">二、VWAP 为什么是机构日内的核心参考</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8E%9F%E5%9B%A0-1%EF%BC%9AVWAP-%E6%98%AF%E6%9C%BA%E6%9E%84%E7%9A%84%E2%80%9D%E8%80%83%E6%A0%B8%E5%9F%BA%E5%87%86%E2%80%9D"><span class="nav-number">2.1.</span> <span class="nav-text">原因 1：VWAP 是机构的”考核基准”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8E%9F%E5%9B%A0-2%EF%BC%9A%E6%88%90%E4%BA%A4%E9%87%8F%E5%8A%A0%E6%9D%83%E5%8F%8D%E6%98%A0%E2%80%9D%E7%9C%9F%E5%AE%9E%E6%88%90%E6%9C%AC%E2%80%9D"><span class="nav-number">2.2.</span> <span class="nav-text">原因 2：成交量加权反映”真实成本”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8E%9F%E5%9B%A0-3%EF%BC%9A%E6%97%A5%E5%86%85%E9%87%8D%E7%BD%AE%E5%B8%A6%E6%9D%A5%E2%80%9D%E6%B8%85%E6%99%B0%E7%9A%84%E5%8F%82%E8%80%83%E2%80%9D"><span class="nav-number">2.3.</span> <span class="nav-text">原因 3：日内重置带来”清晰的参考”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8E%9F%E5%9B%A0-4%EF%BC%9AVWAP-%E6%98%AF%E5%A4%A7%E8%B5%84%E9%87%91%E7%9A%84%E2%80%9D%E5%8D%9A%E5%BC%88%E4%B8%AD%E7%BA%BF%E2%80%9D"><span class="nav-number">2.4.</span> <span class="nav-text">原因 4：VWAP 是大资金的”博弈中线”</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81VWAP-%E5%81%8F%E7%A6%BB%E5%BA%A6%EF%BC%9A%E6%97%A5%E5%86%85%E6%9C%80%E5%BC%BA%E6%AD%A2%E7%9B%88%E4%BF%A1%E5%8F%B7"><span class="nav-number">3.</span> <span class="nav-text">三、VWAP 偏离度：日内最强止盈信号</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF-VWAP-%E5%81%8F%E7%A6%BB%E5%BA%A6"><span class="nav-number">3.1.</span> <span class="nav-text">什么是 VWAP 偏离度</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%81%8F%E7%A6%BB%E5%BA%A6%E7%9A%84%E6%A0%B8%E5%BF%83%E8%A7%84%E5%BE%8B"><span class="nav-number">3.2.</span> <span class="nav-text">偏离度的核心规律</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E4%B8%AA%E5%AE%8C%E6%95%B4%E6%A1%88%E4%BE%8B"><span class="nav-number">3.3.</span> <span class="nav-text">一个完整案例</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81VWAP-%E5%9C%A8%E4%B8%8D%E5%90%8C%E8%A1%8C%E6%83%85%E4%B8%8B%E7%9A%84%E2%80%9D%E4%B8%A4%E5%89%AF%E9%9D%A2%E5%AD%94%E2%80%9D"><span class="nav-number">4.</span> <span class="nav-text">四、VWAP 在不同行情下的”两副面孔”</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9C%87%E8%8D%A1%E6%97%A5%EF%BC%9AVWAP-%E6%98%AF%E2%80%9D%E7%A3%81%E9%93%81%E2%80%9D"><span class="nav-number">4.1.</span> <span class="nav-text">震荡日：VWAP 是”磁铁”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B6%8B%E5%8A%BF%E6%97%A5%EF%BC%9AVWAP-%E6%98%AF%E2%80%9D%E6%94%AF%E6%92%91-%E9%98%BB%E5%8A%9B%E2%80%9D"><span class="nav-number">4.2.</span> <span class="nav-text">趋势日：VWAP 是”支撑&#x2F;阻力”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%80%8E%E4%B9%88%E5%8C%BA%E5%88%86%E9%9C%87%E8%8D%A1%E6%97%A5-vs-%E8%B6%8B%E5%8A%BF%E6%97%A5"><span class="nav-number">4.3.</span> <span class="nav-text">怎么区分震荡日 vs 趋势日</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81VWAP-vs-MA20%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88-VWAP-%E6%9B%B4%E9%80%82%E5%90%88%E6%97%A5%E5%86%85"><span class="nav-number">5.</span> <span class="nav-text">五、VWAP vs MA20：为什么 VWAP 更适合日内</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9E%E6%88%98%E6%8E%A8%E8%8D%90%E7%BB%84%E5%90%88"><span class="nav-number">5.1.</span> <span class="nav-text">实战推荐组合</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81VWAP-%E7%9A%84-4-%E4%B8%AA%E5%B8%B8%E8%A7%81%E4%BD%BF%E7%94%A8%E8%AF%AF%E5%8C%BA"><span class="nav-number">6.</span> <span class="nav-text">六、VWAP 的 4 个常见使用误区</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%AF%E5%8C%BA-1%EF%BC%9A%E6%8A%8A-VWAP-%E5%BD%93%E8%B6%8B%E5%8A%BF%E7%BA%BF%E7%94%A8"><span class="nav-number">6.1.</span> <span class="nav-text">误区 1：把 VWAP 当趋势线用</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%AF%E5%8C%BA-2%EF%BC%9A%E8%B7%A8%E6%97%A5%E7%B4%AF%E7%A7%AF-VWAP"><span class="nav-number">6.2.</span> <span class="nav-text">误区 2：跨日累积 VWAP</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%AF%E5%8C%BA-3%EF%BC%9A%E7%94%A8-VWAP-%E5%81%9A%E8%BF%9B%E5%9C%BA"><span class="nav-number">6.3.</span> <span class="nav-text">误区 3：用 VWAP 做进场</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%AF%E5%8C%BA-4%EF%BC%9A%E5%81%8F%E7%A6%BB%E5%BA%A6%E7%9C%8B%E7%BB%9D%E5%AF%B9%E7%99%BE%E5%88%86%E6%AF%94"><span class="nav-number">6.4.</span> <span class="nav-text">误区 4：偏离度看绝对百分比</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%813-%E6%AD%A5%E6%8A%8A-VWAP-%E5%8A%A0%E5%85%A5%E4%BD%A0%E7%9A%84%E6%97%A5%E5%86%85%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F"><span class="nav-number">7.</span> <span class="nav-text">七、3 步把 VWAP 加入你的日内交易系统</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-1-%E6%AD%A5%EF%BC%9A%E5%9B%BE%E8%A1%A8%E8%AE%BE%E7%BD%AE"><span class="nav-number">7.1.</span> <span class="nav-text">第 1 步：图表设置</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-2-%E6%AD%A5%EF%BC%9A%E5%BC%80%E7%9B%98-30-%E5%88%86%E9%92%9F%E5%88%A4%E6%96%AD%E8%A1%8C%E6%83%85%E7%B1%BB%E5%9E%8B"><span class="nav-number">7.2.</span> <span class="nav-text">第 2 步：开盘 30 分钟判断行情类型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-3-%E6%AD%A5%EF%BC%9A%E6%AD%A2%E7%9B%88%E4%BF%A1%E5%8F%B7%E7%BB%91%E5%AE%9A-VWAP-%E5%81%8F%E7%A6%BB%E5%BA%A6"><span class="nav-number">7.3.</span> <span class="nav-text">第 3 步：止盈信号绑定 VWAP 偏离度</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">8.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E8%AF%86%E5%88%AB%E7%BB%83%E4%B9%A0"><span class="nav-number">8.1.</span> <span class="nav-text">支撑阻力识别练习</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">8.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">9.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#5-%E5%88%86%E9%92%9F-K-%E7%BA%BF%E6%80%8E%E4%B9%88%E7%9C%8B%EF%BC%9A%E6%97%A5%E5%86%85-4-%E7%A7%8D%E5%B8%B8%E8%A7%81%E6%88%98%E6%B3%95%E3%80%813-%E4%B8%AA%E4%BA%A4%E6%98%93%E6%97%B6%E6%AE%B5%E4%B8%8E%E8%BF%87%E6%BB%A4%E8%A7%84%E5%88%99"><span class="nav-number">9.1.</span> <span class="nav-text">5 分钟 K 线怎么看：日内 4 种常见战法、3 个交易时段与过滤规则</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#VWAP-%E6%8C%87%E6%A0%87%E6%80%8E%E4%B9%88%E7%94%A8%EF%BC%9A%E6%9C%BA%E6%9E%84%E5%9D%87%E4%BB%B7%E7%BA%BF%E7%9A%84-5-%E7%A7%8D%E6%97%A5%E5%86%85%E5%AE%9E%E6%88%98%E7%94%A8%E6%B3%95%E4%B8%8E%E5%81%87%E7%AA%81%E7%A0%B4%E8%BF%87%E6%BB%A4"><span class="nav-number">9.2.</span> <span class="nav-text">VWAP 指标怎么用：机构均价线的 5 种日内实战用法与假突破过滤</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B0%E6%89%8B%E6%9C%80%E5%B0%91%E8%A6%81%E6%8E%8C%E6%8F%A1%E5%93%AA%E5%87%A0%E4%B8%AA%E6%8C%87%E6%A0%87%EF%BC%9A%E4%B8%A4%E4%B8%AA%E5%BF%85%E4%BF%AE%E4%B8%80%E6%8A%8A%E5%B0%BA%E5%AD%90%EF%BC%8C%E5%85%B6%E4%BD%99%E5%85%A8%E9%83%A8%E5%85%B3%E6%8E%89"><span class="nav-number">9.3.</span> <span class="nav-text">新手最少要掌握哪几个指标：两个必修一把尺子，其余全部关掉</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A3%B8K-%E6%88%90%E4%BA%A4%E9%87%8F%EF%BC%9A%E6%9C%BA%E6%9E%84%E6%8E%A7%E7%9B%98%E7%9A%84%E7%97%95%E8%BF%B9%E6%80%8E%E4%B9%88%E7%9C%8B"><span class="nav-number">9.4.</span> <span class="nav-text">裸K+成交量：机构控盘的痕迹怎么看</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%88%86%E6%97%B6%E5%9B%BE%E6%80%8E%E4%B9%88%E7%9C%8B%EF%BC%9A%E7%99%BD%E7%BA%BF%E5%8E%8B%E4%B8%8D%E5%8E%8B%E5%BE%97%E4%BD%8F%E5%9D%87%E4%BB%B7%E7%BA%BF%EF%BC%8C%E9%87%8F%E5%A0%86%E5%9C%A8%E5%BC%80%E7%9B%98%E8%BF%98%E6%98%AF%E5%B0%BE%E7%9B%98"><span class="nav-number">9.5.</span> <span class="nav-text">分时图怎么看：白线压不压得住均价线，量堆在开盘还是尾盘</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF%E6%8C%81%E4%BB%93%E9%87%8F%EF%BC%8C%E5%92%8C%E6%88%90%E4%BA%A4%E9%87%8F%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%EF%BC%9A%E4%B8%80%E5%BC%A0%E5%9B%9B%E8%B1%A1%E9%99%90%E8%A1%A8%E8%AF%BB%E6%87%82%E5%A2%9E%E4%BB%93%E5%87%8F%E4%BB%93"><span class="nav-number">9.6.</span> <span class="nav-text">什么是持仓量，和成交量有什么区别：一张四象限表读懂增仓减仓</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260507-vwap-intraday-indicator/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="VWAP 怎么看、怎么用：日内交易的成本基准线 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          VWAP 怎么看、怎么用：日内交易的成本基准线
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-05-07 12:00:00" itemprop="dateCreated datePublished" datetime="2026-05-07T12:00:00+08:00">2026-05-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>6.5k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>6 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/vwap-intraday-indicator/">https://www.xtradingtime.com/articles/vwap-intraday-indicator/</a></p>
+</blockquote>
+<ul>
+<li><p>一、VWAP 是什么，在图上怎么看</p>
+</li>
+<li><p>在图上怎么读这条线</p>
+</li>
+<li><p>二、VWAP 为什么是机构日内的核心参考</p>
+</li>
+<li><p>原因 1：VWAP 是机构的”考核基准”</p>
+</li>
+<li><p>原因 2：成交量加权反映”真实成本”</p>
+</li>
+<li><p>原因 3：日内重置带来”清晰的参考”</p>
+</li>
+<li><p>原因 4：VWAP 是大资金的”博弈中线”</p>
+</li>
+<li><p>三、VWAP 偏离度：日内最强止盈信号</p>
+</li>
+<li><p>什么是 VWAP 偏离度</p>
+</li>
+<li><p>偏离度的核心规律</p>
+</li>
+<li><p>一个完整案例</p>
+</li>
+<li><p>四、VWAP 在不同行情下的”两副面孔”</p>
+</li>
+<li><p>震荡日：VWAP 是”磁铁”</p>
+</li>
+<li><p>趋势日：VWAP 是”支撑&#x2F;阻力”</p>
+</li>
+<li><p>怎么区分震荡日 vs 趋势日</p>
+</li>
+<li><p>五、VWAP vs MA20：为什么 VWAP 更适合日内</p>
+</li>
+<li><p>实战推荐组合</p>
+</li>
+<li><p>六、VWAP 的 4 个常见使用误区</p>
+</li>
+<li><p>误区 1：把 VWAP 当趋势线用</p>
+</li>
+<li><p>误区 2：跨日累积 VWAP</p>
+</li>
+<li><p>误区 3：用 VWAP 做进场</p>
+</li>
+<li><p>误区 4：偏离度看绝对百分比</p>
+</li>
+<li><p>七、3 步把 VWAP 加入你的日内交易系统</p>
+</li>
+<li><p>第 1 步：图表设置</p>
+</li>
+<li><p>第 2 步：开盘 30 分钟判断行情类型</p>
+</li>
+<li><p>第 3 步：止盈信号绑定 VWAP 偏离度</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>做空，方向做对了，趋势也一路向下，但你分两批止盈，平仓之后行情又跌了一大段，跌幅甚至跟你持仓期间一样多。这不是运气问题，是止盈系统的结构性缺陷。绝大多数交易者的止盈都在最优出场点前30-40%就平仓了，因为他们用的是”价格坐标”（斐波那契、布林带），不是”市场强度坐标”。机构日内交易用的是 VWAP（成交量加权平均价）。本文用一万字把 VWAP 讲透。</p>
+<h2 id="一、VWAP-是什么，在图上怎么看"><a href="#一、VWAP-是什么，在图上怎么看" class="headerlink" title="一、VWAP 是什么，在图上怎么看"></a>一、VWAP 是什么，在图上怎么看</h2><p>很多人听说过 VWAP，但说不清它和 MA20、MA50 的区别。</p>
+<p>来看准确定义：</p>
+<p>VWAP（Volume Weighted Average Price）&#x3D; 成交量加权平均价</p>
+<p>计算公式：每根 K 线的典型价格 × 该根 K 线成交量，累加除以总成交量</p>
+<p>典型价格 &#x3D; (最高价 + 最低价 + 收盘价) ÷ 3</p>
+<p>举个简单例子：</p>
+<ul>
+<li><p>第 1 根 5 分钟 K 线：典型价 100，成交量 1000 手</p>
+</li>
+<li><p>第 2 根 K 线：典型价 102，成交量 2000 手</p>
+</li>
+<li><p>第 3 根 K 线：典型价 101，成交量 500 手</p>
+</li>
+</ul>
+<p>VWAP &#x3D; (100×1000 + 102×2000 + 101×500) ÷ (1000+2000+500) &#x3D; 354500 ÷ 3500 ≈ 101.29</p>
+<p>关键差异 vs 普通均线：</p>
+<ul>
+<li><p>MA20：最近 20 根 K 线的收盘价简单平均</p>
+</li>
+<li><p>VWAP：从开盘到现在所有 K 线的典型价 × 成交量加权平均</p>
+</li>
+</ul>
+<p>VWAP 的本质是问一个问题：今天所有交易者的平均成本是多少？</p>
+<p>繁体地区把这件事问成「vwap怎麼看」，指的是同一件事：这条线在图上代表什么、该怎么读。</p>
+<h3 id="在图上怎么读这条线"><a href="#在图上怎么读这条线" class="headerlink" title="在图上怎么读这条线"></a>在图上怎么读这条线</h3><p>第一件事：它每天开盘重置。 这是 VWAP 和所有均线最根本的区别。今天的 VWAP 只用今天的数据算，昨天的不参与。所以开盘头几根K线的 VWAP 会很飘，成交量样本太少，一般要到开盘后半小时前后才稳定下来。这也意味着默认的日内 VWAP 只在日内周期上有意义，1 分钟到 30 分钟都行，挂到日线以上就失去了「今日基准」这个前提，退化成一条普通的加权均线。</p>
+<p>要在更大级别上用，得换成锚定 VWAP（Anchored VWAP）：不按自然日重置，而是由你指定一个起点，比如某根周线开盘、某个历史高点、某次消息发布的那一刻，从那里开始累计。它回答的问题变成「从那个事件到现在，进场的人平均成本在哪」。这是两个不同的工具，别把默认的日内 VWAP 直接拖到周线上看。大级别的用法见VWAP 配合 EMA144 与 EMA169 判断真假突破。</p>
+<p>第二件事：价格在它上方还是下方。 价格在 VWAP 上方，说明今天进场的人平均是浮盈的，多方占优；在下方则相反，今天买进去的人平均被套着。机构日内考核的就是成交均价能不能优于 VWAP，所以这条线附近往往有真实的买卖盘，不是画出来的支撑阻力。</p>
+<p>第三件事：标准差通道。 多数软件的 VWAP 可以叠加正负一倍和正负两倍标准差的通道。价格触到正负两倍标准差，通常已经是当日的偏离极限，继续同向走的动能大概率不足。这一条在后面第三节的偏离度里会展开。</p>
+<p>A股读者的一个混淆点： 分时图上那条黄线，也就是当日成交均价线，本质就是 VWAP。它等于当日累计成交额除以累计成交量，和 VWAP 的算法是同一个东西，只是券商软件不叫这个名字。所以你如果习惯看分时黄线，你其实已经在用 VWAP 了。</p>
+<h2 id="二、VWAP-为什么是机构日内的核心参考"><a href="#二、VWAP-为什么是机构日内的核心参考" class="headerlink" title="二、VWAP 为什么是机构日内的核心参考"></a>二、VWAP 为什么是机构日内的核心参考</h2><p>普通散户没听说过 VWAP，但所有大型机构（投行自营、对冲基金、高频做市商）都用 VWAP 做日内决策的基准线。</p>
+<p>为什么？来看 4 个核心原因：</p>
+<h3 id="原因-1：VWAP-是机构的”考核基准”"><a href="#原因-1：VWAP-是机构的”考核基准”" class="headerlink" title="原因 1：VWAP 是机构的”考核基准”"></a>原因 1：VWAP 是机构的”考核基准”</h3><p>机构的执行交易员（execution trader）每天的工作绩效用一个标准衡量：他的成交均价 vs 当日 VWAP。</p>
+<ul>
+<li><p>买入 → 成交均价低于 VWAP &#x3D; 干得好（买便宜了）</p>
+</li>
+<li><p>买入 → 成交均价高于 VWAP &#x3D; 干得不好（买贵了）</p>
+</li>
+<li><p>卖出 → 成交均价高于 VWAP &#x3D; 干得好</p>
+</li>
+<li><p>卖出 → 成交均价低于 VWAP &#x3D; 干得不好</p>
+</li>
+</ul>
+<p>这意味着每个执行交易员每天都在”对着 VWAP 做单”：买的时候等回踩到 VWAP 下方，卖的时候等反弹到 VWAP 上方。</p>
+<h3 id="原因-2：成交量加权反映”真实成本”"><a href="#原因-2：成交量加权反映”真实成本”" class="headerlink" title="原因 2：成交量加权反映”真实成本”"></a>原因 2：成交量加权反映”真实成本”</h3><p>为什么不用普通均线？因为普通均线没反映成交量。</p>
+<p>举个例子：</p>
+<ul>
+<li><p>早盘 9:30，价格 100，成交量 10000 手</p>
+</li>
+<li><p>上午 11:00，价格 101，成交量 100 手</p>
+</li>
+</ul>
+<p>简单均价：(100+101)&#x2F;2 &#x3D; 100.5。但实际上 99% 的交易发生在 100 附近，真正的”市场共识价”是 100，不是 100.5。</p>
+<p>VWAP 用成交量加权解决这个问题。它告诉你的是今天 99% 的钱实际成交在哪个价位附近。</p>
+<p>这个信息对机构的”建仓 &#x2F; 出货 &#x2F; 持仓”决策极其关键。</p>
+<h3 id="原因-3：日内重置带来”清晰的参考”"><a href="#原因-3：日内重置带来”清晰的参考”" class="headerlink" title="原因 3：日内重置带来”清晰的参考”"></a>原因 3：日内重置带来”清晰的参考”</h3><p>VWAP 在每个交易日开盘时重置（A 股 9:30 &#x2F; 美股 9:30 EST &#x2F; 加密 8:00 北京时间）。</p>
+<p>这意味着：</p>
+<ul>
+<li><p>每天的 VWAP 是从 0 开始累积的</p>
+</li>
+<li><p>早盘的 VWAP 受少量交易影响，敏感</p>
+</li>
+<li><p>中后盘的 VWAP 趋于稳定</p>
+</li>
+</ul>
+<p>对日内交易者来说：VWAP 是一个自带”今日参考线”属性的指标，不需要去判断它的有效性周期，今天就是今天的。</p>
+<h3 id="原因-4：VWAP-是大资金的”博弈中线”"><a href="#原因-4：VWAP-是大资金的”博弈中线”" class="headerlink" title="原因 4：VWAP 是大资金的”博弈中线”"></a>原因 4：VWAP 是大资金的”博弈中线”</h3><p>大资金做日内时，多头力量 &#x3D; 价格在 VWAP 上方的成交量占比 &gt; 50%，空头力量 &#x3D; 价格在 VWAP 下方的成交量占比 &gt; 50%。</p>
+<p>价格围绕 VWAP 反复波动的过程，本质上是多空双方在 VWAP 这条”中线”上反复争夺的过程。</p>
+<p>理解这一点，你就知道 VWAP 不是”一条均线”，是多空力量博弈的实时分界线。</p>
+<h2 id="三、VWAP-偏离度：日内最强止盈信号"><a href="#三、VWAP-偏离度：日内最强止盈信号" class="headerlink" title="三、VWAP 偏离度：日内最强止盈信号"></a>三、VWAP 偏离度：日内最强止盈信号</h2><p>懂了 VWAP 的本质，接下来讲它最值钱的用法：用 VWAP 偏离度做止盈信号。</p>
+<h3 id="什么是-VWAP-偏离度"><a href="#什么是-VWAP-偏离度" class="headerlink" title="什么是 VWAP 偏离度"></a>什么是 VWAP 偏离度</h3><p>价格距离 VWAP 的差距，用百分比或标准差表示。</p>
+<ul>
+<li><p>偏离度 +1% &#x3D; 价格在 VWAP 上方 1%</p>
+</li>
+<li><p>偏离度 -1% &#x3D; 价格在 VWAP 下方 1%</p>
+</li>
+</ul>
+<h3 id="偏离度的核心规律"><a href="#偏离度的核心规律" class="headerlink" title="偏离度的核心规律"></a>偏离度的核心规律</h3><p>价格不会永远偏离 VWAP，偏离越远，回归压力越大。</p>
+<p>这是 VWAP 偏离度的核心逻辑。市场的统计规律：</p>
+<p>用 VWAP 偏离度做止盈的核心逻辑：</p>
+<p>当价格大幅偏离 VWAP（达到 ±2σ 或以上），意味着多头&#x2F;空头力量已经被推到极致。这时即使趋势没结束，也大概率会有一段”回归 VWAP”的反向修正。这就是最优止盈点。</p>
+<h3 id="一个完整案例"><a href="#一个完整案例" class="headerlink" title="一个完整案例"></a>一个完整案例</h3><p>来看一笔做空 ES 期货的实战：</p>
+<p>进场背景：</p>
+<ul>
+<li><p>时间：纽约时间 9:50（开盘后 20 分钟）</p>
+</li>
+<li><p>价格：4180</p>
+</li>
+<li><p>当时 VWAP：4178</p>
+</li>
+<li><p>偏离度：+0.05%（接近 VWAP）</p>
+</li>
+<li><p>信号：ES 价格触及阻力区 4180-4185 + RSI 顶背离</p>
+</li>
+</ul>
+<p>进场做空：</p>
+<ul>
+<li><p>入场价：4180</p>
+</li>
+<li><p>止损：4188（前高之上）</p>
+</li>
+<li><p>传统目标（斐波 0.382）：4170</p>
+</li>
+</ul>
+<p>用 VWAP 偏离度做最优止盈：</p>
+<p>价格下跌过程中：</p>
+<ul>
+<li><p>4170：偏离度 -0.19%（正常）→ 持仓</p>
+</li>
+<li><p>4165：偏离度 -0.31%（接近 1σ）→ 第一批止盈 30%</p>
+</li>
+<li><p>4160：偏离度 -0.43%（达到 1.5σ）→ 第二批止盈 30%</p>
+</li>
+<li><p>4155：偏离度 -0.55%（达到 2σ）→ 最后一批止盈，全部出局</p>
+</li>
+</ul>
+<p>结果对比：</p>
+<ul>
+<li><p>传统斐波止盈（4170）：盈利 10 点</p>
+</li>
+<li><p>VWAP 偏离度止盈（4155-4160）：盈利 18-20 点</p>
+</li>
+</ul>
+<p>多吃了 80-100% 的利润，这就是 VWAP 偏离度的价值。</p>
+<h2 id="四、VWAP-在不同行情下的”两副面孔”"><a href="#四、VWAP-在不同行情下的”两副面孔”" class="headerlink" title="四、VWAP 在不同行情下的”两副面孔”"></a>四、VWAP 在不同行情下的”两副面孔”</h2><p>VWAP 在震荡日和趋势日表现完全不同。理解这一点是用好它的关键。</p>
+<h3 id="震荡日：VWAP-是”磁铁”"><a href="#震荡日：VWAP-是”磁铁”" class="headerlink" title="震荡日：VWAP 是”磁铁”"></a>震荡日：VWAP 是”磁铁”</h3><p>震荡日的特征：价格反复围绕 VWAP 上下波动，不形成单边趋势。</p>
+<p>VWAP 的作用：</p>
+<ul>
+<li><p>价格触及 VWAP 上方 1σ → 反向做空机会</p>
+</li>
+<li><p>价格触及 VWAP 下方 1σ → 反向做多机会</p>
+</li>
+<li><p>VWAP 本身是回归目标</p>
+</li>
+</ul>
+<p>实战策略：在震荡日，VWAP 偏离度 ±1σ 就是高胜率反转信号。配合 K 线确认，胜率可达 65-70%。</p>
+<h3 id="趋势日：VWAP-是”支撑-阻力”"><a href="#趋势日：VWAP-是”支撑-阻力”" class="headerlink" title="趋势日：VWAP 是”支撑&#x2F;阻力”"></a>趋势日：VWAP 是”支撑&#x2F;阻力”</h3><p>趋势日的特征：价格在 VWAP 一侧持续推进，回踩到 VWAP 后再次拉开。</p>
+<p>VWAP 的作用：</p>
+<ul>
+<li><p>上涨趋势日：VWAP 是动态支撑位，价格回踩 VWAP → 加仓做多机会</p>
+</li>
+<li><p>下跌趋势日：VWAP 是动态阻力位，价格反弹到 VWAP → 加仓做空机会</p>
+</li>
+</ul>
+<p>实战策略：在趋势日，反向做 VWAP 偏离度信号 &#x3D; 自杀。这时应该顺势 + VWAP 回踩加仓。</p>
+<h3 id="怎么区分震荡日-vs-趋势日"><a href="#怎么区分震荡日-vs-趋势日" class="headerlink" title="怎么区分震荡日 vs 趋势日"></a>怎么区分震荡日 vs 趋势日</h3><p>开盘后 30 分钟内的判断标准：</p>
+<p>判断错的代价极大：把趋势日当震荡日做反向 &#x3D; 反复止损；把震荡日当趋势日追突破 &#x3D; 假突破被收割。</p>
+<h2 id="五、VWAP-vs-MA20：为什么-VWAP-更适合日内"><a href="#五、VWAP-vs-MA20：为什么-VWAP-更适合日内" class="headerlink" title="五、VWAP vs MA20：为什么 VWAP 更适合日内"></a>五、VWAP vs MA20：为什么 VWAP 更适合日内</h2><p>很多人会说：“我用 MA20 也能判断日内方向，为什么要换 VWAP？”</p>
+<p>来看精确的对比：</p>
+<p>VWAP 的核心优势：</p>
+<ul>
+<li><p>反映真实成本：MA20 不知道哪根 K 线成交量大，VWAP 知道</p>
+</li>
+<li><p>当日重置：MA20 跨日，VWAP 每天清零，更适合”今天的决策”</p>
+</li>
+<li><p>机构基准：VWAP 是机构的考核线，跟着 VWAP &#x3D; 跟着机构</p>
+</li>
+<li><p>偏离度有概率分布：可以量化”什么时候偏离过头”，MA20 没有</p>
+</li>
+</ul>
+<h3 id="实战推荐组合"><a href="#实战推荐组合" class="headerlink" title="实战推荐组合"></a>实战推荐组合</h3><p>理想配置：</p>
+<ul>
+<li><p>主图：VWAP + ±1σ &#x2F; ±2σ 通道线</p>
+</li>
+<li><p>副图：成交量</p>
+</li>
+</ul>
+<p>不需要：MA20、MA50、布林带、KDJ、MACD（这些会和 VWAP 信息重复或冲突）</p>
+<p>简洁是日内交易的核心。1 个 VWAP 加成交量，比 5 个指标叠加更可靠。</p>
+<h2 id="六、VWAP-的-4-个常见使用误区"><a href="#六、VWAP-的-4-个常见使用误区" class="headerlink" title="六、VWAP 的 4 个常见使用误区"></a>六、VWAP 的 4 个常见使用误区</h2><h3 id="误区-1：把-VWAP-当趋势线用"><a href="#误区-1：把-VWAP-当趋势线用" class="headerlink" title="误区 1：把 VWAP 当趋势线用"></a>误区 1：把 VWAP 当趋势线用</h3><p>错误做法：价格在 VWAP 上方就做多，下方就做空。</p>
+<p>为什么错？ VWAP 不是趋势指标，是博弈中线。震荡日里这条规则胜率仅 50%，趋势日里反而高（70%），但你需要先识别行情类型。</p>
+<p>正确做法：用 VWAP 判断”当前在多空哪一方占优”，而不是”无脑顺势”。</p>
+<h3 id="误区-2：跨日累积-VWAP"><a href="#误区-2：跨日累积-VWAP" class="headerlink" title="误区 2：跨日累积 VWAP"></a>误区 2：跨日累积 VWAP</h3><p>错误做法：把多日的 VWAP 拉到一起看，画出”周 VWAP”或”月 VWAP”。</p>
+<p>为什么错？ VWAP 的核心是”日内重置”。跨日 VWAP 失去了”今日基准”的意义，变得和普通均线没区别。</p>
+<p>正确做法：只用单日 VWAP。如果想看更长时间维度，用 30 日均线 + 200 日均线。</p>
+<h3 id="误区-3：用-VWAP-做进场"><a href="#误区-3：用-VWAP-做进场" class="headerlink" title="误区 3：用 VWAP 做进场"></a>误区 3：用 VWAP 做进场</h3><p>错误做法：价格触及 VWAP 立刻进场。</p>
+<p>为什么错？ VWAP 是”目标和参考”，不是”信号”。进场必须配合 K 线形态、成交量确认。</p>
+<p>正确做法：VWAP 用于止盈和判断行情类型，不用于直接进场。进场依然用经典的形态信号（突破、反转 K 线、共振）。</p>
+<h3 id="误区-4：偏离度看绝对百分比"><a href="#误区-4：偏离度看绝对百分比" class="headerlink" title="误区 4：偏离度看绝对百分比"></a>误区 4：偏离度看绝对百分比</h3><p>错误做法：“偏离 1% 就止盈”。</p>
+<p>为什么错？ 不同品种、不同行情，1% 的含义完全不同。BTC 1% 算正常波动，A 股 1% 已经是大波动。</p>
+<p>正确做法：用**标准差（σ）**做基准，因为 σ 自适应不同品种的波动率。</p>
+<h2 id="七、3-步把-VWAP-加入你的日内交易系统"><a href="#七、3-步把-VWAP-加入你的日内交易系统" class="headerlink" title="七、3 步把 VWAP 加入你的日内交易系统"></a>七、3 步把 VWAP 加入你的日内交易系统</h2><h3 id="第-1-步：图表设置"><a href="#第-1-步：图表设置" class="headerlink" title="第 1 步：图表设置"></a>第 1 步：图表设置</h3><p>在 TradingView 或交易软件上：</p>
+<ul>
+<li><p>添加 VWAP 指标（默认参数即可）</p>
+</li>
+<li><p>添加 VWAP ±1σ 和 ±2σ 通道（如果软件不支持，用布林带 20,1 + 20,2 近似）</p>
+</li>
+<li><p>主图保留：K 线 + VWAP + ±σ 通道</p>
+</li>
+<li><p>副图保留：成交量</p>
+</li>
+</ul>
+<p>整个图面只看 4 样东西：K 线、VWAP、σ 通道、成交量。</p>
+<h3 id="第-2-步：开盘-30-分钟判断行情类型"><a href="#第-2-步：开盘-30-分钟判断行情类型" class="headerlink" title="第 2 步：开盘 30 分钟判断行情类型"></a>第 2 步：开盘 30 分钟判断行情类型</h3><p>观察价格 vs VWAP 的关系：</p>
+<ul>
+<li><p>反复穿越 VWAP → 震荡日</p>
+</li>
+<li><p>单方向远离 VWAP → 趋势日</p>
+</li>
+</ul>
+<p>这一步决定今天的策略：</p>
+<ul>
+<li><p>震荡日 → VWAP 反向交易策略</p>
+</li>
+<li><p>趋势日 → VWAP 回踩加仓策略</p>
+</li>
+</ul>
+<h3 id="第-3-步：止盈信号绑定-VWAP-偏离度"><a href="#第-3-步：止盈信号绑定-VWAP-偏离度" class="headerlink" title="第 3 步：止盈信号绑定 VWAP 偏离度"></a>第 3 步：止盈信号绑定 VWAP 偏离度</h3><p>无论你的进场策略是什么，止盈都用 VWAP 偏离度：</p>
+<ul>
+<li><p>第 1 批止盈（30% 仓位）：偏离度达到 ±0.5σ</p>
+</li>
+<li><p>第 2 批止盈（30% 仓位）：偏离度达到 ±1σ</p>
+</li>
+<li><p>第 3 批止盈（剩余 40%）：偏离度达到 ±2σ</p>
+</li>
+</ul>
+<p>这样你既保留了分批止盈的纪律，又让最后一批仓位吃到极值利润。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>VWAP 是日内交易里最被低估的指标。</p>
+<p>不是因为它复杂，恰恰相反，它太简单了，简单到散户觉得”这能有什么用”。</p>
+<p>但所有的机构都在用它。机构的执行交易员每天的工作就是”对着 VWAP 做单”。这意味着 VWAP 不是一个”主观的技术指标”，是市场上真实在执行的客观博弈线。</p>
+<p>把 VWAP 加进你的日内交易系统。从今天开始：</p>
+<ul>
+<li><p>主图只用 VWAP + ±σ 通道</p>
+</li>
+<li><p>开盘 30 分钟判断行情类型</p>
+</li>
+<li><p>止盈信号绑定偏离度</p>
+</li>
+</ul>
+<p>3 个月后你会发现：你每笔交易吃到的利润比以前多 50-80%，但你的图表反而比以前简洁。</p>
+<p>这就是 VWAP 的魅力。</p>
+<p>日内交易系列下一篇：日内交易完整框架：从开盘准备到收盘复盘的9个硬技能。把 VWAP、Opening Range、止盈策略整合成一套可执行的日内系统。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="支撑阻力识别练习"><a href="#支撑阻力识别练习" class="headerlink" title="支撑阻力识别练习"></a>支撑阻力识别练习</h3><p>随机给你一段真实行情，先画你的关键位，再看它后面到底怎么走</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="5-分钟-K-线怎么看：日内-4-种常见战法、3-个交易时段与过滤规则"><a href="#5-分钟-K-线怎么看：日内-4-种常见战法、3-个交易时段与过滤规则" class="headerlink" title="5 分钟 K 线怎么看：日内 4 种常见战法、3 个交易时段与过滤规则"></a>5 分钟 K 线怎么看：日内 4 种常见战法、3 个交易时段与过滤规则</h3><p>5 分钟 K 线是日内交易最常用的执行周期，痛点不在快，而在高密度信号叠加盘中噪音。本文按 A 股、美股与加密货币拆清 5 分钟图真实密度差异，详解开盘区间突破、EMA 20 顺势回踩、日内极值反转与区间边界 4 种玩法、时段匹配及 5 条风控红线。</p>
+<h3 id="VWAP-指标怎么用：机构均价线的-5-种日内实战用法与假突破过滤"><a href="#VWAP-指标怎么用：机构均价线的-5-种日内实战用法与假突破过滤" class="headerlink" title="VWAP 指标怎么用：机构均价线的 5 种日内实战用法与假突破过滤"></a>VWAP 指标怎么用：机构均价线的 5 种日内实战用法与假突破过滤</h3><p>VWAP成交量加权平均价是机构日内拆单的核心成本基准线。本文用10根日内K线精确演算VWAP与±1σ&#x2F;±2σ标准差通道，拆解趋势过滤、回踩接力、极值回归、开盘30分钟站稳与机构拆单识别5大实战用法，并给出3条假突破过滤与适用市场边界。</p>
+<h3 id="新手最少要掌握哪几个指标：两个必修一把尺子，其余全部关掉"><a href="#新手最少要掌握哪几个指标：两个必修一把尺子，其余全部关掉" class="headerlink" title="新手最少要掌握哪几个指标：两个必修一把尺子，其余全部关掉"></a>新手最少要掌握哪几个指标：两个必修一把尺子，其余全部关掉</h3><p>指标不是越多越好，也不是越少越好，是刚好够回答你要做的那几个决策。这篇给出新手的极简清单：均线和成交量两个必修、ATR 作为一把量止损的尺子，合计三样。同时给出三条删除判据，用来判断屏幕上其他指标该不该留，并逐个说清 MACD、RSI、KDJ、布林带为什么可以先不学，附一份分四个月的学习顺序表。</p>
+<h3 id="裸K-成交量：机构控盘的痕迹怎么看"><a href="#裸K-成交量：机构控盘的痕迹怎么看" class="headerlink" title="裸K+成交量：机构控盘的痕迹怎么看"></a>裸K+成交量：机构控盘的痕迹怎么看</h3><p>你以为读懂了成交量，其实只是在给自己讲故事。那些控盘信号机构吸筹的分析，听起来越牛，往往坑越深。 本文说清楚一件事：成交量到底该怎么看，量价关系在裸K框架里意味着什么，以及那些过度明显的控盘痕迹，为什么反而是个危险信号。 引子：那个聪明的成交量分析 有个朋友找我聊股票，拉了一张走势图，洋洋洒洒跟我分析了二十分钟，低位吸筹、突破前高缩量拉升、打折出货策略……</p>
+<h3 id="分时图怎么看：白线压不压得住均价线，量堆在开盘还是尾盘"><a href="#分时图怎么看：白线压不压得住均价线，量堆在开盘还是尾盘" class="headerlink" title="分时图怎么看：白线压不压得住均价线，量堆在开盘还是尾盘"></a>分时图怎么看：白线压不压得住均价线，量堆在开盘还是尾盘</h3><p>分时图怎么看：先看白线（每分钟成交价）在黄线（均价线）上方还是下方，黄线就是今天买进的人的平均成本；再看量堆在哪个时段；最后把尾盘拆成 14:57 前和收盘集合竞价两段看。文中用紫金矿业、中际旭创、药明康德 2026 年 10 月的真实分钟数据，各讲一种典型走法：低开后一直站在均价线上、冲高跌破均价线、尾盘靠集合竞价抬收盘价，也写了它第二天不管用的地方。</p>
+<h3 id="什么是持仓量，和成交量有什么区别：一张四象限表读懂增仓减仓"><a href="#什么是持仓量，和成交量有什么区别：一张四象限表读懂增仓减仓" class="headerlink" title="什么是持仓量，和成交量有什么区别：一张四象限表读懂增仓减仓"></a>什么是持仓量，和成交量有什么区别：一张四象限表读懂增仓减仓</h3><p>成交量告诉你今天换手了多少，持仓量告诉你场内还押着多少没平的仓位。两个数字经常被混着用，结果把「放量」当成「进场」。这篇文章讲清楚持仓量的定义、它怎么随开仓平仓变化、和成交量的关系，再给出价格涨跌加增仓减仓的四象限读法，以及2020年双边改单边的口径切换、换月搬家、单日噪音、持仓量没有方向性这四个最容易读错的地方。</p>
+<p>配套免费工具</p>
+<p>支撑阻力识别练习</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/K%E7%BA%BF/" rel="tag"># K线</a>
+              <a href="/tags/%E8%B6%8B%E5%8A%BF%E4%BA%A4%E6%98%93/" rel="tag"># 趋势交易</a>
+              <a href="/tags/%E5%9D%87%E7%BA%BF/" rel="tag"># 均线</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260507-weekly-monthly-review/" rel="prev" title="周月度复盘完全指南：从单笔到系统的复盘升级">
+                  <i class="fa fa-angle-left"></i> 周月度复盘完全指南：从单笔到系统的复盘升级
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260507-volume-profile-vpoc/" rel="next" title="Volume Profile 怎么看：VPOC、价值区与支撑阻力实战画法">
+                  Volume Profile 怎么看：VPOC、价值区与支撑阻力实战画法 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

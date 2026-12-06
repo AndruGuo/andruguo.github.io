@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;one-table-manages-all-rules&#x2F;   一、九列长什么样  二、一张填好的示例  三、为什么是这九列，三列被漏掉的代价  四、三条禁止  五、用这张表做周复盘和月复盘  六、这张表的载体不重要  写在最后   问一个交易者「你的系统一共有几条规则、多少个可调参数、最近一次改动是什么时候」，能当">
+<meta property="og:type" content="article">
+<meta property="og:title" content="用一张表管住所有交易规则：九列，每列都有填不出来就作废的验收条件">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260911-one-table-manages-all-rules/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;one-table-manages-all-rules&#x2F;   一、九列长什么样  二、一张填好的示例  三、为什么是这九列，三列被漏掉的代价  四、三条禁止  五、用这张表做周复盘和月复盘  六、这张表的载体不重要  写在最后   问一个交易者「你的系统一共有几条规则、多少个可调参数、最近一次改动是什么时候」，能当">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-11T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.874Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="回测">
+<meta property="article:tag" content="复盘">
+<meta property="article:tag" content="成交量">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260911-one-table-manages-all-rules/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260911-one-table-manages-all-rules/","path":"交易/20260911-one-table-manages-all-rules/","title":"用一张表管住所有交易规则：九列，每列都有填不出来就作废的验收条件"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>用一张表管住所有交易规则：九列，每列都有填不出来就作废的验收条件 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%B9%9D%E5%88%97%E9%95%BF%E4%BB%80%E4%B9%88%E6%A0%B7"><span class="nav-number">1.</span> <span class="nav-text">一、九列长什么样</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%80%E5%BC%A0%E5%A1%AB%E5%A5%BD%E7%9A%84%E7%A4%BA%E4%BE%8B"><span class="nav-number">2.</span> <span class="nav-text">二、一张填好的示例</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E8%BF%99%E4%B9%9D%E5%88%97%EF%BC%8C%E4%B8%89%E5%88%97%E8%A2%AB%E6%BC%8F%E6%8E%89%E7%9A%84%E4%BB%A3%E4%BB%B7"><span class="nav-number">3.</span> <span class="nav-text">三、为什么是这九列，三列被漏掉的代价</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%B8%89%E6%9D%A1%E7%A6%81%E6%AD%A2"><span class="nav-number">4.</span> <span class="nav-text">四、三条禁止</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E7%94%A8%E8%BF%99%E5%BC%A0%E8%A1%A8%E5%81%9A%E5%91%A8%E5%A4%8D%E7%9B%98%E5%92%8C%E6%9C%88%E5%A4%8D%E7%9B%98"><span class="nav-number">5.</span> <span class="nav-text">五、用这张表做周复盘和月复盘</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E8%BF%99%E5%BC%A0%E8%A1%A8%E7%9A%84%E8%BD%BD%E4%BD%93%E4%B8%8D%E9%87%8D%E8%A6%81"><span class="nav-number">6.</span> <span class="nav-text">六、这张表的载体不重要</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">7.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E8%A7%84%E5%88%99%E5%8D%A1%E7%89%87"><span class="nav-number">7.1.</span> <span class="nav-text">交易规则卡片</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%E6%97%A5%E8%AE%B0"><span class="nav-number">7.2.</span> <span class="nav-text">交易复盘日记</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">7.3.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">8.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">9.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E4%B8%AA%E6%9C%88%E5%BB%BA%E7%AB%8B%E8%87%AA%E5%B7%B1%E7%9A%84%E4%BA%A4%E6%98%93%E8%A7%84%E5%88%99%EF%BC%9A%E5%9B%9B%E4%B8%AA%E9%98%B6%E6%AE%B5%E7%9A%84%E6%96%BD%E5%B7%A5%E9%A1%BA%E5%BA%8F%EF%BC%8C%E6%AF%8F%E9%98%B6%E6%AE%B5%E6%9C%89%E9%AA%8C%E6%94%B6%E6%A0%87%E5%87%86"><span class="nav-number">9.1.</span> <span class="nav-text">三个月建立自己的交易规则：四个阶段的施工顺序，每阶段有验收标准</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%B6%E7%9B%98%E5%90%8E%E5%A4%8D%E7%9B%98%E7%9C%8B%E5%93%AA%E4%B8%83%E4%B8%AA%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%AF%8F%E4%B8%AA%E6%A0%87%E6%B3%A8%E8%80%97%E6%97%B6%EF%BC%8C%E5%85%A8%E7%A8%8B-18-%E5%88%86%E9%92%9F%E5%81%9A%E5%BE%97%E5%AE%8C"><span class="nav-number">9.2.</span> <span class="nav-text">收盘后复盘看哪七个数据：每个标注耗时，全程 18 分钟做得完</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%97%A5%E5%A4%8D%E7%9B%98%E5%9B%9E%E7%AD%94%E4%B8%89%E4%B8%AA%E9%97%AE%E9%A2%98%EF%BC%8C%E5%91%A8%E5%A4%8D%E7%9B%98%E5%9B%9E%E7%AD%94%E5%8F%A6%E5%A4%96%E4%B8%89%E4%B8%AA%EF%BC%9A%E5%85%AD%E4%B8%AA%E9%97%AE%E9%A2%98%E5%90%84%E5%BD%92%E5%90%84%E4%BD%8D"><span class="nav-number">9.3.</span> <span class="nav-text">日复盘回答三个问题，周复盘回答另外三个：六个问题各归各位</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E7%BA%AA%E5%BE%8B%E7%9A%84%E5%9B%9B%E5%91%A8%E8%AE%AD%E7%BB%83%E8%AE%A1%E5%88%92%EF%BC%9A%E5%83%8F%E5%8A%A0%E9%87%8D%E9%87%8F%E4%B8%80%E6%A0%B7%E5%8A%A0%E4%BB%93%E4%BD%8D%EF%BC%8C%E6%AF%8F%E5%91%A8%E5%8F%AA%E7%BB%83%E4%B8%80%E6%9D%A1%E8%A7%84%E5%88%99%EF%BC%8C%E5%90%84%E5%91%A8%E6%9C%89%E6%AF%95%E4%B8%9A%E7%BA%BF"><span class="nav-number">9.4.</span> <span class="nav-text">交易纪律的四周训练计划：像加重量一样加仓位，每周只练一条规则，各周有毕业线</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%A8%E5%B9%B4%E5%8F%AA%E6%9C%89%E4%B8%89%E5%88%B0%E4%BA%94%E6%B3%A2%E5%A4%A7%E8%A1%8C%E6%83%85%EF%BC%9A%E4%BF%9D%E8%AF%81%E8%87%AA%E5%B7%B1%E5%9C%A8%E5%9C%BA%E7%9A%84%E4%BA%94%E4%B8%AA%E5%8F%AF%E6%9F%A5%E6%8C%87%E6%A0%87%EF%BC%8C%E5%90%84%E9%85%8D%E4%B8%80%E6%9D%A1%E5%88%A4%E6%8D%AE%E7%BA%BF"><span class="nav-number">9.5.</span> <span class="nav-text">全年只有三到五波大行情：保证自己在场的五个可查指标，各配一条判据线</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E6%97%A5%E5%BF%97%E8%AE%B0%E4%BA%86%E5%8D%8A%E5%B9%B4%E6%80%8E%E4%B9%88%E6%8C%96%E5%87%BA%E9%97%AE%E9%A2%98%EF%BC%9A%E6%8C%89%E5%85%AD%E4%B8%AA%E7%BB%B4%E5%BA%A6%E5%88%87%E5%88%86%EF%BC%8C%E5%93%AA%E4%B8%AA%E7%BB%B4%E5%BA%A6%E7%9A%84%E6%9C%9F%E6%9C%9B%E5%80%BC%E5%B7%AE%E5%BC%82%E6%9C%80%E5%A4%A7%E5%B0%B1%E5%85%88%E6%94%B9%E5%93%AA%E4%B8%AA"><span class="nav-number">9.6.</span> <span class="nav-text">交易日志记了半年怎么挖出问题：按六个维度切分，哪个维度的期望值差异最大就先改哪个</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260911-one-table-manages-all-rules/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="用一张表管住所有交易规则：九列，每列都有填不出来就作废的验收条件 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          用一张表管住所有交易规则：九列，每列都有填不出来就作废的验收条件
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-11 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-11T12:00:00+08:00">2026-09-11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/one-table-manages-all-rules/">https://www.xtradingtime.com/articles/one-table-manages-all-rules/</a></p>
+</blockquote>
+<ul>
+<li><p>一、九列长什么样</p>
+</li>
+<li><p>二、一张填好的示例</p>
+</li>
+<li><p>三、为什么是这九列，三列被漏掉的代价</p>
+</li>
+<li><p>四、三条禁止</p>
+</li>
+<li><p>五、用这张表做周复盘和月复盘</p>
+</li>
+<li><p>六、这张表的载体不重要</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>问一个交易者「你的系统一共有几条规则、多少个可调参数、最近一次改动是什么时候」，能当场答上来的很少。不是因为他们不认真，是因为规则散落在笔记、脑子和几张截图里，从来没有被放在同一个平面上看过。这篇给一张九列的表，把规则从散落状态收拢成一份可以被审查的清单。九列里有三列是大多数人从来没记过的，而问题恰好都出在那三列上。</p>
+<h2 id="一、九列长什么样"><a href="#一、九列长什么样" class="headerlink" title="一、九列长什么样"></a>一、九列长什么样</h2><p>第 5、7、8 这三列，是大多数人从来不记的。后面第三节会讲为什么问题都出在它们上面。</p>
+<h2 id="二、一张填好的示例"><a href="#二、一张填好的示例" class="headerlink" title="二、一张填好的示例"></a>二、一张填好的示例</h2><p>六行，五个环节齐了，可调参数一共五个（N、M、单笔风险、ATR 倍数、振幅阈值）。</p>
+<p>R05 的执行率是 74%，状态标成观察，这就是这张表最主要的产出。 一条执行率只有 74% 的规则，说明它在实际盘中有 26% 的时候被跳过了，这个信息如果不记在表里，是看不出来的。</p>
+<h2 id="三、为什么是这九列，三列被漏掉的代价"><a href="#三、为什么是这九列，三列被漏掉的代价" class="headerlink" title="三、为什么是这九列，三列被漏掉的代价"></a>三、为什么是这九列，三列被漏掉的代价</h2><p>数值参数单列：因为参数个数就是过拟合风险的度量。</p>
+<p>把所有数字集中在一列，最直接的好处是能一眼数出这套系统一共有几个可调参数。上面的示例是五个。</p>
+<p>参数个数超过 8 个，回测结果的可信度会急剧下降，因为参数越多，在历史数据上找到一组「看起来很好」的组合就越容易，而这组数字往往只对那段历史成立。回测的致命陷阱那篇把过拟合的几种表现讲得很细。</p>
+<p>散着写的时候，参数会在不知不觉中膨胀。每次「稍微调一下」都在增加一个数字，等到有 15 个参数的时候，系统已经是一个拟合器而不是一套规则了。</p>
+<p>生效日期单列：因为它是所有统计的起算点。</p>
+<p>改了规则却不记日期，最直接的后果是胜率算错。6 月的规则和 8 月的规则是两套系统，混在一起算出来的胜率不属于任何一套。</p>
+<p>已跑笔数单列：因为它决定了你有没有资格评价这条规则。</p>
+<p>R05 只跑了 31 笔，不满 50 笔的样本下限，所以它的 74% 执行率可以看，但它的盈亏贡献不能看。把「笔数」放在「执行率」旁边，是为了每次看执行率的时候都被提醒一次样本够不够。</p>
+<h2 id="四、三条禁止"><a href="#四、三条禁止" class="headerlink" title="四、三条禁止"></a>四、三条禁止</h2><p>禁止一：一行写两条规则。</p>
+<p>「跌破 MA20 且成交量放大则离场」这句话里有两个条件，但它是一条规则（两个条件同时成立才触发）。而「跌破 MA20 离场，或者到达 2R 止盈离场」是两条规则，必须拆成两行。</p>
+<p>判断方法：一行只能有一个动作。 动作相同、条件不同的，是不同的规则。</p>
+<p>拆开的好处是每条规则可以单独统计执行率。合在一行的话，执行率只能算总的，看不出是哪个条件被跳过了。</p>
+<p>禁止二：任何一格里出现「视情况而定」。</p>
+<p>这五个字出现在哪一列，那条规则在哪一列上就是失效的。出现在触发条件列，规则没有触发时点；出现在数值参数列，规则没有参数；出现在动作列，规则没有产出。</p>
+<p>真的有需要区分情况的，做法是拆成两行，每行写明各自的条件。情况是可以枚举的，枚举完就不需要「视情况」了。 枚举不完的，说明这部分你还没想清楚，先删掉。</p>
+<p>禁止三：直接覆盖修改。</p>
+<p>改规则的正确做法是：新增一行，用新的 ID，旧的那一行状态改成「停用」并保留日期。</p>
+<p>保留历史有两个用途。一是你能看到同一条规则被改过几次，改动频繁的规则本身就是问题信号。二是改错了能退回去，而覆盖之后旧参数就找不回来了。</p>
+<p>什么时候允许改、改的标准是什么，在什么时候该修改交易规则那篇里有三个触发条件和四条必须记录的东西。</p>
+<h2 id="五、用这张表做周复盘和月复盘"><a href="#五、用这张表做周复盘和月复盘" class="headerlink" title="五、用这张表做周复盘和月复盘"></a>五、用这张表做周复盘和月复盘</h2><p>有了表之后，复盘就从「回忆这周做得怎么样」变成了两个固定动作。</p>
+<p>周动作：更新第 9 列，按执行率排序。</p>
+<p>每周把最近 30 笔的执行率重算一遍，填进第 9 列，然后按这一列从低到高排序。</p>
+<p>排在最上面的那条规则，就是这周唯一需要处理的事情。 不需要同时改五件事，处理执行率最低的那一条就够了。</p>
+<p>状态的判定线：执行率 ≥ 85% 保持生效，80% 到 85% 之间标成观察，低于 80% 必须处理。处理的方式不一定是改规则，先要区分是规则难执行还是人没执行，这个二分在写了规则却做不到那篇里有四个信号来定位。</p>
+<p>这套周动作可以直接接在日复盘七个数据的记录上，执行率的原始数据那里已经有了。</p>
+<p>月动作：数第 5 列的参数总数，检查第 2 列的五个环节是否齐全。</p>
+<p>参数总数超过 8 个，需要主动做减法：去掉近三个月从未真正影响过决策的参数。</p>
+<p>五个环节缺哪个补哪个。最常缺的是「否决」环节，很多人的系统只规定什么时候做，没规定什么时候不做。补上否决规则通常是提升期望值最省力的一步。</p>
+<h2 id="六、这张表的载体不重要"><a href="#六、这张表的载体不重要" class="headerlink" title="六、这张表的载体不重要"></a>六、这张表的载体不重要</h2><p>用表格软件、用记事本、用一张打印出来的纸都可以。唯一的要求是它必须在开盘前能被看到。</p>
+<p>放在开盘前会打开的那个位置，这一条比载体本身重要得多。一张管理得很完整但一个月打不开一次的表，和没有这张表没有区别。</p>
+<p>一个实用的做法是把第 3 列和第 5 列（触发条件和参数）单独打印一页贴在显示器旁边，完整的九列表放在复盘文件里每周更新一次。盘中只需要看两列，复盘才需要看全部。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>把规则收进一张表，最大的变化不在管理效率上，在可审查性上。</p>
+<p>散着放的时候，系统是一团模糊的印象，你可以相信它比实际更完整、更稳定、更少被改动。收进表里之后，这些都变成了具体的格子：参数有几个，最近一次改是哪天，哪条规则执行率只有 74%。</p>
+<p>这些格子有时候不太好看。但一套你能审查的系统，哪怕现在不够好，也比一套你只能相信的系统安全得多。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。示例表中的规则与参数仅用于说明表格用法，不构成可直接使用的交易策略。交易有风险，入市须谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="交易规则卡片"><a href="#交易规则卡片" class="headerlink" title="交易规则卡片"></a>交易规则卡片</h3><p>把你的进场、止损、出场规则写成卡片，下单前过一遍，防止临盘改主意</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>配套复盘工具</p>
+<h3 id="交易复盘日记"><a href="#交易复盘日记" class="headerlink" title="交易复盘日记"></a>交易复盘日记</h3><p>道理看懂了，手还是不听话。把每一笔的理由和情绪记下来，一周之后你自己就能看出问题出在哪。</p>
+<p>免费注册即可开始记录</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>建立自己的形态库</p>
+<p>每个形态记五项：判据、进场点、止损位、目标算法、失效条件。再配三张截图，其中失败案例最有价值。每季度统计一次，期望值为负的直接删掉，最终留三到五种。</p>
+<p>交易系统怎么迭代</p>
+<p>一套完整的系统有五个组成，多数人只有进场规则那一块。改系统只有三种正当理由，而且一次只改一个变量。真正的迭代是同一套方法不断做减法，不是不断换方法。</p>
+<p>复盘一笔亏损单</p>
+<p>先分三类：执行到位但市场不配合、执行走样、方法失效。一单可以是亏钱但执行满分的，那种亏损是系统成本不需要改。只看盈亏的复盘，会把系统成本当成错误，然后越改越乱。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="三个月建立自己的交易规则：四个阶段的施工顺序，每阶段有验收标准"><a href="#三个月建立自己的交易规则：四个阶段的施工顺序，每阶段有验收标准" class="headerlink" title="三个月建立自己的交易规则：四个阶段的施工顺序，每阶段有验收标准"></a>三个月建立自己的交易规则：四个阶段的施工顺序，每阶段有验收标准</h3><p>规则不是想出来的，是按顺序建出来的，顺序搞反会白费两个月。这篇把三个月拆成四个阶段：先建记录容器和品种范围，再锁出场与仓位，然后才是入场条件，最后用自己的数据定熔断线。每个阶段给出具体动作、每周时间投入和一条可判定的验收标准，不达标就不进下一阶段。文末附三个月末的交付物清单和三种最常见的返工原因。</p>
+<h3 id="收盘后复盘看哪七个数据：每个标注耗时，全程-18-分钟做得完"><a href="#收盘后复盘看哪七个数据：每个标注耗时，全程-18-分钟做得完" class="headerlink" title="收盘后复盘看哪七个数据：每个标注耗时，全程 18 分钟做得完"></a>收盘后复盘看哪七个数据：每个标注耗时，全程 18 分钟做得完</h3><p>多数人的收盘复盘做不下去，不是因为懒，是因为流程里塞了做不完的东西：翻新闻、看研报、把当天所有股票扫一遍，一小时过去还没得出任何结论。复盘要能天天做，就必须能在二十分钟内做完。这篇给出七个数据、每个数据的具体耗时和读法、七个数一起指向的那一个结论，以及只有十分钟时该砍掉哪两个的精简版。附和大盘复盘的分工说明。</p>
+<h3 id="日复盘回答三个问题，周复盘回答另外三个：六个问题各归各位"><a href="#日复盘回答三个问题，周复盘回答另外三个：六个问题各归各位" class="headerlink" title="日复盘回答三个问题，周复盘回答另外三个：六个问题各归各位"></a>日复盘回答三个问题，周复盘回答另外三个：六个问题各归各位</h3><p>把日复盘和周复盘做成同一件事的长短版，是复盘做不出效果的主要原因。两者的样本量差一个数量级，能回答的问题完全不同：日复盘一天只有几笔，只能查执行；周复盘攒到二三十笔，才有资格看分布。由此推出一条最硬的分界线，日复盘不许改规则，周复盘才许改，而且一次只许改一条。这篇把六个问题各自归位，附一张念头归属表和周复盘的四十五分钟流程。</p>
+<h3 id="交易纪律的四周训练计划：像加重量一样加仓位，每周只练一条规则，各周有毕业线"><a href="#交易纪律的四周训练计划：像加重量一样加仓位，每周只练一条规则，各周有毕业线" class="headerlink" title="交易纪律的四周训练计划：像加重量一样加仓位，每周只练一条规则，各周有毕业线"></a>交易纪律的四周训练计划：像加重量一样加仓位，每周只练一条规则，各周有毕业线</h3><p>纪律能不能像健身一样训练，答案是可以，但必须借用力量训练里那三条真正起作用的原则：一次只改一个变量、负荷渐进而不是一次到顶、每个阶段有明确的毕业标准。多数人失败的原因不是不够努力，是第一周就上了最大重量并且同时练六个动作。这篇给一个四周的具体训练计划，每周的仓位档位、训练目标、最小笔数和毕业执行率都写死，并列出两个会让整个训练作废的常见错误。</p>
+<h3 id="全年只有三到五波大行情：保证自己在场的五个可查指标，各配一条判据线"><a href="#全年只有三到五波大行情：保证自己在场的五个可查指标，各配一条判据线" class="headerlink" title="全年只有三到五波大行情：保证自己在场的五个可查指标，各配一条判据线"></a>全年只有三到五波大行情：保证自己在场的五个可查指标，各配一条判据线</h3><p>主流品种一年真正走出单边的大趋势通常只有三到五波。这个频率一旦当真，「怎么抓住大行情」就从一个技术问题变成了行为预算问题：全年大部分时间正确的动作是不动，而那三到五波来的时候你在不在场，由剩下那些日子的行为决定。这篇把「在场」翻译成五个能从交割单里直接数出来的指标，单日交易笔数、计划外交易占比、单笔持仓时长中位数、止损兑现率、执行率，每个配一条判据线，并说明为什么这五个都不看盈亏。</p>
+<h3 id="交易日志记了半年怎么挖出问题：按六个维度切分，哪个维度的期望值差异最大就先改哪个"><a href="#交易日志记了半年怎么挖出问题：按六个维度切分，哪个维度的期望值差异最大就先改哪个" class="headerlink" title="交易日志记了半年怎么挖出问题：按六个维度切分，哪个维度的期望值差异最大就先改哪个"></a>交易日志记了半年怎么挖出问题：按六个维度切分，哪个维度的期望值差异最大就先改哪个</h3><p>半年的交易日志本身不产生结论，把它按六个维度切开才会。六个维度是规则、时段、品种、持仓时长、入场后早期浮盈、连亏位置，每个维度把样本分成几组分别算期望值，组间差异最大的那个维度就是你的问题所在。这篇给六个维度的切法、判定阈值、每个维度问题成立时的改法，以及切分时最容易犯的样本量错误：任何一组不足 20 笔，那次切分的结论不成立。</p>
+<p>配套免费工具</p>
+<p>交易规则卡片</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E5%A4%8D%E7%9B%98/" rel="tag"># 复盘</a>
+              <a href="/tags/%E5%9B%9E%E6%B5%8B/" rel="tag"># 回测</a>
+              <a href="/tags/%E6%88%90%E4%BA%A4%E9%87%8F/" rel="tag"># 成交量</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260911-only-10-percent-in-a-year/" rel="prev" title="一年只赚 10% 是不是不行：三个算法把这个数放回坐标系里">
+                  <i class="fa fa-angle-left"></i> 一年只赚 10% 是不是不行：三个算法把这个数放回坐标系里
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260911-normal-max-consecutive-losses/" rel="next" title="一套正常系统最多连亏多少笔：胜率40%打100笔，出现八连亏的概率是49%">
+                  一套正常系统最多连亏多少笔：胜率40%打100笔，出现八连亏的概率是49% <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;options-expiration-exercise-assignment-rules&#x2F;   忘了平仓，不等于自动作废  到期日有两个截止时间，不是一个  被指派是抽签的结果，不是先来后到  美式期权可以提前指派，最典型的场景是派息前  忘了平仓的三种后果  一、现金不够接货，你会在周一开盘被强平  二、意外持有">
+<meta property="og:type" content="article">
+<meta property="og:title" content="期权到期那几天会发生什么：自动行权、被指派、以及忘了平仓的后果">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260920-options-expiration-exercise-assignment-rules/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;options-expiration-exercise-assignment-rules&#x2F;   忘了平仓，不等于自动作废  到期日有两个截止时间，不是一个  被指派是抽签的结果，不是先来后到  美式期权可以提前指派，最典型的场景是派息前  忘了平仓的三种后果  一、现金不够接货，你会在周一开盘被强平  二、意外持有">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-20T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.883Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="合约">
+<meta property="article:tag" content="图表形态">
+<meta property="article:tag" content="美股">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260920-options-expiration-exercise-assignment-rules/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260920-options-expiration-exercise-assignment-rules/","path":"交易/20260920-options-expiration-exercise-assignment-rules/","title":"期权到期那几天会发生什么：自动行权、被指派、以及忘了平仓的后果"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>期权到期那几天会发生什么：自动行权、被指派、以及忘了平仓的后果 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BF%98%E4%BA%86%E5%B9%B3%E4%BB%93%EF%BC%8C%E4%B8%8D%E7%AD%89%E4%BA%8E%E8%87%AA%E5%8A%A8%E4%BD%9C%E5%BA%9F"><span class="nav-number">1.</span> <span class="nav-text">忘了平仓，不等于自动作废</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%B0%E6%9C%9F%E6%97%A5%E6%9C%89%E4%B8%A4%E4%B8%AA%E6%88%AA%E6%AD%A2%E6%97%B6%E9%97%B4%EF%BC%8C%E4%B8%8D%E6%98%AF%E4%B8%80%E4%B8%AA"><span class="nav-number">2.</span> <span class="nav-text">到期日有两个截止时间，不是一个</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A2%AB%E6%8C%87%E6%B4%BE%E6%98%AF%E6%8A%BD%E7%AD%BE%E7%9A%84%E7%BB%93%E6%9E%9C%EF%BC%8C%E4%B8%8D%E6%98%AF%E5%85%88%E6%9D%A5%E5%90%8E%E5%88%B0"><span class="nav-number">3.</span> <span class="nav-text">被指派是抽签的结果，不是先来后到</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BE%8E%E5%BC%8F%E6%9C%9F%E6%9D%83%E5%8F%AF%E4%BB%A5%E6%8F%90%E5%89%8D%E6%8C%87%E6%B4%BE%EF%BC%8C%E6%9C%80%E5%85%B8%E5%9E%8B%E7%9A%84%E5%9C%BA%E6%99%AF%E6%98%AF%E6%B4%BE%E6%81%AF%E5%89%8D"><span class="nav-number">4.</span> <span class="nav-text">美式期权可以提前指派，最典型的场景是派息前</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BF%98%E4%BA%86%E5%B9%B3%E4%BB%93%E7%9A%84%E4%B8%89%E7%A7%8D%E5%90%8E%E6%9E%9C"><span class="nav-number">5.</span> <span class="nav-text">忘了平仓的三种后果</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E7%8E%B0%E9%87%91%E4%B8%8D%E5%A4%9F%E6%8E%A5%E8%B4%A7%EF%BC%8C%E4%BD%A0%E4%BC%9A%E5%9C%A8%E5%91%A8%E4%B8%80%E5%BC%80%E7%9B%98%E8%A2%AB%E5%BC%BA%E5%B9%B3"><span class="nav-number">5.1.</span> <span class="nav-text">一、现金不够接货，你会在周一开盘被强平</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%84%8F%E5%A4%96%E6%8C%81%E6%9C%89%E6%AD%A3%E8%82%A1%EF%BC%8C%E4%BD%A0%E8%A6%81%E8%A3%B8%E6%89%9B%E4%B8%80%E4%B8%AA%E5%91%A8%E6%9C%AB"><span class="nav-number">5.2.</span> <span class="nav-text">二、意外持有正股，你要裸扛一个周末</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E9%92%89%E4%BD%8F%E8%A1%8C%E6%9D%83%E4%BB%B7%EF%BC%9A%E4%BD%A0%E6%A0%B9%E6%9C%AC%E4%B8%8D%E7%9F%A5%E9%81%93%E8%87%AA%E5%B7%B1%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E6%8C%87%E6%B4%BE"><span class="nav-number">5.3.</span> <span class="nav-text">三、钉住行权价：你根本不知道自己会不会被指派</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9E%E7%89%A9%E4%BA%A4%E5%89%B2%E5%92%8C%E7%8E%B0%E9%87%91%E4%BA%A4%E5%89%B2%EF%BC%8C%E5%86%B3%E5%AE%9A%E4%BA%86%E5%90%8E%E6%9E%9C%E7%9A%84%E5%BD%A2%E6%80%81"><span class="nav-number">6.</span> <span class="nav-text">实物交割和现金交割，决定了后果的形态</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B2%AA%E6%B7%B1-ETF-%E6%9C%9F%E6%9D%83%EF%BC%9A%E8%A7%84%E5%88%99%E4%B8%8D%E4%B8%80%E6%A0%B7%EF%BC%8C%E8%80%8C%E4%B8%94%E6%96%B9%E5%90%91%E6%98%AF%E5%8F%8D%E7%9A%84"><span class="nav-number">7.</span> <span class="nav-text">沪深 ETF 期权：规则不一样，而且方向是反的</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%B0%E6%9C%9F%E5%89%8D%E7%9A%84%E5%9B%9B%E6%9D%A1%E8%87%AA%E6%9F%A5"><span class="nav-number">8.</span> <span class="nav-text">到期前的四条自查</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%93%AA%E4%BA%9B%E6%88%91%E6%B2%A1%E6%9F%A5%E5%AE%9E%EF%BC%8C%E4%BB%A5%E5%8F%8A%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E7%BC%96"><span class="nav-number">9.</span> <span class="nav-text">哪些我没查实，以及为什么不编</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">10.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#K%E7%BA%BF%E6%A8%A1%E6%8B%9F%E5%A4%8D%E7%9B%98%E8%AE%AD%E7%BB%83"><span class="nav-number">10.1.</span> <span class="nav-text">K线模拟复盘训练</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">10.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">11.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Theta-%E6%AF%8F%E5%A4%A9%E4%BB%8E%E4%BD%A0%E8%B4%A6%E6%88%B7%E9%87%8C%E6%8B%BF%E8%B5%B0%E5%A4%9A%E5%B0%91%E9%92%B1%EF%BC%9A%E5%88%B0%E6%9C%9F%E6%97%A5%E9%80%89%E6%8B%A9%E7%9A%84%E5%8F%AF%E7%AE%97%E5%88%A4%E6%8D%AE"><span class="nav-number">11.1.</span> <span class="nav-text">Theta 每天从你账户里拿走多少钱：到期日选择的可算判据</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%87%E5%85%91%E5%BC%80%E4%BB%93%E7%9A%84%E7%9C%9F%E5%AE%9E%E6%88%90%E6%9C%AC%EF%BC%9A%E4%BD%A0%E5%8D%96%E6%8E%89%E7%9A%84%E6%98%AF%E4%B8%8A%E6%B6%A8%E7%9A%84%E5%B0%BE%E9%83%A8"><span class="nav-number">11.2.</span> <span class="nav-text">备兑开仓的真实成本：你卖掉的是上涨的尾部</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B9%B0-call-%E7%9A%84%E4%B8%89%E4%B8%AA%E5%89%8D%E7%BD%AE%E6%9D%A1%E4%BB%B6%EF%BC%9A%E6%96%B9%E5%90%91%E3%80%81%E6%97%B6%E9%97%B4%E3%80%81%E6%B3%A2%E5%8A%A8%E7%8E%87%EF%BC%8C%E6%96%B9%E5%90%91%E5%AF%B9%E4%BA%86%E7%85%A7%E6%A0%B7%E4%BA%8F-72"><span class="nav-number">11.3.</span> <span class="nav-text">买 call 的三个前置条件：方向、时间、波动率，方向对了照样亏 72%</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E6%A0%B9%E6%9C%AC%E4%B8%8D%E8%AF%A5%E7%A2%B0%E6%9C%9F%E6%9D%83%EF%BC%9A%E4%BA%94%E4%B8%AA%E6%8E%92%E9%99%A4%E6%9D%A1%E4%BB%B6"><span class="nav-number">11.4.</span> <span class="nav-text">什么时候根本不该碰期权：五个排除条件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%9F%E6%9D%83%E7%9A%84%E6%9D%A0%E6%9D%86%E5%92%8C%E5%90%88%E7%BA%A6%E7%9A%84%E6%9D%A0%E6%9D%86%E4%B8%8D%E6%98%AF%E4%B8%80%E5%9B%9E%E4%BA%8B%EF%BC%9A%E4%B8%80%E4%B8%AA%E6%98%AF%E4%BD%A0%E8%AE%BE%E7%9A%84%E5%B8%B8%E6%95%B0%EF%BC%8C%E4%B8%80%E4%B8%AA%E6%98%AF%E7%AE%97%E5%87%BA%E6%9D%A5%E7%9A%84%E5%8F%98%E9%87%8F"><span class="nav-number">11.5.</span> <span class="nav-text">期权的杠杆和合约的杠杆不是一回事：一个是你设的常数，一个是算出来的变量</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9E%82%E7%9B%B4%E4%BB%B7%E5%B7%AE%E5%85%A5%E9%97%A8%EF%BC%9A%E7%94%A8%E4%B8%A4%E6%9D%A1%E8%85%BF%E6%8A%8A%E6%9C%80%E5%A4%A7%E4%BA%8F%E6%8D%9F%E9%94%81%E6%AD%BB%EF%BC%8C%E4%BB%A3%E4%BB%B7%E6%98%AF%E4%BB%80%E4%B9%88"><span class="nav-number">11.6.</span> <span class="nav-text">垂直价差入门：用两条腿把最大亏损锁死，代价是什么</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260920-options-expiration-exercise-assignment-rules/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="期权到期那几天会发生什么：自动行权、被指派、以及忘了平仓的后果 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          期权到期那几天会发生什么：自动行权、被指派、以及忘了平仓的后果
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-20 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-20T12:00:00+08:00">2026-09-20</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>8.3k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>8 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/options-expiration-exercise-assignment-rules/">https://www.xtradingtime.com/articles/options-expiration-exercise-assignment-rules/</a></p>
+</blockquote>
+<ul>
+<li><p>忘了平仓，不等于自动作废</p>
+</li>
+<li><p>到期日有两个截止时间，不是一个</p>
+</li>
+<li><p>被指派是抽签的结果，不是先来后到</p>
+</li>
+<li><p>美式期权可以提前指派，最典型的场景是派息前</p>
+</li>
+<li><p>忘了平仓的三种后果</p>
+</li>
+<li><p>一、现金不够接货，你会在周一开盘被强平</p>
+</li>
+<li><p>二、意外持有正股，你要裸扛一个周末</p>
+</li>
+<li><p>三、钉住行权价：你根本不知道自己会不会被指派</p>
+</li>
+<li><p>实物交割和现金交割，决定了后果的形态</p>
+</li>
+<li><p>沪深 ETF 期权：规则不一样，而且方向是反的</p>
+</li>
+<li><p>到期前的四条自查</p>
+</li>
+<li><p>哪些我没查实，以及为什么不编</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>期权这个系列前面写的十几篇，讲的全是持有期间会发生什么：权利金由哪几块组成、时间价值每天拿走多少、隐含波动率什么时候塌、流动性差的合约怎么在你想跑的时候咬你一口。这一篇讲的是另一件事，到期那一刻，和之后的那几天。很多人第一次被指派，是在周一早上打开账户，发现里面凭空多出 100 股正股，或者凭空少了一万美元。那一刻的反应通常是「这是不是出 bug 了」。没有 bug。这套流程写在合约条款和清算规则里，每一步都是确定的，只是从来没人跟你讲过。本文所有规则核实于 2026 年 9 月 20 日，规则会变，最终以交易所和你券商的当期公告为准。</p>
+<h2 id="忘了平仓，不等于自动作废"><a href="#忘了平仓，不等于自动作废" class="headerlink" title="忘了平仓，不等于自动作废"></a>忘了平仓，不等于自动作废</h2><p>先破掉一个最要命的误解。</p>
+<p>很多人默认，期权到期没管它，就跟一张过期彩票一样，自己作废归零。买方赔掉权利金，卖方白赚权利金，两边清账。</p>
+<p>这个理解在虚值的时候是对的，在实值的时候完全是错的。</p>
+<p>美股个股期权的清算所是 OCC。它有一套叫「例外行权」（exercise by exception）的处理机制：到期时实值达到一定金额的合约，OCC 默认帮你行权，除非清算会员主动提交不行权的指令。按 OCC 官方的期权行权问答，这个阈值是每张合约实值 0.01 美元，个股期权和指数期权、客户账户和自营账户都是这个数。</p>
+<p>注意 OCC 自己的措辞：严格来说它不叫「自动行权」，叫「例外行权」，因为你始终保留提交「不行权」（DNE，do not exercise）指令的权利，它只是把「不说话」的默认值设成了行权。</p>
+<p>这个阈值历史上是变过的。2006 年前后，股票期权在所有账户类型下的阈值都是 0.05 美元；2008 年 6 月的到期日起，客户账户降到了 0.01 美元。所以你在一些老教材、老帖子里看到的「实值 5 美分才自动行权」，是一个已经失效将近二十年的数字。这也是为什么这篇文章要写明核实日期：这类制度性数字最大的风险不是难查，是查到一个过时的版本还当成真的用。</p>
+<p>还有一层：OCC 的阈值管的是清算会员，不是直接管你。你的券商完全可以设一个更严的内部阈值，也可以对你的账户做别的处理。这条必须去你自己的开户合同和期权协议里查，不能按本文抄。</p>
+<p>所以正确的说法是这样的：到期日收盘，你那张实值一美分的 call，默认结局不是归零，是你被扣走一万美元现金、账户里多出 100 股正股。</p>
+<h2 id="到期日有两个截止时间，不是一个"><a href="#到期日有两个截止时间，不是一个" class="headerlink" title="到期日有两个截止时间，不是一个"></a>到期日有两个截止时间，不是一个</h2><p>这是散户最容易懵的一块，因为它反直觉：你能交易的时间，和你能决定行权的时间，不是同一个时刻。</p>
+<p>美股个股期权在到期日的常规交易时段，纽约时间 16:00 停止交易。这一刻之后，你不能再平仓，不能再买回，你在这张合约上的主动权到此为止。</p>
+<p>但行权决定还没结束。按 FINRA 在 2021 年 2 月发布的信息通知，依据 FINRA Rule 2360(b)(23)(A)，持有到期期权的一方，有权在到期日纽约时间 17:30 之前做出最终的行权或不行权决定。券商可以给客户设一个更早的内部截止时间，但不得在 17:30 之后还接受指令。</p>
+<p>这中间的 90 分钟是盘后时段，股票还在交易。这就产生了一个非常具体的风险：</p>
+<p>收盘时虚值的合约，如果盘后出了消息，股票涨过了行权价，买方完全可以在这 90 分钟里提交行权指令。作为卖方，你在 16:00 就已经没有任何操作手段了，只能接着。</p>
+<p>反过来也成立：收盘时实值的合约，买方如果判断盘后跌破了，可以提交不行权指令，让你这个卖方白拿权利金。</p>
+<p>所以卖方在到期日 16:00 之后的处境是：结果由对手方单方面决定，你没有任何对冲工具。</p>
+<p>至于「判定是否触发例外行权，用的到底是哪个价格、以哪一刻为准」，公开资料里的表述并不统一，有说法提到 OCC 采用的是常规时段最后报告给它的成交价，并且有一个分钟级的具体时点，但这类细节各处说法有出入，也可能已经修订。这一条我没能从现行官方文件里核实到确定版本，所以这里不给具体时点，只给一个足够用的结论：判定依据是常规时段的收盘价，不是盘后价；而行权决定可以参考盘后价。 这两件事分开，就是那 90 分钟风险的全部来源。要精确到分钟的人，去 OCC 和你券商的现行规则里查。</p>
+<h2 id="被指派是抽签的结果，不是先来后到"><a href="#被指派是抽签的结果，不是先来后到" class="headerlink" title="被指派是抽签的结果，不是先来后到"></a>被指派是抽签的结果，不是先来后到</h2><p>卖方最常问的一个问题是：为什么被指派的是我，隔壁那个人跟我同一天卖的同一张合约，他就没事。</p>
+<p>答案是：这是两层随机分配的结果。</p>
+<p>第一层在清算所。 OCC 收到行权指令后，用随机程序把指派分配到各个清算会员账户上。这一层的公开表述是明确的：为了保证公平，OCC 采用随机程序。</p>
+<p>第二层在券商。 券商拿到指派之后，再分给自己的客户。FINRA Rule 2360(b)(23)(C) 要求成员机构必须有一套固定的分配程序，可以选三种方式之一：先进先出（FIFO）、随机抽取、或者机构自定的其他同等随机的方式。选哪一种要事先报 FINRA 批准，改方法也要报批，而且要向客户披露。</p>
+<p>这条规则的实操含义很具体：「先卖的先被指派」这句话在某些券商是对的，在另一些券商完全不成立。 你不能靠经验推断，只能去你券商的期权披露文件里查它用的是哪一种。</p>
+<p>还有一点要说清楚：被指派没有事先通知。你不会在被指派前收到一条「你可能要被指派了」的提醒，你是在结算之后才知道的。卖 PUT 的隐藏风险那篇讲的是持有期间保证金追缴这条更早出局的路径，那篇里算的是「路径怎么把你先踢出去」；这一篇补的是另一半，路径没把你踢出去、你活到了到期日，接下来会发生什么。两篇是同一条时间线上的前后两段。</p>
+<h2 id="美式期权可以提前指派，最典型的场景是派息前"><a href="#美式期权可以提前指派，最典型的场景是派息前" class="headerlink" title="美式期权可以提前指派，最典型的场景是派息前"></a>美式期权可以提前指派，最典型的场景是派息前</h2><p>前面讲的都是到期日。但美股个股期权是美式，买方在存续期内的任何一天都可以行权，卖方在任何一天都可能被指派。</p>
+<p>理性的买方通常不会提前行权，因为行权就等于放弃了剩余的时间价值。但有一个场景例外：标的即将除息，而看涨期权的剩余时间价值小于即将派发的股息。</p>
+<p>这时候买方提前行权拿到股票、吃下股息，是划算的。判据就是这么一句话：剩余时间价值小于股息，就有动机提前行权。深度实值的 call 时间价值本来就薄，所以是提前指派的高发区。</p>
+<p>对卖方的实际影响是：你计划里的「30 天后再说」，可能在第 12 天就结束了，而且往往结束在股票正涨着的时候。备兑开仓的真实成本那篇把这个场景对备兑策略的杀伤力算过一遍，结论是做备兑之前必须先把这只标的证券的除息日查清楚，除息日落在合约存续期内的，要么换到期日，要么换标的。</p>
+<p>看跌期权也有提前行权的场景，主要和深度实值、剩余时间价值极低、以及资金的时间价值有关，但触发频率远低于派息这条，散户遇到的绝大多数提前指派都是股息引起的。</p>
+<h2 id="忘了平仓的三种后果"><a href="#忘了平仓的三种后果" class="headerlink" title="忘了平仓的三种后果"></a>忘了平仓的三种后果</h2><h3 id="一、现金不够接货，你会在周一开盘被强平"><a href="#一、现金不够接货，你会在周一开盘被强平" class="headerlink" title="一、现金不够接货，你会在周一开盘被强平"></a>一、现金不够接货，你会在周一开盘被强平</h3><p>这是最贵的一种。</p>
+<p>一张实值 call 被行权，意味着你要按行权价买入 100 股。行权价 100 美元的合约，就是一万美元现金。你账户里如果只有几百块权利金的本金，这笔钱是拿不出来的。</p>
+<p>结果是：你会同时收到一份 Reg T 通知和一次保证金追缴。行权和指派是在到期日收盘之后由清算所处理的，所以强制平仓通常发生在下一个交易日（周一）开盘后不久。券商有权在保证金不足时自行平仓，不需要等你回应。</p>
+<p>更要注意的是，很多券商根本不会让你走到这一步。像盈透这类券商的公开政策是：如果行权之后账户会不满足保证金要求，它不允许你行权，并且会在到期日就采取保护动作，包括在最后交易日直接平掉到期合约、对实值多头期权执行不行权（lapse）、或者提前处理相关标的仓位。</p>
+<p>这两种处理方式方向相反，但对你的结论是同一个：「不平仓最坏也就是归零」是错的。 最坏的情况有两种，一种是被迫接下一笔你付不起的货、然后在周一开盘那一跳被强平；另一种是你那张明明实值的合约被券商替你放弃了，价值直接清零。到底走哪一条，取决于你券商的条款，不取决于你的意愿。</p>
+<h3 id="二、意外持有正股，你要裸扛一个周末"><a href="#二、意外持有正股，你要裸扛一个周末" class="headerlink" title="二、意外持有正股，你要裸扛一个周末"></a>二、意外持有正股，你要裸扛一个周末</h3><p>假设你现金充足，货接下来了。问题没有结束，只是换了形态。</p>
+<p>期权到期在周五收盘，行权决定在周五晚上锁定，结算在周一。也就是说，从周五 16:00 到周一开盘，你持有的是一笔你没打算持有的正股头寸，而且这段时间你无法做任何操作。</p>
+<p>这个敞口有多大，取决于合约的名义金额而不是权利金。你为这张 call 付了 200 美元，但你现在扛的是一万美元的股票。杠杆倍数在这一刻从「有限风险」翻成了实打实的名义敞口。</p>
+<p>跳空的量化方法在持仓过夜的仓位该比日内小多少那篇里给过：过夜仓位的分母不该是止损距离，该是跳空幅度的 95 分位。这条对「被动接到的正股」同样成立，只是更糟，因为你连仓位都不是自己定的。周末不做剥头皮、睡前全平仓那篇讲的是主动持仓过周末的三重代价，被动持仓把这三重代价原样继承了一遍。至于盘后和隔夜价格为什么不能当成有效成交价，盘前盘后交易的执行陷阱那篇讲得很细：那段时间的报价，流动性薄到止损单形同虚设。</p>
+<h3 id="三、钉住行权价：你根本不知道自己会不会被指派"><a href="#三、钉住行权价：你根本不知道自己会不会被指派" class="headerlink" title="三、钉住行权价：你根本不知道自己会不会被指派"></a>三、钉住行权价：你根本不知道自己会不会被指派</h3><p>第三种后果最难受，因为它连个确定的答案都不给你。</p>
+<p>标的收盘价正好落在行权价附近，比如行权价 100，收盘 100.02。这时候作为卖方，你处在一个悬空状态：可能被指派，也可能不被指派，要等到下一个交易日才知道。业内管这个叫钉住风险（pin risk）。</p>
+<p>它的恶劣之处在于你无法对冲。你如果按「会被指派」提前对冲，结果没被指派，你就多了一笔反向裸仓；你如果不对冲，结果被指派了，你就在周一带着一笔计划外头寸开盘。</p>
+<p>处理方式只有一个，而且很朴素：行权价附近一定距离内的短仓，在到期前平掉，不要留到结算去赌。 平仓要付出的成本，和上面两种后果比是便宜的。平仓这个动作本身也有成本，价差和报价深度怎么量、多大算过不了关，期权流动性的四个判据那篇有四条可以直接照做的标准。所以「到期前平掉」要挑有人在场的时候做，不要等到最后半小时。</p>
+<h2 id="实物交割和现金交割，决定了后果的形态"><a href="#实物交割和现金交割，决定了后果的形态" class="headerlink" title="实物交割和现金交割，决定了后果的形态"></a>实物交割和现金交割，决定了后果的形态</h2><p>上面三种后果，全都建立在一个前提上：交割的是股票。</p>
+<p>个股期权和 ETF 期权是实物交割，一张合约对应一手正股或一定份额的 ETF。所以「忘了平仓」的后果是资产负债表上真的多出一笔头寸。</p>
+<p>指数期权不一样。美股的月度指数期权是欧式、现金交割，到期只按结算价把差额算成现金，一笔进出账，不会有股票出现在你账户里。没有接货问题，也就没有前面第一、第二种后果。</p>
+<p>但它换来了另一个麻烦：美股的月度指数期权是开盘结算。它在到期月第三个周五到期，结算价由当天开盘时各成分股的开盘价算出来，而交易通常在前一个交易日（周四）收盘就停了。这意味着你的最后一次操作机会，和真正决定盈亏的那个价格，中间隔着一整个隔夜。周度合约则是收盘结算，到期日当天收盘前都能交易，这一层隔夜敞口就没有。</p>
+<p>结论是：现金交割不等于没有隔夜风险，它只是把风险从「接货」换成了「结算价定在你操作不到的地方」。 选合约的时候要知道自己选的是哪一种，这一点和到期日怎么选那篇讲的时间维度是同一件事的两端：那篇管的是你打算持有多久，这篇管的是你持有到头之后发生什么。</p>
+<h2 id="沪深-ETF-期权：规则不一样，而且方向是反的"><a href="#沪深-ETF-期权：规则不一样，而且方向是反的" class="headerlink" title="沪深 ETF 期权：规则不一样，而且方向是反的"></a>沪深 ETF 期权：规则不一样，而且方向是反的</h2><p>把美股经验直接搬到国内市场，是这一块最常见的翻车方式。</p>
+<p>上交所的 50ETF 期权、300ETF 期权，以及深交所的 300ETF 期权，合约条款里写得很清楚：欧式，到期日行权；实物交割；到期日为到期月份的第四个星期三，遇法定节假日顺延。 行权日和到期日是同一天，行权指令的提交时段是 9:15 至 9:25、9:30 至 11:30、13:00 至 15:30。</p>
+<p>关键差异在这里：沪深 ETF 期权没有交易所层面的自动行权。</p>
+<p>按上交所的期权经纪业务问答，权利方如果在行权日忘记提交行权指令，合约第二天过期作废，价值为零。实值也一样作废。为了补这个洞，券商可以提供「协议行权」服务：事先约定好策略，到期日由系统代为提交行权委托。但这是券商的可选服务，不是默认打开的，要你主动去签。</p>
+<p>所以同一件事在两个市场的默认值完全相反：</p>
+<p>行权之后的交收也要算进敞口里。行权日是 E 日，交收日是 E+1，行权拿到的标的证券要到 E+2 才能卖出。也就是说，你行权拿到的那份 ETF，中间要经历一到两个交易日你卖不掉的时间，这段价格波动全算你的。</p>
+<p>还有一个容易混淆的点：不能笼统地说「A 股期权怎样」。 中金所的股指期权（沪深 300、中证 1000 这一类）和沪深 ETF 期权是两套规则：股指期权现金交割，最后交易日和到期日同为到期月第三个星期五，而且到期结算时，实值额大于行权手续费的买方持仓会自动行权，不符合条件的视为放弃。也就是说，中金所这边是有自动行权的，和沪深 ETF 期权正好相反。</p>
+<p>同一个国家、同一类工具，三种到期默认值。这就是为什么这篇文章从头到尾只做一件事：让你去查自己那个品种的条款，而不是记住某一条通用结论。</p>
+<h2 id="到期前的四条自查"><a href="#到期前的四条自查" class="headerlink" title="到期前的四条自查"></a>到期前的四条自查</h2><p>写成四个动作，下单当天和到期前一周各过一遍。</p>
+<ul>
+<li><p>这张合约到期怎么交割：实物还是现金，实物的话我账户里有没有对应的资金或标的。这条在开仓前就该问，不是到期前才问。</p>
+</li>
+<li><p>它的默认结果是什么：不做任何操作，到期后会变成什么。美股实值默认被行权，沪深 ETF 期权实值默认作废，中金所股指期权实值默认自动行权，三种默认值必须对号入座。</p>
+</li>
+<li><p>我的最后操作时刻是哪一刻：停止交易的时间，和行权指令截止的时间，分别是几点。美股这两个时间差 90 分钟，沪深 ETF 期权的行权指令窗口到 15:30 收。</p>
+</li>
+<li><p>卖方额外加一条：我这张短仓离行权价还有多远，我券商用的是 FIFO 还是随机分配。离行权价太近就提前平掉，不要留到结算去赌。</p>
+</li>
+</ul>
+<p>想从头补基础概念的，回到期权交易入门；想弄清权利金里到底有哪几块钱、这几块钱在到期日会怎样归零的，看买期权付的钱分成三份；如果你还在纠结「同样看涨，该买正股、买 call 还是卖 put」，那篇对比的第四个条件问的是「你是不是真的想持有这个标的」，本文讲的就是这个问题在到期日会怎么被强制回答；把 Delta 当成到期时变成实值的概率来读，是另一篇的内容，而本文说的就是「变成实值」之后的那一步具体怎么落地。至于什么时候根本不该碰这个工具，五个排除条件那篇给的是更前置的闸门。</p>
+<h2 id="哪些我没查实，以及为什么不编"><a href="#哪些我没查实，以及为什么不编" class="headerlink" title="哪些我没查实，以及为什么不编"></a>哪些我没查实，以及为什么不编</h2><p>这篇从头到尾是制度性事实，编一个数字就废了。所以把边界摆出来：</p>
+<p>查实并写进正文的：OCC 的 0.01 美元例外行权阈值及其 2008 年之前是 0.05 美元的历史、FINRA Rule 2360(b)(23)(A) 的 17:30 行权指令截止、FINRA Rule 2360(b)(23)(C) 的三种指派分配方式、OCC 对清算会员的随机分配、美股到期日自 2015 年 2 月起真正落在第三个周五（此前技术上是之后的周六）、上交所 50ETF 与 300ETF 期权的合约基本条款（欧式、实物交割、第四个星期三、行权指令时段、E+1 交收）、中金所股指期权的现金交割与自动行权条件。</p>
+<p>没查实、所以写成不确定的：例外行权判定所依据的价格具体取自哪一刻，公开资料说法不一致，正文只保留了「用常规时段收盘价判定」这个层面的结论，没给分钟级时点。各家券商的内部阈值、是否代客提交不行权指令、是否在到期日提前处理你的仓位，这些完全因券商而异，本文只举了一家券商的公开政策作为例子，不能当成行业通例。</p>
+<p>规则会变。 本文核实于 2026 年 9 月 20 日。清算阈值、截止时间、合约条款都是会修订的东西，真到你要下单的那天，去交易所和你券商的官网核一遍当期版本，这个动作花不了十分钟。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>期权这个工具最容易骗人的地方，是它让你以为自己买的是一个「最多亏光权利金」的东西。在持有期间这句话基本成立，在到期那一刻它就不成立了。</p>
+<p>到期日不是一条终点线，是一个换乘口。你手上那张合约在那一刻会变成别的东西：变成股票，变成一笔现金差额，或者变成零。变成哪一样，由合约条款和清算规则决定，不由你的判断决定，也不由你的期望决定。</p>
+<p>所以这一篇没有策略，只有一句操作建议：在你不确定到期会发生什么之前，不要把任何一张合约留过到期日。 平掉的成本是确定的、可以提前算的；留着的成本是一个你不掌握的分布。这两者不该放在一起比较。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="K线模拟复盘训练"><a href="#K线模拟复盘训练" class="headerlink" title="K线模拟复盘训练"></a>K线模拟复盘训练</h3><p>用历史行情逐根K线推演，练到你能在没有后视镜的情况下做决策</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="Theta-每天从你账户里拿走多少钱：到期日选择的可算判据"><a href="#Theta-每天从你账户里拿走多少钱：到期日选择的可算判据" class="headerlink" title="Theta 每天从你账户里拿走多少钱：到期日选择的可算判据"></a>Theta 每天从你账户里拿走多少钱：到期日选择的可算判据</h3><p>买看涨期权最常见的死法不是方向看反，是时间不够。时间价值不是匀速流走的，它是加速流走的：同一张平值 call，剩 90 天时一天掉 0.038，剩 7 天时一天掉 0.124，剩 1 天时一天掉 0.319。所以「买近月便宜」是个陷阱，便宜的原因正是它剩下的时间少，而你买的就是时间。这篇给出一张 Black-Scholes 算出来的衰减表、一条到期日下限公式（逻辑兑现所需天数的两倍）、一条按日均损耗占比定出来的不碰线，以及卖方那一侧为什么不能把「Theta 是正的」当成卖近月安全。</p>
+<h3 id="备兑开仓的真实成本：你卖掉的是上涨的尾部"><a href="#备兑开仓的真实成本：你卖掉的是上涨的尾部" class="headerlink" title="备兑开仓的真实成本：你卖掉的是上涨的尾部"></a>备兑开仓的真实成本：你卖掉的是上涨的尾部</h3><p>备兑开仓被普遍包装成「稳健增强收益」，听起来像给持仓加了一层免费的租金。但把收益结构摊开算就会看到另一件事：它是拿高概率的小钱，换低概率的大钱。持有 100 股成本 100 元，卖出 30 天后到期、行权价 105 的看涨期权收 1.66 元，左侧的缓冲只有 1.66，右侧从 105 往上全部让出去。这篇用 Black-Scholes 理论值把每一档的账算清楚，包括真正的胜负分界线在哪、被行权一次要用几个月的权利金才补得回来、以及多期滚动之后被砍掉的右尾为什么不可逆。</p>
+<h3 id="买-call-的三个前置条件：方向、时间、波动率，方向对了照样亏-72"><a href="#买-call-的三个前置条件：方向、时间、波动率，方向对了照样亏-72" class="headerlink" title="买 call 的三个前置条件：方向、时间、波动率，方向对了照样亏 72%"></a>买 call 的三个前置条件：方向、时间、波动率，方向对了照样亏 72%</h3><p>散户买看涨期权只想一件事：它会不会涨。但这张合约同时押了三个注：涨到哪个价位、在第几天之前涨到、买入时的隐含波动率在什么位置。三者是与关系不是或关系。一组 Black-Scholes 理论数据显示，同一张 30 天平值 call，标的最终都走到 105，在到期前兑现是 +39%，晚一个月兑现就是 -72%，两者差 111 个百分点，而方向判断完全一样。这篇把三个条件各自落成下单前能回答的具体问题，并更正一个流行说法：波动率塌了并不直接制造亏损，它抬高的是回本门槛。</p>
+<h3 id="什么时候根本不该碰期权：五个排除条件"><a href="#什么时候根本不该碰期权：五个排除条件" class="headerlink" title="什么时候根本不该碰期权：五个排除条件"></a>什么时候根本不该碰期权：五个排除条件</h3><p>期权系列前面几篇讲的都是怎么用：权利金怎么拆、到期日怎么选、Delta 怎么读、IV 崩塌怎么躲。这一篇反过来讲什么时候别用。散户在期权上的大亏，绝大部分不是技术没学好，是在根本不该用期权的场合用了期权。这篇给出五个能当场自查的排除条件：方向判断没有时间和幅度、合约摩擦换算到标的上过不了关、拿期权当便宜正股解决仓位问题、在波动率溢价高位站买方、以及这笔钱归零账户会变形。任何一条命中，这张单子就不该下。</p>
+<h3 id="期权的杠杆和合约的杠杆不是一回事：一个是你设的常数，一个是算出来的变量"><a href="#期权的杠杆和合约的杠杆不是一回事：一个是你设的常数，一个是算出来的变量" class="headerlink" title="期权的杠杆和合约的杠杆不是一回事：一个是你设的常数，一个是算出来的变量"></a>期权的杠杆和合约的杠杆不是一回事：一个是你设的常数，一个是算出来的变量</h3><p>从加密永续合约转过来的人，习惯把期权当成「另一种高杠杆」，这个理解从根上就错了。合约的杠杆是你在界面上设的常数，期权的有效杠杆是 Delta 乘标的价除权利金算出来的变量：同一张 30 天平值 call，标的 90 时是 24.2 倍，标的 115 时只剩 7.1 倍。更要命的是爆仓机制完全不同，合约触及强平价就出局，买方期权只会归零但一直在场上，而持有成本的方向正好相反。这篇用 Black-Scholes 把同一笔看涨的九种行情算完，重点讲那个最反直觉的结论：标的只跌 5% 的时候，买 call 亏 81%，比 10 倍合约的 50% 还惨。</p>
+<h3 id="垂直价差入门：用两条腿把最大亏损锁死，代价是什么"><a href="#垂直价差入门：用两条腿把最大亏损锁死，代价是什么" class="headerlink" title="垂直价差入门：用两条腿把最大亏损锁死，代价是什么"></a>垂直价差入门：用两条腿把最大亏损锁死，代价是什么</h3><p>价差是单腿之后的第一步，但「锁死最大亏损」这句话只说了一半。标的 100、30 天、IV 30%，买 100 call 付 3.59、卖 110 call 收 0.66，净成本 2.94，最大亏损 2.94，最大盈利 7.06，赔率 2.41 比 1。110 以下价差恒比单腿多赚 0.66，110 以上单腿反超且没有上限。把概率乘进去算一遍会发现一件让人不舒服的事：那 0.66 恰好等于让出去的尾部的期望值，两者的期望差是零，这在 Black-Scholes 定价下是个恒等式。真正改变胜负的是两条腿的摩擦，用真实期权链数据量化，SPY 的价差往返蒸发 2.2%，冷门股 PLAB 蒸发 28.6%，理论赔率 2.41 会缩到 1.65。</p>
+<p>配套免费工具</p>
+<p>K线模拟复盘训练</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E5%9B%BE%E8%A1%A8%E5%BD%A2%E6%80%81/" rel="tag"># 图表形态</a>
+              <a href="/tags/%E5%90%88%E7%BA%A6/" rel="tag"># 合约</a>
+              <a href="/tags/%E7%BE%8E%E8%82%A1/" rel="tag"># 美股</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260920-options-five-exclusion-criteria/" rel="prev" title="什么时候根本不该碰期权：五个排除条件">
+                  <i class="fa fa-angle-left"></i> 什么时候根本不该碰期权：五个排除条件
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260920-options-delta-probability-approximation/" rel="next" title="Delta 不是涨跌幅，它是到期时变成实值的概率近似：0.3 的 call 意味着什么">
+                  Delta 不是涨跌幅，它是到期时变成实值的概率近似：0.3 的 call 意味着什么 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;multi-instrument-stop-and-sizing&#x2F;   一、先看相关性把风险放大了多少  二、风险预算池：三步扣减  三、保本之后释放预算  四、四条不能被预算池覆盖的硬上限  五、多品种的止损怎么设  六、和站内另一篇的分工  七、一张收盘前的自查表  写在最后   同时开四个品种，每个都按 1%">
+<meta property="og:type" content="article">
+<meta property="og:title" content="多品种同时开仓的仓位怎么算：用风险预算池，4 个相关品种等于 3.69 笔的风险">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260912-multi-instrument-stop-and-sizing/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;multi-instrument-stop-and-sizing&#x2F;   一、先看相关性把风险放大了多少  二、风险预算池：三步扣减  三、保本之后释放预算  四、四条不能被预算池覆盖的硬上限  五、多品种的止损怎么设  六、和站内另一篇的分工  七、一张收盘前的自查表  写在最后   同时开四个品种，每个都按 1%">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-12T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.878Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="仓位管理">
+<meta property="article:tag" content="合约">
+<meta property="article:tag" content="止损">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-multi-instrument-stop-and-sizing/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260912-multi-instrument-stop-and-sizing/","path":"交易/20260912-multi-instrument-stop-and-sizing/","title":"多品种同时开仓的仓位怎么算：用风险预算池，4 个相关品种等于 3.69 笔的风险"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>多品种同时开仓的仓位怎么算：用风险预算池，4 个相关品种等于 3.69 笔的风险 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E7%9C%8B%E7%9B%B8%E5%85%B3%E6%80%A7%E6%8A%8A%E9%A3%8E%E9%99%A9%E6%94%BE%E5%A4%A7%E4%BA%86%E5%A4%9A%E5%B0%91"><span class="nav-number">1.</span> <span class="nav-text">一、先看相关性把风险放大了多少</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E9%A3%8E%E9%99%A9%E9%A2%84%E7%AE%97%E6%B1%A0%EF%BC%9A%E4%B8%89%E6%AD%A5%E6%89%A3%E5%87%8F"><span class="nav-number">2.</span> <span class="nav-text">二、风险预算池：三步扣减</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E4%BF%9D%E6%9C%AC%E4%B9%8B%E5%90%8E%E9%87%8A%E6%94%BE%E9%A2%84%E7%AE%97"><span class="nav-number">3.</span> <span class="nav-text">三、保本之后释放预算</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E5%9B%9B%E6%9D%A1%E4%B8%8D%E8%83%BD%E8%A2%AB%E9%A2%84%E7%AE%97%E6%B1%A0%E8%A6%86%E7%9B%96%E7%9A%84%E7%A1%AC%E4%B8%8A%E9%99%90"><span class="nav-number">4.</span> <span class="nav-text">四、四条不能被预算池覆盖的硬上限</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%A4%9A%E5%93%81%E7%A7%8D%E7%9A%84%E6%AD%A2%E6%8D%9F%E6%80%8E%E4%B9%88%E8%AE%BE"><span class="nav-number">5.</span> <span class="nav-text">五、多品种的止损怎么设</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%92%8C%E7%AB%99%E5%86%85%E5%8F%A6%E4%B8%80%E7%AF%87%E7%9A%84%E5%88%86%E5%B7%A5"><span class="nav-number">6.</span> <span class="nav-text">六、和站内另一篇的分工</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E4%B8%80%E5%BC%A0%E6%94%B6%E7%9B%98%E5%89%8D%E7%9A%84%E8%87%AA%E6%9F%A5%E8%A1%A8"><span class="nav-number">7.</span> <span class="nav-text">七、一张收盘前的自查表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">8.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%93%E4%BD%8D%E8%AE%A1%E7%AE%97%E5%AE%9E%E9%AA%8C%E5%AE%A4"><span class="nav-number">8.1.</span> <span class="nav-text">仓位计算实验室</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">8.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">9.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8A%95%E8%B5%84%E7%BB%84%E5%90%88%E7%BA%A7%E4%BB%93%E4%BD%8D%E7%AE%A1%E7%90%86%EF%BC%9A%E5%A4%9A%E5%93%81%E7%A7%8D%E5%90%8C%E6%97%B6%E5%BC%80%E4%BB%93%EF%BC%8C%E6%AD%A2%E6%8D%9F%E8%AF%A5%E6%80%8E%E4%B9%88%E7%AE%97"><span class="nav-number">9.1.</span> <span class="nav-text">投资组合级仓位管理：多品种同时开仓，止损该怎么算</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%8F%E4%BA%8615-%E8%AF%A5%E6%AD%A2%E6%8D%9F%E8%BF%98%E6%98%AF%E8%A1%A5%E4%BB%93%EF%BC%9A%E8%A1%A5%E4%BB%93%E7%9A%84%E4%B8%89%E4%B8%AA%E5%89%8D%E6%8F%90%EF%BC%8C%E7%BC%BA%E4%B8%80%E4%B8%AA%E5%B0%B1%E7%A0%8D"><span class="nav-number">9.2.</span> <span class="nav-text">亏了15%该止损还是补仓：补仓的三个前提，缺一个就砍</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%BA%E5%AE%9A%E7%82%B9%E6%95%B0%E6%AD%A2%E6%8D%9F%E5%92%8CATR%E6%AD%A2%E6%8D%9F%E5%90%84%E8%87%AA%E7%9A%84%E9%80%82%E7%94%A8%E6%9D%A1%E4%BB%B6%EF%BC%9A%E5%9B%9B%E7%A7%8D%E5%9C%BA%E6%99%AF%E5%AF%B9%E5%BA%94%E5%9B%9B%E7%A7%8D%E9%80%89%E6%B3%95%EF%BC%8C%E9%99%84ATR%E5%80%8D%E6%95%B0%E6%80%8E%E4%B9%88%E5%AE%9A"><span class="nav-number">9.3.</span> <span class="nav-text">固定点数止损和ATR止损各自的适用条件：四种场景对应四种选法，附ATR倍数怎么定</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A6%82%E4%BD%95%E6%89%BE%E5%88%B0%E9%80%82%E5%90%88%E8%87%AA%E5%B7%B1%E7%9A%84%E4%BA%A4%E6%98%93%E4%BB%93%E4%BD%8D%EF%BC%9A%E4%B8%8D%E6%98%AF%E6%8A%84%E5%88%AB%E4%BA%BA%E7%9A%84%EF%BC%8C%E6%98%AF%E7%AE%97%E5%87%BA%E6%9D%A5%E7%9A%84"><span class="nav-number">9.4.</span> <span class="nav-text">如何找到适合自己的交易仓位：不是抄别人的，是算出来的</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%96%E6%B1%87%E4%BA%A4%E6%98%93%E5%9F%BA%E7%A1%80%E8%A7%84%E5%88%99%E5%85%A8%E5%A5%97%EF%BC%9A%E4%BB%8E%E8%B4%A7%E5%B8%81%E5%AF%B9%E5%88%B0%E4%BB%93%E4%BD%8D%E8%AE%A1%E7%AE%97%EF%BC%8C7%E8%AF%BE%E5%90%881"><span class="nav-number">9.5.</span> <span class="nav-text">外汇交易基础规则全套：从货币对到仓位计算，7课合1</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%87%AF%E5%88%A9%E5%85%AC%E5%BC%8F%EF%BC%9A%E8%B5%84%E9%87%91%E7%AE%A1%E7%90%86%E7%9A%84%E6%A0%B8%E5%BF%83%E5%9F%BA%E7%9F%B3%EF%BC%8C%E4%BD%86%E4%BD%A0%E5%8F%AF%E8%83%BD%E7%94%A8%E9%94%99%E4%BA%86"><span class="nav-number">9.6.</span> <span class="nav-text">凯利公式：资金管理的核心基石，但你可能用错了</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-multi-instrument-stop-and-sizing/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="多品种同时开仓的仓位怎么算：用风险预算池，4 个相关品种等于 3.69 笔的风险 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          多品种同时开仓的仓位怎么算：用风险预算池，4 个相关品种等于 3.69 笔的风险
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-12 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-12T12:00:00+08:00">2026-09-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4.5k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/multi-instrument-stop-and-sizing/">https://www.xtradingtime.com/articles/multi-instrument-stop-and-sizing/</a></p>
+</blockquote>
+<ul>
+<li><p>一、先看相关性把风险放大了多少</p>
+</li>
+<li><p>二、风险预算池：三步扣减</p>
+</li>
+<li><p>三、保本之后释放预算</p>
+</li>
+<li><p>四、四条不能被预算池覆盖的硬上限</p>
+</li>
+<li><p>五、多品种的止损怎么设</p>
+</li>
+<li><p>六、和站内另一篇的分工</p>
+</li>
+<li><p>七、一张收盘前的自查表</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>同时开四个品种，每个都按 1% 单笔风险设止损，你以为总风险是 4%。如果这四个品种的相关系数是 0.8，实际的组合风险是 3.69 个单位，而不是独立情况下的 2.00 个单位。差了 85%。这不是理论上的细节，这是很多人「明明每笔都控制了风险，账户却一天掉 5%」的直接原因。解法是把「每笔 1%」换成一个会被扣减的风险预算池。</p>
+<p>先给三条要算的东西：相关性折算系数、预算池扣减顺序、保本后的预算释放。 站内已有一篇讲组合级仓位的算法，分工在第六节说明。</p>
+<h2 id="一、先看相关性把风险放大了多少"><a href="#一、先看相关性把风险放大了多少" class="headerlink" title="一、先看相关性把风险放大了多少"></a>一、先看相关性把风险放大了多少</h2><p>n 笔等风险持仓（每笔 1R），在相关系数 ρ 下的组合风险 &#x3D; √(n + n(n−1)ρ)。</p>
+<p>读法：同时持有 4 笔，如果品种完全无关，你实际承担的风险只有 2.00R；如果高度相关，是 3.69R。 后者已经很接近「四笔同时止损」的 4.00R 最坏情形。</p>
+<p>哪些组合的 ρ 会到 0.8 以上：同一板块的两只 A 股（比如两家白酒）、BTC 和 ETH、同一品种的不同月份合约、沪深 300 和上证 50。这些在盘中是一笔交易，不是四笔。</p>
+<p>哪些能压到 0.3 以下：不同板块且不同市值层级的 A 股、股指和农产品期货、不同经济体的股指。注意相关性在极端行情里会向 1 收敛，平时 0.2 的两个品种在系统性下跌那天可能一起跌停。这是折算系数必须留余量的原因。</p>
+<h2 id="二、风险预算池：三步扣减"><a href="#二、风险预算池：三步扣减" class="headerlink" title="二、风险预算池：三步扣减"></a>二、风险预算池：三步扣减</h2><p>不要按「每笔 1%」逐笔独立计算，改成从一个总池子里扣。</p>
+<p>第一步：定池子大小。 账户同时在险总额上限设为 4%，这个数的来源是单笔常态 1% 乘以合理的持仓数，也和回撤软线 8% 对得上：满池状态下一次系统性打击最多吃掉 4%，两次才碰到软线，还留有反应时间。回撤三档见账户回撤到多少该停手。</p>
+<p>第二步：新开一笔时，按相关性折算后扣减。</p>
+<p>扣减量的算法不是 1%，是这一笔加入后，组合风险的增量：</p>
+<p>增量 &#x3D; √(新组合风险²) 减 √(旧组合风险²)</p>
+<p>举个完整算例。池子 4%，单笔名义风险 1%。</p>
+<p>已持有 2 笔 ρ&#x3D;0.8 的仓位，组合风险 &#x3D; 1% × 1.90 &#x3D; 1.90%，池子剩 2.10%。</p>
+<p>现在想开第 3 笔，和前两笔的 ρ 也是 0.8。新组合风险 &#x3D; 1% × 2.79 &#x3D; 2.79%，增量 &#x3D; 2.79 − 1.90 &#x3D; 0.89%，扣完剩 1.21%。</p>
+<p>再开第 4 笔同样相关：新组合 3.69%，增量 &#x3D; 0.90%，扣完剩 0.31%。</p>
+<p>第 5 笔的增量是 4.58 − 3.69 &#x3D; 0.89%，超过剩余的 0.31%，开不了。 这就是预算池自动给出的持仓上限：在 ρ&#x3D;0.8 的情况下，4% 的池子只装得下 4 笔。</p>
+<p>换成 ρ&#x3D;0 的品种：4 笔的组合风险只有 2.00%，池子还剩 2.00%，第 5 笔增量 0.24%、第 6 笔 0.21%，一直能开到 16 笔才装满。相关性低的品种在同样的风险预算下能装 4 倍的持仓数，这就是分散的全部价值所在。</p>
+<p>第三步：按相关性分组，组内合并成一笔。</p>
+<p>ρ ≥ 0.8 的品种在预算池里按一笔计算，不要逐个扣。两只白酒股各 1% 风险，在池子里按 1.9% 扣（查第一节表 2 笔 ρ&#x3D;0.8 那格），而不是 2%，更不是各算各的。</p>
+<h2 id="三、保本之后释放预算"><a href="#三、保本之后释放预算" class="headerlink" title="三、保本之后释放预算"></a>三、保本之后释放预算</h2><p>预算池要能循环，否则开满四笔之后一整天都做不了事。</p>
+<p>释放条件：止损位移到入场价（含成本）之上，这一笔的风险归零，从池子里全额退回。</p>
+<p>移到保本这个动作必须是挂单动作，不是心里想着。没有挂上去的保本止损，不释放预算。 这条是防止自欺的关键：口头保本的那些单子在跳空时照样亏满 1R。</p>
+<p>释放的具体做法：</p>
+<p>部分释放。 止损从 −1R 移到 −0.5R，这一笔的风险从 1% 降到 0.5%，按第二节的增量算法重算整组，把差额退回池子。</p>
+<p>全额释放。 止损移到 0R 以上，这一笔在预算池里记为 0，但它仍然占用持仓数量的名额（见下一节）。</p>
+<p>释放不等于可以立刻开满。 新开的那一笔要和已有的保本仓位重新算相关性，因为保本仓位虽然不再有下行风险，但它的浮盈在极端行情下仍可能跳空穿过保本位。保守做法是给保本仓位按 0.25R 记账，而不是 0R。</p>
+<h2 id="四、四条不能被预算池覆盖的硬上限"><a href="#四、四条不能被预算池覆盖的硬上限" class="headerlink" title="四、四条不能被预算池覆盖的硬上限"></a>四、四条不能被预算池覆盖的硬上限</h2><p>预算池管的是金额风险，下面四条管的是它管不到的东西。</p>
+<p>上限一：同时持仓数不超过 6 个。 超过 6 个之后，单个仓位得到的注意力不足以在盘中做出正确决策，这是注意力约束不是风险约束。持仓数上限的完整三条约束推导见一个账户最多同时持有几个仓位。</p>
+<p>上限二：同方向持仓不超过 4 个。 四笔全做多，本质上是一笔对大盘方向的下注。即使品种间历史相关性低，方向一致就意味着在系统性事件里同向。</p>
+<p>上限三：单一板块或单一相关组的名义敞口不超过账户的 20%。 这条限的是仓位金额不是风险金额，用来挡住「止损很近所以仓位很重」的情形。止损 1% 的单子，1R 对应的仓位金额是账户的 100%，风险合规但敞口失控。</p>
+<p>上限四：隔夜持仓数量减半。 跳空风险不受止损保护，止损单在跳空时按开盘价成交，实际亏损可能是 2R 到 3R。A股 T+1 制度下，日内买入的仓位当天无法卖出，这条尤其重要。</p>
+<p>四条上限和预算池取最严的那个。 实际操作中最常先被触发的是上限三，因为多数人低估了紧止损带来的敞口膨胀。</p>
+<h2 id="五、多品种的止损怎么设"><a href="#五、多品种的止损怎么设" class="headerlink" title="五、多品种的止损怎么设"></a>五、多品种的止损怎么设</h2><p>止损位的设法不变，仍然按各品种自己的结构位设，变的是仓位大小。</p>
+<p>步骤一：先按结构位定止损幅度。 品种 A 的结构位在 3% 外，品种 B 在 8% 外，这是两个品种各自的特性，不要为了「统一风险」把 B 的止损拉到 3%。止损位怎么定见止损该设多少个点。</p>
+<p>步骤二：用预算池分配到的风险金额除以止损幅度，得到仓位金额。</p>
+<p>具体算例，10 万账户，池子 4%（4000 元）：</p>
+<p>四个品种合计仓位金额 108633 元，已经超过账户总额，说明这四笔在 A股现货上开不齐（无法融资的情况下）。这正是上限三存在的理由：D 因为止损只有 2%，一笔就吃掉 45% 的敞口。 处理办法是把 D 的仓位按 20% 敞口上限截断，风险金额相应降到 400 元。</p>
+<p>风险金额和敞口金额是两个约束，必须都过。 只看风险金额会敞口爆掉，只看敞口金额会风险失控。</p>
+<h2 id="六、和站内另一篇的分工"><a href="#六、和站内另一篇的分工" class="headerlink" title="六、和站内另一篇的分工"></a>六、和站内另一篇的分工</h2><p>投资组合级仓位管理那篇讲的是静态配置：给定 n 个持仓和一个总回撤上限，反推每笔的仓位，并说明等风险敞口和相关性压缩的原理。</p>
+<p>本篇讲的是动态分配：持仓是一笔一笔加进来的，每加一笔要扣多少预算、保本之后怎么释放、什么时候被上限挡住。</p>
+<p>两篇的相关性口径一致，建议先读那篇理解为什么不能逐仓算，再用本篇的预算池落到每天的开仓顺序上。</p>
+<h2 id="七、一张收盘前的自查表"><a href="#七、一张收盘前的自查表" class="headerlink" title="七、一张收盘前的自查表"></a>七、一张收盘前的自查表</h2><p>每天收盘前花两分钟过一遍，四条全过才算当天仓位合规。</p>
+<p>第一，算当前组合风险。 按相关性分组，查第一节的表得出折算后的总风险，和 4% 的池子比。</p>
+<p>第二，数持仓数和同方向数。 不超过 6 个和 4 个。</p>
+<p>第三，算最大单组敞口占账户比例。 不超过 20%。</p>
+<p>第四，检查每一笔的止损单是否真的挂在系统里。 没挂上去的那些，明天开盘前必须补，或者当天平掉。</p>
+<p>超标的处理顺序是：先砍相关性最高的那一组里最弱的那笔，再砍敞口最大的那笔，最后才动风险最小的。 顺序反了会把分散度砍掉，剩下一堆相关品种，风险不降反升。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>多品种同时持仓最危险的地方，是它在感受上像是分散了风险，在数学上却经常是加杠杆。</p>
+<p>判断标准很简单：如果这几个品种会在同一天因为同一个原因一起跌，那它们就是一笔交易，不是几笔。 相关系数只是把这个判断量化了一下。</p>
+<p>风险预算池的作用，是把这个判断从「我觉得它们不太一样」变成一个会自动扣减、扣光就开不了新仓的机制。机制的价值在于它在你最想开第五笔的那一刻说不，而那一刻恰好是你最不该听自己的时候。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。相关性折算基于历史相关系数，极端行情中相关性会向 1 收敛，实际使用需留足余量。交易有风险，入市须谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="仓位计算实验室"><a href="#仓位计算实验室" class="headerlink" title="仓位计算实验室"></a>仓位计算实验室</h3><p>输入本金、止损距离和可承受亏损，直接算出这一笔该开多大</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="投资组合级仓位管理：多品种同时开仓，止损该怎么算"><a href="#投资组合级仓位管理：多品种同时开仓，止损该怎么算" class="headerlink" title="投资组合级仓位管理：多品种同时开仓，止损该怎么算"></a>投资组合级仓位管理：多品种同时开仓，止损该怎么算</h3><p>同时开好几个品种的时候，你的止损是按单品种逐仓设的，还是按投资组合总回撤算的？这两种口径算出来的仓位可能差好几倍。这篇文章讲清楚组合风险管理的具体计算方法：总回撤上限除以持仓数量、等风险敞口下的仓位反推、以及品种相关性对仓位的进一步压缩。</p>
+<h3 id="亏了15-该止损还是补仓：补仓的三个前提，缺一个就砍"><a href="#亏了15-该止损还是补仓：补仓的三个前提，缺一个就砍" class="headerlink" title="亏了15%该止损还是补仓：补仓的三个前提，缺一个就砍"></a>亏了15%该止损还是补仓：补仓的三个前提，缺一个就砍</h3><p>浮亏15%的时候脑子里只有两个选项，割肉或者补仓，而多数人选补仓的理由不是市场给的，是成本价给的。这篇把决策压缩成一张表：入场理由是否还成立、失效位有没有被收盘跌破、补仓计划是不是入场前就写好的。三个前提同时成立才允许补一次，缺任何一个动作都是砍。文中附补仓四次之后回本需要涨42.09%的完整推演。</p>
+<h3 id="固定点数止损和ATR止损各自的适用条件：四种场景对应四种选法，附ATR倍数怎么定"><a href="#固定点数止损和ATR止损各自的适用条件：四种场景对应四种选法，附ATR倍数怎么定" class="headerlink" title="固定点数止损和ATR止损各自的适用条件：四种场景对应四种选法，附ATR倍数怎么定"></a>固定点数止损和ATR止损各自的适用条件：四种场景对应四种选法，附ATR倍数怎么定</h3><p>止损用固定点数还是ATR，这个问题问反了。两种方法回答的不是同一个问题：固定点数回答「我最多认赔多少」，ATR回答「多远才算真的走错」。这篇给出固定点数适用的四个条件、ATR适用的四个条件、ATR倍数从起点值到校准的完整三步，四种交易风格的倍数起点表，以及两种方法同时失效的那个场景。</p>
+<h3 id="如何找到适合自己的交易仓位：不是抄别人的，是算出来的"><a href="#如何找到适合自己的交易仓位：不是抄别人的，是算出来的" class="headerlink" title="如何找到适合自己的交易仓位：不是抄别人的，是算出来的"></a>如何找到适合自己的交易仓位：不是抄别人的，是算出来的</h3><p>你有没有遇到过这种情况：看到别人分享我每次只用10%仓位，这样风险可控，然后你觉得有道理，直接照搬，结果连续三笔止损之后，账户跌了30%，整个人精神崩溃。 那不是别人的方法有问题。是你根本不该用别人的方法。 引子：仓位照搬是散户亏钱的隐形原因 交易圈里有一类信息传播速度极快：别人的仓位策略。 大神说每次最多动用账户的5%。 某某老师说仓位不超过10%是铁律。 群里</p>
+<h3 id="外汇交易基础规则全套：从货币对到仓位计算，7课合1"><a href="#外汇交易基础规则全套：从货币对到仓位计算，7课合1" class="headerlink" title="外汇交易基础规则全套：从货币对到仓位计算，7课合1"></a>外汇交易基础规则全套：从货币对到仓位计算，7课合1</h3><p>外汇交易有一套自己的语言和规则，搞不清楚这套规则，你每天看的图、做的交易，可能连自己亏在哪里都不知道。这篇文章把7个最基础但最容易被跳过的概念一次性说清楚。 引子 很多人学交易是这样开始的：看了几个视频，开了模拟账户，照着某个信号下单，赚了觉得自己学会了，亏了不知道为什么。 结果往往是，做了很长时间交易，都不知道自己交易的EUR&#x2F;USD，左边那个EUR是什么意思，右边</p>
+<h3 id="凯利公式：资金管理的核心基石，但你可能用错了"><a href="#凯利公式：资金管理的核心基石，但你可能用错了" class="headerlink" title="凯利公式：资金管理的核心基石，但你可能用错了"></a>凯利公式：资金管理的核心基石，但你可能用错了</h3><p>大多数散户输钱，不是因为判断方向错了，而是因为押注方式错了。 引子：被误解最深的资金管理公式 交易圈流传着一个公式，叫凯利公式。 有人用它来给自己重仓找理由：凯利算出来仓位是40%，所以我这次重仓是有根据的。有人听说它来自赌博界，直接嗤之以鼻：那是赌徒用的东西，跟投资没关系。还有人反复听到凯利公式这个词，但从来没搞清楚它到底在算什么。 这三种人都用错了，或者根本没用</p>
+<p>配套免费工具</p>
+<p>仓位计算实验室</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/%E4%BB%93%E4%BD%8D%E7%AE%A1%E7%90%86/" rel="tag"># 仓位管理</a>
+              <a href="/tags/%E5%90%88%E7%BA%A6/" rel="tag"># 合约</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260912-multi-monitor-setup/" rel="prev" title="炒股要不要买多屏：先数清你必须同时看见几个画面，再决定加几块">
+                  <i class="fa fa-angle-left"></i> 炒股要不要买多屏：先数清你必须同时看见几个画面，再决定加几块
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260912-mt4-vs-mt5/" rel="next" title="MT4 还是 MT5：五个决策维度，加一条最容易被忽略的前提">
+                  MT4 还是 MT5：五个决策维度，加一条最容易被忽略的前提 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

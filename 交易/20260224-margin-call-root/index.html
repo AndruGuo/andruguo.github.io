@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;margin-call-root&#x2F;   一、小张的故事：差13万到目标，贪心让他失去一切  二、为什么偏偏在那个位置爆仓？认识一下2B法则  看涨2B（假破底）  看跌2B（假破顶）  三、2B法则为什么有效？两个底层逻辑  逻辑一：趋势衰竭  逻辑二：止损猎杀  四、2B法则四条铁律：不是随便画个图就叫2B  五">
+<meta property="og:type" content="article">
+<meta property="og:title" content="从137万到负200万：爆仓只用了三分钟">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260224-margin-call-root/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;margin-call-root&#x2F;   一、小张的故事：差13万到目标，贪心让他失去一切  二、为什么偏偏在那个位置爆仓？认识一下2B法则  看涨2B（假破底）  看跌2B（假破顶）  三、2B法则为什么有效？两个底层逻辑  逻辑一：趋势衰竭  逻辑二：止损猎杀  四、2B法则四条铁律：不是随便画个图就叫2B  五">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-02-24T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.799Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="K线">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="杠杆">
+<meta property="article:tag" content="止损">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260224-margin-call-root/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260224-margin-call-root/","path":"交易/20260224-margin-call-root/","title":"从137万到负200万：爆仓只用了三分钟"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>从137万到负200万：爆仓只用了三分钟 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%B0%8F%E5%BC%A0%E7%9A%84%E6%95%85%E4%BA%8B%EF%BC%9A%E5%B7%AE13%E4%B8%87%E5%88%B0%E7%9B%AE%E6%A0%87%EF%BC%8C%E8%B4%AA%E5%BF%83%E8%AE%A9%E4%BB%96%E5%A4%B1%E5%8E%BB%E4%B8%80%E5%88%87"><span class="nav-number">1.</span> <span class="nav-text">一、小张的故事：差13万到目标，贪心让他失去一切</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E5%81%8F%E5%81%8F%E5%9C%A8%E9%82%A3%E4%B8%AA%E4%BD%8D%E7%BD%AE%E7%88%86%E4%BB%93%EF%BC%9F%E8%AE%A4%E8%AF%86%E4%B8%80%E4%B8%8B2B%E6%B3%95%E5%88%99"><span class="nav-number">2.</span> <span class="nav-text">二、为什么偏偏在那个位置爆仓？认识一下2B法则</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%9C%8B%E6%B6%A82B%EF%BC%88%E5%81%87%E7%A0%B4%E5%BA%95%EF%BC%89"><span class="nav-number">2.1.</span> <span class="nav-text">看涨2B（假破底）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%9C%8B%E8%B7%8C2B%EF%BC%88%E5%81%87%E7%A0%B4%E9%A1%B6%EF%BC%89"><span class="nav-number">2.2.</span> <span class="nav-text">看跌2B（假破顶）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%812B%E6%B3%95%E5%88%99%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%89%E6%95%88%EF%BC%9F%E4%B8%A4%E4%B8%AA%E5%BA%95%E5%B1%82%E9%80%BB%E8%BE%91"><span class="nav-number">3.</span> <span class="nav-text">三、2B法则为什么有效？两个底层逻辑</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%80%BB%E8%BE%91%E4%B8%80%EF%BC%9A%E8%B6%8B%E5%8A%BF%E8%A1%B0%E7%AB%AD"><span class="nav-number">3.1.</span> <span class="nav-text">逻辑一：趋势衰竭</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%80%BB%E8%BE%91%E4%BA%8C%EF%BC%9A%E6%AD%A2%E6%8D%9F%E7%8C%8E%E6%9D%80"><span class="nav-number">3.2.</span> <span class="nav-text">逻辑二：止损猎杀</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%812B%E6%B3%95%E5%88%99%E5%9B%9B%E6%9D%A1%E9%93%81%E5%BE%8B%EF%BC%9A%E4%B8%8D%E6%98%AF%E9%9A%8F%E4%BE%BF%E7%94%BB%E4%B8%AA%E5%9B%BE%E5%B0%B1%E5%8F%AB2B"><span class="nav-number">4.</span> <span class="nav-text">四、2B法则四条铁律：不是随便画个图就叫2B</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E7%9B%88%E4%BA%8F%E6%AF%943-1%EF%BC%8C%E4%BD%86%E8%AF%B7%E5%88%AB%E8%BF%B7%E4%BF%A1%E6%88%90%E5%8A%9F%E7%8E%87"><span class="nav-number">5.</span> <span class="nav-text">五、盈亏比3:1，但请别迷信成功率</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E8%A7%86%E9%A2%91%E6%B2%A1%E8%AE%B2%E5%88%B0%E7%9A%84%EF%BC%9A%E4%B8%8D%E5%90%8C%E5%B8%82%E5%9C%BA%E7%9A%842B%E8%A1%A8%E7%8E%B0%E5%B7%AE%E5%BC%82"><span class="nav-number">6.</span> <span class="nav-text">六、视频没讲到的：不同市场的2B表现差异</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%82%A1%E7%A5%A8%E5%B8%82%E5%9C%BA"><span class="nav-number">6.1.</span> <span class="nav-text">股票市场</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8A%A0%E5%AF%86%E8%B4%A7%E5%B8%81%E5%B8%82%E5%9C%BA"><span class="nav-number">6.2.</span> <span class="nav-text">加密货币市场</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%96%E6%B1%87%E5%B8%82%E5%9C%BA"><span class="nav-number">6.3.</span> <span class="nav-text">外汇市场</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E7%88%86%E4%BB%93%E4%B9%8B%E5%90%8E%E7%9A%84%E5%BF%83%E7%90%86%E9%87%8D%E5%BB%BA%EF%BC%9A%E6%AF%94%E5%AD%A6%E6%8A%80%E6%9C%AF%E6%9B%B4%E9%87%8D%E8%A6%81%E7%9A%84%E4%BA%8B"><span class="nav-number">7.</span> <span class="nav-text">七、爆仓之后的心理重建：比学技术更重要的事</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%88%86%E4%BB%93%E5%90%8E%E7%9A%84%E5%9B%9B%E4%B8%AA%E5%BF%83%E7%90%86%E9%98%B6%E6%AE%B5"><span class="nav-number">7.1.</span> <span class="nav-text">爆仓后的四个心理阶段</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E4%B8%AA%E5%AE%9E%E6%93%8D%E5%BB%BA%E8%AE%AE"><span class="nav-number">7.2.</span> <span class="nav-text">三个实操建议</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E3%80%81%E4%BA%A4%E6%98%93%E7%9A%84%E7%AC%AC%E4%B8%80%E5%8E%9F%E5%88%99"><span class="nav-number">8.</span> <span class="nav-text">八、交易的第一原则</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9E%E6%93%8D%E6%B8%85%E5%8D%95"><span class="nav-number">9.</span> <span class="nav-text">实操清单</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%93%E4%BD%8D%E8%AE%A1%E7%AE%97%E5%AE%9E%E9%AA%8C%E5%AE%A4"><span class="nav-number">9.1.</span> <span class="nav-text">仓位计算实验室</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">9.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">10.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9D%A0%E6%9D%86%E6%98%AF%E6%8A%8A%E5%8F%8C%E5%88%83%E5%89%91%EF%BC%9A%E4%BB%8E100%E5%80%8D%E5%88%B02%E5%80%8D%E7%9A%84%E9%99%8D%E6%9D%A0%E6%9D%86%E9%80%92%E8%BF%9B%E6%B3%95"><span class="nav-number">10.1.</span> <span class="nav-text">杠杆是把双刃剑：从100倍到2倍的降杠杆递进法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8D%E8%AE%BE%E7%BD%AE%E6%AD%A2%E6%8D%9F%E5%B0%B1%E7%AD%89%E4%BA%8E%E5%9C%A8%E7%AD%89%E5%BE%85%E7%88%86%E4%BB%93"><span class="nav-number">10.2.</span> <span class="nav-text">不设置止损就等于在等待爆仓</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%94%81%E5%8D%95%EF%BC%9A%E9%94%81%E4%BD%8F%E5%88%A9%E6%B6%A6%E8%BF%98%E6%98%AF%E9%94%81%E4%BD%8F%E4%BA%8F%E6%8D%9F%EF%BC%9F"><span class="nav-number">10.3.</span> <span class="nav-text">锁单：锁住利润还是锁住亏损？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E7%AC%AC%E4%B8%80%E8%AF%BE%EF%BC%9A%E9%98%B2%E5%AE%88%E6%89%8D%E6%98%AF%E6%96%B0%E6%89%8B%E7%9A%84%E7%94%9F%E5%AD%98%E4%B9%8B%E9%81%93"><span class="nav-number">10.4.</span> <span class="nav-text">交易第一课：防守才是新手的生存之道</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%87%AF%E5%88%A9%E5%85%AC%E5%BC%8F%EF%BC%9A%E5%B0%8F%E8%B5%84%E9%87%91%E7%BF%BB%E4%BB%93%E7%9A%84%E6%95%B0%E5%AD%A6%E6%AD%A3%E7%A1%AE%E5%A7%BF%E5%8A%BF"><span class="nav-number">10.5.</span> <span class="nav-text">凯利公式：小资金翻仓的数学正确姿势</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8E%A8%E4%BF%9D%E6%8A%A4%E7%AD%96%E7%95%A5%EF%BC%9A%E8%AE%A9%E6%B5%AE%E7%9B%88%E5%8F%98%E6%88%90%E7%9C%9F%E9%87%91%E7%99%BD%E9%93%B6%E7%9A%84%E5%8A%A8%E6%80%81%E6%AD%A2%E6%8D%9F%E6%9C%AF"><span class="nav-number">10.6.</span> <span class="nav-text">推保护策略：让浮盈变成真金白银的动态止损术</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260224-margin-call-root/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="从137万到负200万：爆仓只用了三分钟 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          从137万到负200万：爆仓只用了三分钟
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-02-24 12:00:00" itemprop="dateCreated datePublished" datetime="2026-02-24T12:00:00+08:00">2026-02-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>6.3k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>6 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/margin-call-root/">https://www.xtradingtime.com/articles/margin-call-root/</a></p>
+</blockquote>
+<ul>
+<li><p>一、小张的故事：差13万到目标，贪心让他失去一切</p>
+</li>
+<li><p>二、为什么偏偏在那个位置爆仓？认识一下2B法则</p>
+</li>
+<li><p>看涨2B（假破底）</p>
+</li>
+<li><p>看跌2B（假破顶）</p>
+</li>
+<li><p>三、2B法则为什么有效？两个底层逻辑</p>
+</li>
+<li><p>逻辑一：趋势衰竭</p>
+</li>
+<li><p>逻辑二：止损猎杀</p>
+</li>
+<li><p>四、2B法则四条铁律：不是随便画个图就叫2B</p>
+</li>
+<li><p>五、盈亏比3:1，但请别迷信成功率</p>
+</li>
+<li><p>六、视频没讲到的：不同市场的2B表现差异</p>
+</li>
+<li><p>股票市场</p>
+</li>
+<li><p>加密货币市场</p>
+</li>
+<li><p>外汇市场</p>
+</li>
+<li><p>七、爆仓之后的心理重建：比学技术更重要的事</p>
+</li>
+<li><p>爆仓后的四个心理阶段</p>
+</li>
+<li><p>三个实操建议</p>
+</li>
+<li><p>八、交易的第一原则</p>
+</li>
+<li><p>实操清单</p>
+</li>
+</ul>
+<p>入场16万，浮盈137万，差13万就到目标，然后三分钟内，账户变成了负200万。不是亏光，是倒欠。这不是什么极端案例，这是杠杆市场每天都在发生的真实故事。而造成这一切的，不是什么复杂的阴谋，而是一条简单到可笑的线。看完视频的朋友再来看这篇文字版，我会把视频里没展开的部分全部补上。</p>
+<h2 id="一、小张的故事：差13万到目标，贪心让他失去一切"><a href="#一、小张的故事：差13万到目标，贪心让他失去一切" class="headerlink" title="一、小张的故事：差13万到目标，贪心让他失去一切"></a>一、小张的故事：差13万到目标，贪心让他失去一切</h2><p>先把故事完整讲一遍。</p>
+<p>小张做期货，入场本金16万。靠着一波行情，账户浮盈到了137万。他给自己定的目标是150万，赚到150万就收手，回老家买套房。</p>
+<p>差13万。</p>
+<p>这13万就像一个魔咒。他不愿意在137万的时候平仓，因为”都到这了，再等等就够了”。于是他继续持仓。</p>
+<p>但行情开始调头了。</p>
+<p>137万变成了120万。他想：“刚回调一点，正常的，之前也回调过好多次。”</p>
+<p>120万变成了80万。他开始慌了，但不舍得走：“我之前都137万了，80万走也太亏了。”</p>
+<p>80万变成了40万。他彻底麻了，开始祈祷行情反转。</p>
+<p>然后，在三分钟之内，一根巨大的行情波动直接击穿了他的持仓。不是归零，是负200万。因为他用了高倍杠杆，还没有设止损。</p>
+<p>全部本金，高倍杠杆，没有止损。 这三个要素凑在一起，就是一颗定时炸弹。不是会不会炸的问题，是什么时候炸的问题。</p>
+<p>差13万到目标。但贪心不会因为你差13万就手下留情，它会让你把已经到手的137万也全部还回去，还要搭上你的本金和更多。</p>
+<h2 id="二、为什么偏偏在那个位置爆仓？认识一下2B法则"><a href="#二、为什么偏偏在那个位置爆仓？认识一下2B法则" class="headerlink" title="二、为什么偏偏在那个位置爆仓？认识一下2B法则"></a>二、为什么偏偏在那个位置爆仓？认识一下2B法则</h2><p>小张爆仓的那根K线，不是随机的。它遵循一个在技术分析里被反复验证的形态，2B法则。</p>
+<p>2B法则是维克多·斯波朗迪在《专业投机原理》里提出的概念。名字听着复杂，其实逻辑很简单。</p>
+<h3 id="看涨2B（假破底）"><a href="#看涨2B（假破底）" class="headerlink" title="看涨2B（假破底）"></a>看涨2B（假破底）</h3><p>价格跌破了前一个低点A，按照趋势理论，这应该意味着下跌趋势延续对吧？但是！价格跌破A点之后并没有继续走低，而是迅速收回到A点上方。</p>
+<p>这就是看涨2B。翻译成人话就是：空头使了全力，结果连个新低都守不住，那说明空头已经力竭了。这时候反而是做多的机会。</p>
+<p>类比一下：两个人打架，一个人使出全力打了一拳，对方踉跄了一下，然后站稳了，没倒。你觉得接下来谁更危险？当然是出拳那个人。因为他最猛的一击都没用，后面只会越来越弱。</p>
+<h3 id="看跌2B（假破顶）"><a href="#看跌2B（假破顶）" class="headerlink" title="看跌2B（假破顶）"></a>看跌2B（假破顶）</h3><p>反过来也一样。价格突破了前一个高点A，看起来像是上涨突破对吧？但突破之后很快跌回A点下方。</p>
+<p>这就是看跌2B。翻译成人话就是：多头最后的冲刺，连新高都站不稳，趋势要反转了。</p>
+<p>小张遇到的就是看跌2B。价格假突破了前高，他以为还要涨，结果迅速跌回来，然后一泻千里。他不仅没在假突破的时候离场，反而因为”刚创了新高”更加坚定了持仓信念。</p>
+<p>主力最喜欢的散户，就是小张这种。在假突破的时候追进来，在真正暴跌的时候舍不得走。完美的流动性提供者。</p>
+<h2 id="三、2B法则为什么有效？两个底层逻辑"><a href="#三、2B法则为什么有效？两个底层逻辑" class="headerlink" title="三、2B法则为什么有效？两个底层逻辑"></a>三、2B法则为什么有效？两个底层逻辑</h2><p>很多人学技术形态只记形状不理解原因。2B之所以有效，是因为它背后有两个相互叠加的底层逻辑。</p>
+<h3 id="逻辑一：趋势衰竭"><a href="#逻辑一：趋势衰竭" class="headerlink" title="逻辑一：趋势衰竭"></a>逻辑一：趋势衰竭</h3><p>任何趋势都不是永恒的。上涨趋势最终一定会走到”多头力竭”的阶段。怎么判断力竭？就是看它能不能创出有效的新高。</p>
+<p>如果价格突破了前高，但立刻被打回来，这说明在这个价位上方，有巨大的卖压。多头虽然冲上去了，但站不稳。就像一个人跳起来摸到了天花板，但完全没有力量把天花板打破，他一定会掉下来。</p>
+<p>趋势的终结不是突然的，而是力量逐渐耗尽的过程。2B捕捉的就是”最后一次挣扎”的信号。</p>
+<h3 id="逻辑二：止损猎杀"><a href="#逻辑二：止损猎杀" class="headerlink" title="逻辑二：止损猎杀"></a>逻辑二：止损猎杀</h3><p>这个更有意思。</p>
+<p>假设在前高点A附近，有大量做空的交易者设了止损。这些止损单都是”买入平仓”，也就是说，如果价格涨到这个位置，会触发大量买入。</p>
+<p>主力（或者说大资金）知道这些止损在哪里。他们会故意把价格推上去，触发这些止损买盘。止损被触发后会产生一波短暂的买入力量，把价格推得更高一点，看起来像是”真突破”了。</p>
+<p>但这些买入力量是一次性的。止损触发完就没有了。等这波止损猎杀结束，真正的买盘力量其实早已耗尽。于是价格开始下跌，而且是加速下跌，因为：</p>
+<ul>
+<li><p>刚被止损出局的空头已经离场，没有阻力了</p>
+</li>
+<li><p>在”假突破”时追多的散户现在被套了，他们的止损又会成为下跌的燃料</p>
+</li>
+</ul>
+<p>这就是为什么2B反转之后的行情往往又快又猛。 因为它是两波力量的叠加：趋势本身的反转 + 被套散户的止损。</p>
+<p>小张就是在止损猎杀中被完美收割的那个人。他看到了假突破以为是真突破，加了仓位，然后被碾碎。</p>
+<h2 id="四、2B法则四条铁律：不是随便画个图就叫2B"><a href="#四、2B法则四条铁律：不是随便画个图就叫2B" class="headerlink" title="四、2B法则四条铁律：不是随便画个图就叫2B"></a>四、2B法则四条铁律：不是随便画个图就叫2B</h2><p>很多人听到这学了2B法则之后，恨不得在每一根K线上都找2B。这样做你会死得很惨。</p>
+<p>2B法则有四条铁律，缺一不可。</p>
+<p>铁律一：只在大幅涨跌之后找2B</p>
+<p>趋势都还没走出来，你找什么反转？2B是趋势末端的信号，不是震荡区间里的信号。如果价格在一个狭窄的区间里反复横跳，那不叫2B，那叫噪音。</p>
+<p>你得先看到一段明确的、幅度够大的趋势行情，然后在趋势的末端去寻找2B的迹象。</p>
+<p>铁律二：只在较小的时间周期上确认</p>
+<p>大周期看方向，小周期找入场。你在日线上看到疑似2B的形态，切换到4小时或1小时级别去确认细节。</p>
+<p>为什么？因为大周期上的一根K线，在小周期上可能是好几根K线组成的一段行情。小周期能让你看到更多细节，价格是怎么突破的、突破后停留了多久、回落的速度有多快。</p>
+<p>2B的质量，看的不是突破了多少，而是回落得有多快。回落越快，2B越可靠。</p>
+<p>铁律三：反转必须快</p>
+<p>这条是最关键的。</p>
+<p>如果价格突破前高之后，在高位横盘了三天五天，然后慢慢跌回来，这不是2B，这可能只是正常的回调。</p>
+<p>真正的2B，从突破到跌回的过程是快速的、果断的。通常在1-3根K线内完成。就像弹簧被压到极限后迅速弹回来，越快说明反弹力越强。</p>
+<p>如果价格突破新高后在上面磨了很久才回来，说明多头虽然最终失败了，但空头也没有很大的力量。这种情况下的反转信号是打折的。</p>
+<p>铁律四：确认后再进场</p>
+<p>最最最重要的一条：看到疑似2B不要马上进场。</p>
+<p>你得等它确认。怎么确认？价格跌回到前高A点下方，并且收盘价也在A点下方。这时候才说明这个2B是成立的。</p>
+<p>很多人在价格刚刚开始从高位回落的时候就急着做空，结果价格只是喘口气又继续涨了。你没等确认就入场，就是在赌博。</p>
+<h2 id="五、盈亏比3-1，但请别迷信成功率"><a href="#五、盈亏比3-1，但请别迷信成功率" class="headerlink" title="五、盈亏比3:1，但请别迷信成功率"></a>五、盈亏比3:1，但请别迷信成功率</h2><p>2B法则的盈亏比大约在3:1左右。翻译一下：对一次赚3块，错一次亏1块。</p>
+<p>但成功率呢？并不高。 大概在40-50%之间。</p>
+<p>这意味着什么？意味着你做10次2B交易，可能对4次错6次。</p>
+<p>4次对的赚：4 x 3 &#x3D; 12 6次错的亏：6 x 1 &#x3D; 6 净赚：6</p>
+<p>看起来还不错对吧？但这有个前提：你必须每次都严格执行止损。 6次错的交易，你每次都只亏1份。如果有一次你不止损扛单，从亏1变成亏5，整个系统的正期望值就被你毁了。</p>
+<p>高盈亏比策略的核心不是”赚得多”，而是”亏的时候一定要少亏”。对了赚远比错了亏多，但前提是你控制住了亏损的那一端。</p>
+<p>这也是小张最大的问题。他不是不知道止损，他是不愿意止损。137万的浮盈，让他觉得”我已经赚了这么多，怎么可能亏”。而正是这种心态，让他从137万一路坐到了负200万。</p>
+<h2 id="六、视频没讲到的：不同市场的2B表现差异"><a href="#六、视频没讲到的：不同市场的2B表现差异" class="headerlink" title="六、视频没讲到的：不同市场的2B表现差异"></a>六、视频没讲到的：不同市场的2B表现差异</h2><p>视频里主要用期货市场的例子来讲2B，这里补充一下2B在不同市场中的表现差异。</p>
+<h3 id="股票市场"><a href="#股票市场" class="headerlink" title="股票市场"></a>股票市场</h3><p>A股有涨跌停限制，所以2B的表现和期货市场不太一样。在A股里，看跌2B最常出现在涨停板打开的时候。价格冲到涨停→打开→再封回→再打开，如果反复打开涨停，最终没封住，这就是一个强烈的看跌2B信号。</p>
+<p>反过来，跌停板反复打开也是看涨2B的线索。</p>
+<p>A股的2B确认时间通常更长，因为涨跌停限制了价格的运动幅度，信号需要更多的K线来确认。</p>
+<h3 id="加密货币市场"><a href="#加密货币市场" class="headerlink" title="加密货币市场"></a>加密货币市场</h3><p>币圈的2B既最明显又最危险。</p>
+<p>明显是因为加密市场24小时交易、杠杆倍数高、波动剧烈，2B形态一旦出现，反转速度极快，利润空间也大。</p>
+<p>危险是因为币圈的”假突破”实在太多了。一天之内可能出现三四个看似2B的形态，但大部分都是噪音。在币圈用2B，必须结合更大的时间周期过滤，15分钟和1小时级别的2B基本不可靠，至少要在4小时以上的级别去确认。</p>
+<h3 id="外汇市场"><a href="#外汇市场" class="headerlink" title="外汇市场"></a>外汇市场</h3><p>外汇市场的2B是最”教科书”的。因为外汇市场流动性极强、参与者多样化，价格运动相对规律。2B在外汇的主要货币对（比如欧美、镑美）上的成功率比其他市场略高。</p>
+<p>但也有一个坑：非农数据发布、央行议息这类重大事件前后的2B要特别小心。因为事件驱动的波动可能让正常的技术形态全部失效。</p>
+<h2 id="七、爆仓之后的心理重建：比学技术更重要的事"><a href="#七、爆仓之后的心理重建：比学技术更重要的事" class="headerlink" title="七、爆仓之后的心理重建：比学技术更重要的事"></a>七、爆仓之后的心理重建：比学技术更重要的事</h2><p>视频最后说了一句话：知道和做到之间，差的是无数次实战。 这句话特别对，但还不够完整。</p>
+<p>对于像小张这样经历过爆仓的交易者，知道和做到之间，还差一个心理重建的过程。</p>
+<h3 id="爆仓后的四个心理阶段"><a href="#爆仓后的四个心理阶段" class="headerlink" title="爆仓后的四个心理阶段"></a>爆仓后的四个心理阶段</h3><p>第一阶段：否认。 “这不可能是真的””一定是平台有问题””行情太极端了不算”。人的大脑会自动保护自己，拒绝接受巨大的损失。这个阶段通常持续几天到一两周。</p>
+<p>第二阶段：愤怒。 “凭什么是我””主力太坏了””市场就是赌场”。开始怨天尤人，把责任推给外部因素。这个阶段如果处理不好，很多人会在愤怒驱动下马上入金”报仇”，然后再次爆仓。</p>
+<p>爆仓后最危险的行为就是”报仇式交易”，带着愤怒和不甘心重新入场。这不是交易，这是自残。</p>
+<p>第三阶段：反思。 “我到底哪里做错了””是不是我的方法有问题””是不是我不适合做交易”。这个阶段才是真正学习的开始。但反思需要时间和冷静的环境，不能在还沉浸在亏损情绪中的时候做反思，你的判断力在那个状态下是不可靠的。</p>
+<p>第四阶段：重建。 制定新的交易计划，用最小的仓位重新开始，逐步建立新的行为习惯。这个过程没有捷径，需要几个月甚至更长时间。</p>
+<h3 id="三个实操建议"><a href="#三个实操建议" class="headerlink" title="三个实操建议"></a>三个实操建议</h3><p>爆仓后至少停止交易一个月。 不是一天两天，是一个月。让你的情绪完全冷却下来，让大脑从应激状态恢复到正常状态。在这一个月里做复盘，把每一笔交易记录拿出来重新审视。</p>
+<p>重新入场时用模拟盘或最小实盘。 不是因为怕亏钱，而是因为你需要重新建立对交易规则的信任。如果你连在100块钱的仓位上都做不到严格止损，100万的仓位上你更做不到。</p>
+<p>找一个可以说话的人。 不一定是专业心理咨询师，可以是一个理解交易的朋友。爆仓的痛苦如果一直憋在心里，会变成一种隐性的恐惧，要么让你不敢再做交易，要么让你在下次交易时做出更极端的决策。说出来，把它变成一个可以分析的事件，而不是一个不断折磨你的噩梦。</p>
+<h2 id="八、交易的第一原则"><a href="#八、交易的第一原则" class="headerlink" title="八、交易的第一原则"></a>八、交易的第一原则</h2><p>视频最后的总结我特别认同：交易的第一原则，是活下来。</p>
+<p>不是赚大钱，不是证明自己比别人聪明，不是实现财务自由，是活下来。</p>
+<p>只要你还在牌桌上，你就有机会。一旦你被踢出牌桌，你之前所有的努力、学习、积累全部归零。</p>
+<p>小张的问题不是技术差，他能把16万做到137万，说明他对市场有一定的理解。他的问题是在该保命的时候选择了贪心。差13万到目标，他不愿意走。结果不仅那13万没赚到，连前面赚的137万和本金16万也全部赔光，还倒欠200万。</p>
+<p>这就像一个人在悬崖边上捡金币，已经捡了一口袋了，但前面还有一颗特别大的。他往前迈了一步，脚下一滑，口袋里的金币和他自己，全部掉下去了。</p>
+<p>市场永远会给你机会，但市场不会永远给你本金。保住本金，你有无限次重来的机会。失去本金，一切归零。</p>
+<h2 id="实操清单"><a href="#实操清单" class="headerlink" title="实操清单"></a>实操清单</h2><ul>
+<li><p>检查自己当前持仓是否有明确的止损位</p>
+</li>
+<li><p>核算单笔仓位风险是否超过总资金的2%</p>
+</li>
+<li><p>确认自己使用杠杆的前提是已设好止损</p>
+</li>
+<li><p>学习2B法则：在历史K线上找到10个以上的2B案例进行标记练习</p>
+</li>
+<li><p>每次开仓前问自己：如果这笔单子亏了，我还能继续做下一笔吗？</p>
+</li>
+</ul>
+<p>觉得有用？点个「在看」+「收藏」，下次找得到。</p>
+<p>评论区聊聊：你有过被假突破收割的经历吗？</p>
+<p>免责声明：本文内容仅供学习交流，不构成任何投资建议。交易有风险，入市需谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="仓位计算实验室"><a href="#仓位计算实验室" class="headerlink" title="仓位计算实验室"></a>仓位计算实验室</h3><p>输入本金、止损距离和可承受亏损，直接算出这一笔该开多大</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="杠杆是把双刃剑：从100倍到2倍的降杠杆递进法"><a href="#杠杆是把双刃剑：从100倍到2倍的降杠杆递进法" class="headerlink" title="杠杆是把双刃剑：从100倍到2倍的降杠杆递进法"></a>杠杆是把双刃剑：从100倍到2倍的降杠杆递进法</h3><p>你一共就1万U，看到大V开了100倍杠杆赚了10万，于是你也开100倍。 然后你爆了。 不是行情判断错了。不是入场点不好。纯粹是杠杆太大，一个正常的市场波动就把你的保证金吃光了。 这种故事每天都在发生。新手进入加密货币市场，第一件事不是学习如何分析行情，而是研究怎么开100倍杠杆滚仓，因为社交媒体上到处都是1000U翻到10万的截图。 没有人告诉你那些截图背后有多少个爆掉的账户。 今</p>
+<h3 id="不设置止损就等于在等待爆仓"><a href="#不设置止损就等于在等待爆仓" class="headerlink" title="不设置止损就等于在等待爆仓"></a>不设置止损就等于在等待爆仓</h3><p>不设置止损，不是在博一个机会，是在等一场必然到来的灾难。这不是危言耸听，是数学。 引子 我见过很多交易者爆仓。 有些人爆仓之后沉默很久，然后重新入金，然后再次爆仓。有些人爆仓一次就永远离开了市场。还有一些人，爆仓之后开始深刻反思，后来成为了我见过的最谨慎的交易者。 但几乎所有爆仓的故事，都有一个共同的起点：那笔交易没有设置止损。 有时候是忘了，有时候是懒得设，</p>
+<h3 id="锁单：锁住利润还是锁住亏损？"><a href="#锁单：锁住利润还是锁住亏损？" class="headerlink" title="锁单：锁住利润还是锁住亏损？"></a>锁单：锁住利润还是锁住亏损？</h3><p>锁单不是保护你的仓位，而是让你没有能力做决定。你以为自己锁住了风险，其实只是把问题藏起来，等待一个永远不会到来的最佳解锁时机。 引子 有一类交易者，遇到亏损不止损，而是反向开仓，把两笔单子锁在一起。 多单被套了，就开一笔空单锁住。空单亏了，再开一笔多单锁住。账户里挂着好几对多空并存的单子，像一个层层缠绕的线团，越缠越紧。 这个操作有个好听的名字，锁单。 锁单在外汇</p>
+<h3 id="交易第一课：防守才是新手的生存之道"><a href="#交易第一课：防守才是新手的生存之道" class="headerlink" title="交易第一课：防守才是新手的生存之道"></a>交易第一课：防守才是新手的生存之道</h3><p>新手入市的第一个目标不是赚钱，是活下去。这话听起来消极，但你回头看看身边炒过股的朋友，有几个还在市场里？大多数人不是被一笔大亏打死的，而是在反复的小亏中慢慢流干了血。活下去，才有资格谈赚钱。 两个交易者的故事 小赵和小张同时入市，本金都是 5 万。 小赵相信直觉。市场涨了他就追进去，跌了马上割肉。他说交易就要果断：看准了就干。 小张依赖规则。他提前设好止损位和目标价，不管市场</p>
+<h3 id="凯利公式：小资金翻仓的数学正确姿势"><a href="#凯利公式：小资金翻仓的数学正确姿势" class="headerlink" title="凯利公式：小资金翻仓的数学正确姿势"></a>凯利公式：小资金翻仓的数学正确姿势</h3><p>1万块翻到10万需要几笔交易？答案是117笔。前提是每笔只赚2%。大多数人觉得翻仓要靠一把梭，其实真正的翻仓路径是复利。问题在于：每次投多少？投少了太慢，投多了爆仓。凯利公式给了一个数学上的最优解。视频讲了核心逻辑，这篇文章把凯利公式的推导过程、实战修正、以及三档仓位管理的操作细节全部补上。 一、翻仓的数学真相：复利，不是暴利 先算一道题：1万块翻到10万，需要多少回报率？ 如果你</p>
+<h3 id="推保护策略：让浮盈变成真金白银的动态止损术"><a href="#推保护策略：让浮盈变成真金白银的动态止损术" class="headerlink" title="推保护策略：让浮盈变成真金白银的动态止损术"></a>推保护策略：让浮盈变成真金白银的动态止损术</h3><p>浮盈2000U，没走。浮盈1500U，还在犹豫。浮盈500U，开始慌了。最后止损出场，亏200U。 如果这个场景你很熟悉，那你遇到的不是技术问题，是持仓管理问题。 很多交易者把全部精力放在入场上，研究入场信号、优化入场时机、寻找完美买点。但入场只决定了一件事：你是否参与了这笔交易。 真正决定你赚多少钱（或者亏多少钱）的，是出场。 而出场当中最被忽视又最实用的一个技术，叫做推保护。</p>
+<p>配套免费工具</p>
+<p>仓位计算实验室</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/K%E7%BA%BF/" rel="tag"># K线</a>
+              <a href="/tags/%E6%9D%A0%E6%9D%86/" rel="tag"># 杠杆</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260224-market-balance-imbalance/" rel="prev" title="市场的平衡与失衡：谁在推动价格的方向">
+                  <i class="fa fa-angle-left"></i> 市场的平衡与失衡：谁在推动价格的方向
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260224-macd-one-bite/" rel="next" title="MACD 零轴战法怎么用：水上回踩只做一段主升的 3 个买点条件">
+                  MACD 零轴战法怎么用：水上回踩只做一段主升的 3 个买点条件 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

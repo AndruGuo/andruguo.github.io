@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;intraday-chart-timeframe&#x2F;   一、把成本和振幅摆在一起看  二、三步自测法  三、第二条硬论据：K 线根数和笔数上限对不上  四、三档定位表  五、不要因为机会太少就往下切周期  六、两个会让量出来的数字失真的场景  写在最后   日内看几分钟的图，不是习惯问题，是算术问题。判据只有一条：">
+<meta property="og:type" content="article">
+<meta property="og:title" content="日内交易看几分钟的图：单根 K 线中位振幅要到往返成本的 5 倍以上">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260912-intraday-chart-timeframe/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;intraday-chart-timeframe&#x2F;   一、把成本和振幅摆在一起看  二、三步自测法  三、第二条硬论据：K 线根数和笔数上限对不上  四、三档定位表  五、不要因为机会太少就往下切周期  六、两个会让量出来的数字失真的场景  写在最后   日内看几分钟的图，不是习惯问题，是算术问题。判据只有一条：">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-12T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.877Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="图表形态">
+<meta property="article:tag" content="支撑阻力">
+<meta property="article:tag" content="止损">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-intraday-chart-timeframe/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260912-intraday-chart-timeframe/","path":"交易/20260912-intraday-chart-timeframe/","title":"日内交易看几分钟的图：单根 K 线中位振幅要到往返成本的 5 倍以上"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>日内交易看几分钟的图：单根 K 线中位振幅要到往返成本的 5 倍以上 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%8A%8A%E6%88%90%E6%9C%AC%E5%92%8C%E6%8C%AF%E5%B9%85%E6%91%86%E5%9C%A8%E4%B8%80%E8%B5%B7%E7%9C%8B"><span class="nav-number">1.</span> <span class="nav-text">一、把成本和振幅摆在一起看</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%89%E6%AD%A5%E8%87%AA%E6%B5%8B%E6%B3%95"><span class="nav-number">2.</span> <span class="nav-text">二、三步自测法</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E7%AC%AC%E4%BA%8C%E6%9D%A1%E7%A1%AC%E8%AE%BA%E6%8D%AE%EF%BC%9AK-%E7%BA%BF%E6%A0%B9%E6%95%B0%E5%92%8C%E7%AC%94%E6%95%B0%E4%B8%8A%E9%99%90%E5%AF%B9%E4%B8%8D%E4%B8%8A"><span class="nav-number">3.</span> <span class="nav-text">三、第二条硬论据：K 线根数和笔数上限对不上</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%B8%89%E6%A1%A3%E5%AE%9A%E4%BD%8D%E8%A1%A8"><span class="nav-number">4.</span> <span class="nav-text">四、三档定位表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E4%B8%8D%E8%A6%81%E5%9B%A0%E4%B8%BA%E6%9C%BA%E4%BC%9A%E5%A4%AA%E5%B0%91%E5%B0%B1%E5%BE%80%E4%B8%8B%E5%88%87%E5%91%A8%E6%9C%9F"><span class="nav-number">5.</span> <span class="nav-text">五、不要因为机会太少就往下切周期</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E4%B8%A4%E4%B8%AA%E4%BC%9A%E8%AE%A9%E9%87%8F%E5%87%BA%E6%9D%A5%E7%9A%84%E6%95%B0%E5%AD%97%E5%A4%B1%E7%9C%9F%E7%9A%84%E5%9C%BA%E6%99%AF"><span class="nav-number">6.</span> <span class="nav-text">六、两个会让量出来的数字失真的场景</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">7.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8A%A0%E4%BB%93%E7%AD%96%E7%95%A5%E8%AE%AD%E7%BB%83"><span class="nav-number">7.1.</span> <span class="nav-text">加仓策略训练</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">7.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">8.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%81%9A%E6%B3%A2%E6%AE%B5%E8%AF%A5%E7%9C%8B%E5%93%AA%E5%87%A0%E4%B8%AA%E5%91%A8%E6%9C%9F%EF%BC%9A%E7%94%A8%E5%B9%B3%E5%9D%87%E6%8C%81%E4%BB%93%E6%97%B6%E9%97%B4%E5%8F%8D%E6%8E%A8%EF%BC%8C%E8%90%BD%E8%BF%9B-20-%E5%88%B0-60-%E6%A0%B9-K-%E7%BA%BF%E9%82%A3%E4%B8%80%E6%A1%A3"><span class="nav-number">8.1.</span> <span class="nav-text">做波段该看哪几个周期：用平均持仓时间反推，落进 20 到 60 根 K 线那一档</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E5%B9%B4%E5%81%9A%E5%A4%9A%E5%B0%91%E7%AC%94%E4%BA%A4%E6%98%93%E7%AE%97%E5%90%88%E7%90%86%EF%BC%9A%E7%94%A8%E6%88%90%E6%9C%AC%E5%8F%8D%E6%8E%A8%EF%BC%8C100-%E7%AC%94%E5%B9%B4%E6%88%90%E6%9C%AC-9-7-%EF%BC%8C1000-%E7%AC%94%E5%90%83%E6%8E%89-64-%E5%87%80%E5%80%BC"><span class="nav-number">8.2.</span> <span class="nav-text">一年做多少笔交易算合理：用成本反推，100 笔年成本 9.7%，1000 笔吃掉 64% 净值</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%81%9AT%E9%99%8D%E6%88%90%E6%9C%AC%E8%83%BD%E9%99%8D%E5%A4%9A%E5%B0%91%EF%BC%9A%E4%B8%80%E7%AC%94%E7%AE%97%E7%BB%99%E4%BD%A0%E7%9C%8B%EF%BC%8C%E4%BB%A5%E5%8F%8A%E4%B8%BA%E4%BB%80%E4%B9%88%E5%A4%9A%E6%95%B0%E4%BA%BA%E8%B6%8A%E5%81%9A%E8%B6%8A%E5%A5%97"><span class="nav-number">8.3.</span> <span class="nav-text">做T降成本能降多少：一笔算给你看，以及为什么多数人越做越套</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#A%E8%82%A1%E6%80%8E%E4%B9%88%E5%8F%98%E7%9B%B8%E5%81%9AT-0%EF%BC%9A%E6%AD%A3T%E5%80%92T%E4%B8%A4%E7%A7%8D%E5%81%9A%E6%B3%95%EF%BC%8C%E5%9B%9B%E4%B8%AA%E5%89%8D%E6%8F%90%E7%BC%BA%E4%B8%80%E6%9D%A1%E5%B0%B1%E5%88%AB%E5%81%9A"><span class="nav-number">8.4.</span> <span class="nav-text">A股怎么变相做T+0：正T倒T两种做法，四个前提缺一条就别做</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%9A%E7%AD%96%E7%95%A5%E4%BA%A4%E6%98%93%E6%80%8E%E4%B9%88%E5%88%86%E9%85%8D%E8%B5%84%E9%87%91%EF%BC%9A%E7%9B%B8%E5%85%B3%E6%80%A7%E4%B8%8E%E4%BB%93%E4%BD%8D%E9%85%8D%E6%AF%94%E7%9A%84%E6%B3%A2%E5%8A%A8%E7%8E%87%E5%AE%9E%E6%B5%8B"><span class="nav-number">8.5.</span> <span class="nav-text">多策略交易怎么分配资金：相关性与仓位配比的波动率实测</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B5%AE%E7%9B%88%E5%9B%9E%E5%90%90%E5%A4%9A%E5%B0%91%E5%BF%85%E9%A1%BB%E8%B5%B0%EF%BC%9A%E6%8C%89%E7%AD%96%E7%95%A5%E5%88%86%E4%B8%89%E6%A1%A3%EF%BC%8C%E5%A4%96%E5%8A%A0%E4%B8%80%E4%B8%AA%E4%BB%8E%E8%87%AA%E5%B7%B1%E8%AE%B0%E5%BD%95%E9%87%8C%E9%87%8F%E5%87%BA%E8%BF%99%E6%9D%A1%E7%BA%BF%E7%9A%84%E6%96%B9%E6%B3%95"><span class="nav-number">8.6.</span> <span class="nav-text">浮盈回吐多少必须走：按策略分三档，外加一个从自己记录里量出这条线的方法</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-intraday-chart-timeframe/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="日内交易看几分钟的图：单根 K 线中位振幅要到往返成本的 5 倍以上 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          日内交易看几分钟的图：单根 K 线中位振幅要到往返成本的 5 倍以上
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-12 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-12T12:00:00+08:00">2026-09-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>3.5k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>3 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/intraday-chart-timeframe/">https://www.xtradingtime.com/articles/intraday-chart-timeframe/</a></p>
+</blockquote>
+<ul>
+<li><p>一、把成本和振幅摆在一起看</p>
+</li>
+<li><p>二、三步自测法</p>
+</li>
+<li><p>三、第二条硬论据：K 线根数和笔数上限对不上</p>
+</li>
+<li><p>四、三档定位表</p>
+</li>
+<li><p>五、不要因为机会太少就往下切周期</p>
+</li>
+<li><p>六、两个会让量出来的数字失真的场景</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>日内看几分钟的图，不是习惯问题，是算术问题。判据只有一条：单根 K 线的平均振幅必须远大于一次往返的交易成本，否则你赚的每一点都被手续费和滑点吃掉，剩下的全是噪音。这条判据算下来，1 分钟图作为决策周期是直接出局的，而 5 分钟图在主板大盘股上也远比多数人以为的勉强。</p>
+<p>先划边界。波段该用哪几个周期，判据是持仓覆盖多少根 K 线，见做波段该看哪几个周期；周期倍数怎么定见四倍原则。本篇只讲日内这一档，判据换成了成本。</p>
+<h2 id="一、把成本和振幅摆在一起看"><a href="#一、把成本和振幅摆在一起看" class="headerlink" title="一、把成本和振幅摆在一起看"></a>一、把成本和振幅摆在一起看</h2><p>A 股一次往返的显性成本是 0.102%，构成如下：</p>
+<p>再加上买卖价差和滑点，真实往返成本按 0.2% 到 0.3% 估是合理的。</p>
+<p>对照主板大盘股单根 K 线振幅的量级（这三个数是参考，你必须自己量，量法在下一节）：</p>
+<p>在 1 分钟图上，一次往返成本吃掉的是半根到一整根 K 线的全部振幅。 这一行直接判死 1 分钟图作为决策周期的可能：你必须每次都吃到两根以上 K 线的完整波动才不亏，而 1 分钟图上的形态根本支撑不了这种精度。</p>
+<h2 id="二、三步自测法"><a href="#二、三步自测法" class="headerlink" title="二、三步自测法"></a>二、三步自测法</h2><p>第一步：量中位振幅。 导出该品种最近 500 根目标周期 K 线，对每一根算 (最高价 − 最低价) ÷ 收盘价，然后取中位数。用中位数不用平均数，因为几根异常放大的 K 线会把平均数拉得很好看。</p>
+<p>第二步：比门槛。 要求这个中位数 ≥ 往返真实成本 × 5。按 0.2% 的下限算，门槛是 1.0%；按 0.25% 算，门槛是 1.25%。</p>
+<p>第三步：算成本占单笔风险的比例。 日内止损通常设 1 到 2 根 K 线的振幅，所以止损幅度大致等于中位振幅的 1 到 2 倍。用这个公式：</p>
+<p>成本占 R 的比例 c &#x3D; 往返费率 ÷ 止损幅度</p>
+<p>止损 5% 时 c &#x3D; 2.04%，止损 1% 时 c &#x3D; 10.2%。第二步那个「振幅 ≥ 成本 × 5」的门槛，换算过来就是止损幅度 ≥ 成本 × 10，此时 c 才压得到 10% 以内。</p>
+<p>一个完整算例。某主板大盘股 15 分钟线，500 根 K 线量出来的中位振幅是 0.62%：</p>
+<ul>
+<li><p>门槛比对：0.62% 低于 1.0%，不达标</p>
+</li>
+<li><p>止损按 1.5 根设：0.93%</p>
+</li>
+<li><p>成本占 R：0.25% ÷ 0.93% &#x3D; 26.9%</p>
+</li>
+<li><p>含成本的保本胜率按 (1+c)&#x2F;(1+RR) 算，1:2 盈亏比下是 1.269 ÷ 3 &#x3D; 42.3%，比不含成本的 33.3% 整整高了 9 个百分点</p>
+</li>
+</ul>
+<p>9 个百分点的胜率是很难补回来的。成本怎么一步步侵蚀期望值，40% 胜率算差吗那篇有完整的侵蚀表。</p>
+<p>这个算例的结论值得说白：主板大盘股上做日内，三个周期的振幅门槛基本都过不了。 要做日内，要么换成日均振幅更大的品种，要么把决策周期拉到 30 分钟以上，而不是把门槛往下调。</p>
+<h2 id="三、第二条硬论据：K-线根数和笔数上限对不上"><a href="#三、第二条硬论据：K-线根数和笔数上限对不上" class="headerlink" title="三、第二条硬论据：K 线根数和笔数上限对不上"></a>三、第二条硬论据：K 线根数和笔数上限对不上</h2><p>A 股一天交易 240 分钟，所以：</p>
+<p>日内交易的单日笔数上限是 3 笔，这个上限的推导见一天最多做几笔。把两列摆在一起就看出问题了：</p>
+<p>15 分钟图一天 16 根 K 线，出 1 到 3 个完整的进场信号是合理密度，规则和图表是自洽的。</p>
+<p>1 分钟图一天 240 根 K 线，图上至少会出现几十处看起来像信号的结构。你不可能盯着 240 根 K 线只动 3 次手。 规则会在中午之前就被突破，然后剩下半天全在事后找理由。</p>
+<p>周期越短，规则和人性的冲突越大。 这不是自律问题，是你给自己设置了一个必然违规的环境。</p>
+<h2 id="四、三档定位表"><a href="#四、三档定位表" class="headerlink" title="四、三档定位表"></a>四、三档定位表</h2><p>1 分钟那一行要特别说清楚：它不是没用，是用途被搞错了。1 分钟图的正确位置是执行层，决策在上一级做完之后，用它把挂单价位精确到几个跳动，仅此而已。任何在 1 分钟图上做的方向判断都不该单独成立。</p>
+<h2 id="五、不要因为机会太少就往下切周期"><a href="#五、不要因为机会太少就往下切周期" class="headerlink" title="五、不要因为机会太少就往下切周期"></a>五、不要因为机会太少就往下切周期</h2><p>这是日内交易者最常走的一条错路：15 分钟图一天只出一两个信号，觉得不够，切到 5 分钟，还不够，切到 1 分钟。</p>
+<p>切到更小的周期不产生更多机会，只产生更多噪音和更高的成本占比。 算一笔年账：从 15 分钟切到 5 分钟，日均交易笔数从 2 笔涨到 6 笔，一年 240 个交易日就是从 480 笔涨到 1440 笔。按真实往返成本 0.25% 计，480 笔的成本合计相当于交易本金的 120%，1440 笔就是 360%。哪怕每笔只动用四分之一仓位，这两个数字也是 30% 和 90%。这不是夸张的数字，做了 200 笔亏了 30%那篇拆的就是这个账。</p>
+<p>机会少不是周期的问题。如果 15 分钟图一天只给一个信号而你嫌少，正确的动作是加自选股的数量，不是把同一只股票切到更细的图上翻找。</p>
+<h2 id="六、两个会让量出来的数字失真的场景"><a href="#六、两个会让量出来的数字失真的场景" class="headerlink" title="六、两个会让量出来的数字失真的场景"></a>六、两个会让量出来的数字失真的场景</h2><p>流动性不足的品种，小周期 K 线全是跳空和空洞。 成交稀疏时一根 5 分钟 K 线可能只有两三笔成交，最高价和最低价由偶然的大单决定，算出来的振幅是假的。量之前先看这个品种在目标周期上有多少根 K 线是零成交或个位数成交，超过 5% 就不要用它做日内。</p>
+<p>集合竞价和开盘后前 5 分钟必须剔除。 9:25 的集合竞价成交和开盘头几分钟的 K 线振幅显著高于全天水平，把它们算进中位数会系统性高估振幅，让本来不达标的周期看起来达标。统计时从 9:35 开始算。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>日内周期的选择，本质上是在问一件事：你想抓的那段波动，扣掉成本之后还剩多少。</p>
+<p>这个问题不需要经验，只需要一张表格和 500 根 K 线。量出中位振幅，比一下成本的 5 倍，答案就摆在那里。很多人不算这一笔，是因为算完之后会发现自己做的那个周期根本不成立，而承认这件事比换一张图难得多。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。文中费率以 2026 年 9 月现行规则为准，交易有风险，入市须谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="加仓策略训练"><a href="#加仓策略训练" class="headerlink" title="加仓策略训练"></a>加仓策略训练</h3><p>练浮盈加仓的节奏：什么时候能加，加多少，什么时候必须停手</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="做波段该看哪几个周期：用平均持仓时间反推，落进-20-到-60-根-K-线那一档"><a href="#做波段该看哪几个周期：用平均持仓时间反推，落进-20-到-60-根-K-线那一档" class="headerlink" title="做波段该看哪几个周期：用平均持仓时间反推，落进 20 到 60 根 K 线那一档"></a>做波段该看哪几个周期：用平均持仓时间反推，落进 20 到 60 根 K 线那一档</h3><p>A 股一个交易日交易 4 小时，60 分钟线一天正好 4 根，一周 5 个交易日，所以周线、日线、60 分钟这组三周期的倍数关系不是选出来的，是交易时间决定的。这篇给出一个可以自己算的方法：量出最近 20 笔波段单的平均持仓时间，除以候选周期的单根时长，落进 20 到 60 根区间的那个就是你的进场周期，再往上乘 4 到 5 得决策周期和背景周期。附四档持仓时长对应的周期组合和止损挂靠位置。</p>
+<h3 id="一年做多少笔交易算合理：用成本反推，100-笔年成本-9-7-，1000-笔吃掉-64-净值"><a href="#一年做多少笔交易算合理：用成本反推，100-笔年成本-9-7-，1000-笔吃掉-64-净值" class="headerlink" title="一年做多少笔交易算合理：用成本反推，100 笔年成本 9.7%，1000 笔吃掉 64% 净值"></a>一年做多少笔交易算合理：用成本反推，100 笔年成本 9.7%，1000 笔吃掉 64% 净值</h3><p>一年该做多少笔，不用凭感觉，用成本可以直接算出上限。A 股往返显性成本 0.102%，做 100 笔的年成本是 9.7%，做 1000 笔是 64%，按真实成本 0.25% 算 1000 笔剩不到一成本金。这篇给出笔数与成本的完整对照表、按年目标收益反推年笔数上限的公式、和信号密度约束怎么取最小值，以及为什么线性口径的 102% 是算错的。</p>
+<h3 id="做T降成本能降多少：一笔算给你看，以及为什么多数人越做越套"><a href="#做T降成本能降多少：一笔算给你看，以及为什么多数人越做越套" class="headerlink" title="做T降成本能降多少：一笔算给你看，以及为什么多数人越做越套"></a>做T降成本能降多少：一笔算给你看，以及为什么多数人越做越套</h3><p>套牢 20% 想靠做T把成本摊下来，第一个该算清的是一次成功的T到底能降多少。答案是 2%。持仓 10000 股、成本 10 元、现价 8 元，用一半仓位吃到 5% 的日内波动，扣完佣金、印花税、过户费，成本价从 10.00 元降到 9.80 元。要把成本降到现价，你还得再连赢 9 次。这篇把这笔账逐项算给你看，给出三条禁做线，以及做T救套牢为什么常常是越做越套。</p>
+<h3 id="A股怎么变相做T-0：正T倒T两种做法，四个前提缺一条就别做"><a href="#A股怎么变相做T-0：正T倒T两种做法，四个前提缺一条就别做" class="headerlink" title="A股怎么变相做T+0：正T倒T两种做法，四个前提缺一条就别做"></a>A股怎么变相做T+0：正T倒T两种做法，四个前提缺一条就别做</h3><p>T+1锁的是「今天买入的这一份」，不是「这只股票」。所以只要有昨天就持有的底仓，今天照样能完成一个买卖来回。这篇说清正T和倒T各自的操作顺序、四个前提条件（本来就要持有、仓位事先划分、日均振幅超3%、算过成本），以及为什么大多数人做T是越做越亏。</p>
+<h3 id="多策略交易怎么分配资金：相关性与仓位配比的波动率实测"><a href="#多策略交易怎么分配资金：相关性与仓位配比的波动率实测" class="headerlink" title="多策略交易怎么分配资金：相关性与仓位配比的波动率实测"></a>多策略交易怎么分配资金：相关性与仓位配比的波动率实测</h3><p>增加第二套交易策略到底能不能改善账户曲线，几乎完全取决于两套策略收益率之间的相关性。本文通过等权组合波动压缩公式与实测对照表，讲清加策略前的三道硬门槛、核心卫星与风险平价等四种资金分配方式，以及多策略三层风险预算合并法则。</p>
+<h3 id="浮盈回吐多少必须走：按策略分三档，外加一个从自己记录里量出这条线的方法"><a href="#浮盈回吐多少必须走：按策略分三档，外加一个从自己记录里量出这条线的方法" class="headerlink" title="浮盈回吐多少必须走：按策略分三档，外加一个从自己记录里量出这条线的方法"></a>浮盈回吐多少必须走：按策略分三档，外加一个从自己记录里量出这条线的方法</h3><p>浮盈从峰值回撤多少就该全部离场，回吐三分之一还是一半，这不是偏好问题，是由你的策略的回调分布和尾部依赖度共同决定的。这篇先给日内、波段、趋势跟踪三档的具体阈值和各自的理由，再给一个能从自己历史记录里量出这条线的算法：取50笔盈利单的中途最大回调比例，排序取75分位数，阈值必须设在它之上。另外说清一个最容易被跳过的技术细节，浮盈不到1R之前根本不该启用回吐阈值。</p>
+<p>配套免费工具</p>
+<p>加仓策略训练</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/%E5%9B%BE%E8%A1%A8%E5%BD%A2%E6%80%81/" rel="tag"># 图表形态</a>
+              <a href="/tags/%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B/" rel="tag"># 支撑阻力</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260912-kelly-position-in-practice/" rel="prev" title="凯利仓位实际要打几折：半凯利保住 75.7% 的增长率，全凯利八连亏就回撤 57%">
+                  <i class="fa fa-angle-left"></i> 凯利仓位实际要打几折：半凯利保住 75.7% 的增长率，全凯利八连亏就回撤 57%
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260912-insomnia-from-holding-positions/" rel="next" title="持仓睡不着怎么办：用「能睡着的仓位」倒推上限，三步算出你的睡眠仓位线">
+                  持仓睡不着怎么办：用「能睡着的仓位」倒推上限，三步算出你的睡眠仓位线 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

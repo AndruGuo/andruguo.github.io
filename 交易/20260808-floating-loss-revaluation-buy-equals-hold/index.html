@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;floating-loss-revaluation-buy-equals-hold&#x2F;   引子  先把浮亏清零：假装你刚拿到这笔钱  判据：什么时候该拉响警报  那个红色数字，正在悄悄替你做决定  三步重算动作，写成清单贴在交易软件旁边  常见的三个借口，以及为什么它们站不住脚  砍完仓那一刻的感觉，才是真正的证据">
+<meta property="og:type" content="article">
+<meta property="og:title" content="浮亏之后怎么重新决策：一个可以每天用的买入等于持有框架">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260808-floating-loss-revaluation-buy-equals-hold/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;floating-loss-revaluation-buy-equals-hold&#x2F;   引子  先把浮亏清零：假装你刚拿到这笔钱  判据：什么时候该拉响警报  那个红色数字，正在悄悄替你做决定  三步重算动作，写成清单贴在交易软件旁边  常见的三个借口，以及为什么它们站不住脚  砍完仓那一刻的感觉，才是真正的证据">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-08-08T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.852Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="交易心理">
+<meta property="article:tag" content="仓位管理">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260808-floating-loss-revaluation-buy-equals-hold/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260808-floating-loss-revaluation-buy-equals-hold/","path":"交易/20260808-floating-loss-revaluation-buy-equals-hold/","title":"浮亏之后怎么重新决策：一个可以每天用的买入等于持有框架"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>浮亏之后怎么重新决策：一个可以每天用的买入等于持有框架 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%95%E5%AD%90"><span class="nav-number">1.</span> <span class="nav-text">引子</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E6%8A%8A%E6%B5%AE%E4%BA%8F%E6%B8%85%E9%9B%B6%EF%BC%9A%E5%81%87%E8%A3%85%E4%BD%A0%E5%88%9A%E6%8B%BF%E5%88%B0%E8%BF%99%E7%AC%94%E9%92%B1"><span class="nav-number">2.</span> <span class="nav-text">先把浮亏清零：假装你刚拿到这笔钱</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%A4%E6%8D%AE%EF%BC%9A%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%AF%A5%E6%8B%89%E5%93%8D%E8%AD%A6%E6%8A%A5"><span class="nav-number">3.</span> <span class="nav-text">判据：什么时候该拉响警报</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%82%A3%E4%B8%AA%E7%BA%A2%E8%89%B2%E6%95%B0%E5%AD%97%EF%BC%8C%E6%AD%A3%E5%9C%A8%E6%82%84%E6%82%84%E6%9B%BF%E4%BD%A0%E5%81%9A%E5%86%B3%E5%AE%9A"><span class="nav-number">4.</span> <span class="nav-text">那个红色数字，正在悄悄替你做决定</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%AD%A5%E9%87%8D%E7%AE%97%E5%8A%A8%E4%BD%9C%EF%BC%8C%E5%86%99%E6%88%90%E6%B8%85%E5%8D%95%E8%B4%B4%E5%9C%A8%E4%BA%A4%E6%98%93%E8%BD%AF%E4%BB%B6%E6%97%81%E8%BE%B9"><span class="nav-number">5.</span> <span class="nav-text">三步重算动作，写成清单贴在交易软件旁边</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E7%9A%84%E4%B8%89%E4%B8%AA%E5%80%9F%E5%8F%A3%EF%BC%8C%E4%BB%A5%E5%8F%8A%E4%B8%BA%E4%BB%80%E4%B9%88%E5%AE%83%E4%BB%AC%E7%AB%99%E4%B8%8D%E4%BD%8F%E8%84%9A"><span class="nav-number">6.</span> <span class="nav-text">常见的三个借口，以及为什么它们站不住脚</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A0%8D%E5%AE%8C%E4%BB%93%E9%82%A3%E4%B8%80%E5%88%BB%E7%9A%84%E6%84%9F%E8%A7%89%EF%BC%8C%E6%89%8D%E6%98%AF%E7%9C%9F%E6%AD%A3%E7%9A%84%E8%AF%81%E6%8D%AE"><span class="nav-number">7.</span> <span class="nav-text">砍完仓那一刻的感觉，才是真正的证据</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">8.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%BF%83%E7%90%86%E8%AF%8A%E6%96%AD"><span class="nav-number">8.1.</span> <span class="nav-text">交易心理诊断</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%E6%97%A5%E8%AE%B0"><span class="nav-number">8.2.</span> <span class="nav-text">交易复盘日记</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">8.3.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">9.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8A%8A%E3%80%8C%E4%BF%9D%E6%8C%81%E5%B9%B3%E5%B8%B8%E5%BF%83%E3%80%8D%E7%BF%BB%E8%AF%91%E6%88%90%E5%9B%9B%E4%B8%AA%E5%8F%AF%E6%B5%8B%E6%8C%87%E6%A0%87%EF%BC%9A%E6%AF%8F%E4%B8%80%E4%B8%AA%E9%83%BD%E6%9C%89%E5%AF%B9%E5%BA%94%E7%9A%84%E7%BB%93%E6%9E%84%E6%9D%A0%E6%9D%86%EF%BC%8C%E6%B2%A1%E6%9C%89%E4%B8%80%E4%B8%AA%E9%9D%A0%E4%BF%AE%E5%85%BB"><span class="nav-number">9.1.</span> <span class="nav-text">把「保持平常心」翻译成四个可测指标：每一个都有对应的结构杠杆，没有一个靠修养</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B5%9A%E4%BA%86%E5%8F%8D%E8%80%8C%E6%9B%B4%E7%84%A6%E8%99%91%EF%BC%9A%E5%9B%9B%E6%9D%A1%E5%8F%AF%E6%B5%8B%E5%88%A4%E6%8D%AE%EF%BC%8C%E5%85%88%E5%88%86%E6%B8%85%E6%98%AF%E4%BB%93%E4%BD%8D%E8%B6%85%E9%98%88%E5%80%BC%E8%BF%98%E6%98%AF%E5%87%BA%E5%9C%BA%E8%AE%A1%E5%88%92%E7%BC%BA%E4%BD%8D"><span class="nav-number">9.2.</span> <span class="nav-text">赚了反而更焦虑：四条可测判据，先分清是仓位超阈值还是出场计划缺位</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BC%80%E7%9B%98%E5%89%8D-5-%E5%88%86%E9%92%9F%E7%9A%84%E5%BF%83%E7%90%86%E9%97%B8%E9%97%A8%EF%BC%9A%E4%B8%89%E9%81%93%E9%A2%98%E7%AE%97%E5%87%BA%E4%BB%8A%E5%A4%A9%E7%9A%84%E4%BB%93%E4%BD%8D%E6%A1%A3%E4%BD%8D%EF%BC%8C%E7%AD%94%E5%AE%8C%E6%89%8D%E5%85%81%E8%AE%B8%E5%BC%80%E7%AC%AC%E4%B8%80%E5%8D%95"><span class="nav-number">9.3.</span> <span class="nav-text">开盘前 5 分钟的心理闸门：三道题算出今天的仓位档位，答完才允许开第一单</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%81%9A%E5%8D%95%E6%97%B6%E5%BF%83%E8%B7%B3%E5%BF%AB%E6%89%8B%E5%9C%A8%E6%8A%96%EF%BC%9A%E4%B8%89%E6%AD%A5%E5%87%8F%E5%8D%8A%E6%B3%95%E5%AE%9A%E4%BD%8D%E7%94%9F%E7%90%86%E9%98%88%E5%80%BC%EF%BC%8C%E5%8D%8A%E4%BB%93%E6%B6%88%E5%A4%B1%E6%98%AF%E4%BB%93%E4%BD%8D%E9%97%AE%E9%A2%98%EF%BC%8C1-4-%E4%BB%8D%E5%9C%A8%E6%98%AF%E5%8F%A6%E5%A4%96%E4%B8%A4%E4%BB%B6%E4%BA%8B"><span class="nav-number">9.4.</span> <span class="nav-text">做单时心跳快手在抖：三步减半法定位生理阈值，半仓消失是仓位问题，1&#x2F;4 仍在是另外两件事</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%81%9A%E4%BA%A4%E6%98%93%E4%B9%8B%E5%90%8E%E8%84%BE%E6%B0%94%E5%8F%98%E5%B7%AE%E4%BA%86%EF%BC%9A%E5%9B%9B%E4%B8%AA%E5%8F%AF%E8%A7%82%E6%B5%8B%E7%9A%84%E5%A4%96%E6%BA%A2%E4%BF%A1%E5%8F%B7%EF%BC%8C%E4%B8%89%E9%81%93%E4%B8%8D%E9%9D%A0%E8%87%AA%E6%8E%A7%E7%9A%84%E9%9A%94%E7%A6%BB%E9%97%B8"><span class="nav-number">9.5.</span> <span class="nav-text">做交易之后脾气变差了：四个可观测的外溢信号，三道不靠自控的隔离闸</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E7%BA%AA%E5%BE%8B%E7%9A%84%E5%9B%9B%E5%91%A8%E8%AE%AD%E7%BB%83%E8%AE%A1%E5%88%92%EF%BC%9A%E5%83%8F%E5%8A%A0%E9%87%8D%E9%87%8F%E4%B8%80%E6%A0%B7%E5%8A%A0%E4%BB%93%E4%BD%8D%EF%BC%8C%E6%AF%8F%E5%91%A8%E5%8F%AA%E7%BB%83%E4%B8%80%E6%9D%A1%E8%A7%84%E5%88%99%EF%BC%8C%E5%90%84%E5%91%A8%E6%9C%89%E6%AF%95%E4%B8%9A%E7%BA%BF"><span class="nav-number">9.6.</span> <span class="nav-text">交易纪律的四周训练计划：像加重量一样加仓位，每周只练一条规则，各周有毕业线</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260808-floating-loss-revaluation-buy-equals-hold/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="浮亏之后怎么重新决策：一个可以每天用的买入等于持有框架 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          浮亏之后怎么重新决策：一个可以每天用的买入等于持有框架
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-08-08 12:00:00" itemprop="dateCreated datePublished" datetime="2026-08-08T12:00:00+08:00">2026-08-08</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>5.5k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>5 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/floating-loss-revaluation-buy-equals-hold/">https://www.xtradingtime.com/articles/floating-loss-revaluation-buy-equals-hold/</a></p>
+</blockquote>
+<ul>
+<li><p>引子</p>
+</li>
+<li><p>先把浮亏清零：假装你刚拿到这笔钱</p>
+</li>
+<li><p>判据：什么时候该拉响警报</p>
+</li>
+<li><p>那个红色数字，正在悄悄替你做决定</p>
+</li>
+<li><p>三步重算动作，写成清单贴在交易软件旁边</p>
+</li>
+<li><p>常见的三个借口，以及为什么它们站不住脚</p>
+</li>
+<li><p>砍完仓那一刻的感觉，才是真正的证据</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>仓位浮亏之后要不要继续扛，几乎每个交易者都被这个问题折磨过。市面上给的答案大多是”控制情绪””接受亏损是交易的一部分”，听着都对，落地全靠意志力。这篇不讲道理，直接给一个动作：把账上剩下的钱当成刚到手的现金，重新决策一次。这个动作有个名字，叫买入等于持有，它不负责让你舒服，只负责告诉你现在该不该继续拿着。</p>
+<h2 id="引子"><a href="#引子" class="headerlink" title="引子"></a>引子</h2><p>假设你开了一笔一百元的仓位，浮亏二十，账上还剩八十。</p>
+<p>这时候你脑子里冒出来的第一句话，大概率是”我是从一百跌下来的”，然后开始纠结要不要”等回本再说”。</p>
+<p>这句话本身就是问题所在。你在用一个已经不存在的数字，也就是那个一百，去衡量一个正在发生的决策。市场根本不知道你的成本价是多少，它只认当下的价格。你抱着一百不放，亏的不是钱，是判断力。</p>
+<p>真正该问的问题从来不是”我从多少跌下来的”，而是换一个角度：此刻你手里握着的，不是一笔浮亏的仓位，是实打实的八十块钱现金。这八十块钱，你愿意拿去买多少这个标的。</p>
+<p>这个换角度的动作，就是这篇文章要讲的全部内容。它不复杂，复杂的是你愿不愿意每次浮亏之后都老老实实做一遍。</p>
+<h2 id="先把浮亏清零：假装你刚拿到这笔钱"><a href="#先把浮亏清零：假装你刚拿到这笔钱" class="headerlink" title="先把浮亏清零：假装你刚拿到这笔钱"></a>先把浮亏清零：假装你刚拿到这笔钱</h2><p>具体怎么做，分成两步，一步都不能省。</p>
+<p>第一步，清空视角。忘掉你原来的成本价，忘掉这笔仓位是怎么变成现在这个样子的，忘掉你已经在里面扛了多久。假装你今天刚刚打开交易软件，账户里只有一个数字：八十块钱现金，没有任何持仓。</p>
+<p>第二步，以当前价格重新出价。问自己一句话：以现在这个价格，我愿意用这八十块钱买入多少。</p>
+<p>答案只有三种可能。</p>
+<p>第一种，你愿意全部买入八十块钱的仓位，那就说明你原来的持仓判断依然成立，继续拿着，不用动。</p>
+<p>第二种，你只愿意买四十块钱，那就应该立刻把仓位减到四十，把多出来的四十块钱现金留在账户里，而不是继续放在这个标的上。</p>
+<p>第三种，你一分钱都不愿意买，那说明这笔仓位已经没有继续持有的理由，应该清仓离场。</p>
+<p>这三种答案背后，其实是同一条公式：继续持有，等于在当下价格重新买入一次。两者的区别只有一笔手续费，除此之外没有任何差别。你如果不愿意在当下价格重新买入，却因为已经拿着就继续拿着，这个逻辑本身就站不住脚。</p>
+<p>这个动作和心理账户效应讲的其实是同一个漏洞的两个侧面，如果你还没读过心理账户为什么让模拟盘赚钱实盘亏钱，建议配合这篇一起看，原理层的解释会更完整。</p>
+<h2 id="判据：什么时候该拉响警报"><a href="#判据：什么时候该拉响警报" class="headerlink" title="判据：什么时候该拉响警报"></a>判据：什么时候该拉响警报</h2><p>买入等于持有这套框架真正值钱的地方，不在于它让人心里舒服，而在于它给了一个可以自检的判据：该不该扛，不用靠感觉，用一个动作就能测出来。</p>
+<p>这个判据是：一旦你发现自己需要动用意志力去扛，而不是靠计算去扛，就说明两件事已经在同时发生。</p>
+<p>第一件事，感性已经开始参与决策，理性判断在这笔交易里的占比正在下降。第二件事，历史上已经沉没掉的成本，开始反过来干扰你对未来的判断。</p>
+<p>这两件事任何一件单独出现都不致命，但它们几乎总是一起出现。你会发现自己开始找各种理由说服自己继续拿着：“再等等就回本了””这个位置已经跌不下去了””卖了万一反弹怎么办”。这些话听起来像是在分析行情，实际上是在给意志力找借口。</p>
+<p>真正做过重算动作的人会有一个很直接的体验：如果答案是愿意全买，你根本不需要说服自己，你会很自然地继续拿着，心里没有任何拉扯。只有当答案其实是”不愿意买”或者”只愿意买一半”，但你还是选择继续满仓拿着的时候，那种需要咬牙硬扛的感觉才会冒出来。</p>
+<p>所以判据很简单：决策的时候如果感觉到拉扯和挣扎，就说明重算的答案和你正在做的事情不一致。停下来，老老实实把重算动作做一遍，答案会告诉你该做什么。</p>
+<p>这种拉扯的感觉，和锚定效应导致的死扛套牢仓位几乎是同一种机制在不同场景下的表现，都是被一个不再相关的历史数字拴住了。</p>
+<h2 id="那个红色数字，正在悄悄替你做决定"><a href="#那个红色数字，正在悄悄替你做决定" class="headerlink" title="那个红色数字，正在悄悄替你做决定"></a>那个红色数字，正在悄悄替你做决定</h2><p>账户界面里减号后面那一串红色数字，其实早就不是你现在拥有的钱，它只是一个记账符号，提醒你这里曾经发生过一笔亏损，仅此而已。你现在真正拥有的，是余额那一栏的数字。</p>
+<p>为什么要专门拿出一节来讲这个红色数字。因为它是整套扛单心理里最有欺骗性的一环。</p>
+<p>浮亏百分比这个数字，天生带着一种情绪重量。它越红，你越容易把它当成一个必须要”赢回来”的目标，而不是一个已经过去、跟未来决策没有关系的历史记录。它悄悄地把你的注意力从”现在应该怎么做”拉到了”我要怎么把这个数字变绿”。</p>
+<p>一旦目标变成了把红色数字变绿，你的决策就已经不是在分析当下的价格和结构，而是在服务一个情绪目标。这就是历史沉没成本参与未来决策的具体样子，它不会大张旗鼓地出现，它就藏在那个百分比数字里，每次你打开软件都会被提醒一次。</p>
+<p>如果你对这个机制背后的大脑运作方式感兴趣，赚小亏大这个写进基因里的交易bug有更完整的原理拆解，这里不重复展开，只强调一点：这篇文章讲的重算动作，就是专门用来对抗这个bug的具体操作，不需要你先理解大脑为什么这样运作，直接用动作绕过去就行。</p>
+<p>重算动作的价值就在这里，它强迫你把注意力从那个红色的百分比数字，重新拉回到余额那一栏实实在在的现金数字上。现金数字不会撒谎，也不会带着情绪重量，它就是你现在真正拥有的东西。</p>
+<h2 id="三步重算动作，写成清单贴在交易软件旁边"><a href="#三步重算动作，写成清单贴在交易软件旁边" class="headerlink" title="三步重算动作，写成清单贴在交易软件旁边"></a>三步重算动作，写成清单贴在交易软件旁边</h2><p>道理讲完了，落到执行层面，这个动作应该长什么样。给一份可以直接抄的清单。</p>
+<p>第一步，打开账户，只看余额，不看浮亏百分比。把这个数字当成今天刚到账的现金，写下来，比如八十。</p>
+<p>第二步，问自己一句完整的话：以当前价格，我愿意用这八十块钱买入多少仓位。给出一个具体的数字，不是”差不多””看情况”，是一个百分比或者具体金额。</p>
+<p>第三步，把这个数字和你现在实际持有的仓位做对比。如果两者一致，不动，继续拿着。如果不一致，立刻按照新的数字调整，该减仓减仓，该清仓清仓，不要留到明天，也不要等一个”更好的时机”再执行。</p>
+<p>这三步加起来，做一遍不超过两分钟。难的从来不是这个动作本身，难的是愿不愿意每次浮亏拉大的时候都老老实实做一遍，而不是靠感觉决定要不要扛。</p>
+<p>建议的做法是给自己定一个触发条件，比如每次浮亏超过百分之十，或者每天固定一个时间，强制自己做一次重算，不管当时的答案是继续拿着还是减仓，把这个动作变成习惯，而不是等到情绪已经上头了才想起来。</p>
+<h2 id="常见的三个借口，以及为什么它们站不住脚"><a href="#常见的三个借口，以及为什么它们站不住脚" class="headerlink" title="常见的三个借口，以及为什么它们站不住脚"></a>常见的三个借口，以及为什么它们站不住脚</h2><p>做重算动作的时候，大脑很擅长找借口跳过它。列三个最常见的，提前拆穿。</p>
+<p>第一个借口：“卖了还要交一笔手续费，不划算。“手续费确实存在，但它是继续持有和重新买入唯一的差别，前面已经讲过。如果因为一笔手续费就不愿意面对”我现在其实不愿意买这么多”的事实，那说明手续费不是真正的顾虑，回避真相才是。</p>
+<p>第二个借口：“现在价格不好，等反弹了再重算。“这句话本身就是在用一个你希望发生的未来价格，替代当下真实存在的价格做决策，和死扛的逻辑没有任何区别。重算动作用的永远是此刻的价格，不是你期待的价格。</p>
+<p>第三个借口：“万一我判断错了呢，万一减仓之后它涨回去了。“这个顾虑要分两半看。如果减仓之后真的涨回去，那损失的只是这一次的部分收益，是可以承受的机会成本。但如果不减仓一路扛下去继续跌，损失的是本金，这两种代价不对等。重算动作不保证每次都判断正确，它保证的是你的决策依据始终是当下的现金和当下的价格，而不是一个已经不存在的历史数字。</p>
+<p>这三个借口有一个共同点，它们都在用各种理由说服你不要去看那个真实的答案。凡是让你想跳过这个动作本身的冲动，基本可以确定，你已经猜到了那个答案对你不利。</p>
+<h2 id="砍完仓那一刻的感觉，才是真正的证据"><a href="#砍完仓那一刻的感觉，才是真正的证据" class="headerlink" title="砍完仓那一刻的感觉，才是真正的证据"></a>砍完仓那一刻的感觉，才是真正的证据</h2><p>有一个现象几乎所有真正砍过仓的人都提到过：把一笔纠结很久的仓位真的清空，账户里只剩现金的那一刻，第一反应往往是”我好像突然变理性了”。</p>
+<p>这句话值得多想一层。它不是说心情变好了，而是说脑子重新在线了。这不是一句情绪化的感慨，这是一条实实在在的证据，证明持仓期间那种拿不定主意的状态，本质上是一种判断力被削弱的状态，而不是单纯的心情不好。</p>
+<p>这里有一个更值得记住的排序：脑子有没有被削弱，比心情好不好更重要。心情差可以扛过去，但判断力被削弱之后做出的决策，代价是真金白银。这和仓位一大人就变笨背后的机制是同一回事，都是某种状态在悄悄拉低你的判断质量，而你自己往往感觉不到，只有事后对比才能看清楚。</p>
+<p>所以砍完仓那种如释重负的轻松感，不要简单当成情绪波动划过去，它其实是一个信号，说明你之前的判断力确实受到了影响。下次再遇到类似的拉扯感，可以提前想起这种事后的清醒感，反过来推动自己更早去做那个重算动作，而不是等到扛不住了才被动清仓。</p>
+<p>值得一提的是，持仓状态如果长期停留在既不敢卖也不敢加的悬置区间里，这种拖延本身也会持续消耗判断力，满仓现货不敢卖不敢补的两难状态讲的就是这种更磨人的版本，重算动作同样适用，只是需要更频繁地重复。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>浮亏之后要不要继续拿着，不需要靠意志力去决定，也不需要等心情平静下来再做判断。把账上剩下的钱当成刚到手的现金，问自己一句以当前价格愿意买多少，答案会自己浮现出来。</p>
+<p>这个动作最大的价值，不是让你每次都做出正确的决策，市场没有人能做到这一点。它的价值在于给了你一个稳定的判据：一旦发现自己需要靠意志力去扛，就说明感性已经介入，历史成本已经在干扰未来。这个信号一旦出现，就该停下来重新算一遍，而不是继续硬撑。</p>
+<p>从今天开始，把这个动作变成一个固定习惯，每次浮亏拉大的时候都做一遍，不管答案是继续拿着还是立刻减仓，老老实实按照答案执行。你会发现，大部分让你彻夜难眠的持仓纠结，其实用这两分钟就能解决。</p>
+<p>以上内容仅代表个人观察与思考，不构成任何投资建议。交易有风险，入市需谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="交易心理诊断"><a href="#交易心理诊断" class="headerlink" title="交易心理诊断"></a>交易心理诊断</h3><p>测一测你的亏损是技术问题还是情绪问题，答完就知道该先补哪块</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>配套复盘工具</p>
+<h3 id="交易复盘日记"><a href="#交易复盘日记" class="headerlink" title="交易复盘日记"></a>交易复盘日记</h3><p>道理看懂了，手还是不听话。把每一笔的理由和情绪记下来，一周之后你自己就能看出问题出在哪。</p>
+<p>免费注册即可开始记录</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="把「保持平常心」翻译成四个可测指标：每一个都有对应的结构杠杆，没有一个靠修养"><a href="#把「保持平常心」翻译成四个可测指标：每一个都有对应的结构杠杆，没有一个靠修养" class="headerlink" title="把「保持平常心」翻译成四个可测指标：每一个都有对应的结构杠杆，没有一个靠修养"></a>把「保持平常心」翻译成四个可测指标：每一个都有对应的结构杠杆，没有一个靠修养</h3><p>平常心这个词的问题在于它只描述状态不描述动作，所以关于它的建议最后都会落到接受、放下、看淡这几个不可执行的词上。可执行的版本是先把状态翻译成指标：夜间查看次数、单日交易笔数偏离度、盘中改单次数、复盘完成率，四个数都能从记录和手机里直接数出来。每个指标都有一根对应的结构杠杆，拉那根杠杆指标就会动，而四根杠杆里没有一根叫心态。这篇给四个指标的阈值和各自的调法。</p>
+<h3 id="赚了反而更焦虑：四条可测判据，先分清是仓位超阈值还是出场计划缺位"><a href="#赚了反而更焦虑：四条可测判据，先分清是仓位超阈值还是出场计划缺位" class="headerlink" title="赚了反而更焦虑：四条可测判据，先分清是仓位超阈值还是出场计划缺位"></a>赚了反而更焦虑：四条可测判据，先分清是仓位超阈值还是出场计划缺位</h3><p>账户浮盈的时候心里比亏钱的时候还慌，怕它跌回去，于是一天查十几次行情，止盈位来回挪，最后不是提前跑掉就是真的坐了一趟电梯。这件事被当成心态问题处理，通常没有效果，因为它根本不是一个需要被安抚的情绪，而是两个结构缺陷的外显症状。这篇给四条能从记录里直接查出来的判据，判据一和判据二指向仓位超过了你的心理阈值，判据三和判据四指向你从来没有在开仓那一刻把出场条件写完，两类的改法完全不同。</p>
+<h3 id="开盘前-5-分钟的心理闸门：三道题算出今天的仓位档位，答完才允许开第一单"><a href="#开盘前-5-分钟的心理闸门：三道题算出今天的仓位档位，答完才允许开第一单" class="headerlink" title="开盘前 5 分钟的心理闸门：三道题算出今天的仓位档位，答完才允许开第一单"></a>开盘前 5 分钟的心理闸门：三道题算出今天的仓位档位，答完才允许开第一单</h3><p>盘前准备这件事通常被理解成看数据、定方向、标价位，也就是分析准备。但还有一层几乎没人做的准备：确认今天的你能不能按常态执行。同一套系统在睡眠不足、带着补回昨天的目标、或者处在连亏第四笔的状态下执行，结果完全不同。这篇给一个 5 分钟就能做完的心理闸门，三道题各自对应一个可核对的硬条件，三题的答案合成一个今天的仓位档位，从常态到不开新仓一共四档。</p>
+<h3 id="做单时心跳快手在抖：三步减半法定位生理阈值，半仓消失是仓位问题，1-4-仍在是另外两件事"><a href="#做单时心跳快手在抖：三步减半法定位生理阈值，半仓消失是仓位问题，1-4-仍在是另外两件事" class="headerlink" title="做单时心跳快手在抖：三步减半法定位生理阈值，半仓消失是仓位问题，1&#x2F;4 仍在是另外两件事"></a>做单时心跳快手在抖：三步减半法定位生理阈值，半仓消失是仓位问题，1&#x2F;4 仍在是另外两件事</h3><p>下单那一刻心跳加速、手心出汗、手指发抖，这是交感神经被激活的正常生理反应，不是心理素质差的证据。真正需要回答的问题是这个反应的触发点在哪，也就是你的生理阈值对应多大的仓位。这篇给一个三步减半的定位方法：仓位减半后症状消失就是仓位问题，减到 1&#x2F;4 仍然出现就不是仓位，而是指向另外两件完全不同的事，每一件都有独立的核对判据和改法。</p>
+<h3 id="做交易之后脾气变差了：四个可观测的外溢信号，三道不靠自控的隔离闸"><a href="#做交易之后脾气变差了：四个可观测的外溢信号，三道不靠自控的隔离闸" class="headerlink" title="做交易之后脾气变差了：四个可观测的外溢信号，三道不靠自控的隔离闸"></a>做交易之后脾气变差了：四个可观测的外溢信号，三道不靠自控的隔离闸</h3><p>「一做交易脾气就变差，家里人都说我不一样了」这件事如果按情绪管理来处理，基本没有抓手。换成可观测的口径就有了：四个外溢信号，其中单日非交易时段查看行情的次数可以直接数出来，超过五次就属于已外溢。三道隔离闸分别作用在设备、时段和仓位上，都不依赖自控。最后给一个五天的减半测试，用来判断这到底是仓位问题还是别的问题。</p>
+<h3 id="交易纪律的四周训练计划：像加重量一样加仓位，每周只练一条规则，各周有毕业线"><a href="#交易纪律的四周训练计划：像加重量一样加仓位，每周只练一条规则，各周有毕业线" class="headerlink" title="交易纪律的四周训练计划：像加重量一样加仓位，每周只练一条规则，各周有毕业线"></a>交易纪律的四周训练计划：像加重量一样加仓位，每周只练一条规则，各周有毕业线</h3><p>纪律能不能像健身一样训练，答案是可以，但必须借用力量训练里那三条真正起作用的原则：一次只改一个变量、负荷渐进而不是一次到顶、每个阶段有明确的毕业标准。多数人失败的原因不是不够努力，是第一周就上了最大重量并且同时练六个动作。这篇给一个四周的具体训练计划，每周的仓位档位、训练目标、最小笔数和毕业执行率都写死，并列出两个会让整个训练作废的常见错误。</p>
+<p>配套免费工具</p>
+<p>交易心理诊断</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E4%BA%A4%E6%98%93%E5%BF%83%E7%90%86/" rel="tag"># 交易心理</a>
+              <a href="/tags/%E4%BB%93%E4%BD%8D%E7%AE%A1%E7%90%86/" rel="tag"># 仓位管理</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260808-medallion-inductive-vs-ltcm-deductive-model/" rel="prev" title="为什么文艺复兴科技赢了LTCM：归纳式模型和演绎式模型的根本区别">
+                  <i class="fa fa-angle-left"></i> 为什么文艺复兴科技赢了LTCM：归纳式模型和演绎式模型的根本区别
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260809-vwap-ema144-169-trend-confirmation/" rel="next" title="VWAP加EMA144&#x2F;169组合打法：判断大级别趋势真假突破">
+                  VWAP加EMA144/169组合打法：判断大级别趋势真假突破 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;inside-outside-bar-ioi&#x2F;   先把定义说死：只比最高价和最低价  内包线：市场在等，不是在往某一边蓄力  外包线：一根K线里的小区间  ioi 与 oo：挤成一团的平手  同一组 ii，放在三个位置读法不同  读组合的 4 步  4 个常见误读  用 TradeLearn 的免费课节对照着练">
+<meta property="og:type" content="article">
+<meta property="og:title" content="内包线、外包线与 ioi 怎么读：3 种K线组合的定义、挂单位置和 4 个常见误读">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20261001-inside-outside-bar-ioi/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;inside-outside-bar-ioi&#x2F;   先把定义说死：只比最高价和最低价  内包线：市场在等，不是在往某一边蓄力  外包线：一根K线里的小区间  ioi 与 oo：挤成一团的平手  同一组 ii，放在三个位置读法不同  读组合的 4 步  4 个常见误读  用 TradeLearn 的免费课节对照着练">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-10-01T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.884Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="K线">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="图表形态">
+<meta property="article:tag" content="止损">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20261001-inside-outside-bar-ioi/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20261001-inside-outside-bar-ioi/","path":"交易/20261001-inside-outside-bar-ioi/","title":"内包线、外包线与 ioi 怎么读：3 种K线组合的定义、挂单位置和 4 个常见误读"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>内包线、外包线与 ioi 怎么读：3 种K线组合的定义、挂单位置和 4 个常见误读 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E6%8A%8A%E5%AE%9A%E4%B9%89%E8%AF%B4%E6%AD%BB%EF%BC%9A%E5%8F%AA%E6%AF%94%E6%9C%80%E9%AB%98%E4%BB%B7%E5%92%8C%E6%9C%80%E4%BD%8E%E4%BB%B7"><span class="nav-number">1.</span> <span class="nav-text">先把定义说死：只比最高价和最低价</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%85%E5%8C%85%E7%BA%BF%EF%BC%9A%E5%B8%82%E5%9C%BA%E5%9C%A8%E7%AD%89%EF%BC%8C%E4%B8%8D%E6%98%AF%E5%9C%A8%E5%BE%80%E6%9F%90%E4%B8%80%E8%BE%B9%E8%93%84%E5%8A%9B"><span class="nav-number">2.</span> <span class="nav-text">内包线：市场在等，不是在往某一边蓄力</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%A4%96%E5%8C%85%E7%BA%BF%EF%BC%9A%E4%B8%80%E6%A0%B9K%E7%BA%BF%E9%87%8C%E7%9A%84%E5%B0%8F%E5%8C%BA%E9%97%B4"><span class="nav-number">3.</span> <span class="nav-text">外包线：一根K线里的小区间</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#ioi-%E4%B8%8E-oo%EF%BC%9A%E6%8C%A4%E6%88%90%E4%B8%80%E5%9B%A2%E7%9A%84%E5%B9%B3%E6%89%8B"><span class="nav-number">4.</span> <span class="nav-text">ioi 与 oo：挤成一团的平手</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%8C%E4%B8%80%E7%BB%84-ii%EF%BC%8C%E6%94%BE%E5%9C%A8%E4%B8%89%E4%B8%AA%E4%BD%8D%E7%BD%AE%E8%AF%BB%E6%B3%95%E4%B8%8D%E5%90%8C"><span class="nav-number">5.</span> <span class="nav-text">同一组 ii，放在三个位置读法不同</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%AF%BB%E7%BB%84%E5%90%88%E7%9A%84-4-%E6%AD%A5"><span class="nav-number">6.</span> <span class="nav-text">读组合的 4 步</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E4%B8%AA%E5%B8%B8%E8%A7%81%E8%AF%AF%E8%AF%BB"><span class="nav-number">7.</span> <span class="nav-text">4 个常见误读</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%94%A8-TradeLearn-%E7%9A%84%E5%85%8D%E8%B4%B9%E8%AF%BE%E8%8A%82%E5%AF%B9%E7%85%A7%E7%9D%80%E7%BB%83"><span class="nav-number">8.</span> <span class="nav-text">用 TradeLearn 的免费课节对照着练</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AB%99%E5%86%85%E7%9B%B8%E5%85%B3%E9%98%85%E8%AF%BB"><span class="nav-number">9.</span> <span class="nav-text">站内相关阅读</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E8%AF%86%E5%88%AB%E7%BB%83%E4%B9%A0"><span class="nav-number">9.1.</span> <span class="nav-text">支撑阻力识别练习</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">9.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">10.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">11.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Always-In-%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9AAl-Brooks-%E5%88%A4%E6%96%AD%E5%A4%9A%E7%A9%BA%E6%96%B9%E5%90%91%E7%9A%84-1-%E4%B8%AA%E9%97%AE%E9%A2%98%E5%92%8C-4-%E4%B8%AA%E7%BF%BB%E8%BD%AC%E4%BF%A1%E5%8F%B7"><span class="nav-number">11.1.</span> <span class="nav-text">Always In 是什么：Al Brooks 判断多空方向的 1 个问题和 4 个翻转信号</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%B7%E6%A0%BC%E8%A1%8C%E4%B8%BA%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9A%E4%B8%8D%E7%94%A8%E6%8C%87%E6%A0%87%E7%9C%8B%E5%9B%BE%E7%9A%84%E5%AE%8C%E6%95%B4%E8%A7%A3%E9%87%8A"><span class="nav-number">11.2.</span> <span class="nav-text">价格行为是什么：不用指标看图的完整解释</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Al-Brooks%E5%A6%82%E4%BD%95%E4%BB%8EK%E7%BA%BF%E8%A7%A3%E8%AF%BB%E4%B9%B0%E5%8D%96%E5%8E%8B%E5%8A%9B%EF%BC%9A%E7%94%A8%E5%BD%B1%E7%BA%BF%E5%92%8C%E6%94%B6%E7%9B%98%E4%BB%B7%E9%87%8F%E5%8C%96%E4%B9%B0%E5%8E%8B%E5%8D%96%E5%8E%8B"><span class="nav-number">11.3.</span> <span class="nav-text">Al Brooks如何从K线解读买卖压力：用影线和收盘价量化买压卖压</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BC%A0%E8%AE%BA-vs-PA-%E4%BB%B7%E6%A0%BC%E8%A1%8C%E4%B8%BA%EF%BC%9A%E6%AE%8A%E9%80%94%E5%90%8C%E5%BD%92%E7%9A%84%E4%B8%A4%E5%A5%97%E4%BD%93%E7%B3%BB"><span class="nav-number">11.4.</span> <span class="nav-text">缠论 vs PA 价格行为：殊途同归的两套体系</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#PA-%E5%9F%BA%E7%A1%80%E8%AF%BE%EF%BC%9A%E8%AE%A4%E8%AF%86-K-%E7%BA%BF-%E5%A4%9A%E7%A9%BA%E5%8A%9B%E9%87%8F%E7%9A%84%E5%BA%95%E5%B1%82%E9%80%BB%E8%BE%91"><span class="nav-number">11.5.</span> <span class="nav-text">PA 基础课：认识 K 线 + 多空力量的底层逻辑</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#PA-%E6%95%B0-K-%E7%BA%BF%E5%AE%9E%E6%88%98%E5%85%AC%E5%BC%8F%EF%BC%9AAl-Brooks-%E9%AB%98-1-%E9%AB%98-2-%E4%B8%8E%E4%BD%8E-1-%E4%BD%8E-2-%E5%9B%9E%E8%B0%83%E5%85%A5%E5%9C%BA%E7%B2%BE%E7%A1%AE%E5%9B%BE%E8%A7%A3"><span class="nav-number">11.6.</span> <span class="nav-text">PA 数 K 线实战公式：Al Brooks 高 1 高 2 与低 1 低 2 回调入场精确图解</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20261001-inside-outside-bar-ioi/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="内包线、外包线与 ioi 怎么读：3 种K线组合的定义、挂单位置和 4 个常见误读 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          内包线、外包线与 ioi 怎么读：3 种K线组合的定义、挂单位置和 4 个常见误读
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-10-01 12:00:00" itemprop="dateCreated datePublished" datetime="2026-10-01T12:00:00+08:00">2026-10-01</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>5.5k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>5 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/inside-outside-bar-ioi/">https://www.xtradingtime.com/articles/inside-outside-bar-ioi/</a></p>
+</blockquote>
+<ul>
+<li><p>先把定义说死：只比最高价和最低价</p>
+</li>
+<li><p>内包线：市场在等，不是在往某一边蓄力</p>
+</li>
+<li><p>外包线：一根K线里的小区间</p>
+</li>
+<li><p>ioi 与 oo：挤成一团的平手</p>
+</li>
+<li><p>同一组 ii，放在三个位置读法不同</p>
+</li>
+<li><p>读组合的 4 步</p>
+</li>
+<li><p>4 个常见误读</p>
+</li>
+<li><p>用 TradeLearn 的免费课节对照着练</p>
+</li>
+<li><p>站内相关阅读</p>
+</li>
+</ul>
+<p>内包线是一根K线的最高价不高过前一根、最低价不低过前一根；外包线反过来，最高价更高、最低价也更低；ioi 是内包、外包、内包三根连在一起。按 Al Brooks 的价格行为读法，这三种组合说的都是同一件事：多空在一小块价格里打成了平手，下一步往哪走，组合本身不告诉你。它们真正给你的，是两个清楚的挂单价位和一个可以计算的止损。</p>
+<p>很多人第一次在书里看到 ii、ioi、oo 这些缩写，会以为又多了几个要背的形态。其实这几个名字背后只有一条判断规则：拿每一根K线的最高价和最低价，跟它紧挨着的前一根比。比完只有两种结果值得记，缩进去了叫内包，两头都冲出去了叫外包。剩下的 ii、iii、ioi、oo，都是这两种结果连着出现时的简写。</p>
+<p>这篇按三个问题往下讲：定义怎么卡得严，读到之后单子挂在哪，最常见的读错长什么样。</p>
+<h2 id="先把定义说死：只比最高价和最低价"><a href="#先把定义说死：只比最高价和最低价" class="headerlink" title="先把定义说死：只比最高价和最低价"></a>先把定义说死：只比最高价和最低价</h2><p>Brooks 的书后附有术语表，他的课程网站上也公开了一份价格行为术语表，这几个词都在里面。按他的写法整理如下：</p>
+<p>外包这一栏有个口径差别要先交代。Brooks 的术语表允许外包一端碰平、另一端越过；也有课程为了统计时口径干净，规定两端都要严格越过、碰平不算。本文的图和例子用的是严格版，两端都越过的那种，你自己做记录时选一种口径定下来就别再换。</p>
+<p>这里最容易和传统蜡烛图混在一起。孕线和吞没看的是实体：后一根的实体被前一根实体包住叫孕线，后一根实体包住前一根实体叫吞没。内包外包看的是整根K线的最高和最低，影线也算在里面。所以一根看涨吞没不一定是外包（它的影线可能没越过前一根的低点），一根外包也不一定吞没了前一根的实体。站内孕线的本质和吞没形态的六个成立条件是按实体口径写的，读的时候别把两套标准混用。两派形态各自怎么判定，站内《日本蜡烛图形态全解》第 3 章有完整的对照，那一章只管怎么认；这篇往下讲的是认出来以后怎么读、单子挂在哪。</p>
+<p>判断时有两个笨办法很管用。一是先量再数，打开数据窗口看高低点的数字，不靠眼睛估；二是每次只和前一根比，ioi 里第三根只要缩进第二根（那根外包）就算内包，它有没有缩进第一根无所谓。</p>
+<h2 id="内包线：市场在等，不是在往某一边蓄力"><a href="#内包线：市场在等，不是在往某一边蓄力" class="headerlink" title="内包线：市场在等，不是在往某一边蓄力"></a>内包线：市场在等，不是在往某一边蓄力</h2><p>一根内包出现，意思很朴素：这一整根K线的时间里，多方没能把价格推过前一根的高点，空方也没能砸穿前一根的低点。双方都在等。连着两根、三根都这样，范围一根比一根窄，就是 ii、iii，也就是常说的挤压。</p>
+<p>挤压这个词容易让人联想到弹簧，觉得压得越紧弹得越猛。弹出去是迟早的，可往哪边弹，挤压本身不说。Brooks 把这种状态归到突破模式（Breakout Mode）里，意思是两个方向都可能出现有跟进的突破。</p>
+<p>所以读内包的标准做法是两边都挂单，让价格自己选：</p>
+<ul>
+<li><p>在最后一根内包的高点上方一个最小变动价位挂买入止损单，低点下方一个最小变动价位挂卖出止损单；</p>
+</li>
+<li><p>哪张先成交，就按哪个方向做，另一张马上撤掉；</p>
+</li>
+<li><p>下一根如果又缩成内包，两张单都没碰到，就挪到新的那根内包外面。</p>
+</li>
+</ul>
+<p>举一组我自己编的数字。一根母线最高 25.80、最低 24.60；下一根最高 25.50、最低 24.90，是第一根内包；再下一根最高 25.30、最低 25.05，是第二根内包，ii 成了。买单挂 25.31，卖单挂 25.04。</p>
+<p>止损放哪是个取舍，有三个候选：</p>
+<p>最后一根内包最窄，止损最近，可挤压区里价格来回晃一下就可能把它扫掉；母线外面最安全，可风险大了将近三倍，能买的数量少了一大截。不少人折中放在第一根内包外面。不管放哪，都按「每笔可亏金额 ÷ 每股风险」倒推数量，不要照搬平时的固定手数。</p>
+<p>站内另一篇Mother Bar 母线交易法讲的是另一种用法：把母线当成一个小区间，在区间里低买高卖，收盘走出区间再切换成突破思路。两种做法不冲突，适用的情形不同。母线范围宽、后面跟着的内包只有一根时，把它当区间做有道理；连着出现 ii、iii、范围已经窄到没多少空间时，区间里没什么空间可做，两边挂止损单更合适。</p>
+<h2 id="外包线：一根K线里的小区间"><a href="#外包线：一根K线里的小区间" class="headerlink" title="外包线：一根K线里的小区间"></a>外包线：一根K线里的小区间</h2><p>外包是内包的反面，但不是「力量很强」的意思。一根K线同时越过了前一根的高点和低点，说明这一根之内价格往两边都冲过一次，前一根上下两端附近的止损单，多半都被触发过。把它放到更小的周期上看，往往就是一段先冲一边、再掉头冲向另一边的走势。Brooks 常把外包比作一根K线里的交易区间，这个比喻抓得很准。</p>
+<p>既然是个小区间，读外包的重点就落在收盘位置上：</p>
+<p>外包的麻烦在止损。进场在外包的一端，止损在另一端，整根K线的高度都是风险。外包往往比前后几根都大，同样每笔亏 300 元，能做的数量可能只有平时的一半甚至更少。按风险缩仓位，是做外包的前提。</p>
+<p>另一个麻烦是外包之后常常横着走。既然它是一个小区间，价格回到区间里面来回磨很正常，买在外包高点上方，经常就是买在这个小区间的上沿。所以只在下一根真的越过那一端时才成交，挂单只挂一根，没越过就撤。</p>
+<p>站内Outside-Bar 波动线那篇从一根大K线的内部走势讲起，把上下影线都很长、明显比前后K线高出一截的线也归进来。那是另一种看法；本文说的外包，只认高低点和前一根的关系。</p>
+<h2 id="ioi-与-oo：挤成一团的平手"><a href="#ioi-与-oo：挤成一团的平手" class="headerlink" title="ioi 与 oo：挤成一团的平手"></a>ioi 与 oo：挤成一团的平手</h2><p>内包和外包连着出现时，就有了 ioi 和 oo。</p>
+<p>ioi 是三根：先一根内包，接着一根外包把它整个包住，再接一根内包缩进外包里。中间那根外包刚在两个方向上各试探过一次，第三根却又缩回它的范围里，说明两边试探完都没人愿意接着加码，市场重新进入观望。它的好处很实际：信号K线是最后那根内包，通常比较小，挂单位置清楚，止损也近。</p>
+<p>oo 是一根外包后面跟着一根更大的外包，多空都在加码，波动在放大。信号K线是第二根外包，又大又宽，止损自然很远。看到 oo，常见的做法是等下一根，或者只用很小的仓位。</p>
+<p>ioi 和 oo 依旧是突破模式，读法和内包一样：买单挂在信号K线高点外，卖单挂在低点外，哪张先被触发就跟哪个方向，没被触发的那张所在的价位，正好当作止损参考。</p>
+<h2 id="同一组-ii，放在三个位置读法不同"><a href="#同一组-ii，放在三个位置读法不同" class="headerlink" title="同一组 ii，放在三个位置读法不同"></a>同一组 ii，放在三个位置读法不同</h2><p>组合本身不带方向，位置会给它加上方向的倾向。拿同一组 ii 放到三个常见位置上看：</p>
+<p>强趋势回调到均线附近。 价格先走了一段干脆的上涨，回调两三根后贴近 20 均线，接着缩出一组 ii。这时候它更像趋势里的一次喘气，一面小旗。两边照样挂单，但如果先成交的是向上那张，你是在顺着原来的方向做；先成交的是向下那张，就要想清楚自己是不是在一段强趋势里做空，止损和目标都要更保守。</p>
+<p>交易区间的中部。 价格已经在一个箱体里来回了二三十根，ii 出现在箱体正中间。这里两边都没有优势，突破出去的单子很容易走到箱体边上就被打回来。很多交易者在这个位置干脆不挂单，等价格走到边上再说。</p>
+<p>区间边缘或一段走势的末端。 ii 出现在区间上沿附近，或者一段连续上涨已经第三次推高之后。这时候向上突破可能是最后一冲，向下突破可能是反转的开始。两边的单子都可以挂，但要先想好：向上成交了，目标是不是只够到上沿外一点；向下成交了，止损放在组合外面够不够。</p>
+<p>三种位置，同一个形状，挂单方法不变，要变的是你对两边成交后的预期，以及要不要挂。</p>
+<h2 id="读组合的-4-步"><a href="#读组合的-4-步" class="headerlink" title="读组合的 4 步"></a>读组合的 4 步</h2><p>不管遇到的是内包、外包还是 ioi，读法都可以压成四步：</p>
+<ul>
+<li><p>先量再数。 打开数据窗口，把相邻两根的最高、最低逐一比过，写下它是单根内包、ii、iii、外包、ioi 还是 oo，以及信号K线的高点和低点。</p>
+</li>
+<li><p>再看它在哪。 出现在强趋势回调到均线附近、出现在交易区间中部、出现在区间边缘或一段急涨急跌的末端，意思不一样。Brooks 一直更看重位置。区间中部的组合两边都容易先骗一次，区间里的读法可以对照站内PA 区间交易完全指南。</p>
+</li>
+<li><p>两头挂止损单，先成交的算。 成交一张立刻撤另一张；下一根又缩进去就挪单。只挂接下来的一到三根，过期不候。</p>
+</li>
+<li><p>按信号K线高低差算仓位，两边都破就作罢。 同一根K线先破一头又破另一头的，日线上分不清先后，一律按亏损记，这一笔到此为止，不要反手追。</p>
+</li>
+</ul>
+<p>第 4 步最容易被跳过。突破模式的代价，就是一部分单子会在同一根K线里两头都挨一下，这部分损失要提前算进账里。</p>
+<h2 id="4-个常见误读"><a href="#4-个常见误读" class="headerlink" title="4 个常见误读"></a>4 个常见误读</h2><p>这四条有个共同点：都是把一个讲「状态」的组合，当成了讲「方向」的信号。内包外包说的是此刻多空打成了平手，方向要等价格自己走出来，再看它出现在什么背景里。</p>
+<h2 id="用-TradeLearn-的免费课节对照着练"><a href="#用-TradeLearn-的免费课节对照着练" class="headerlink" title="用 TradeLearn 的免费课节对照着练"></a>用 TradeLearn 的免费课节对照着练</h2><p>前面提到的 TradeLearn 最近上线了「价格行为专题」，是按 Al Brooks 体系做的中文系统课，20 章 200 节。这篇提到的三种组合，在专题第 2 章各有一节，属于免费的前两章：</p>
+<ul>
+<li><p>02.06 内包K线：ii、iii 与挤压</p>
+</li>
+<li><p>02.07 外包K线：外包上涨日与外包下跌日</p>
+</li>
+<li><p>02.08 内外包组合：ioi 与 oo</p>
+</li>
+</ul>
+<p>这三节和本文的分工是：本文讲定义和读法，课节里有真实币种日线、4 小时线的逐根回放，一段走成、一段失败，还有盲读练习和按写死规则算的全样本统计，上面引用的 ioi 数字就出自 02.08 的数据附录。前两章 20 节免费，不用登录就能看完；其余课节的开通方式以专题页为准。</p>
+<h2 id="站内相关阅读"><a href="#站内相关阅读" class="headerlink" title="站内相关阅读"></a>站内相关阅读</h2><ul>
+<li><p>信号K线的完整分类：PA 信号K线完全指南</p>
+</li>
+<li><p>实体、影线和收盘位置怎么读成买压卖压：Al Brooks 如何从K线解读买卖压力</p>
+</li>
+<li><p>把一段走势一根一根读下来：逐根K线分析完全指南</p>
+</li>
+<li><p>突破为什么多数走不远：为什么大多数突破都会失败</p>
+</li>
+<li><p>想系统读 Brooks 原著：价格行为交易之趋势篇</p>
+</li>
+</ul>
+<p>内包、外包、ioi 这些名字记住不难，难的是看到它时忍住不去猜方向。把单子挂在两边，先成交的那边说了算，止损在另一头，仓位按风险算，这几条比任何一个形态名字都值钱。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="支撑阻力识别练习"><a href="#支撑阻力识别练习" class="headerlink" title="支撑阻力识别练习"></a>支撑阻力识别练习</h3><p>随机给你一段真实行情，先画你的关键位，再看它后面到底怎么走</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>铁丝网形态</p>
+<p>三根以上大部分重叠、至少含一根十字星、整体很窄。这不是蓄力，是没有共识，所以在这里进场无论哪个方向都会被反复扫。和盘整最直接的区分：你能不能画出清晰的上下边界。</p>
+<p>高潮反转与末端旗形</p>
+<p>高潮反转没有测试过程，止损远到几乎没法做；末端旗形和中继旗形形态完全一样，事前分不出来。这两种最实际的用法是减仓，不是反手，因为在趋势末段赌方向的代价特别贵。</p>
+<p>五类入场信号</p>
+<p>五种信号只有一个共同点：等一根顺势的阳线出现，然后跟上。记住「阴线回调到关键位，出现强势阳线才做多」这一句，五种情况都覆盖了。盘中进还是收盘进都行，关键是入场方式、止损、仓位三者一致。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="Always-In-是什么：Al-Brooks-判断多空方向的-1-个问题和-4-个翻转信号"><a href="#Always-In-是什么：Al-Brooks-判断多空方向的-1-个问题和-4-个翻转信号" class="headerlink" title="Always In 是什么：Al Brooks 判断多空方向的 1 个问题和 4 个翻转信号"></a>Always In 是什么：Al Brooks 判断多空方向的 1 个问题和 4 个翻转信号</h3><p>Always In 是 Al Brooks 价格行为体系里判断方向的核心问题：如果你此刻必须持仓、只能选多或空，你该拿哪一边。拿多叫 Always In Long，拿空叫 Always In Short。它描述局面，不负责告诉你在哪下单。本文按 Brooks 原书术语表的定义讲清它是什么、不是什么，方向翻转前要核对的 4 个信号，拿不准时为什么多半是区间，以及它和 H2、20 均线这些工具怎么接。</p>
+<h3 id="价格行为是什么：不用指标看图的完整解释"><a href="#价格行为是什么：不用指标看图的完整解释" class="headerlink" title="价格行为是什么：不用指标看图的完整解释"></a>价格行为是什么：不用指标看图的完整解释</h3><p>价格行为（Price Action）指只用价格本身的走势来做判断，不加指标。它的前提是所有指标都由价格算出来，所以指标一定比价格慢。这篇讲清楚价格行为到底是什么、它和裸K与技术分析的区别、四个绕不开的核心概念，以及它最大的软肋在哪。</p>
+<h3 id="Al-Brooks如何从K线解读买卖压力：用影线和收盘价量化买压卖压"><a href="#Al-Brooks如何从K线解读买卖压力：用影线和收盘价量化买压卖压" class="headerlink" title="Al Brooks如何从K线解读买卖压力：用影线和收盘价量化买压卖压"></a>Al Brooks如何从K线解读买卖压力：用影线和收盘价量化买压卖压</h3><p>市场情绪看不见摸不着，但每一根K线都把买卖压力写在了影线长度和收盘位置里。Al Brooks的价格行为框架教你把抽象的多空博弈，翻译成可衡量的买压卖压：长下影是买方反击成功，长上影是卖方高位压制。读懂这套语言，你看的就不再是一根根孤立的K线，而是多空双方实时的力量对比。</p>
+<h3 id="缠论-vs-PA-价格行为：殊途同归的两套体系"><a href="#缠论-vs-PA-价格行为：殊途同归的两套体系" class="headerlink" title="缠论 vs PA 价格行为：殊途同归的两套体系"></a>缠论 vs PA 价格行为：殊途同归的两套体系</h3><p>缠论是中国本土的精确技术分析体系，PA 价格行为是西方 Al Brooks 流派的代表。两者都不依赖指标，都强调“读懂市场结构”。但具体方法又截然不同：缠论严格分类，PA 灵活解读。本文对比两大体系的本质、适用场景、互补性、以及散户应该选哪个或同时学。读完你会发现：殊途同归的两套体系，配合使用胜过任何单一流派。</p>
+<h3 id="PA-基础课：认识-K-线-多空力量的底层逻辑"><a href="#PA-基础课：认识-K-线-多空力量的底层逻辑" class="headerlink" title="PA 基础课：认识 K 线 + 多空力量的底层逻辑"></a>PA 基础课：认识 K 线 + 多空力量的底层逻辑</h3><p>学 PA 价格行为之前，你必须先搞清楚两件事：一根 K 线到底告诉你什么、多空力量怎么从 K 线里读出来。99% 的散户跳过这一步，直接学“信号 K 线”和“数 K 线”，结果学了半年还在凭感觉。本文从最基础开始：4 个 K 线信息维度（开&#x2F;收&#x2F;高&#x2F;低）、6 类典型 K 线的多空含义、以及“读 K 线 &#x3D; 读市场博弈”的核心思维。</p>
+<h3 id="PA-数-K-线实战公式：Al-Brooks-高-1-高-2-与低-1-低-2-回调入场精确图解"><a href="#PA-数-K-线实战公式：Al-Brooks-高-1-高-2-与低-1-低-2-回调入场精确图解" class="headerlink" title="PA 数 K 线实战公式：Al Brooks 高 1 高 2 与低 1 低 2 回调入场精确图解"></a>PA 数 K 线实战公式：Al Brooks 高 1 高 2 与低 1 低 2 回调入场精确图解</h3><p>说等回调再买却总买早被套或等过头踏空，根源在于没有定义回调结束的客观触发条件。本文按 Al Brooks 价格行为体系拆透数 K 线（Counting Bars）规则，给出 H1、H2、H3 与 L1、L2、L3 的严格起点、重置条件、信号 K 线过滤、两种止损距离的 R 倍数算术对账与完整执行检查清单。</p>
+<p>配套免费工具</p>
+<p>支撑阻力识别练习</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/K%E7%BA%BF/" rel="tag"># K线</a>
+              <a href="/tags/%E5%9B%BE%E8%A1%A8%E5%BD%A2%E6%80%81/" rel="tag"># 图表形态</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20261001-main-force-net-inflow-data-accuracy/" rel="prev" title="主力资金净流入数据准不准，值不值得看">
+                  <i class="fa fa-angle-left"></i> 主力资金净流入数据准不准，值不值得看
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20261001-few-days-multi-x-roll-screenshot/" rel="next" title="「几天几倍」的滚仓截图为什么不能信：10 份里七成有图可晒，过半其实亏了本金">
+                  「几天几倍」的滚仓截图为什么不能信：10 份里七成有图可晒，过半其实亏了本金 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

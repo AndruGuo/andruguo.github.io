@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;binance-20k-to-500w-what-made-it-work&#x2F;   一、先摆明立场，再核对原始账单的内部一致性  二、原帖算错了一个复利算例，改对之后风险提示更刺眼  三、把「最大回撤 20.63%」换算成真金白银的复利乘数  四、「不用高杠杆」翻译成可算公式：爆仓距离与存活天数  五、止损打不爆账户">
+<meta property="og:type" content="article">
+<meta property="og:title" content="399 天实盘账单拆解：最大回撤 20.63% 与低杠杆约束如何决定复利生死">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260912-binance-20k-to-500w-what-made-it-work/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;binance-20k-to-500w-what-made-it-work&#x2F;   一、先摆明立场，再核对原始账单的内部一致性  二、原帖算错了一个复利算例，改对之后风险提示更刺眼  三、把「最大回撤 20.63%」换算成真金白银的复利乘数  四、「不用高杠杆」翻译成可算公式：爆仓距离与存活天数  五、止损打不爆账户">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-12T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.876Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="新手入门">
+<meta property="article:tag" content="杠杆">
+<meta property="article:tag" content="止损">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-binance-20k-to-500w-what-made-it-work/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260912-binance-20k-to-500w-what-made-it-work/","path":"交易/20260912-binance-20k-to-500w-what-made-it-work/","title":"399 天实盘账单拆解：最大回撤 20.63% 与低杠杆约束如何决定复利生死"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>399 天实盘账单拆解：最大回撤 20.63% 与低杠杆约束如何决定复利生死 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E6%91%86%E6%98%8E%E7%AB%8B%E5%9C%BA%EF%BC%8C%E5%86%8D%E6%A0%B8%E5%AF%B9%E5%8E%9F%E5%A7%8B%E8%B4%A6%E5%8D%95%E7%9A%84%E5%86%85%E9%83%A8%E4%B8%80%E8%87%B4%E6%80%A7"><span class="nav-number">1.</span> <span class="nav-text">一、先摆明立场，再核对原始账单的内部一致性</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%8E%9F%E5%B8%96%E7%AE%97%E9%94%99%E4%BA%86%E4%B8%80%E4%B8%AA%E5%A4%8D%E5%88%A9%E7%AE%97%E4%BE%8B%EF%BC%8C%E6%94%B9%E5%AF%B9%E4%B9%8B%E5%90%8E%E9%A3%8E%E9%99%A9%E6%8F%90%E7%A4%BA%E6%9B%B4%E5%88%BA%E7%9C%BC"><span class="nav-number">2.</span> <span class="nav-text">二、原帖算错了一个复利算例，改对之后风险提示更刺眼</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E6%8A%8A%E3%80%8C%E6%9C%80%E5%A4%A7%E5%9B%9E%E6%92%A4-20-63-%E3%80%8D%E6%8D%A2%E7%AE%97%E6%88%90%E7%9C%9F%E9%87%91%E7%99%BD%E9%93%B6%E7%9A%84%E5%A4%8D%E5%88%A9%E4%B9%98%E6%95%B0"><span class="nav-number">3.</span> <span class="nav-text">三、把「最大回撤 20.63%」换算成真金白银的复利乘数</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E3%80%8C%E4%B8%8D%E7%94%A8%E9%AB%98%E6%9D%A0%E6%9D%86%E3%80%8D%E7%BF%BB%E8%AF%91%E6%88%90%E5%8F%AF%E7%AE%97%E5%85%AC%E5%BC%8F%EF%BC%9A%E7%88%86%E4%BB%93%E8%B7%9D%E7%A6%BB%E4%B8%8E%E5%AD%98%E6%B4%BB%E5%A4%A9%E6%95%B0"><span class="nav-number">4.</span> <span class="nav-text">四、「不用高杠杆」翻译成可算公式：爆仓距离与存活天数</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%AD%A2%E6%8D%9F%E6%89%93%E4%B8%8D%E7%88%86%E8%B4%A6%E6%88%B7%EF%BC%8C%E7%9C%9F%E6%AD%A3%E8%83%BD%E5%A4%8D%E5%88%B6%E7%9A%84-5-%E6%9D%A1%E8%B4%9F%E5%90%91%E6%B8%85%E5%8D%95"><span class="nav-number">5.</span> <span class="nav-text">五、止损打不爆账户，真正能复制的 5 条负向清单</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">6.</span> <span class="nav-text">写在最后</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="nav-number">7.</span> <span class="nav-text">常见问题</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E8%BF%99%E4%BB%BD-399-%E5%A4%A9%E5%AE%9E%E7%9B%98%E8%B4%A6%E5%8D%95%E7%9A%84%E6%95%B0%E6%8D%AE%E6%98%AF%E7%9C%9F%E7%9A%84%E5%90%97%EF%BC%8C%E6%88%91%E7%85%A7%E7%9D%80%E5%81%9A%E8%83%BD%E5%A4%8D%E5%88%BB%E5%90%97%EF%BC%9F"><span class="nav-number">7.1.</span> <span class="nav-text">1. 这份 399 天实盘账单的数据是真的吗，我照着做能复刻吗？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E6%97%A2%E7%84%B6%E3%80%8C%E6%AF%8F%E6%9C%88-25-%E4%B8%80%E5%B9%B4%E6%98%AF-14-6-%E5%80%8D%E3%80%8D%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%AF%B4%E8%BF%99%E5%8F%8D%E8%80%8C%E6%98%AF%E6%9D%A1%E9%A3%8E%E9%99%A9%E6%8F%90%E7%A4%BA%EF%BC%9F"><span class="nav-number">7.2.</span> <span class="nav-text">2. 既然「每月 25% 一年是 14.6 倍」，为什么说这反而是条风险提示？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%AF%B4%E4%B8%A5%E5%AE%88%E5%8D%95%E7%AC%94-1-%E9%A3%8E%E9%99%A9%E5%87%A0%E4%B9%8E%E4%B8%8D%E5%8F%AF%E8%83%BD%E9%9D%A0%E6%AD%A2%E6%8D%9F%E6%8A%8A%E8%B4%A6%E6%88%B7%E4%BA%8F%E5%85%89%EF%BC%9F"><span class="nav-number">7.3.</span> <span class="nav-text">3. 为什么说严守单笔 1% 风险几乎不可能靠止损把账户亏光？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E3%80%8C%E7%88%86%E4%BB%93%E8%B7%9D%E7%A6%BB-%E9%99%A4%E4%BB%A5-%E6%97%A5%E5%9D%87%E6%B3%A2%E5%B9%85-%E2%89%A5-3%E3%80%8D%E9%80%82%E7%94%A8%E4%BA%8E%E6%99%AE%E9%80%9A%E7%8E%B0%E8%B4%A7%E6%88%96%E8%82%A1%E7%A5%A8%E4%BA%A4%E6%98%93%E5%90%97%EF%BC%9F"><span class="nav-number">7.4.</span> <span class="nav-text">4. 「爆仓距离 除以 日均波幅 ≥ 3」适用于普通现货或股票交易吗？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%93%E4%BD%8D%E8%AE%A1%E7%AE%97%E5%AE%9E%E9%AA%8C%E5%AE%A4"><span class="nav-number">7.5.</span> <span class="nav-text">仓位计算实验室</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">7.6.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">8.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BF%9E%E7%BB%AD%E6%AD%A2%E6%8D%9F%E6%80%8E%E4%B9%88%E5%8A%9E%EF%BC%9A100-%E7%AC%94%E5%BF%85%E9%81%87%E8%BF%9E%E4%BA%8F%E6%AC%A1%E6%95%B0%E6%A6%82%E7%8E%87%E8%A1%A8%E3%80%81%E5%BF%83%E6%80%81%E5%B4%A9%E7%9B%98-4-%E9%98%B6%E6%AE%B5%E4%B8%8E%E9%99%8D%E4%BB%93%E9%87%8D%E5%90%AF-SOP"><span class="nav-number">8.1.</span> <span class="nav-text">连续止损怎么办：100 笔必遇连亏次数概率表、心态崩盘 4 阶段与降仓重启 SOP</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%A3%8E%E9%99%A9%E4%B8%8D%E6%9D%A5%E8%87%AA%E5%B8%82%E5%9C%BA%EF%BC%8C%E6%9D%A5%E8%87%AA%E4%BD%A0%E8%87%AA%E5%B7%B1%EF%BC%9A%E4%B8%80%E4%B8%AA%E8%A2%AB%E9%97%AE%E7%83%82%E4%BA%86%E7%9A%84%E4%BC%AA%E5%91%BD%E9%A2%98"><span class="nav-number">8.2.</span> <span class="nav-text">风险不来自市场，来自你自己：一个被问烂了的伪命题</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%88%86%E4%BB%93%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D%E3%80%81%E4%BC%9A%E5%80%92%E6%AC%A0%E5%B9%B3%E5%8F%B0%E9%92%B1%E5%90%97%EF%BC%9A%E5%BC%BA%E5%B9%B3%E4%BB%B7%E5%85%AC%E5%BC%8F%E7%B2%BE%E7%AE%97%E3%80%81%E7%A9%BF%E4%BB%93%E8%BF%BD%E4%BF%9D%E4%B8%8E%E8%B5%84%E9%87%91%E6%B5%81%E5%90%91"><span class="nav-number">8.3.</span> <span class="nav-text">爆仓是什么意思、会倒欠平台钱吗：强平价公式精算、穿仓追保与资金流向</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%91%A8%E6%9C%AB%E4%B8%8D%E5%81%9A%E5%89%A5%E5%A4%B4%E7%9A%AE%EF%BC%8C%E7%9D%A1%E5%89%8D%E5%85%A8%E5%B9%B3%E4%BB%93%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E5%90%88%E7%BA%A6%E4%B8%8D%E8%83%BD%E6%8B%BF%E8%BF%87%E5%91%A8%E6%9C%AB"><span class="nav-number">8.4.</span> <span class="nav-text">周末不做剥头皮，睡前全平仓：为什么合约不能拿过周末</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B5%84%E9%87%91%E7%AE%A1%E7%90%86%E5%85%A5%E9%97%A8%EF%BC%9A%E5%9B%BA%E5%AE%9A%E4%BB%93%E4%BD%8D%E5%92%8C%E5%9B%BA%E5%AE%9A%E9%87%91%E9%A2%9D%EF%BC%8C%E5%93%AA%E7%A7%8D%E6%96%B9%E5%BC%8F%E6%9B%B4%E9%80%82%E5%90%88%E4%BD%A0"><span class="nav-number">8.5.</span> <span class="nav-text">资金管理入门：固定仓位和固定金额，哪种方式更适合你</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%87%AF%E5%88%A9%E5%85%AC%E5%BC%8F%EF%BC%9A%E5%B0%8F%E8%B5%84%E9%87%91%E7%BF%BB%E4%BB%93%E7%9A%84%E6%95%B0%E5%AD%A6%E6%AD%A3%E7%A1%AE%E5%A7%BF%E5%8A%BF"><span class="nav-number">8.6.</span> <span class="nav-text">凯利公式：小资金翻仓的数学正确姿势</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-binance-20k-to-500w-what-made-it-work/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="399 天实盘账单拆解：最大回撤 20.63% 与低杠杆约束如何决定复利生死 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          399 天实盘账单拆解：最大回撤 20.63% 与低杠杆约束如何决定复利生死
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-12 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-12T12:00:00+08:00">2026-09-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>5.3k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>5 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/binance-20k-to-500w-what-made-it-work/">https://www.xtradingtime.com/articles/binance-20k-to-500w-what-made-it-work/</a></p>
+</blockquote>
+<ul>
+<li><p>一、先摆明立场，再核对原始账单的内部一致性</p>
+</li>
+<li><p>二、原帖算错了一个复利算例，改对之后风险提示更刺眼</p>
+</li>
+<li><p>三、把「最大回撤 20.63%」换算成真金白银的复利乘数</p>
+</li>
+<li><p>四、「不用高杠杆」翻译成可算公式：爆仓距离与存活天数</p>
+</li>
+<li><p>五、止损打不爆账户，真正能复制的 5 条负向清单</p>
+</li>
+<li><p>写在最后</p>
+</li>
+<li><p>常见问题</p>
+</li>
+<li><ol>
+<li>这份 399 天实盘账单的数据是真的吗，我照着做能复刻吗？</li>
+</ol>
+</li>
+<li><ol start="2">
+<li>既然「每月 25% 一年是 14.6 倍」，为什么说这反而是条风险提示？</li>
+</ol>
+</li>
+<li><ol start="3">
+<li>为什么说严守单笔 1% 风险几乎不可能靠止损把账户亏光？</li>
+</ol>
+</li>
+<li><ol start="4">
+<li>「爆仓距离 除以 日均波幅 ≥ 3」适用于普通现货或股票交易吗？</li>
+</ol>
+</li>
+</ul>
+<p>看一份高收益率实盘账单，最容易把注意力吸走的是顶部的累计收益率，但那一行数字其实给不了你任何可执行的东西。真正能翻译成风控参数的，往往藏在不起眼的两行里：最大回撤控制在 20.63%，以及在资产滚大后坚决不用高杠杆。本文把一份网上公开流传的 399 天账单放在显微镜下做纯数学拆解，顺手纠偏原帖里一个算错的复利算例。你会发现，纠偏之后复利的威力比原帖自己说的还要惊人，而这恰恰暴露了为什么控制回撤与拒绝高杠杆才是决定复利生死的底线。</p>
+<h2 id="一、先摆明立场，再核对原始账单的内部一致性"><a href="#一、先摆明立场，再核对原始账单的内部一致性" class="headerlink" title="一、先摆明立场，再核对原始账单的内部一致性"></a>一、先摆明立场，再核对原始账单的内部一致性</h2><p>先立两条硬边界：本文对公开发帖账户数据的真实性不做独立核实，也不构成对任何加密衍生品或业绩的背书。 网上流传的数据在总收益率、余额倍数与折合人民币金额之间存在不同时点截图与出金口径差异，我们只挑其中能用小学到高中数学验算清楚、且能迁移到个人交易风控的逻辑来拆。</p>
+<p>下表原样整理自该公开数据页（币 COIN 平台 2024 年 3 月 9 日至 2025 年 4 月 11 日历史截图）及原帖自述，并用暗夜画中画证据终端保留一手档案快照以便读者直接对照核验：</p>
+<p>把出金 339,004 美元加回剩余资产 401,246 美元再减去本金 20,096 美元，正好得到 720,154 美元（与页面累计收益 720,250 美元误差不足百美元），除以本金约 3,584%，解释了页面 3,585% 与余额 19.97 倍之间的全部差额。更重要的是，按 13.1 个月和月均 24.83% 复利反推的 18.3 倍，与余额口径 19.97 倍在月度均值近似的合理误差内互相对得上。</p>
+<h2 id="二、原帖算错了一个复利算例，改对之后风险提示更刺眼"><a href="#二、原帖算错了一个复利算例，改对之后风险提示更刺眼" class="headerlink" title="二、原帖算错了一个复利算例，改对之后风险提示更刺眼"></a>二、原帖算错了一个复利算例，改对之后风险提示更刺眼</h2><p>原帖在论证「低杠杆复利足以滚大资金」时写过一句口算：「一个月 25%，一年就是 12 倍；两个 12 倍就是 100 倍（按字面乘法是 144 倍）」。这里把 12 个月当成了 12 倍，算错在反方向低估了复利乘数。按精确复利公式重新核算：</p>
+<p>1.25 的 12 次方是 14.6 倍（不是 12 倍），24 次方是 211.8 倍（比 144 倍还高出 47%）。更值得反过来读的是原帖后续提到的 2,500 万人民币目标与「每月 20% 收益即可」：按原帖采用的 7.2 汇率估算，从 2 万美元起步做到 2,500 万人民币约需 173.6 倍。按每月 20% 复利推演，24 个月只能走到 79.5 倍（到不了），走到第 28.3 个月即达线，而走满 36 个月会直接暴涨到 708.8 倍（约 1,417.6 万美元）。</p>
+<p>这个数字本身就是全篇最硬的一条风险警钟：「每月 20%」听起来无比温和，温和到许多新手觉得努努力自己也能做到，但它在 36 个月尺度上对应 708.8 倍的天文数字。 人脑对百分比天生是线性直觉，看到每月 20% 下意识以为三年赚 720%，真实复利净收益率却高达 70,780%（总资产达 708.8 倍）。人类总是同时犯两个错误：低估复利的连乘威力，又严重高估高月化收益率的可持续年限。 真正拉开差距的从来不是某个月爆发赚了多少，而是稳定维持的时间有多长。</p>
+<h2 id="三、把「最大回撤-20-63-」换算成真金白银的复利乘数"><a href="#三、把「最大回撤-20-63-」换算成真金白银的复利乘数" class="headerlink" title="三、把「最大回撤 20.63%」换算成真金白银的复利乘数"></a>三、把「最大回撤 20.63%」换算成真金白银的复利乘数</h2><p>正因为复利是连乘，中途任何一次深幅回撤都不是「少赚一个月」，而是把整条资产曲线整体打折并向后硬推。先看单纯的回本账单：回撤 20.63% 之后，必须从低点上涨 25.99%（约 26%）才能回到原点；哪怕按每月 20% 的极高增速追赶，也要消耗整整 1.27 个月（不仅当月白干，还倒吞掉下个月的四分之一进度）。</p>
+<p>再看上方复利曲线图右侧的 36 个月连乘杀伤模拟（均基于月均 20% 基准）：</p>
+<ul>
+<li><p>36 个月全部零中断达标：终点 708.8 倍；</p>
+</li>
+<li><p>中途仅仅出现 1 个月 -20.63% 回撤：终点骤降至 468.8 倍，单月失守直接砍掉 33.9% 终值；</p>
+</li>
+<li><p>若每半年出现 1 次 -20.63%（三年共 6 次）：终点直接被压碎成 59.3 倍，只剩原曲线的 8.4%！</p>
+</li>
+</ul>
+<p>这就把「最大回撤 20.63%」从一句飘在空中的口号还原成了可计算的数学价值。这份账单能走完 399 天，绝不是因为每个月都踩中百倍暴富，而是因为没有出现一个把前半年利润连根拔起的失控月份。关于个人账户应当在 8%、15%、25% 哪一档触发强制降仓与停手恢复流程，可对照站内 账户回撤到多少该停手（20.63% 恰落在强约束硬线与系统停用红线之间）。</p>
+<h2 id="四、「不用高杠杆」翻译成可算公式：爆仓距离与存活天数"><a href="#四、「不用高杠杆」翻译成可算公式：爆仓距离与存活天数" class="headerlink" title="四、「不用高杠杆」翻译成可算公式：爆仓距离与存活天数"></a>四、「不用高杠杆」翻译成可算公式：爆仓距离与存活天数</h2><p>原帖自述早期 2 万美元阶段用过 2 到 3 倍杠杆，滚至 20 万美元后基本改用现货与低倍敞口（另须说明：原帖提及「主流 100% 到 150% 仓位、山寨 50% 到 80% 仓位」指的是相对总权益的名义仓位敞口，并非动辄数十倍的高杠杆）。</p>
+<p>想让「不用高杠杆」落地成每天无需犹豫的纪律，必须换算成一条公式：理论爆仓距离 &#x3D; 1 除以 杠杆倍数 - 维持保证金率（按 0.5% 估算），再拿这个距离除以标的日均波幅（以比特币 BTC 日均约 3%、主流山寨币日均约 6% 为教学基准），算出仓位在正常日内波动下的理论寿命：</p>
+<p>这张对照表直接揭开高杠杆的数学宿命：</p>
+<ul>
+<li><p>50 倍与 100 倍在任何主流加密品种上存活期都不足半天：50 倍杠杆扣完维持保证金率仅剩 1.50% 爆仓距离，100 倍更是只剩 0.50%。这不是「胆子大风险高」，而是数学上注定会在正常波动里被交易所强平，任何走满 399 天的复利账户都不可能常态化运行在这个区间。</p>
+</li>
+<li><p>一条免查表的开仓硬红线：按站内 杠杆开多少倍算安全 与 合约开多少倍杠杆 推导的判据，爆仓距离除以标的日均波幅小于 3，这个仓位直接不开。比特币日均 3% 对应的安全区落在个位数低倍，主流山寨日均 6% 对应的安全区更是贴近 2 到 3 倍以内。</p>
+</li>
+<li><p>杠杆倍数与有效仓位必须分开算：50 倍杠杆只投入总账户 2% 资金（逐仓模式）最坏亏损 2%，可能比 2 倍杠杆全仓梭哈更不容易伤筋动骨。真正决定最大亏损的是总仓位敞口，杠杆决定的是你距离交易所强制平仓有多近，详析可见 晒单图上的 100 倍杠杆没有任何意义 与 爆仓是什么意思、会倒欠平台钱吗。</p>
+</li>
+</ul>
+<h2 id="五、止损打不爆账户，真正能复制的-5-条负向清单"><a href="#五、止损打不爆账户，真正能复制的-5-条负向清单" class="headerlink" title="五、止损打不爆账户，真正能复制的 5 条负向清单"></a>五、止损打不爆账户，真正能复制的 5 条负向清单</h2><p>交易圈常流传八个字：「错了止损，对了拿住」。听上去像减肥里「管住嘴就能瘦」一样像废话，现实却是人人花钱买课换指标，偏偏不肯执行认错止损。这八个字不是知识点，而是执行率，执行率只能靠写死的数字约束托底。</p>
+<p>算一笔可证伪的账就能明白为什么亏光本金的路都在止损之外：只要你严守单笔最大风险 1%，连亏 100 笔后账户还剩 36.60%，连亏 229 笔账户仍剩 10.01%，直到连亏 230 笔才会跌破 10%！ 再结合该账单 78.31% 的历史胜率（单笔失败率 21.69%）测算，连续亏损 3 笔的概率是 1.02%，连亏 5 笔的概率仅 0.048%。换言之，严守固定小额单笔风险的止损动作本身，在数学上几乎没有能力打爆一个账户（具体按止损距离反推仓位公式见 一笔交易该用多少仓位）。</p>
+<p>真正把账户推向归零的，全是跳出 1% 约束的四条老路：错了不止损、止损后不服气报复加仓、浮亏死扛到爆仓、以及重仓一把梭哈。因此一份高收益账单里，行情红利与盈利结果不可复制，唯一能 100% 复制的是这五条「不要」负向清单：</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>把这份 399 天账单剥去煽动性的暴富外壳，留在桌面上真正有分量的只有两条铁律：一是用硬性回撤红线守住复利不被单次大亏腰斩，二是用「爆仓距离 除以 日均波幅 ≥ 3」的低杠杆约束把止损权牢牢攥在自己手里。盈利永远依赖特定周期的市场馈赠，但拒绝犯致命错事的五条负向清单，从今天这笔交易开始就能照搬。</p>
+<h2 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h2><h3 id="1-这份-399-天实盘账单的数据是真的吗，我照着做能复刻吗？"><a href="#1-这份-399-天实盘账单的数据是真的吗，我照着做能复刻吗？" class="headerlink" title="1. 这份 399 天实盘账单的数据是真的吗，我照着做能复刻吗？"></a>1. 这份 399 天实盘账单的数据是真的吗，我照着做能复刻吗？</h3><p>本文明确对公开网络截图的账户真伪不做独立核实，而且即便数据属实，历史特定单边行情下的高月化收益率也绝不具备可复现性。文章拆解它的目的恰恰是为了反浮夸：用复利数学证明月均 20% 以上极难长期维持，并提炼出回撤控制与低杠杆这两条对任何市场都成立的风控规则。</p>
+<h3 id="2-既然「每月-25-一年是-14-6-倍」，为什么说这反而是条风险提示？"><a href="#2-既然「每月-25-一年是-14-6-倍」，为什么说这反而是条风险提示？" class="headerlink" title="2. 既然「每月 25% 一年是 14.6 倍」，为什么说这反而是条风险提示？"></a>2. 既然「每月 25% 一年是 14.6 倍」，为什么说这反而是条风险提示？</h3><p>因为连乘效应会让看似温和的月化数字在两三年内膨胀到不切实际的几百甚至几千倍（每月 20% 三年 708.8 倍、每月 25% 三年 3,081.5 倍）。现实金融市场容量、流动性与波动周期决定了几乎不可能长期线性复利，认清这一点能帮你戒掉盲目追求高月化、动辄加杠杆赌暴利的执念。</p>
+<h3 id="3-为什么说严守单笔-1-风险几乎不可能靠止损把账户亏光？"><a href="#3-为什么说严守单笔-1-风险几乎不可能靠止损把账户亏光？" class="headerlink" title="3. 为什么说严守单笔 1% 风险几乎不可能靠止损把账户亏光？"></a>3. 为什么说严守单笔 1% 风险几乎不可能靠止损把账户亏光？</h3><p>按复利残值算，每笔严格只亏当前权益的 1%（乘以 0.99），连续亏损 100 笔后本金仍留存 36.60%，连续亏损 229 笔还剩 10.01%，直到连亏 230 笔才会跌破 10%。实盘中绝大多数爆仓账户都不是因为止损太勤，而是因为某一两笔失控扛单或浮亏加仓一次性打破了单笔风险上限。</p>
+<h3 id="4-「爆仓距离-除以-日均波幅-≥-3」适用于普通现货或股票交易吗？"><a href="#4-「爆仓距离-除以-日均波幅-≥-3」适用于普通现货或股票交易吗？" class="headerlink" title="4. 「爆仓距离 除以 日均波幅 ≥ 3」适用于普通现货或股票交易吗？"></a>4. 「爆仓距离 除以 日均波幅 ≥ 3」适用于普通现货或股票交易吗？</h3><p>现货或无杠杆股票不存在交易所强制平仓机制（爆仓距离可视作 100%），该判据主要针对带保证金强平机制的期货与合约衍生品场景；但在股票或无杠杆交易中，同样需要用「单笔止损幅度 乘 仓位比例 ≤ 总账户最大允许单笔风险」来防范单次极端跳空演变成致命回撤。</p>
+<p>免责声明：本文内容仅供风险管理与数学复利规律教育参考，不构成任何投资建议或业绩背书。文中引用的公开帖子与平台数据截图均来自历史公开资料，本文未做独立真实性核查，亦不代表可复现的投资回报。加密货币合约交易具有极高波动与本金全部亏损风险，且在部分司法管辖区不受法律保护或受严格监管限制，相关损失须由参与者自行承担。交易有风险，入市须谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="仓位计算实验室"><a href="#仓位计算实验室" class="headerlink" title="仓位计算实验室"></a>仓位计算实验室</h3><p>输入本金、止损距离和可承受亏损，直接算出这一笔该开多大</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="连续止损怎么办：100-笔必遇连亏次数概率表、心态崩盘-4-阶段与降仓重启-SOP"><a href="#连续止损怎么办：100-笔必遇连亏次数概率表、心态崩盘-4-阶段与降仓重启-SOP" class="headerlink" title="连续止损怎么办：100 笔必遇连亏次数概率表、心态崩盘 4 阶段与降仓重启 SOP"></a>连续止损怎么办：100 笔必遇连亏次数概率表、心态崩盘 4 阶段与降仓重启 SOP</h3><p>连续止损不是系统失效的证明，而是正期望策略运行的常态代价。本文通过精确马尔可夫链算出 35% 到 70% 胜率在 100 笔交易中必然遭遇连亏次数的数学分布，拆解 1% 到 5% 单笔风险的复利回撤悬崖，并给出系统内外鉴别卡与三档阶梯降仓重启 SOP。</p>
+<h3 id="风险不来自市场，来自你自己：一个被问烂了的伪命题"><a href="#风险不来自市场，来自你自己：一个被问烂了的伪命题" class="headerlink" title="风险不来自市场，来自你自己：一个被问烂了的伪命题"></a>风险不来自市场，来自你自己：一个被问烂了的伪命题</h3><p>期货和股票哪个风险更大，加密货币是不是比外汇更危险，这类问题问了很多年，也争论了很多年，但可能从一开始就问错了方向。市场的波动来自市场，但风险从来不是市场单方面决定的。这篇文章用一个游泳的类比拆解这个常见误区：风险不来自你选择的那片江湖，而来自你有没有真正管住自己的风险敞口。</p>
+<h3 id="爆仓是什么意思、会倒欠平台钱吗：强平价公式精算、穿仓追保与资金流向"><a href="#爆仓是什么意思、会倒欠平台钱吗：强平价公式精算、穿仓追保与资金流向" class="headerlink" title="爆仓是什么意思、会倒欠平台钱吗：强平价公式精算、穿仓追保与资金流向"></a>爆仓是什么意思、会倒欠平台钱吗：强平价公式精算、穿仓追保与资金流向</h3><p>爆仓（强制平仓）指保证金跌破平台维持保证金红线时，系统强制平掉你的持仓。本文正面拆解三个最常被问却很少讲透的核心问题：爆仓亏掉的钱到底去了哪里、极端穿仓会不会倒欠平台钱、以及股票融资融券、期货与加密货币衍生品三类市场的强平机制差异，并用精确公式精算 2x 到 100x 杠杆的反向强平距离与逐仓防爆防线。</p>
+<h3 id="周末不做剥头皮，睡前全平仓：为什么合约不能拿过周末"><a href="#周末不做剥头皮，睡前全平仓：为什么合约不能拿过周末" class="headerlink" title="周末不做剥头皮，睡前全平仓：为什么合约不能拿过周末"></a>周末不做剥头皮，睡前全平仓：为什么合约不能拿过周末</h3><p>一位交易者的持仓习惯很简单：不做剥头皮，也不打算拿着仓位过周末，睡前全部平掉。这条纪律背后，其实是流动性枯竭、消息窗口期、杠杆放大风险三重因素叠加的结果。本文把这条纪律拆开讲透，并给出一份可以直接照做的周五收盘前自查清单。</p>
+<h3 id="资金管理入门：固定仓位和固定金额，哪种方式更适合你"><a href="#资金管理入门：固定仓位和固定金额，哪种方式更适合你" class="headerlink" title="资金管理入门：固定仓位和固定金额，哪种方式更适合你"></a>资金管理入门：固定仓位和固定金额，哪种方式更适合你</h3><p>90%的散户从来没有认真想过一个问题：每次开仓，到底该用多少钱？ 不是没想过，是根本没把这件事当回事。觉得看对了就进，看错了就割，仓位大小随手定，全凭感觉和情绪。 这种做法的结果，你应该比我更清楚。 引子：你亏损的真正原因，不一定是你想的那个 很多人把亏损归因为，判断失误、行情太难、运气太差、庄家对着自己来。 这些理由听起来很合理，但仔细想想，你真的有几次是因为判断方向完全</p>
+<h3 id="凯利公式：小资金翻仓的数学正确姿势"><a href="#凯利公式：小资金翻仓的数学正确姿势" class="headerlink" title="凯利公式：小资金翻仓的数学正确姿势"></a>凯利公式：小资金翻仓的数学正确姿势</h3><p>1万块翻到10万需要几笔交易？答案是117笔。前提是每笔只赚2%。大多数人觉得翻仓要靠一把梭，其实真正的翻仓路径是复利。问题在于：每次投多少？投少了太慢，投多了爆仓。凯利公式给了一个数学上的最优解。视频讲了核心逻辑，这篇文章把凯利公式的推导过程、实战修正、以及三档仓位管理的操作细节全部补上。 一、翻仓的数学真相：复利，不是暴利 先算一道题：1万块翻到10万，需要多少回报率？ 如果你</p>
+<p>配套免费工具</p>
+<p>仓位计算实验室</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/%E6%9D%A0%E6%9D%86/" rel="tag"># 杠杆</a>
+              <a href="/tags/%E6%96%B0%E6%89%8B%E5%85%A5%E9%97%A8/" rel="tag"># 新手入门</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260912-bollinger-parameter-selection/" rel="prev" title="布林带参数 20 和 2 要不要改：用 250 根 K 线量出你自己的带外比例">
+                  <i class="fa fa-angle-left"></i> 布林带参数 20 和 2 要不要改：用 250 根 K 线量出你自己的带外比例
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260912-backtest-winrate-passing-line/" rel="next" title="回测胜率多少才算及格：孤立的胜率没有及格线，及格的是期望值 0.2R 加样本 208 笔">
+                  回测胜率多少才算及格：孤立的胜率没有及格线，及格的是期望值 0.2R 加样本 208 笔 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

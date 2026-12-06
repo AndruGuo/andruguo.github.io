@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;trading-win-rate-truth&#x2F;   引子  1  胜率是什么，它又不是什么  2  盈亏比，才是那另外半张地图  3  真正决定盈亏的，是期望值  4  算账时间：不同胜率盈亏比组合，到底哪个能活  5  那胜率到底多少算正常？给你一个区间  6  比胜率重要一万倍的，是执行的一致性  与其纠结胜率">
+<meta property="og:type" content="article">
+<meta property="og:title" content="交易胜率多少算正常？比胜率更重要的是这件事">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260621-trading-win-rate-truth/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;trading-win-rate-truth&#x2F;   引子  1  胜率是什么，它又不是什么  2  盈亏比，才是那另外半张地图  3  真正决定盈亏的，是期望值  4  算账时间：不同胜率盈亏比组合，到底哪个能活  5  那胜率到底多少算正常？给你一个区间  6  比胜率重要一万倍的，是执行的一致性  与其纠结胜率">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-06-21T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.837Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="新手入门">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260621-trading-win-rate-truth/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260621-trading-win-rate-truth/","path":"交易/20260621-trading-win-rate-truth/","title":"交易胜率多少算正常？比胜率更重要的是这件事"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>交易胜率多少算正常？比胜率更重要的是这件事 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%95%E5%AD%90"><span class="nav-number">1.</span> <span class="nav-text">引子</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#1"><span class="nav-number">2.</span> <span class="nav-text">1</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%83%9C%E7%8E%87%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%8C%E5%AE%83%E5%8F%88%E4%B8%8D%E6%98%AF%E4%BB%80%E4%B9%88"><span class="nav-number">3.</span> <span class="nav-text">胜率是什么，它又不是什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2"><span class="nav-number">4.</span> <span class="nav-text">2</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%88%E4%BA%8F%E6%AF%94%EF%BC%8C%E6%89%8D%E6%98%AF%E9%82%A3%E5%8F%A6%E5%A4%96%E5%8D%8A%E5%BC%A0%E5%9C%B0%E5%9B%BE"><span class="nav-number">5.</span> <span class="nav-text">盈亏比，才是那另外半张地图</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3"><span class="nav-number">6.</span> <span class="nav-text">3</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9C%9F%E6%AD%A3%E5%86%B3%E5%AE%9A%E7%9B%88%E4%BA%8F%E7%9A%84%EF%BC%8C%E6%98%AF%E6%9C%9F%E6%9C%9B%E5%80%BC"><span class="nav-number">7.</span> <span class="nav-text">真正决定盈亏的，是期望值</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4"><span class="nav-number">8.</span> <span class="nav-text">4</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AE%97%E8%B4%A6%E6%97%B6%E9%97%B4%EF%BC%9A%E4%B8%8D%E5%90%8C%E8%83%9C%E7%8E%87%E7%9B%88%E4%BA%8F%E6%AF%94%E7%BB%84%E5%90%88%EF%BC%8C%E5%88%B0%E5%BA%95%E5%93%AA%E4%B8%AA%E8%83%BD%E6%B4%BB"><span class="nav-number">9.</span> <span class="nav-text">算账时间：不同胜率盈亏比组合，到底哪个能活</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5"><span class="nav-number">10.</span> <span class="nav-text">5</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%82%A3%E8%83%9C%E7%8E%87%E5%88%B0%E5%BA%95%E5%A4%9A%E5%B0%91%E7%AE%97%E6%AD%A3%E5%B8%B8%EF%BC%9F%E7%BB%99%E4%BD%A0%E4%B8%80%E4%B8%AA%E5%8C%BA%E9%97%B4"><span class="nav-number">11.</span> <span class="nav-text">那胜率到底多少算正常？给你一个区间</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#6"><span class="nav-number">12.</span> <span class="nav-text">6</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AF%94%E8%83%9C%E7%8E%87%E9%87%8D%E8%A6%81%E4%B8%80%E4%B8%87%E5%80%8D%E7%9A%84%EF%BC%8C%E6%98%AF%E6%89%A7%E8%A1%8C%E7%9A%84%E4%B8%80%E8%87%B4%E6%80%A7"><span class="nav-number">13.</span> <span class="nav-text">比胜率重要一万倍的，是执行的一致性</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%8E%E5%85%B6%E7%BA%A0%E7%BB%93%E8%83%9C%E7%8E%87%EF%BC%8C%E4%B8%8D%E5%A6%82%E7%9B%AF%E4%BD%8F%E4%BD%A0%E5%AE%88%E4%B8%8D%E5%AE%88%E8%A7%84%E7%9F%A9"><span class="nav-number">14.</span> <span class="nav-text">与其纠结胜率，不如盯住你守不守规矩</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">15.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E8%A7%84%E5%88%99%E5%8D%A1%E7%89%87"><span class="nav-number">15.1.</span> <span class="nav-text">交易规则卡片</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%E6%97%A5%E8%AE%B0"><span class="nav-number">15.2.</span> <span class="nav-text">交易复盘日记</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">15.3.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">16.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%9F%E6%9C%9B%E5%80%BC%E6%80%8E%E4%B9%88%E7%AE%97%EF%BC%9A%E4%B8%89%E6%AD%A5%E5%85%AC%E5%BC%8F%E5%8A%A0%E4%B8%80%E6%AC%A1%E6%88%90%E6%9C%AC%E4%BF%AE%E6%AD%A3%EF%BC%8C%E7%AE%97%E5%87%BA%E4%BD%A0%E6%AF%8F%E7%AC%94%E5%B9%B3%E5%9D%87%E8%B5%9A%E5%A4%9A%E5%B0%91"><span class="nav-number">16.1.</span> <span class="nav-text">期望值怎么算：三步公式加一次成本修正，算出你每笔平均赚多少</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%83%9C%E7%8E%87-40-%E7%AE%97%E4%B8%8D%E7%AE%97%E5%B7%AE%EF%BC%9A%E9%85%8D-1-2-%E7%9B%88%E4%BA%8F%E6%AF%94%E7%9A%84%E6%9C%9F%E6%9C%9B%E6%98%AF-0-2R%EF%BC%8C%E4%B8%80%E5%BC%A0%E7%9F%A9%E9%98%B5%E7%9B%B4%E6%8E%A5%E6%9F%A5"><span class="nav-number">16.2.</span> <span class="nav-text">胜率 40% 算不算差：配 1:2 盈亏比的期望是 +0.2R，一张矩阵直接查</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F%E6%98%AF%E4%B8%8D%E6%98%AF%E7%9C%9F%E7%9A%84%E6%9C%89%E6%95%88%EF%BC%9A%E5%85%AD%E4%B8%AA%E7%A1%AC%E6%8C%87%E6%A0%87%E5%92%8C%E5%AE%83%E4%BB%AC%E7%9A%84%E5%8F%8A%E6%A0%BC%E7%BA%BF"><span class="nav-number">16.3.</span> <span class="nav-text">交易系统是不是真的有效：六个硬指标和它们的及格线</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E5%B9%B4%E8%B5%9A%E4%B8%80%E6%AE%B5%E4%BA%8F%E5%9B%9E%E5%8E%BB%EF%BC%9A%E4%B8%89%E4%B8%AA%E5%8D%A1%E7%82%B9%E7%9A%84%E8%AF%86%E5%88%AB%E6%96%B9%E6%B3%95%EF%BC%8C%E6%AF%8F%E4%B8%AA%E9%85%8D%E4%B8%80%E4%B8%AA%E8%87%AA%E6%9F%A5%E5%8A%A8%E4%BD%9C"><span class="nav-number">16.4.</span> <span class="nav-text">三年赚一段亏回去：三个卡点的识别方法，每个配一个自查动作</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%83%9C%E7%8E%87%E5%92%8C%E7%9B%88%E4%BA%8F%E6%AF%94%E6%80%8E%E4%B9%88%E6%90%AD%E9%85%8D%EF%BC%9A%E6%9C%9F%E6%9C%9B%E5%80%BC%E5%85%AC%E5%BC%8F%E5%AF%B9%E7%85%A7%E8%A1%A8%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E9%AB%98%E8%83%9C%E7%8E%87%E5%8F%8D%E4%BA%8F%E9%92%B1"><span class="nav-number">16.5.</span> <span class="nav-text">胜率和盈亏比怎么搭配：期望值公式对照表，为什么高胜率反亏钱</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9E%E6%B5%8B%E8%83%9C%E7%8E%87%E5%A4%9A%E5%B0%91%E6%89%8D%E7%AE%97%E5%8F%8A%E6%A0%BC%EF%BC%9A%E5%AD%A4%E7%AB%8B%E7%9A%84%E8%83%9C%E7%8E%87%E6%B2%A1%E6%9C%89%E5%8F%8A%E6%A0%BC%E7%BA%BF%EF%BC%8C%E5%8F%8A%E6%A0%BC%E7%9A%84%E6%98%AF%E6%9C%9F%E6%9C%9B%E5%80%BC-0-2R-%E5%8A%A0%E6%A0%B7%E6%9C%AC-208-%E7%AC%94"><span class="nav-number">16.6.</span> <span class="nav-text">回测胜率多少才算及格：孤立的胜率没有及格线，及格的是期望值 0.2R 加样本 208 笔</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260621-trading-win-rate-truth/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="交易胜率多少算正常？比胜率更重要的是这件事 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          交易胜率多少算正常？比胜率更重要的是这件事
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-06-21 12:00:00" itemprop="dateCreated datePublished" datetime="2026-06-21T12:00:00+08:00">2026-06-21</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>7.4k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>7 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/trading-win-rate-truth/">https://www.xtradingtime.com/articles/trading-win-rate-truth/</a></p>
+</blockquote>
+<ul>
+<li><p>引子</p>
+</li>
+<li><p>1</p>
+</li>
+<li><p>胜率是什么，它又不是什么</p>
+</li>
+<li><p>2</p>
+</li>
+<li><p>盈亏比，才是那另外半张地图</p>
+</li>
+<li><p>3</p>
+</li>
+<li><p>真正决定盈亏的，是期望值</p>
+</li>
+<li><p>4</p>
+</li>
+<li><p>算账时间：不同胜率盈亏比组合，到底哪个能活</p>
+</li>
+<li><p>5</p>
+</li>
+<li><p>那胜率到底多少算正常？给你一个区间</p>
+</li>
+<li><p>6</p>
+</li>
+<li><p>比胜率重要一万倍的，是执行的一致性</p>
+</li>
+<li><p>与其纠结胜率，不如盯住你守不守规矩</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>交易胜率多少正常？我先把答案放最前面：这个问题本身就问错了。你赢的次数占比，从来不是决定你赚不赚钱的那个变量。一个胜率只有三成的人，可能账户每年稳稳往上走；一个十次能对七次的人，可能一年下来还是亏。今天我们把这件事彻底算清楚。</p>
+<h2 id="引子"><a href="#引子" class="headerlink" title="引子"></a>引子</h2><p>我带过的学员里，几乎每一个刚进市场的人，都问过我同一个问题。</p>
+<p>「老师，交易胜率多少算正常？我现在大概五成出头，是不是太低了？」「我看那些高手是不是胜率都很高啊，七八成那种？」「我想把胜率提到 70% 以上，有什么办法？」</p>
+<p>每次听到这种问题，我都知道这个人还在门外。</p>
+<p>不是说他笨，是他对「赚钱」这件事的理解，一开始就装错了。他以为交易像考试，对得多就分高，错得多就不及格。所以拼命想把「对的比例」往上提，以为只要胜率够高，钱就来了。</p>
+<p>我给他举个最简单的例子，他往往当场就愣住。</p>
+<p>我说：假设有两个人。第一个人，做十笔交易，对了三笔，错了七笔，胜率 30%。第二个人，做十笔交易，对了七笔，错了三笔，胜率 70%。你猜谁赚钱？</p>
+<p>他几乎都会脱口而出：「当然是第二个，70% 胜率那个。」</p>
+<p>然后我告诉他：第一个人，账户涨了；第二个人，账户亏了。</p>
+<p>他不信。他说这不可能，明明第二个赢的次数是第一个的两倍多。</p>
+<p>于是我把笔拿过来，在纸上给他算了一笔账。算完，他半天没说话。</p>
+<p>这篇文章，我就把那笔账原原本本算给你看。看完，你大概率会重新理解「交易胜率多少正常」这句话到底意味着什么，以及，比胜率重要得多的那件事，到底是什么。</p>
+<h2 id="1"><a href="#1" class="headerlink" title="1"></a>1</h2><h2 id="胜率是什么，它又不是什么"><a href="#胜率是什么，它又不是什么" class="headerlink" title="胜率是什么，它又不是什么"></a>胜率是什么，它又不是什么</h2><p>先把概念摆清楚，免得我们后面越聊越糊涂。</p>
+<p>胜率，就是你赚钱的交易笔数，占你总交易笔数的比例。 做了 100 笔，其中 55 笔是盈利出场的，胜率就是 55%。就这么简单，没有任何玄机。</p>
+<p>注意，胜率衡量的只有一件事：你「对」的频率。你每次对的时候赚多少、错的时候亏多少，它一概不管。</p>
+<p>这就是问题的根。</p>
+<p>你想想，如果我每次对赚 100 块，每次错亏 500 块。那我哪怕十次对九次，胜率高达 90%，账户是什么结果？</p>
+<p>赚的：9 次 × 100 &#x3D; 900 块。 亏的：1 次 × 500 &#x3D; 500 块。</p>
+<p>哦，这个例子里我还是赚了 400。那我把数字改一改。每次对赚 100，每次错亏 1000。</p>
+<p>赚的：9 次 × 100 &#x3D; 900 块。 亏的：1 次 × 1000 &#x3D; 1000 块。</p>
+<p>90% 的胜率，结果倒亏 100 块。</p>
+<p>看见了吗？胜率高到 90%，照样能亏钱。因为胜率这个数字，只告诉了你故事的一半。另一半，藏在「你对的时候赚多少、错的时候亏多少」里。</p>
+<p>那一半有个名字，叫盈亏比。</p>
+<p>所以一上来就死磕胜率，等于在用半张地图找路。你把另外半张直接扔了，然后纳闷自己为什么老走丢。</p>
+<p>很多人卡好几年，卡的就是这一关。我在 《亏损交易者的5个人性弱点》 里讲过，新手对「赢」的执念，往往就是亏损的起点。</p>
+<h2 id="2"><a href="#2" class="headerlink" title="2"></a>2</h2><h2 id="盈亏比，才是那另外半张地图"><a href="#盈亏比，才是那另外半张地图" class="headerlink" title="盈亏比，才是那另外半张地图"></a>盈亏比，才是那另外半张地图</h2><p>盈亏比，说的是你平均每笔盈利，是平均每笔亏损的多少倍。</p>
+<p>如果你赚的时候平均赚 300，亏的时候平均亏 100，那你的盈亏比就是 3:1，也就是 3。如果你赚的时候平均赚 100，亏的时候平均亏 200，那盈亏比就是 0.5。</p>
+<p>这个数字，跟胜率是完全独立的两件事。</p>
+<p>趋势交易者就是典型的低胜率、高盈亏比。大部分时间在小亏，止损被打了一次又一次，但只要抓住一波大行情，一笔就把前面的亏全赚回来还有富余。他们胜率可能只有三四成，盈亏比却能做到 5:1 甚至更高。</p>
+<p>反过来，做区间震荡、高频剥头皮的，胜率高、盈亏比低。每次赚一点点就跑，胜率能到七八成，但盈亏比常常不到 1。赚的时候赚得少，一旦碰上一次扛单没及时跑，一笔亏损就吃掉前面好多笔的利润。</p>
+<p>这就是为什么光问「交易胜率多少正常」毫无意义。离开盈亏比单独谈胜率，就像离开亏损单独谈盈利，没法判断好坏。</p>
+<p>盈亏比这件事，我专门写过一篇 《盈亏比：交易里最难接受但最重要的真相》，里面讲的「盈亏同源」跟今天这篇是一对孪生概念，建议你配着看。一句话：让你胜率变高的那个习惯，往往同时在压低你的盈亏比。你拿不住盈利、急着落袋，胜率确实漂亮，盈亏比却被你亲手摁死了。</p>
+<p>那么，把胜率和盈亏比这两半地图拼到一起，会得到什么？</p>
+<p>一个叫做「期望值」的东西。这才是真正决定你账户走向的那个数。</p>
+<h2 id="3"><a href="#3" class="headerlink" title="3"></a>3</h2><h2 id="真正决定盈亏的，是期望值"><a href="#真正决定盈亏的，是期望值" class="headerlink" title="真正决定盈亏的，是期望值"></a>真正决定盈亏的，是期望值</h2><p>来，记住这个公式，这是整篇文章最值钱的一行：</p>
+<p>期望值 &#x3D; 胜率 × 平均盈利 − 亏损率 × 平均亏损</p>
+<p>翻译成人话：长期做下去，你平均每一笔交易，能净赚多少钱（或者净亏多少钱）。</p>
+<p>期望值正的，长期就赚；负的，长期就亏；等于零，白忙一场还得搭上手续费。</p>
+<p>注意「长期」两个字。期望值不保证你某一笔、某一周赚钱，它说的是把同一套规则重复几百上千次之后，结果往哪个方向收敛。</p>
+<p>我们把引子里那两个人，用这个公式算一遍。为了算着方便，假设每次亏损都是固定亏 1 个单位（一个单位你可以理解成你每笔愿意亏的钱，比如 100 块、1000 块都行）。</p>
+<p>第一个人：胜率 30%，但他每次对的时候赚 3 个单位（盈亏比 3:1）。</p>
+<p>期望值 &#x3D; 0.3 × 3 − 0.7 × 1 &#x3D; 0.9 − 0.7 &#x3D; +0.2</p>
+<p>也就是说，他平均每做一笔，净赚 0.2 个单位。做 100 笔，净赚 20 个单位。账户往上走。</p>
+<p>第二个人：胜率 70%，但他每次对的时候只赚 0.3 个单位（盈亏比 0.3，典型的赚一点就跑、亏了死扛）。</p>
+<p>期望值 &#x3D; 0.7 × 0.3 − 0.3 × 1 &#x3D; 0.21 − 0.3 &#x3D; −0.09</p>
+<p>平均每做一笔，净亏 0.09 个单位。做 100 笔，亏掉 9 个单位。账户往下走。</p>
+<p>看到了吧。</p>
+<p>30% 胜率的人在赚钱，70% 胜率的人在亏钱。 引子里那笔让学员愣住的账，就是这么来的。</p>
+<p>赢的次数多，从来不等于赚的钱多。你赢九次每次捡块糖，输一次被人抢走整个钱包，赢得再多也是穷。</p>
+<p>所以下次再有人问你「交易胜率多少正常」，反问他一句：你盈亏比多少？不知道盈亏比，胜率这个数没法回答正不正常。</p>
+<h2 id="4"><a href="#4" class="headerlink" title="4"></a>4</h2><h2 id="算账时间：不同胜率盈亏比组合，到底哪个能活"><a href="#算账时间：不同胜率盈亏比组合，到底哪个能活" class="headerlink" title="算账时间：不同胜率盈亏比组合，到底哪个能活"></a>算账时间：不同胜率盈亏比组合，到底哪个能活</h2><p>光说不练假把式。我直接做一张表，把常见的胜率 × 盈亏比组合都算一遍期望值，你一眼就能看出哪些组合能赚、哪些组合是坑。</p>
+<p>还是老规矩，每次亏损固定为 1 个单位，盈亏比就是每次盈利的单位数。期望值 &#x3D; 胜率 × 盈亏比 − (1 − 胜率) × 1。</p>
+<p>把这张表盯三十秒，你会看出几个反常识的结论。</p>
+<p>第一，胜率 50%、盈亏比 1:1，期望值是 0。 硬币正反面那种打法，长期下来你不赚不亏，再扣掉手续费和点差，净亏。这就是绝大多数散户的真实状态：折腾一年，账户原地踏步甚至小亏。怎么回事？期望值约等于零，市场用手续费一点点磨他。</p>
+<p>第二，30% 的胜率，只要盈亏比到 3:1，就能转正。 十次只对三次，听着很惨对吧？但只要对的时候赚得够多、错的时候亏得够少，照样赚钱。这就是趋势跟踪、海龟法则那一派吃饭的本钱。他们从不追求胜率，只追求「错了小亏、对了大赚」。</p>
+<p>第三，盈亏比从 1:1 提到 2:1，威力有多大？ 看 40% 那一行：盈亏比 1:1 是 −0.20（亏），盈亏比 2:1 直接变成 +0.20（赚）。胜率没动，盈亏比翻一倍，账户就从亏损翻成盈利。这说明，对大多数人来说，改善盈亏比，比拼命提胜率划算得多。</p>
+<p>为什么？因为胜率很难提。市场的随机性摆在那，你想把胜率从 50% 提到 70%，难如登天，勉强提上去也不稳定。盈亏比不一样，它在你自己手里：止损放在哪、止盈拿多远，下单那一刻你就能定。</p>
+<p>那张表横着看（提盈亏比）和竖着看（提胜率），数字上威力差不多。但横这条路你能用纪律抓住，竖这条路一大半捏在市场手里。</p>
+<p>走哪条还用问吗。所以我一直跟新手说，别老惦记「提高胜率」，先把「错了赶紧认、对了拿得住」做到位，盈亏比上去了，期望值自然就正了。</p>
+<p>关于「对了拿不住」这个几乎所有人都犯的毛病，我在 《为什么你总是拿不住盈利单》 里掰得很细，那篇基本就是在讲「你是怎么亲手把自己的盈亏比摁死的」。</p>
+<h2 id="5"><a href="#5" class="headerlink" title="5"></a>5</h2><h2 id="那胜率到底多少算正常？给你一个区间"><a href="#那胜率到底多少算正常？给你一个区间" class="headerlink" title="那胜率到底多少算正常？给你一个区间"></a>那胜率到底多少算正常？给你一个区间</h2><p>绕了一大圈，我知道你心里那个「交易胜率多少正常」的问题还没被正面回答。好，我现在正面回答，但你得带着前面的期望值思维一起看，否则这个数对你没用。</p>
+<p>对大多数成熟的、能持续盈利的交易系统来说，胜率落在 40% 到 60% 这个区间，是非常正常、也非常健康的。</p>
+<p>为什么是这个区间？</p>
+<p>低于 40% 不是不行，趋势系统经常就在 30%-40%，但它对心理承受力要求极高。你得能接受连续七八次止损还面不改色，继续严格执行，等那一笔大的。多数人扛不住连续亏损带来的自我怀疑，往往在大行情来临前就放弃了系统、开始乱来。低胜率系统能算出正期望值，可真能执行下去的人很少。</p>
+<p>高于 60% 甚至 70% 也不是不行，但你要警惕：高胜率系统的盈亏比通常很低，它经不起「一次大亏」。你赢 20 次小的攒了一笔利润，结果某次行情突变没及时止损，扛单扛成大亏，一笔就把前面 20 次全吐回去。高胜率给人一种「我很厉害」的错觉，回撤风险却藏在水面下，一次失控就现形。</p>
+<p>40%-60% 为什么舒服？因为在这个区间里，你比较容易配上一个 1.5:1 到 2:1 的合理盈亏比，期望值稳稳为正，同时连续亏损的次数又不会多到摧毁你的执行力。这是数学和人性之间的一个甜区。</p>
+<p>但请你记死这句话：这个区间是结果，不是目标。</p>
+<p>你不该开局就立个 flag「我要把胜率做到 55%」。你该做的是：建立一套有正期望值的规则，严格执行，最后胜率自然会落在某个数。那个数是 43% 还是 58%，不重要。只要期望值是正的，只要你能执行下去，就是好系统。</p>
+<p>把胜率当目标去追，你会不自觉地做一堆破坏期望值的动作：为了不让这笔变成「亏损记录」，你把止损越挪越远，硬扛；为了多记一笔「盈利」，你赚一点点就慌忙跑掉。这两个动作，一个放大亏损，一个缩小盈利，正好把你的盈亏比往死里打。你胜率是好看了，期望值崩了。</p>
+<p>这就是死磕胜率最大的危害：它会诱导你做出一系列摧毁盈亏比的坏动作，最后赔了夫人又折兵。 关于交易里那些反复犯的坏动作，我整理在 《管不住手的六个坏习惯》 这篇里，你会发现「死扛不止损」和「赚一点就跑」赫然在列。</p>
+<h2 id="6"><a href="#6" class="headerlink" title="6"></a>6</h2><h2 id="比胜率重要一万倍的，是执行的一致性"><a href="#比胜率重要一万倍的，是执行的一致性" class="headerlink" title="比胜率重要一万倍的，是执行的一致性"></a>比胜率重要一万倍的，是执行的一致性</h2><p>到这里，我想把这篇文章真正想说的那句话掏出来了。</p>
+<p>胜率不重要、盈亏比重要，这只是第一层。再往下挖一层，你会发现一个更扎心的真相：</p>
+<p>就算你手里有一套期望值为正的好系统，绝大多数人照样亏钱。为什么？因为他们执行不了它。</p>
+<p>我见过太多人，系统是好系统，回测期望值漂亮得很，实盘一上就变形。该止损的时候，「再等等说不定会回来」，扛成大亏；该拿住的时候，「先落袋为安吧」，提前跑掉；不该进场的时候手痒，「这把感觉很稳」，乱开一枪。</p>
+<p>他系统的期望值是 +0.2，实际执行出来可能是 −0.3。中间那 0.5 的差，全被他自己的手作没了。</p>
+<p>所以你看，胜率多少正常这个问题，到最后根本不是个数学问题，是个执行问题。</p>
+<p>真正决定你账户的，不是你的系统有多好，而是你能不能在每一笔交易里，把这套系统不打折扣地执行出来。 这就是「执行的一致性」，consistency。一致性这件事，我在 《概率思维下的执行难题》 里专门拆过：当你真正理解交易是个概率游戏，单笔结果完全随机，你就不会再为某一笔的输赢去破坏规则。</p>
+<p>一致性还要求你接受一件特别反人性的事：放弃对单笔结果的确定感。你永远不知道下一笔是赢是输，你能确定的只有「我有没有按规则做」。这种和不确定性共处的能力，我在 《放弃确定性，你才能真正开始交易》 里聊得比较透。</p>
+<p>那么问题来了：执行一致性，怎么衡量、怎么练？</p>
+<p>这才是关键。你没法靠「我下次一定严格执行」这种决心去练，决心在亏损面前一文不值。你需要的是一个能把「你守没守规矩」量化出来、并且每天给你反馈的东西。</p>
+<p>而市面上几乎所有交易工具，盯的都是错的指标。收益曲线、胜率、回撤、夏普比率，全是「结果」。结果是市场给的，你控制不了。你唯一能控制的「过程」，也就是有没有守规矩，反而没人帮你盯。</p>
+<p>这就是我们做交易复盘日记，最想解决的那个问题。</p>
+<p>胜率是市场给你的，盈亏比是你下单时定的，而执行的一致性，是你每一笔都要重新赢一次的东西。前两个决定你的系统能不能赚，最后一个决定你能不能拿到这份赚。</p>
+<h2 id="与其纠结胜率，不如盯住你守不守规矩"><a href="#与其纠结胜率，不如盯住你守不守规矩" class="headerlink" title="与其纠结胜率，不如盯住你守不守规矩"></a>与其纠结胜率，不如盯住你守不守规矩</h2><p>讲了这么多，落到一句话：与其天天纠结自己胜率是高是低，不如把注意力换个地方，盯住一件你真正能控制的事，你这笔交易，守没守规矩。</p>
+<p>胜率你控制不了，盈亏比一半靠纪律，守不守规矩，百分之百在你自己手里。一个长期守规矩的人，盈亏比自然就正了，期望值自然就转了，胜率落在多少都无所谓。麻烦在于，「守规矩」太抽象，也太容易自我欺骗，今天破了个戒，明天就忘了，根本没人帮你算总账。</p>
+<p>所以我们做了交易复盘日记（好记网址 3316.us）。它跟你见过的所有交易工具都不一样，它不看你赚了多少，不看你胜率多高，不看你盈亏比多漂亮，它只盯一件事：你守不守规矩。</p>
+<p>具体怎么帮你：</p>
+<ul>
+<li><p>纪律分：不看你赚多少、胜率多少，只给你的「守规矩」程度打一个分。这周你少破了几次戒，分就往上走；又开始扛单、又开始追单，分就往下掉。一个你能天天盯的、真正可控的数。</p>
+</li>
+<li><p>AI 坏习惯病历：你把交易记进去，AI 自动揪出你反复犯的那几条，是死扛不止损，还是赚一点就跑，白纸黑字给你列出来，让你没法再自我美化。</p>
+</li>
+<li><p>AI 戒断疗程：针对你最常破的那条规则，给你一套定制的训练计划，像戒瘾一样，一条一条把坏习惯戒掉。</p>
+</li>
+<li><p>真人教练：每周回看你的复盘，给你派作业、做复发预警，外部的眼睛比你自己硬扛有效得多。</p>
+</li>
+</ul>
+<p>说到「守规矩」，纪律不是靠咬牙憋出来的，是靠一套反馈系统练出来的，这点我在 《交易纪律是练出来的，不是逼出来的》 里讲得很清楚，交易复盘日记本质上就是把那套训练方法做成了产品。</p>
+<p>你随便一次没守规矩、扛单扛成的大亏，损失都够付很久的复盘成本了。把这笔钱花在「把规矩守住」上，比你再去研究怎么提高胜率划算得多。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>我们从头到尾捋一遍。</p>
+<p>「交易胜率多少正常」这个问题，问错了。胜率只是半张地图，它只告诉你赢的频率，不告诉你赢的时候赚多少、输的时候亏多少。决定你赚不赚的，是胜率和盈亏比一起算出来的期望值。30% 胜率配高盈亏比照样赚，70% 胜率配差盈亏比照样亏。</p>
+<p>非要一个数，成熟系统的胜率多落在 40% 到 60% 之间，但这是结果不是目标。死磕胜率，反而会做出一堆破坏盈亏比的蠢动作。</p>
+<p>再往深一层，就算你有了正期望值的系统，能不能赚到这份钱，还是看你能不能一致地执行它。执行的一致性，说穿了就是你守不守规矩。这才是那件比胜率重要一万倍的事。</p>
+<p>所以别再问胜率了。从今天起，每做完一笔，只问自己一句：这笔，我守规矩了吗？把这个问题盯上一年，你会成为一个完全不同的交易者。</p>
+<p>本文为交易教育 &#x2F; 复盘学习内容，不构成任何投资建议，不承诺任何收益。交易有风险，入市需谨慎。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="交易规则卡片"><a href="#交易规则卡片" class="headerlink" title="交易规则卡片"></a>交易规则卡片</h3><p>把你的进场、止损、出场规则写成卡片，下单前过一遍，防止临盘改主意</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>配套复盘工具</p>
+<h3 id="交易复盘日记"><a href="#交易复盘日记" class="headerlink" title="交易复盘日记"></a>交易复盘日记</h3><p>道理看懂了，手还是不听话。把每一笔的理由和情绪记下来，一周之后你自己就能看出问题出在哪。</p>
+<p>免费注册即可开始记录</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="期望值怎么算：三步公式加一次成本修正，算出你每笔平均赚多少"><a href="#期望值怎么算：三步公式加一次成本修正，算出你每笔平均赚多少" class="headerlink" title="期望值怎么算：三步公式加一次成本修正，算出你每笔平均赚多少"></a>期望值怎么算：三步公式加一次成本修正，算出你每笔平均赚多少</h3><p>期望值不是一个玄学指标，它是一个三步就能算完的算术题：把每笔盈亏换成 R 倍数、代进公式、再扣掉成本。多数人只做了前两步，于是算出来的数字偏高，止损越紧偏得越多。这篇给出完整算法、六档止损幅度下的成本侵蚀表、从 R 换算成人民币的对照表，以及四个会让期望值算虚的统计错误。A股往返成本按 0.102% 计入。</p>
+<h3 id="胜率-40-算不算差：配-1-2-盈亏比的期望是-0-2R，一张矩阵直接查"><a href="#胜率-40-算不算差：配-1-2-盈亏比的期望是-0-2R，一张矩阵直接查" class="headerlink" title="胜率 40% 算不算差：配 1:2 盈亏比的期望是 +0.2R，一张矩阵直接查"></a>胜率 40% 算不算差：配 1:2 盈亏比的期望是 +0.2R，一张矩阵直接查</h3><p>胜率 40% 听起来像是十次里输六次，于是很多人把它当成系统不行的证据。但期望值只由胜率和盈亏比两个数共同决定，40% 配 1:2 的期望是每笔 +0.2R，是一套明确能赚钱的系统。这篇给出五档盈亏比乘七档胜率的完整期望值矩阵、每档盈亏比对应的保本胜率、以及交易成本会吃掉多少期望的换算表，最后说明这张矩阵在什么条件下不能用。</p>
+<h3 id="交易系统是不是真的有效：六个硬指标和它们的及格线"><a href="#交易系统是不是真的有效：六个硬指标和它们的及格线" class="headerlink" title="交易系统是不是真的有效：六个硬指标和它们的及格线"></a>交易系统是不是真的有效：六个硬指标和它们的及格线</h3><p>赚钱不等于系统有效，亏钱也不等于系统无效，因为交易样本的噪声大得超出直觉。这篇给出六个必须算清楚的硬指标和各自的及格线：样本量是否达到统计要求、期望值的 t 值是否过 1.96、盈亏比对应的盈亏平衡胜率、最大回撤和水下时间、执行率、以及分环境后的表现是否稳定。每个指标都给了公式和一张对照表。</p>
+<h3 id="三年赚一段亏回去：三个卡点的识别方法，每个配一个自查动作"><a href="#三年赚一段亏回去：三个卡点的识别方法，每个配一个自查动作" class="headerlink" title="三年赚一段亏回去：三个卡点的识别方法，每个配一个自查动作"></a>三年赚一段亏回去：三个卡点的识别方法，每个配一个自查动作</h3><p>做了三年总是赚一段亏回去，数学上等于每笔期望值接近零。而期望接近零通常不是没有优势，是优势被三个卡点抵消掉了：盈利期和亏损期的仓位不对称、盈亏比被提前止盈吃掉、样本被自己反复切碎。这三个卡点都能从交易记录里查出具体数字，一个胜率 40% 盈亏比 2 的系统，只要盈利时仓位 0.7 倍、亏损时 1.4 倍，期望值就会从 +0.2R 掉到 −0.28R。</p>
+<h3 id="胜率和盈亏比怎么搭配：期望值公式对照表，为什么高胜率反亏钱"><a href="#胜率和盈亏比怎么搭配：期望值公式对照表，为什么高胜率反亏钱" class="headerlink" title="胜率和盈亏比怎么搭配：期望值公式对照表，为什么高胜率反亏钱"></a>胜率和盈亏比怎么搭配：期望值公式对照表，为什么高胜率反亏钱</h3><p>决定账户长期赚钱与否的不是胜率高低，而是「数学期望值 &#x3D; 胜率 × 平均盈利 - (1 - 胜率) × 平均亏损」。拆解胜率与盈亏比的跷跷板关系、给出 0.3:1 到 5:1 的精确保本胜率曲线与期望对照表、揭穿高胜率低盈亏比黑天鹅陷阱，以及交易系统正期望校准四步清单。</p>
+<h3 id="回测胜率多少才算及格：孤立的胜率没有及格线，及格的是期望值-0-2R-加样本-208-笔"><a href="#回测胜率多少才算及格：孤立的胜率没有及格线，及格的是期望值-0-2R-加样本-208-笔" class="headerlink" title="回测胜率多少才算及格：孤立的胜率没有及格线，及格的是期望值 0.2R 加样本 208 笔"></a>回测胜率多少才算及格：孤立的胜率没有及格线，及格的是期望值 0.2R 加样本 208 笔</h3><p>回测跑出 55% 胜率就当系统能用，是这批参数里最贵的误判。胜率的及格线完全由盈亏比决定：盈亏比 1:1 时及格线是 60%，1:3 时只要 30%。更要命的是第二个条件，及格线越低的系统越难被证明，盈亏比 1:3 需要 323 笔样本而 1:2 只要 208 笔。这篇给出按盈亏比查的及格胜率表、对应的样本量表，以及回测及格之外必须同时满足的三条。</p>
+<p>配套免费工具</p>
+<p>交易规则卡片</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%96%B0%E6%89%8B%E5%85%A5%E9%97%A8/" rel="tag"># 新手入门</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260509-5min-chart-trading/" rel="prev" title="5 分钟 K 线怎么看：日内 4 种常见战法、3 个交易时段与过滤规则">
+                  <i class="fa fa-angle-left"></i> 5 分钟 K 线怎么看：日内 4 种常见战法、3 个交易时段与过滤规则
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260621-trading-journal-app-guide/" rel="next" title="交易日记软件怎么选：一个真正有用的复盘工具该具备这些功能">
+                  交易日记软件怎么选：一个真正有用的复盘工具该具备这些功能 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

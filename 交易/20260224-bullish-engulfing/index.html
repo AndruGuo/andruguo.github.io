@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;bullish-engulfing&#x2F;   一、精确几何标准与 2 种入场方式对比：收盘追入 vs 50% 中位回踩  二、为什么同样是阳包阴，有的暴涨有的立刻被埋？4 大位置共振过滤  三、看涨吞没 3 步实盘执行流与防扫止损规范   「阳包阴」也就是看涨吞没形态（Bullish Engulfing），是 K 线图">
+<meta property="og:type" content="article">
+<meta property="og:title" content="看涨吞没形态怎么用：实体比例标准、关键位置共振与 3 步入场止损">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/20260224-bullish-engulfing/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;bullish-engulfing&#x2F;   一、精确几何标准与 2 种入场方式对比：收盘追入 vs 50% 中位回踩  二、为什么同样是阳包阴，有的暴涨有的立刻被埋？4 大位置共振过滤  三、看涨吞没 3 步实盘执行流与防扫止损规范   「阳包阴」也就是看涨吞没形态（Bullish Engulfing），是 K 线图">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-02-24T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T23:55:07.797Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="价格行为">
+<meta property="article:tag" content="图表形态">
+<meta property="article:tag" content="止损">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/20260224-bullish-engulfing/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/20260224-bullish-engulfing/","path":"交易/20260224-bullish-engulfing/","title":"看涨吞没形态怎么用：实体比例标准、关键位置共振与 3 步入场止损"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>看涨吞没形态怎么用：实体比例标准、关键位置共振与 3 步入场止损 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E7%B2%BE%E7%A1%AE%E5%87%A0%E4%BD%95%E6%A0%87%E5%87%86%E4%B8%8E-2-%E7%A7%8D%E5%85%A5%E5%9C%BA%E6%96%B9%E5%BC%8F%E5%AF%B9%E6%AF%94%EF%BC%9A%E6%94%B6%E7%9B%98%E8%BF%BD%E5%85%A5-vs-50-%E4%B8%AD%E4%BD%8D%E5%9B%9E%E8%B8%A9"><span class="nav-number">1.</span> <span class="nav-text">一、精确几何标准与 2 种入场方式对比：收盘追入 vs 50% 中位回踩</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E5%90%8C%E6%A0%B7%E6%98%AF%E9%98%B3%E5%8C%85%E9%98%B4%EF%BC%8C%E6%9C%89%E7%9A%84%E6%9A%B4%E6%B6%A8%E6%9C%89%E7%9A%84%E7%AB%8B%E5%88%BB%E8%A2%AB%E5%9F%8B%EF%BC%9F4-%E5%A4%A7%E4%BD%8D%E7%BD%AE%E5%85%B1%E6%8C%AF%E8%BF%87%E6%BB%A4"><span class="nav-number">2.</span> <span class="nav-text">二、为什么同样是阳包阴，有的暴涨有的立刻被埋？4 大位置共振过滤</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E7%9C%8B%E6%B6%A8%E5%90%9E%E6%B2%A1-3-%E6%AD%A5%E5%AE%9E%E7%9B%98%E6%89%A7%E8%A1%8C%E6%B5%81%E4%B8%8E%E9%98%B2%E6%89%AB%E6%AD%A2%E6%8D%9F%E8%A7%84%E8%8C%83"><span class="nav-number">3.</span> <span class="nav-text">三、看涨吞没 3 步实盘执行流与防扫止损规范</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E8%AF%86%E5%88%AB%E7%BB%83%E4%B9%A0"><span class="nav-number">3.1.</span> <span class="nav-text">支撑阻力识别练习</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">3.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">4.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">5.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8D%81%E5%AD%97%E6%98%9F-K-%E7%BA%BF%E6%80%8E%E4%B9%88%E7%9C%8B%EF%BC%9A%E4%B8%8D%E6%98%AF%E8%A7%81%E9%A1%B6%E4%BF%A1%E5%8F%B7%EF%BC%813-%E6%AD%A5%E4%BD%8D%E7%BD%AE%E8%BF%87%E6%BB%A4%E6%B3%95%E4%B8%8E%E7%9C%9F%E5%81%87%E5%8F%8D%E8%BD%AC%E5%9B%BE%E8%A7%A3"><span class="nav-number">5.1.</span> <span class="nav-text">十字星 K 线怎么看：不是见顶信号！3 步位置过滤法与真假反转图解</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%9C%A1%E7%83%9B%E5%9B%BE%EF%BC%88K-%E7%BA%BF%EF%BC%89%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9A%E5%9B%9B%E7%BB%B4%E5%A4%9A%E7%A9%BA%E5%8D%9A%E5%BC%88%E3%80%81%E5%AE%9E%E4%BD%93%E5%BD%B1%E7%BA%BF%E6%AF%94%E7%8E%87%E4%B8%8E%E4%BD%8D%E7%BD%AE%E5%86%B3%E5%AE%9A%E8%AE%BA"><span class="nav-number">5.2.</span> <span class="nav-text">蜡烛图（K 线）底层原理是什么：四维多空博弈、实体影线比率与位置决定论</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%B7%E6%A0%BC%E8%A1%8C%E4%B8%BA%E7%AC%AC%E4%B8%80%E8%AF%BE%EF%BC%9A%E4%B8%A4%E4%B8%AA%E8%A2%AB%E5%BF%BD%E8%A7%86%E7%9A%84K%E7%BA%BF%E5%AD%A6%E4%B9%A0%E8%A6%81%E7%82%B9"><span class="nav-number">5.3.</span> <span class="nav-text">价格行为第一课：两个被忽视的K线学习要点</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%90%E6%B3%A2%E9%82%A3%E5%A5%91%E5%9B%9E%E6%92%A4%E6%80%8E%E4%B9%88%E7%94%BB%E6%89%8D%E5%87%86%EF%BC%9A0-382-%E4%B8%8E-0-618-%E5%8F%96%E7%82%B9%E8%A7%84%E5%88%99%E5%8F%8A-4-%E4%B8%AA%E5%B8%B8%E8%A7%81%E8%AF%AF%E5%8C%BA"><span class="nav-number">5.4.</span> <span class="nav-text">斐波那契回撤怎么画才准：0.382 与 0.618 取点规则及 4 个常见误区</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BD%A2%E6%80%81%E7%9B%AE%E6%A0%87%E4%BD%8D%E9%82%A3%E4%B8%AA%E6%95%B0%E5%AD%97%E6%98%AF%E6%80%8E%E4%B9%88%E7%AE%97%E5%87%BA%E6%9D%A5%E7%9A%84%EF%BC%9A%E4%B8%89%E7%A7%8D%E9%87%8F%E6%B3%95%E5%90%84%E8%87%AA%E7%9A%84%E5%89%8D%E7%BD%AE%E6%9D%A1%E4%BB%B6%EF%BC%8C%E5%A4%96%E5%8A%A0%E4%B8%80%E6%9D%A1%E5%87%8C%E9%A9%BE%E4%BA%8E%E6%89%80%E6%9C%89%E7%AE%97%E6%B3%95%E7%9A%84%E6%A3%80%E6%9F%A5"><span class="nav-number">5.5.</span> <span class="nav-text">形态目标位那个数字是怎么算出来的：三种量法各自的前置条件，外加一条凌驾于所有算法的检查</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AE%A2%E5%8D%95%E5%9D%97%E6%80%8E%E4%B9%88%E5%88%A4%E5%AE%9A%E6%89%8D%E7%AE%97%E6%9C%89%E6%95%88%EF%BC%9A%E5%9B%9B%E6%9D%A1%E5%88%A4%E6%8D%AE%EF%BC%8C%E5%A4%96%E5%8A%A0%E4%B8%89%E4%B8%AA%E4%BD%9C%E5%BA%9F%E6%9D%A1%E4%BB%B6"><span class="nav-number">5.6.</span> <span class="nav-text">订单块怎么判定才算有效：四条判据，外加三个作废条件</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260224-bullish-engulfing/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="看涨吞没形态怎么用：实体比例标准、关键位置共振与 3 步入场止损 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          看涨吞没形态怎么用：实体比例标准、关键位置共振与 3 步入场止损
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-02-24 12:00:00" itemprop="dateCreated datePublished" datetime="2026-02-24T12:00:00+08:00">2026-02-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>3.8k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>3 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/bullish-engulfing/">https://www.xtradingtime.com/articles/bullish-engulfing/</a></p>
+</blockquote>
+<ul>
+<li><p>一、精确几何标准与 2 种入场方式对比：收盘追入 vs 50% 中位回踩</p>
+</li>
+<li><p>二、为什么同样是阳包阴，有的暴涨有的立刻被埋？4 大位置共振过滤</p>
+</li>
+<li><p>三、看涨吞没 3 步实盘执行流与防扫止损规范</p>
+</li>
+</ul>
+<p>「阳包阴」也就是看涨吞没形态（Bullish Engulfing），是 K 线图里辨识度最高的双根反转结构之一。可实盘里照着书本抄作业的人往往一肚子委屈：明明是教科书般的阳线把前一根阴线彻底吞掉，收盘追进去却立刻迎来三天阴跌扫止损，或者阳线拉得太长导致止损距宽得吓人、盈亏比压根划不来。</p>
+<p>症结出在两处：第一，你把「下跌半山腰随便一根小阳包微阴」当成了主力反攻；第二，不管阳线实体有多长，一律习惯在收盘最高点闭眼市价追进去。按照 价格行为（PA）4 步入门框架 与 K 线形态核心规范，高胜率的看涨吞没必须同时过完「几何硬度、关键位置共振、入场成本优化」三道关。</p>
+<h2 id="一、精确几何标准与-2-种入场方式对比：收盘追入-vs-50-中位回踩"><a href="#一、精确几何标准与-2-种入场方式对比：收盘追入-vs-50-中位回踩" class="headerlink" title="一、精确几何标准与 2 种入场方式对比：收盘追入 vs 50% 中位回踩"></a>一、精确几何标准与 2 种入场方式对比：收盘追入 vs 50% 中位回踩</h2><p>什么样的阳包阴才够格进入交易候选池？用一组标准双根 K 线坐标把四项硬指标彻底量化：</p>
+<ul>
+<li><p>前根阴线 K1：开盘 103.0、最高 103.6、最低 99.6、收盘 100.0（有效下跌阴实体长度 3.0，不能是几乎没实体的微弱小星线）。</p>
+</li>
+<li><p>吞没阳线 K2：开盘 99.4（微幅低开或持平破前低诱空）、最高 105.0、最低 99.0、收盘 104.5（阳实体长度 5.1 彻底包覆 K1 完整实体 [100.0, 103.0]）。</p>
+</li>
+</ul>
+<p>核算三项硬门槛：实体包覆比 5.1 &#x2F; 3.0 &#x3D; 1.70 倍（建议 &gt;&#x3D; 1.2 倍，彰显买盘反攻决断力）；收盘位置处于全天振幅顶部 91.7%（(104.5 - 99.0) &#x2F; 6.0）；上影线仅 0.5 占比 8.3%（短于全幅三分之一，说明尾盘没有遭遇凶猛抛压砸回）。</p>
+<p>看懂了形态本身，更直接决定你长期能不能赚钱的是怎么买进去。假设这组看涨吞没精准踩在强支撑区，结构止损统一设在形态最低点外侧缓冲 98.5，上方第一关键阻力目标位在 112.0，比较两种常见入场方案的精确盈亏比（胜率与盈亏比关系详见 交易盈亏比数学对照表）：</p>
+<p>这笔账算完，很多人的困惑瞬间解开：面对同样一根强势吞没大阳线，收盘直接追入（104.5）虽然确保百分百成交，但高达 6.00 的止损距把盈亏比压扁到仅有 1.25 : 1，需要高达 44.4% 的胜率才能勉强打平；而耐心在吞没阳线振幅 50% 中位（102.0，同时紧贴实体中位）挂限价单等次日盘中回踩，单笔风险瞬间压缩至 3.50，盈亏比一举飙升至 2.86 : 1，相对提升幅度高达 +128.6%！对应的打平胜率从 44.4% 直降 18.5 个百分点 至仅需 25.9%！</p>
+<p>实战取舍口诀极简清晰： 衡量一下吞没阳线 K2 的全幅与当前 ATR 平均真实波幅 之比。若 K2 幅度适中（&lt;&#x3D; 1.5 倍 ATR）且止损后仍能保底 2:1 空间，可直接用方式 A 收盘跟进；若 K2 属于情绪宣泄式巨幅长阳（&gt; 1.5 倍 ATR），坚决放弃追高，切入方式 B 在 50% 中位挂限价单，宁可踏空也不接高风险筹码。</p>
+<h2 id="二、为什么同样是阳包阴，有的暴涨有的立刻被埋？4-大位置共振过滤"><a href="#二、为什么同样是阳包阴，有的暴涨有的立刻被埋？4-大位置共振过滤" class="headerlink" title="二、为什么同样是阳包阴，有的暴涨有的立刻被埋？4 大位置共振过滤"></a>二、为什么同样是阳包阴，有的暴涨有的立刻被埋？4 大位置共振过滤</h2><p>单根或双根 K 线脱离背景没有任何魔力（可对比 十字星 3 步位置过滤法 与 Pin Bar 影线误区拆解）。真正让看涨吞没从「碰运气图形」升级为「高概率买点」的，是以下四个位置与量能共振条件：</p>
+<p>条件 1：踩在清晰的大周期支撑结构上。 必须精准落在前期密集成交支撑带、上升趋势回踩点、箱体下沿或机构 订单块需求区 内。悬在下跌通道半山腰、下方空荡荡无任何支撑依托的看涨吞没，大概率只是空头回补引发的一日游弱反弹。</p>
+<p>条件 2：优先顺大势回踩，慎做逆大势盲目摸底。 在大周期上升趋势回调末端出现的看涨吞没，属于「大方向多头 + 小周期回调结束」的强共振，胜率与延续性远高于在陡峭主跌浪里逆势猜底（可结合 3 种高胜率 K 线入场形态 一起对照）。</p>
+<p>条件 3：阳线放量吃掉阴线，且次根上方不顶死强阻力。 吞没阳线 K2 的成交量明显高于前根阴线 K1（且最好高于近期 20 日均量），证明真金白银在低位完成筹码承接；同时向上抬头看一眼，如果 K2 收盘价上方仅仅 1% 到 2% 就是厚重均线或前高强压，盈亏比直接否决。</p>
+<p>条件 4：扫过前低流动性再强力拉回（叠加 2B 反转威力翻倍）。 像前例里 K2 最低价 99.0 盘中刻意击穿 K1 低点 99.6 扫掉一批恐慌止损盘，随后反手放量吞没收高，这种带有流动性猎杀特征的吞没（呼应 2B 反转假跌破），往往意味着短期筹码清洗得非常彻底。</p>
+<h2 id="三、看涨吞没-3-步实盘执行流与防扫止损规范"><a href="#三、看涨吞没-3-步实盘执行流与防扫止损规范" class="headerlink" title="三、看涨吞没 3 步实盘执行流与防扫止损规范"></a>三、看涨吞没 3 步实盘执行流与防扫止损规范</h2><p>把几何校验、位置共振与入场数学收拢为固定 3 步执行流程，配合 逐根 K 线读盘顺序 与 价格行为专题，下次实盘遇到标准阳包阴直接照单操作：</p>
+<p>第一步 · 位置加几何双检（不达标直接划掉）。 先查主图是否在关键支撑带且上方留足空间，再量 K2 实体是否完整包覆 K1 实体且比例 &gt;&#x3D; 1.2 倍、上影线短小、量能放大。避开三种高危假吞没：下跌半山腰无支撑的空头回补、高位连续暴涨末期的诱多吞没、以及实体软弱且带超长上影线的虚弱吞没。</p>
+<p>第二步 · 按阳线高度选 A &#x2F; B 入场，反推等风险仓位。 若 K2 振幅 &lt;&#x3D; 1.5 倍 ATR 且目标空间满足 &gt;&#x3D; 2:1 盈亏比，收盘附近按方式 A 进场；若属于巨幅长阳，坚决挂方式 B 的 50% 中位限价单（设定 2 到 3 根 K 线有效期限，不回踩直接撤单不硬追）。无论选哪种方式，均严格遵循 仓位管理规则，按 1% 固定单笔风险除以止损距算出准确股数。</p>
+<p>第三步 · 外侧留缓冲挂硬损，分批锁盈不坐过山车。 止损绝不死贴在吞没低点 99.0 正下方一分钱（防扎堆猎杀技巧详见 为什么止损总被精准扫掉 与 止损防线词条），而要放在组合最低点外侧再留 0.3 到 0.5 倍 ATR 缓冲（如前例 98.5）。持仓推进至 1.5R 或触及前高阻力 112.0 时先锁定 50% 利润，剩余底仓跟随短期均线或结构低点上移保护，既守住高胜率收益底盘，又不错过趋势反转主升浪。</p>
+<p>关于更多 K 线组合与基础价格语言，可进一步对照 12 种经典 K 线形态速查 与 K 线基础词条，把单根、双根与支撑阻力结构彻底融会贯通。</p>
+<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
+<p>配套免费工具</p>
+<h3 id="支撑阻力识别练习"><a href="#支撑阻力识别练习" class="headerlink" title="支撑阻力识别练习"></a>支撑阻力识别练习</h3><p>随机给你一段真实行情，先画你的关键位，再看它后面到底怎么走</p>
+<p>打开就能用，不用注册也不用付费</p>
+<p>推荐课程</p>
+<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>反转的两个必要条件</p>
+<p>顺势能量不足 + 逆势力量足够强，缺一不可。只有能量不足而没有反向力量，结果是区间不是反转。而大多数反转尝试最终演化成的正是交易区间。</p>
+<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="十字星-K-线怎么看：不是见顶信号！3-步位置过滤法与真假反转图解"><a href="#十字星-K-线怎么看：不是见顶信号！3-步位置过滤法与真假反转图解" class="headerlink" title="十字星 K 线怎么看：不是见顶信号！3 步位置过滤法与真假反转图解"></a>十字星 K 线怎么看：不是见顶信号！3 步位置过滤法与真假反转图解</h3><p>很多交易者一在主图看到十字星就条件反射喊见顶逃跑或急着反手摸顶，结果屡屡卖在主升浪半山腰。本文给出实体占比不超百分之十的量化判定标准，拆解四类经典十字星几何特征与三步位置过滤法，帮你精准分清中继歇脚与真实反转。</p>
+<h3 id="蜡烛图（K-线）底层原理是什么：四维多空博弈、实体影线比率与位置决定论"><a href="#蜡烛图（K-线）底层原理是什么：四维多空博弈、实体影线比率与位置决定论" class="headerlink" title="蜡烛图（K 线）底层原理是什么：四维多空博弈、实体影线比率与位置决定论"></a>蜡烛图（K 线）底层原理是什么：四维多空博弈、实体影线比率与位置决定论</h3><p>大多数人盯着 K 线图看了三年、背完上百种形态名称却仍在亏钱，根源在于把 K 线当成了「涨跌信号灯」，而非「买卖力量博弈的压缩录像」。本文从有损压缩本质出发，通过同一根阳线背后 3 条截然不同的分时路径、同等 12 点振幅下 6 种 K 线实体与影线定量拆解，讲透影线拒绝逻辑、位置决定论与 4 步职业读图 SOP。</p>
+<h3 id="价格行为第一课：两个被忽视的K线学习要点"><a href="#价格行为第一课：两个被忽视的K线学习要点" class="headerlink" title="价格行为第一课：两个被忽视的K线学习要点"></a>价格行为第一课：两个被忽视的K线学习要点</h3><p>你学了多少K线知识？够了，可能比你想象的多得多。但你为什么还是看不懂市场？因为你从一开始就学偏了方向。 这篇文章提的两个要点，我打赌你在任何K线教程里都没见过。不是什么技巧，是视角。改了视角，你以前学的东西才能真正活起来。 我认识一个做了五年交易的人，跟我说他把市面上所有关于K线的系统课都学过了。 我问他：你知道为什么同一根Pin Bar，在不同位置结果完全不同吗？ 他说：因</p>
+<h3 id="斐波那契回撤怎么画才准：0-382-与-0-618-取点规则及-4-个常见误区"><a href="#斐波那契回撤怎么画才准：0-382-与-0-618-取点规则及-4-个常见误区" class="headerlink" title="斐波那契回撤怎么画才准：0.382 与 0.618 取点规则及 4 个常见误区"></a>斐波那契回撤怎么画才准：0.382 与 0.618 取点规则及 4 个常见误区</h3><p>斐波那契回撤不是挂限价单盲接飞刀的神奇数字，而是把趋势回调切成不同盈亏比区间的结构尺子。本文精确测算0.236到0.786五档回撤位的真实风险回报比跃升规律，讲清高点低点统一取点标准、共振确认方法及四大常见画错误区。</p>
+<h3 id="形态目标位那个数字是怎么算出来的：三种量法各自的前置条件，外加一条凌驾于所有算法的检查"><a href="#形态目标位那个数字是怎么算出来的：三种量法各自的前置条件，外加一条凌驾于所有算法的检查" class="headerlink" title="形态目标位那个数字是怎么算出来的：三种量法各自的前置条件，外加一条凌驾于所有算法的检查"></a>形态目标位那个数字是怎么算出来的：三种量法各自的前置条件，外加一条凌驾于所有算法的检查</h3><p>目标位挂在 110 还是 112，多数人给不出理由。这篇不讲什么时候出场，只回答目标位那个数字是从哪来的。形态高度平移、斐波扩展、固定 R 倍数这三种量法各有明确的前置条件，条件不成立时算出来的数字是自己编的。另有一条检查凌驾于三种算法之上：目标位到当前价之间如果压着前期成交密集区，算法的数字要让位给密集区下沿。文末给出想自己统计命中率时必须事先写死的口径清单，本文不给任何命中率数值。</p>
+<h3 id="订单块怎么判定才算有效：四条判据，外加三个作废条件"><a href="#订单块怎么判定才算有效：四条判据，外加三个作废条件" class="headerlink" title="订单块怎么判定才算有效：四条判据，外加三个作废条件"></a>订单块怎么判定才算有效：四条判据，外加三个作废条件</h3><p>订单块在中文交易圈至少有三套定义，宽松的那套几乎每根反向K线都能算订单块，画出来满屏都是。这篇采用 ICT 原始口径，给四条必须同时满足的判据：位移前的最后一根反向蜡烛、离开腿实体达到订单块实体的 2 倍以上、留下公允价值缺口、位移造成了结构破坏。另给三个作废条件，一个订单块被缓解过、被收盘穿透、或者超期未被触及，都不能再用。</p>
+<p>配套免费工具</p>
+<p>支撑阻力识别练习</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
+              <a href="/tags/%E5%9B%BE%E8%A1%A8%E5%BD%A2%E6%80%81/" rel="tag"># 图表形态</a>
+              <a href="/tags/%E4%BB%B7%E6%A0%BC%E8%A1%8C%E4%B8%BA/" rel="tag"># 价格行为</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260224-count-kline/" rel="prev" title="学会数K线：三分钟掌握回调结束的精准信号">
+                  <i class="fa fa-angle-left"></i> 学会数K线：三分钟掌握回调结束的精准信号
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/20260224-bull-market-loss/" rel="next" title="为什么80%的人在牛市中亏钱">
+                  为什么80%的人在牛市中亏钱 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">7.8m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">118:05</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
