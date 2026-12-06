@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="本文转载自 0xSnow338 发表在 X 的长文（https:&#x2F;&#x2F;x.com&#x2F;0xSnow338&#x2F;status&#x2F;2128306429929123982），版权归原作者所有，转载仅供学习交流。    抛开庄家控盘的阴谋论，做市商模型讲的其实是一整段波段怎么搭台阶出去、撞上大周期关键区反转，再顺着沿途留下的止损单走回起点。 一听到「做市商买入模型（MMBM）」和「做市商卖出模型（MMSM）」这两个">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ICT&#x2F;SMC 19｜抛开庄家控盘阴谋论，做市商买卖模型到底在画什么结构">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/2026120519/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="本文转载自 0xSnow338 发表在 X 的长文（https:&#x2F;&#x2F;x.com&#x2F;0xSnow338&#x2F;status&#x2F;2128306429929123982），版权归原作者所有，转载仅供学习交流。    抛开庄家控盘的阴谋论，做市商模型讲的其实是一整段波段怎么搭台阶出去、撞上大周期关键区反转，再顺着沿途留下的止损单走回起点。 一听到「做市商买入模型（MMBM）」和「做市商卖出模型（MMSM）」这两个">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://andru.work/%E4%BA%A4%E6%98%93/2026120519/image2026120519-1.jpg">
+<meta property="article:published_time" content="2026-12-03T01:52:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T04:33:08.621Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="ICT">
+<meta property="article:tag" content="交易">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://andru.work/%E4%BA%A4%E6%98%93/2026120519/image2026120519-1.jpg">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120519/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/2026120519/","path":"交易/2026120519/","title":"ICT/SMC 19｜抛开庄家控盘阴谋论，做市商买卖模型到底在画什么结构"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>ICT/SMC 19｜抛开庄家控盘阴谋论，做市商买卖模型到底在画什么结构 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B9%B0%E5%85%A5%E6%A8%A1%E5%9E%8B%EF%BC%9A%E5%B7%A6%E8%BE%B9%E6%8C%96%E5%9D%91%E5%8F%B3%E8%BE%B9%E5%A1%AB"><span class="nav-number">1.</span> <span class="nav-text">买入模型：左边挖坑右边填</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%96%E5%87%BA%E6%A8%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E7%BA%A6%E7%9A%84%E6%9A%B4%E8%B7%8C%E8%84%BE%E6%B0%94"><span class="nav-number">2.</span> <span class="nav-text">卖出模型与合约的暴跌脾气</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%83%BD%E4%B8%8D%E8%83%BD%E5%9B%9E%E8%B5%B7%E7%82%B9%E5%85%A8%E7%9C%8B%E5%91%A8%E7%BA%BF%E6%96%B9%E5%90%91"><span class="nav-number">3.</span> <span class="nav-text">能不能回起点全看周线方向</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8A%8A%E5%85%A8%E6%99%AF%E5%9B%BE%E8%90%BD%E6%88%90%E5%AE%9E%E7%9B%98%E4%B8%89%E6%AD%A5%E5%8A%A8%E4%BD%9C"><span class="nav-number">4.</span> <span class="nav-text">把全景图落成实盘三步动作</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">36</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">17</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120519/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="ICT&#x2F;SMC 19｜抛开庄家控盘阴谋论，做市商买卖模型到底在画什么结构 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          ICT/SMC 19｜抛开庄家控盘阴谋论，做市商买卖模型到底在画什么结构
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-03 09:52:00" itemprop="dateCreated datePublished" datetime="2026-12-03T09:52:00+08:00">2026-12-03</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>1.8k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>本文转载自 0xSnow338 发表在 X 的长文（<a target="_blank" rel="noopener" href="https://x.com/0xSnow338/status/2128306429929123982%EF%BC%89%EF%BC%8C%E7%89%88%E6%9D%83%E5%BD%92%E5%8E%9F%E4%BD%9C%E8%80%85%E6%89%80%E6%9C%89%EF%BC%8C%E8%BD%AC%E8%BD%BD%E4%BB%85%E4%BE%9B%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81%E3%80%82">https://x.com/0xSnow338/status/2128306429929123982），版权归原作者所有，转载仅供学习交流。</a></p>
+</blockquote>
+<img loading="lazy" src="/%E4%BA%A4%E6%98%93/2026120519/image2026120519-1.jpg" class="">
+
+<p>抛开庄家控盘的阴谋论，做市商模型讲的其实是一整段波段怎么搭台阶出去、撞上大周期关键区反转，再顺着沿途留下的止损单走回起点。</p>
+<p>一听到「做市商买入模型（MMBM）」和「做市商卖出模型（MMSM）」这两个名字，很多人的第一反应就是阴谋论：总觉得屏幕背后坐着一个庄家，正盯着自己那几千 U 的止损单画线。带着这种心态看盘，涨了怕诱多，跌了怕洗盘，根本没法正常做单。</p>
+<p>把那些神神叨叨的控盘故事全扔掉，只看 4h 图上实打实走出来的 K 线，你会发现一个很普遍的盘面规律：一段行情从某个横盘区出发，跌一截、横一截，像下楼梯一样砸进大周期支撑区；一旦在底部完成反转往回涨，右半边拉升的节奏，偏偏总爱跟左半边下楼梯的台阶一一对应。所谓的做市商模型，讲的就是这一去一回的波段全景路线。</p>
+<span id="more"></span>
+<h2 id="买入模型：左边挖坑右边填"><a href="#买入模型：左边挖坑右边填" class="headerlink" title="买入模型：左边挖坑右边填"></a>买入模型：左边挖坑右边填</h2><p>先看先跌后涨的买入模型（MMBM）。把它摊开在 4h 图上，整段 U 型来回由四个清晰阶段串起来：</p>
+<p>起点是一段窄幅横盘的原始盘整区，上沿往往留着平齐的高点。随后价格向下破位，进入左半边的下跌段：行情很少一口气直线砸到底，通常是跌一段、横盘喘口气，走出一两级下跌台阶。注意看每一级小盘整的上沿，顺势追空的交易员都会把止损位挪到那里，这就顺路埋下了一层接一层的买方流动性（BSL）。</p>
+<p>接着价格一头扎进底下的日线折价区（比如日线订单块或 FVG），向下一针刺破前低扫掉恐慌盘，紧接着带量大阳线拔起，收盘干脆地站上最近一个反弹摆动高点，完成底部结构转向。</p>
+<p>从这一刻起，行情切入右半边的拉升段：价格先缩量回踩刚才大阳线留下的 FVG 接上多单，随后往上推进。为什么右边涨起来往往很顺畅？因为左半边每级台阶上沿堆着的空头止损单，触发平仓时全都是市价买单。多头每冲过一级老台阶，就顺手引爆一层空头止损给自己添一把火，一级级往上顶，直到重新摸回最初的原始盘整区上沿。</p>
+<h2 id="卖出模型与合约的暴跌脾气"><a href="#卖出模型与合约的暴跌脾气" class="headerlink" title="卖出模型与合约的暴跌脾气"></a>卖出模型与合约的暴跌脾气</h2><p>把上面的走势上下翻转过来，就是先涨后跌的卖出模型（MMSM）：价格从低位原始盘整区出发，左半边慢悠悠搭着上涨台阶往上拱，每级小横盘下沿都攒满了多头的止损单（SSL）；等一头撞进上方的日线溢价区压力带，向上插针扫掉前高追多盘后，大阴线放量砸穿摆动低点，右半边掉头往下灌。</p>
+<p>放在加密货币永续合约里，卖出模型有一个非常鲜明的脾气：左半边爬楼梯慢吞吞，右半边下砸快如闪电。</p>
+<p>上涨阶段靠买盘一点点往上推，所以左边台阶走得磨叽；可一旦到了右边下跌段，多头高倍杠杆的止损单和交易所的强平清算单叠在一起，砸穿一级台阶就会触发连环强平市价卖单，经常连像样的反抽都不给，两三根 4h 大阴线直接把左半边爬了三五天的涨幅一把抹平。在合约里做右半边的顺势空单，一旦高位破了结构反抽进 FVG，下手要比做多更果断，错过第一波回抽后面很难追。</p>
+<h2 id="能不能回起点全看周线方向"><a href="#能不能回起点全看周线方向" class="headerlink" title="能不能回起点全看周线方向"></a>能不能回起点全看周线方向</h2><p>看懂了左右对称的路线图，最容易踩的大坑就是认死理：每次在底部抓到结构转向，都死拿多单非要等它涨回最上面的原始盘整区不可。结果经常坐一趟过山车，浮盈全吐回去。</p>
+<p>右半边到底能不能走完全程回到原点，话语权不在 4h 图自己手里，全看周线和日线的大趋势站在哪一边。如果周线本身就是明确的多头上升趋势，4h 左半边那串下跌台阶只是顺势回调，底下承接买盘极强，右半边大概率能摸回原始盘整区甚至直接破高。</p>
+<p>反过来，如果周线正处在空头下跌趋势里，4h 就算跌进某个日线支撑走出了扫前低和结构转向，右半边这波拉升也只是逆势反弹。价格往上推到整段跌幅的 50% 中轴线附近，或者一头撞进上方的日线看跌 FVG，空头主力就会重新进场往下摁，离原始盘整区还差很远就半路折返再创新低。</p>
+<h2 id="把全景图落成实盘三步动作"><a href="#把全景图落成实盘三步动作" class="headerlink" title="把全景图落成实盘三步动作"></a>把全景图落成实盘三步动作</h2><p>这张全景图真正的用处，从来不在预测未来十天怎么画线，它只帮你认清眼下处在哪半边、该干什么活：</p>
+<ul>
+<li><strong>左半边没进大周期关键区前，忍住别接飞刀</strong>：小级别盘整看着像支撑，在大周期回调没到位之前全是用来攒止损的垫脚石。</li>
+<li><strong>进了日线折价或溢价区，等反转收线再进场</strong>：别在刚碰框的时候满仓硬扛，等 4h 扫完前低并收线破结构、回踩 FVG 或订单块时再上车，止损位放在反转针尖外侧留一点 ATR 缓冲。</li>
+<li><strong>右半边持仓中，拿左边的老台阶当分批止盈路标</strong>：顺大势的单子，可以在左半边中间台阶减仓推移动止损，留底仓去博原始盘整区；要是逆大势抢反弹，摸到第一级老台阶或 50% 中轴线附近见好就收。</li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/ICT/" rel="tag"># ICT</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/2026120517/" rel="prev" title="ICT&#x2F;SMC 17｜全年无休的加密市场，ICT 的关键时段和银弹还管用吗？">
+                  <i class="fa fa-angle-left"></i> ICT/SMC 17｜全年无休的加密市场，ICT 的关键时段和银弹还管用吗？
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/2026120518/" rel="next" title="ICT&#x2F;SMC 18｜日线收出大阳线，你却死在起涨前的下砸里：看懂三段式（AMD）">
+                  ICT/SMC 18｜日线收出大阳线，你却死在起涨前的下砸里：看懂三段式（AMD） <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">130k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">1:58</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

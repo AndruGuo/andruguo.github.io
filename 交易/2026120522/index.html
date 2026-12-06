@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="本文转载自 0xSnow338 发表在 X 的长文（https:&#x2F;&#x2F;x.com&#x2F;0xSnow338&#x2F;status&#x2F;2128511548629139640），版权归原作者所有，转载仅供学习交流。    初始资金十七万四千块，三十五天累计赚了一亿零八十三万，中途提走近四千万，账上六千一百多万的空单拿了十天没动，还在群里直说看好二零二七年大饼跌破三万五、以太跌破一千。结合这三张刚流出来的截图和他去年写">
+<meta property="og:type" content="article">
+<meta property="og:title" content="35天17万赚1亿？深扒老恶魔空单底牌与合约系统">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/2026120522/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="本文转载自 0xSnow338 发表在 X 的长文（https:&#x2F;&#x2F;x.com&#x2F;0xSnow338&#x2F;status&#x2F;2128511548629139640），版权归原作者所有，转载仅供学习交流。    初始资金十七万四千块，三十五天累计赚了一亿零八十三万，中途提走近四千万，账上六千一百多万的空单拿了十天没动，还在群里直说看好二零二七年大饼跌破三万五、以太跌破一千。结合这三张刚流出来的截图和他去年写">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://andru.work/%E4%BA%A4%E6%98%93/2026120522/image2026120522-1.jpg">
+<meta property="og:image" content="https://andru.work/%E4%BA%A4%E6%98%93/2026120522/image2026120522-2.jpg">
+<meta property="og:image" content="https://andru.work/%E4%BA%A4%E6%98%93/2026120522/image2026120522-3.jpg">
+<meta property="og:image" content="https://andru.work/%E4%BA%A4%E6%98%93/2026120522/image2026120522-4.jpg">
+<meta property="og:image" content="https://andru.work/%E4%BA%A4%E6%98%93/2026120522/image2026120522-5.jpg">
+<meta property="og:image" content="https://andru.work/%E4%BA%A4%E6%98%93/2026120522/image2026120522-6.jpg">
+<meta property="og:image" content="https://andru.work/%E4%BA%A4%E6%98%93/2026120522/image2026120522-7.jpg">
+<meta property="og:image" content="https://andru.work/%E4%BA%A4%E6%98%93/2026120522/image2026120522-8.jpg">
+<meta property="og:image" content="https://andru.work/%E4%BA%A4%E6%98%93/2026120522/image2026120522-9.jpg">
+<meta property="og:image" content="https://andru.work/%E4%BA%A4%E6%98%93/2026120522/image2026120522-10.jpg">
+<meta property="og:image" content="https://andru.work/%E4%BA%A4%E6%98%93/2026120522/image2026120522-11.jpg">
+<meta property="og:image" content="https://andru.work/%E4%BA%A4%E6%98%93/2026120522/image2026120522-12.jpg">
+<meta property="og:image" content="https://andru.work/%E4%BA%A4%E6%98%93/2026120522/image2026120522-13.jpg">
+<meta property="article:published_time" content="2026-12-03T15:27:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T04:33:08.622Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="投资">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://andru.work/%E4%BA%A4%E6%98%93/2026120522/image2026120522-1.jpg">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120522/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/2026120522/","path":"交易/2026120522/","title":"35天17万赚1亿？深扒老恶魔空单底牌与合约系统"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>35天17万赚1亿？深扒老恶魔空单底牌与合约系统 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E7%9C%8B%E8%BF%99%E5%BC%A0-1-%E4%BA%BF%E5%AE%9E%E7%9B%98%E5%9B%BE%EF%BC%9A%E9%99%A4%E4%BA%86-578-%E5%80%8D%EF%BC%8C%E6%9B%B4%E5%80%BC%E5%BE%97%E6%B3%A8%E6%84%8F%E8%BF%99%E5%9B%9B%E5%A4%84%E6%95%B0%E5%AD%97"><span class="nav-number">1.</span> <span class="nav-text">一、先看这张 1 亿实盘图：除了 578 倍，更值得注意这四处数字</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E7%BE%A4%E8%81%8A%E5%8E%9F%E8%AF%9D%E5%AF%B9%E7%85%A7%EF%BC%9A%E6%8B%BF%E4%BA%86-10-%E5%A4%A9%E7%9A%84-6-120-%E4%B8%87%E7%A9%BA%E5%8D%95%EF%BC%8C%E6%AD%A2%E6%8D%9F%E5%92%8C%E7%9B%AE%E6%A0%87%E6%80%8E%E4%B9%88%E8%AE%BE%EF%BC%9F"><span class="nav-number">2.</span> <span class="nav-text">二、群聊原话对照：拿了 10 天的 6,120 万空单，止损和目标怎么设？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E4%BB%96%E6%8E%92%E5%9C%A8%E7%AC%AC%E4%B8%80%E4%BD%8D%E7%9A%84%E4%BA%8B%EF%BC%9A%E6%9C%AC%E9%87%91%E6%80%8E%E4%B9%88%E5%88%86%E3%80%81%E8%B5%9A%E4%BA%86%E6%80%8E%E4%B9%88%E6%8F%90%EF%BC%9F"><span class="nav-number">3.</span> <span class="nav-text">三、他排在第一位的事：本金怎么分、赚了怎么提？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E5%8F%AA%E5%81%9A%E4%B8%BB%E6%B5%81%E5%B8%81%EF%BC%8C%E4%BB%A5%E5%8F%8A-24-%E5%B0%8F%E6%97%B6%E5%86%85%E7%9A%84%E7%9F%AD%E7%BA%BF%E5%8D%95%E6%80%8E%E4%B9%88%E5%81%9A%EF%BC%9F"><span class="nav-number">4.</span> <span class="nav-text">四、只做主流币，以及 24 小时内的短线单怎么做？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E4%BB%96%E6%9C%80%E6%93%85%E9%95%BF%E4%B9%9F%E8%B5%9A%E5%BE%97%E6%9C%80%E5%A4%9A%E7%9A%84%E6%89%93%E6%B3%95%EF%BC%9A5%E2%80%9310-%E5%80%8D%E4%B8%AD%E7%BA%BF%E5%8D%95%E3%80%81%E6%BB%9A%E4%BB%93%E4%B8%8E-35-%E5%80%8D%E7%BA%A2%E7%BA%BF"><span class="nav-number">5.</span> <span class="nav-text">五、他最擅长也赚得最多的打法：5–10 倍中线单、滚仓与 35 倍红线</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E4%B8%A4%E5%9C%BA%E5%8E%86%E5%8F%B2%E5%AE%9E%E7%9B%98%E5%AF%B9%E7%85%A7%EF%BC%9A%E4%BB%8E%E8%83%8C-60-%E4%B8%87%E9%93%B6%E8%A1%8C%E8%B4%B7%E6%AC%BE%E5%88%B0%E4%B8%A4%E5%8D%95%E5%81%9A%E5%87%BA-100-%E4%B8%87-U"><span class="nav-number">6.</span> <span class="nav-text">六、两场历史实盘对照：从背 60 万银行贷款到两单做出 100 万 U</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E4%B8%80%E5%B9%B4%E5%B0%91%E4%BA%A4-105-%E4%B8%87-U-%E6%89%8B%E7%BB%AD%E8%B4%B9%E7%9A%84%E4%BA%94%E4%B8%AA%E4%B9%A0%E6%83%AF%EF%BC%8C%E4%BB%A5%E5%8F%8A%E6%80%8E%E4%B9%88%E7%AE%A1%E4%BD%8F%E6%89%8B%E4%B8%8D%E7%9B%AF%E7%9B%98%EF%BC%9F"><span class="nav-number">7.</span> <span class="nav-text">七、一年少交 105 万 U 手续费的五个习惯，以及怎么管住手不盯盘？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BB%96%E6%95%A2%E8%AF%B4-2027-%E5%B9%B4%E5%A4%A7%E9%A5%BC%E7%A0%B4-3-5-%E4%B8%87%E3%80%81%E4%BB%A5%E5%A4%AA%E5%88%B0-1-000-%E4%BB%A5%E4%B8%8B%EF%BC%9F"><span class="nav-number">8.</span> <span class="nav-text">八、为什么他敢说 2027 年大饼破 3.5 万、以太到 1,000 以下？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E%EF%BC%9A%E4%BB%96%E7%9A%84%E5%AE%89%E5%85%A8%E5%87%BA%E9%87%91%E6%96%B9%E6%B3%95%E4%B8%8E%E5%87%A0%E5%8F%A5%E5%AE%9E%E5%9C%A8%E5%BF%A0%E5%91%8A"><span class="nav-number">9.</span> <span class="nav-text">写在最后：他的安全出金方法与几句实在忠告</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">36</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">17</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120522/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="35天17万赚1亿？深扒老恶魔空单底牌与合约系统 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          35天17万赚1亿？深扒老恶魔空单底牌与合约系统
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-03 23:27:00" itemprop="dateCreated datePublished" datetime="2026-12-03T23:27:00+08:00">2026-12-03</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>7.2k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>7 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>本文转载自 0xSnow338 发表在 X 的长文（<a target="_blank" rel="noopener" href="https://x.com/0xSnow338/status/2128511548629139640%EF%BC%89%EF%BC%8C%E7%89%88%E6%9D%83%E5%BD%92%E5%8E%9F%E4%BD%9C%E8%80%85%E6%89%80%E6%9C%89%EF%BC%8C%E8%BD%AC%E8%BD%BD%E4%BB%85%E4%BE%9B%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81%E3%80%82">https://x.com/0xSnow338/status/2128511548629139640），版权归原作者所有，转载仅供学习交流。</a></p>
+</blockquote>
+<img loading="lazy" src="/%E4%BA%A4%E6%98%93/2026120522/image2026120522-1.jpg" class="">
+
+<p>初始资金十七万四千块，三十五天累计赚了一亿零八十三万，中途提走近四千万，账上六千一百多万的空单拿了十天没动，还在群里直说看好二零二七年大饼跌破三万五、以太跌破一千。结合这三张刚流出来的截图和他去年写的九页《老恶魔谈合约》，一条条把他的真实做法拆清楚。</p>
+<p>今天各个交易群和时间线都在传「老恶魔」的最新实盘截图。他的子账户《第七次出发》初始资金是 <strong>174,365 元（约 17.4 万人民币）</strong>，入驻 <strong>35 天</strong>，累计收益干到了 <strong>100,837,677 元（1.008 亿）</strong>，总收益率 <strong>57,831.20%</strong>。</p>
+<p>跟着实盘图一起传出来的还有两张群聊记录。面对这笔赚了大钱的空单，他在群里说：<strong>「坚定看空做空，没动仓位啊，空单拿了 10 天了。」</strong> 接着把自己的止损和想法直接亮了出来：<strong>「6.3 企稳损一半，6.5 全走，带好止损就不用看了，5.7 以上我一点都不会平仓的。」</strong> 后面更是补了两句很狠的判断：<strong>「从月线来看，2027 确实很大可能破 3.5w」「1000 以下的以太，就在 2027 年。」</strong></p>
+<p>光看截图，很容易觉得这就是胆子大、一把梭哈撞上了大跌。但如果翻出他在 2025 年 3 月 28 日写的 9 页长文《老恶魔谈合约》，再回头核对今天这三张图，你会发现他今天做的每一件事，跟一年前写下的规矩完全对得上。</p>
+<p>下面把这三张最新截图和那 9 页经验帖放在一起，从怎么分本金、怎么做短线和中线、怎么滚仓控杠杆，一直到怎么省手续费和安全出金，原原本本捋一遍。</p>
+<span id="more"></span>
+<h2 id="一、先看这张-1-亿实盘图：除了-578-倍，更值得注意这四处数字"><a href="#一、先看这张-1-亿实盘图：除了-578-倍，更值得注意这四处数字" class="headerlink" title="一、先看这张 1 亿实盘图：除了 578 倍，更值得注意这四处数字"></a>一、先看这张 1 亿实盘图：除了 578 倍，更值得注意这四处数字</h2><p>很多人扫一眼收益率就关掉了，其实截图里另外几个数字才真正能看出他的操盘习惯：</p>
+<img loading="lazy" src="/%E4%BA%A4%E6%98%93/2026120522/image2026120522-2.jpg" class="">
+<p>老恶魔《第七次出发》实盘页四处细节：分份充值、中途提走近四千万、只做主流币中线与浮盈滚仓曲线<br>老恶魔《第七次出发》实盘页四处细节：分份充值、中途提走近四千万、只做主流币中线与浮盈滚仓曲线</p>
+<ol>
+<li><strong>为什么账户名叫「第七次出发」？</strong> 他在经验帖第一页讲得很明白：先把能投入的总本金算清楚，均分成 <strong>5 到 10 份</strong>，账户亏到归零了再充下一份，绝不在大幅浮亏的时候往里补保证金扛单。叫「第七次出发」，说明前面就算折损过几份本金也很正常，只要不往错单里填钱，留着后面的份额抓到一波顺畅单边，一笔就能把前面的试错成本连本带利全拿回来。</li>
+<li><strong>累计赚了 1.008 亿，为什么账户资产是 6,119 万？</strong> 看右边那栏「提现金额」：<strong>¥39,962,403</strong>。也就是说在这 35 天里，他一边做单一边已经提走了将近 <strong>4,000 万</strong>。他在帖子里写过一句大实话：<strong>高杠杆操盘的前提一定是及时提现，不然高杠杆的结局一定是亏完。</strong></li>
+<li><strong>85.71% 的历史胜率是怎么做出来的？</strong> 他基本放弃了山寨币合约，绝大部分时候只做大饼和以太。盘子大、庄家没法盯着散户和大户定点爆仓，看准日线和 4H 的强弱顺势拿单，胜率自然比在山寨币里钻进钻出稳定得多。</li>
+<li><strong>看右下角那条收益率曲线。</strong> 它不是每天固定赚几个点的斜线，而是前面横住、回撤没破之后，分三次陡峭地往上拔高。他在帖子里直接说过自己**「从来不相信慢就是快的交易理论」**，这种台阶式的蹿升，就是中线拿住大浮盈之后顺势滚仓跑出来的。</li>
+</ol>
+<h2 id="二、群聊原话对照：拿了-10-天的-6-120-万空单，止损和目标怎么设？"><a href="#二、群聊原话对照：拿了-10-天的-6-120-万空单，止损和目标怎么设？" class="headerlink" title="二、群聊原话对照：拿了 10 天的 6,120 万空单，止损和目标怎么设？"></a>二、群聊原话对照：拿了 10 天的 6,120 万空单，止损和目标怎么设？</h2><p>普通人账上浮盈几千 U 就坐立不安，恨不得五分钟看十次盘。账上躺着 <strong>6,120 万</strong> 的空单拿满 10 天不动，他是怎么处理回撤和止损的？看群聊原话就能明白：</p>
+<img loading="lazy" src="/%E4%BA%A4%E6%98%93/2026120522/image2026120522-3.jpg" class="">
+<p>群聊记录还原：63,000站稳平一半、65,000全走、57,000以上不平仓，设好止损不盯盘<br>群聊记录还原：63,000站稳平一半、65,000全走、57,000以上不平仓，设好止损不盯盘</p>
+<ul>
+<li><strong>「6.3 企稳损一半，6.5 全走」</strong>：他在经验帖里写过，中长线单子要用最近三到五天的日线或 4H 前高前低压力位做大止损。这里他分了两步，而且特意说了「6.3 企稳」才损一半，不是价格一碰 63,000 就慌着砍仓，避免被一根冲高回落的针骗出去；真要是冲破 65,000 压力位，那就认输全走。</li>
+<li><strong>「带好止损就不用看了」</strong>：止损位置想清楚挂好之后，中间怎么折腾都不去管它。用他的话说，账户里数字跳来跳去最影响心态，不看盘反而拿得住。</li>
+<li><strong>「5.7 以上一点都不会平仓，5.5 我都不一定会走多少，没挂止盈呢」</strong>：前面已经提了将近 4,000 万现金揣兜里，手里的空单成本又有很大优势，所以他根本不急着吃几千点就跑，而是打算顺着月线往下博更大的空间。</li>
+</ul>
+<h2 id="三、他排在第一位的事：本金怎么分、赚了怎么提？"><a href="#三、他排在第一位的事：本金怎么分、赚了怎么提？" class="headerlink" title="三、他排在第一位的事：本金怎么分、赚了怎么提？"></a>三、他排在第一位的事：本金怎么分、赚了怎么提？</h2><p>在 9 页《老恶魔谈合约》里，他把资金管理排在了所有技术前面，原话是「失去了本金的交易员也就失去了大部分希望」。具体做法只有三条，每一条都非常实在：</p>
+<img loading="lazy" src="/%E4%BA%A4%E6%98%93/2026120522/image2026120522-4.jpg" class="">
+<p>老恶魔资金管理三件事：本金均分 5–10 份充值、大幅浮亏绝不补保证金、赚到 3 倍以上提现人民币并重划份额<br>老恶魔资金管理三件事：本金均分 5–10 份充值、大幅浮亏绝不补保证金、赚到 3 倍以上提现人民币并重划份额</p>
+<ol>
+<li><strong>本金均分 5–10 份，大幅浮亏绝不加保证金扛单</strong>：比如打算拿 10 万出来做，就分成 2 万一份，亏光了一份再充下一份。他特别提醒了一句很多人吃过大亏的话：<strong>加保证金扛单胜率确实很高，十次能扛回九次，但大幅浮亏本身说明你方向看错了，碰上单边行情只要有一次没扛住，之前所有的努力和本金就会一把全归零。</strong></li>
+<li><strong>单份本金做到 3 倍以上，必须提现换成人民币</strong>：比如 1 万本金做到了 5 万，马上提 3 万出来放到支付宝。如果你平时容易上头、管不住手，只有把数字变成支付宝里的人民币，彻底切断交易账户和生活账户的联系，这笔钱才真正姓你的。</li>
+<li><strong>赚到几次大翻倍后，把本金和提现利润合起来重新分份</strong>：手里的提现利润攒厚了，一方面可以分出更多份数降低归零风险，另一方面也能适当加大每次充值的本金。他在帖子里举了个例子：原本总本金 5 万、每次充 1 万（5 份）；等做到本金加利润一共 <strong>20 万</strong> 时，就改成<strong>每次充 2.5 万，一共可以充 8 次</strong>。</li>
+</ol>
+<h2 id="四、只做主流币，以及-24-小时内的短线单怎么做？"><a href="#四、只做主流币，以及-24-小时内的短线单怎么做？" class="headerlink" title="四、只做主流币，以及 24 小时内的短线单怎么做？"></a>四、只做主流币，以及 24 小时内的短线单怎么做？</h2><p>聊到技术层面，老恶魔先给自己泼了盆冷水。他说自己并不觉得操盘技术有多高明，逆势扛单、浮盈拿不住、上头高倍梭哈的事以前也没少干，但有一条原则帮他避开了无数大坑：<strong>放弃山寨币合约，只做大饼、以太这几个主流币。</strong></p>
+<img loading="lazy" src="/%E4%BA%A4%E6%98%93/2026120522/image2026120522-5.jpg" class="">
+<p>主流币与山寨币合约的区别：大饼以太流动性高、振幅适中，山寨币庄家控盘太重容易一夜爆仓<br>主流币与山寨币合约的区别：大饼以太流动性高、振幅适中，山寨币庄家控盘太重容易一夜爆仓</p>
+<p>道理很简单：主流币深度厚、振幅相对小，扛得住他 10–20 倍的杠杆；山寨币虽然短期拉起来猛，但庄家控盘和老鼠仓太严重，资金量大一点进去很容易被盯着打，爆仓就是一晚上的事。</p>
+<p>在具体开单上，他把短线和中线分得很清。先说很多人爱做的 <strong>24 小时内短线单（常用 10–30 倍杠杆）</strong>：</p>
+<img loading="lazy" src="/%E4%BA%A4%E6%98%93/2026120522/image2026120522-6.jpg" class="">
+<p>24 小时短线单做法：四种开仓时机、2%–6% 止盈避开整数位、3% 以内小止损，以及止盈后不反手<br>24 小时短线单做法：四种开仓时机、2%–6% 止盈避开整数位、3% 以内小止损，以及止盈后不反手</p>
+<ul>
+<li><strong>四种可以出手的盘面（他复盘自己的历史账单发现：短线追涨杀跌的胜率，比高空低多高得多）</strong>：</li>
+</ul>
+<ol>
+<li><strong>追涨</strong>：日线明显强势，走出放量阳柱后没有很快跌回来，而是小碎步或震荡往上走，可以追涨；</li>
+<li><strong>追空</strong>：日线承压或者已经掉头向下，走出放量大阴柱后几个小时都反弹无力、一直在底部趴着，可以追空；</li>
+<li><strong>插针抄底（超高杠杆别做）</strong>：急跌后很快拉回（插针），4H 没有连阴，日线和 4H 没走得极弱，且底部支撑很强时试试抄底；</li>
+<li><strong>遇阻高空（超高杠杆别做）</strong>：拉升遇到阻力，连续多根 4H 都是顶部阴线，日线不强甚至有掉头迹象时考虑高空。</li>
+</ol>
+<ul>
+<li><strong>短线止盈与止损怎么挂</strong>：开单前先想清楚这笔就是赚快钱，一般一笔把仓位打满挂在有优势的点位。止盈目标放在 <strong>2%～6%</strong> 区间，自己拿开仓价乘一下算好价格，<strong>不要把止盈挂在支撑位下面或阻力区上面，也别挂在大整数关口</strong>，免得差一点点没成交又跌回去。短线一定要带 <strong>3 个点以内的小止损</strong>，方向走反了果断砍，因为本来目标就不高，一扛单很容易因小失大。</li>
+<li><strong>关于反手的一条实用经验</strong>：<strong>一笔短线止盈之后，千万不要立刻反手开反向单</strong>，能顺利止盈说明趋势正顺着你的方向走，反转没那么快；反过来，<strong>短线被打止损之后考虑顺势反手</strong>，成功率比止盈反手大得多。</li>
+</ul>
+<h2 id="五、他最擅长也赚得最多的打法：5–10-倍中线单、滚仓与-35-倍红线"><a href="#五、他最擅长也赚得最多的打法：5–10-倍中线单、滚仓与-35-倍红线" class="headerlink" title="五、他最擅长也赚得最多的打法：5–10 倍中线单、滚仓与 35 倍红线"></a>五、他最擅长也赚得最多的打法：5–10 倍中线单、滚仓与 35 倍红线</h2><p>老恶魔在帖子里直言，短线他做得其实一般，经常因为扛单把短线做成大亏；<strong>真正让他赚到大钱、也是每次大回撤后能迅速翻身的关键，是 5–10 倍的中线单。</strong></p>
+<img loading="lazy" src="/%E4%BA%A4%E6%98%93/2026120522/image2026120522-7.jpg" class="">
+<p>5–10 倍中线单要点：看日线和 4H 定多空方向、通过盈利时间判断对错、大饼至少拿 4000 点以上<br>5–10 倍中线单要点：看日线和 4H 定多空方向、通过盈利时间判断对错、大饼至少拿 4000 点以上</p>
+<p>中线单只有多或空，没有高抛低吸一说，具体怎么做？</p>
+<ol>
+<li><strong>看大势定方向，三笔内打满躺平</strong>：结合日线、4H 线的形态，再看一眼美股 ETF 净流入、成交量和多空人数比感受大盘强弱（他从不看任何技术指标，也直接屏蔽乱七八糟的消息面）。只要判断行情要延续或者要掉头，中线差几十上百个点位其实不重要，三笔委托内把仓位打满就躺平。</li>
+<li><strong>怎么判断这笔中线开对了还是开错了？</strong> 看开单后的浮盈时间。真正能成的中线单，基本上开进去没多久就是浮盈的，接着浮盈慢慢变大，中间有利润回撤也很正常；<strong>如果开进去盈利时间很少，很快变成浮亏，而且浮亏慢慢扩大到本金亏过半，那大概率是方向看反了</strong>，这时候别乱动，专心找位置止损。</li>
+<li><strong>给够止损空间，拿够翻倍目标</strong>：中线杠杆 <strong>5–10 倍</strong>就够了，止损放在最近三到五天的日线或 4H 前高前低；如果场外还有本金和利润可充、心态稳得住，也可以抱着这单亏完的打算，在<strong>爆仓价前面 1%～2% 左右挂止损</strong>。反过来，一旦浮盈跑出来了，绝不能赚一点就跑：<strong>以太起码拿 150 点以上，大饼起码拿 4,000 点以上（收益率 100% 以上）</strong>，到了目标价也别贪心拖拉，干脆平仓。</li>
+<li><strong>浮盈滚仓怎么才不会一把亏光？</strong> 很多人一滚仓就死在回调里，老恶魔给自己定了几条硬限制：</li>
+</ol>
+<img loading="lazy" src="/%E4%BA%A4%E6%98%93/2026120522/image2026120522-8.jpg" class="">
+<p>老恶魔滚仓与杠杆底线：浮盈巨大才加原仓一半以下、滚后实际杠杆不超开仓杠杆、严禁超过 35 倍<br>老恶魔滚仓与杠杆底线：浮盈巨大才加原仓一半以下、滚后实际杠杆不超开仓杠杆、严禁超过 35 倍</p>
+<p>第一，账户亏损或行情不明朗时绝不滚仓；第二，只有中线单浮盈数额很大、离止盈位还有不小空间时才滚，<strong>加仓金额控制在原持仓金额的一半以下</strong>；第三，<strong>滚仓之后的实际仓位杠杆，绝对不能超过刚开单时的杠杆</strong>。</p>
+<p>至于日常实际仓位杠杆（不是软件表面调的倍数，而是仓位价值除以保证金），他一般充值后起步 10 倍，综合在 <strong>10–20 倍全仓</strong>，随着浮盈变厚杠杆会自然降到 10 倍以下甚至 3–5 倍；如果遇到大饼以太单日振幅超过 10 个点的大波动，就主动降到 <strong>5–10 倍</strong>。他特别留下一句忠告：<strong>不管什么时候，实际杠杆千万不能越过 35 倍这条红线</strong>，超过 35 倍太容易被插针和 V 反爆在最高点或最低点，直接把人心态搞崩。</p>
+<h2 id="六、两场历史实盘对照：从背-60-万银行贷款到两单做出-100-万-U"><a href="#六、两场历史实盘对照：从背-60-万银行贷款到两单做出-100-万-U" class="headerlink" title="六、两场历史实盘对照：从背 60 万银行贷款到两单做出 100 万 U"></a>六、两场历史实盘对照：从背 60 万银行贷款到两单做出 100 万 U</h2><p>他在经验帖第 4 页和第 5 页写过两段自己的真实经历，我们调出当时的比特币日线图对照一下，就能直观看到这套中线打法在盘面上是怎么跑出来的。</p>
+<p><strong>先看 2024 年春天的两笔 BTC 中线单（8 万 U 做到 100 万 U）</strong>：</p>
+<img loading="lazy" src="/%E4%BA%A4%E6%98%93/2026120522/image2026120522-9.jpg" class="">
+<p>2024年春 BTC 日线图：8万U本金从 69,000 空到 62,800 做到 40万U，再从 62,000 反手多到 71,000 做到 100万U<br>2024年春 BTC 日线图：8万U本金从 69,000 空到 62,800 做到 40万U，再从 62,000 反手多到 71,000 做到 100万U</p>
+<p>2024 年 4 月中旬大饼在 7 万附近滞涨掉头，他拿 <strong>8 万 U 本金</strong>从 69,000 一路空到 62,800，账户干到了 <strong>40 万 U</strong>；等到 5 月中旬跌不下去转强，第二单在 62,000 反手做多拿到 71,000，账户直接变成 <strong>100 万 U</strong>。两单下来本金翻了十几倍，中间滚过几次仓，实际杠杆全程都没超过 20 倍。</p>
+<p><strong>再往前翻，看他 2019 年填平 60 万银行贷款的那一仗</strong>：</p>
+<img loading="lazy" src="/%E4%BA%A4%E6%98%93/2026120522/image2026120522-10.jpg" class="">
+<p>2019年 BTC 日线图：背着 60 万银行贷款，从 4,000 点转做多一路拿到 14,000 补平亏空<br>2019年 BTC 日线图：背着 60 万银行贷款，从 4,000 点转做多一路拿到 14,000 补平亏空</p>
+<p>老恶魔不是富二代，大学毕业进了银行上班。17、18 年把工资积蓄亏光以后，他在银行办了 <strong>60 万先息后本的贷款</strong>，前前后后全提出来亏进去了，那时候每个月光利息就要还三千多，每次还本金过桥都得低头求朋友帮忙，晚上持仓睡不着觉。</p>
+<p>转机就在 2018 年底到 2019 年上半年：他先顺着熊市大跌一路做空到 5,000，接着在 2019 年 3 月底大饼 <strong>4,000 刀</strong> 附近转手做多，一直拿到 6 月底的 <strong>14,000 刀</strong>，一点点把贷款亏的窟窿补上了。从 2020 年开始手头有了利润，本金翻几倍就提现还贷款，到 2021 年中旬赚到了第一个 100 万，后面就再也没经历过把本金全亏光的事了。</p>
+<h2 id="七、一年少交-105-万-U-手续费的五个习惯，以及怎么管住手不盯盘？"><a href="#七、一年少交-105-万-U-手续费的五个习惯，以及怎么管住手不盯盘？" class="headerlink" title="七、一年少交 105 万 U 手续费的五个习惯，以及怎么管住手不盯盘？"></a>七、一年少交 105 万 U 手续费的五个习惯，以及怎么管住手不盯盘？</h2><p>经验帖第 7 页算了一笔大多数人平时根本不留意的账。老恶魔说自己对交易磨损介意到了有点病态的地步，包括手续费、资金费、强平罚金和买卖 U 的汇率差。</p>
+<p>1 万块钱开 10 倍合约，平台是按 10 万块收手续费的，亏钱的单子也照扣不误。他拿自己 2024 到 2025 年的账单举例：<strong>如果没开返佣、每次都图快点市价吃单，这一年手续费要交 120 万 U（欧意 VIP2 吃单手续费是挂单的 4 倍）；而他靠着下面几个习惯，扣除返佣后实际只花了 15 万 U，省下了整整 105 万 U。</strong></p>
+<img loading="lazy" src="/%E4%BA%A4%E6%98%93/2026120522/image2026120522-11.jpg" class="">
+<p>把 120 万 U 手续费降到 15 万 U 的五个具体做法，以及电脑看盘不登交易号的习惯<br>把 120 万 U 手续费降到 15 万 U 的五个具体做法，以及电脑看盘不登交易号的习惯</p>
+<ul>
+<li><strong>严格挂限价单止盈止损 + 专门开返佣账户做单</strong>：挂单和吃单费率差了 2 到 10 倍，长期做下来省出的钱就是一笔巨款；</li>
+<li><strong>真要爆仓前手动平掉，别让系统强平</strong>：一旦被系统爆仓或强减，维持保证金那部分钱就会作为强平惩罚金被平台直接收走（惩罚金 &#x3D; 维持保证金率 × 强平仓位价值），提前 1%–2% 止损能把这部分钱留下来；</li>
+<li><strong>留意资金费率和出金时机</strong>：资金费太高的时候减少反向持仓时间；平时买 U 7.5、卖 U 7.25 一进一出就亏三个点，尽量挑行情大跌、U 价溢价高的时候出金。</li>
+<li><strong>电脑看盘、手机下单，看盘绝不登开单账号</strong>：这是他能拿住单子的一个实用窍门。平时用电脑挂着看 K 线干别的事，时不时切屏扫一眼就行，但电脑上坚决不登开单的那个账号，尽量少去点开账户看跳动的盈亏金额；手机下完单设好止损就踏实睡觉，从不设半夜闹钟起来看盘。</li>
+</ul>
+<h2 id="八、为什么他敢说-2027-年大饼破-3-5-万、以太到-1-000-以下？"><a href="#八、为什么他敢说-2027-年大饼破-3-5-万、以太到-1-000-以下？" class="headerlink" title="八、为什么他敢说 2027 年大饼破 3.5 万、以太到 1,000 以下？"></a>八、为什么他敢说 2027 年大饼破 3.5 万、以太到 1,000 以下？</h2><p>最后聊回今天群聊里争议最大的那两句话：<strong>「从月线来看，2027 确实很大可能破 3.5w」「1000 以下的以太，就在 2027 年。」</strong></p>
+<p>他在经验帖第 8 页写过自己对长线牛熊的看法：<strong>「参考历史 K 线，牛市的上涨都是快速且激烈，而熊市的下跌则是漫长又波折的过程。」</strong> 我们把比特币过去十年的真实牛熊高点与低点拉出来算一下，就能明白他这个 3.5 万是怎么估出来的：</p>
+<img loading="lazy" src="/%E4%BA%A4%E6%98%93/2026120522/image2026120522-12.jpg" class="">
+<p>对比 2018 年（-84.9%）与 2022 年（-78.5%）两轮熊市跌幅：127,240 高点若回撤 73% 就在 34,350 附近<br>对比 2018 年（-84.9%）与 2022 年（-78.5%）两轮熊市跌幅：127,240 高点若回撤 73% 就在 34,350 附近</p>
+<ol>
+<li><strong>前两轮熊市跌了多少？</strong> 2017 年 12 月高点 20,650，磨到 2018 年 12 月最低跌到 <strong>3,120，跌去 84.9%</strong>；2021 年 11 月高点 69,355，磨到 2022 年 11 月最低跌到 <strong>14,925，跌去 78.5%</strong>，连上一轮牛市顶点 2 万都跌破了。</li>
+<li><strong>这一轮按月线回撤算在什么位置？</strong> 这一轮大饼在 2025 年 10 月冲到高点 <strong>127,240</strong>，进入 2026 年后一路震荡下行。就算这一轮有 ETF 资金垫底，跌幅比前两轮温和一些，只按 <strong>73% 左右</strong> 的回撤算，127,240 × (1 - 0.73) 算出来就是 <strong>34,354</strong>，刚好在他说的 3.5 万下方；而以太坊历次熊市跌幅通常比大饼更深，掉到 1,000 以下并不稀奇。</li>
+<li><strong>别碰跌超 70% 的老山寨币</strong>：他在帖子里特意提醒，熊市里那些已经暴跌 70% 以上、明显没资金管、甚至跌回牛市起点的老山寨币千万别去抄底长拿，就算下一轮牛市来了，绝大多数也跟它们没关系。</li>
+</ol>
+<h2 id="写在最后：他的安全出金方法与几句实在忠告"><a href="#写在最后：他的安全出金方法与几句实在忠告" class="headerlink" title="写在最后：他的安全出金方法与几句实在忠告"></a>写在最后：他的安全出金方法与几句实在忠告</h2><p>整篇经验帖读下来，最让人有好感的地方是他一点没把合约吹成提款机，反而花了一整页讲怎么保住钱、什么人千万别碰合约：</p>
+<img loading="lazy" src="/%E4%BA%A4%E6%98%93/2026120522/image2026120522-13.jpg" class="">
+<p>老恶魔分享的 C2C 出金经验（支付宝优先、挑两年以上双向挂单搬砖商）与远离网贷、带单老师提醒<br>老恶魔分享的 C2C 出金经验（支付宝优先、挑两年以上双向挂单搬砖商）与远离网贷、带单老师提醒</p>
+<ul>
+<li><strong>100 万以内的出金经验</strong>：安全顺序是 <strong>支付宝 ＞ 微信 ＞ 银行卡</strong>，百万以内尽量少走银行卡；不要用快捷买卖，自己手动去找<strong>注册满两年以上、同时挂了买单和卖单（防只收不卖的不良商家）、月成交量别快上万笔</strong>的搬砖商家；加几个靠谱商家的微信固定下来交易，别频繁换人，只要不是对方本人实名付款，不管什么理由都别收。</li>
+<li><strong>千万别碰网贷和带单老师</strong>：他自己大学时借过三四十万网贷炒股网赌，每个月兼职连利息都还不上，拆东墙补西墙最后找父母亲戚坦白才上岸，所以坚决反对网贷；同时他也把话挑得很明：<strong>币圈带单老师十个有九个骗</strong>，发盈利图让你去野鸡平台跟单的 100% 是杀猪盘，真正靠交易赚到大钱的人既不缺本金也不缺利润，根本不会到处发广告搞带单。</li>
+<li><strong>普通人要不要死磕合约？</strong> 他坦言自己就算做到这个体量，在 2023–2024 年也出现过<strong>三次短期回撤超一千万、十几次几百万回撤</strong>，如果一直做下去从不提现还乱加保证金，最后归零的概率接近 100%。如果你现在生活稳定、上有老下有小，只是亏了点不影响生活的钱，他非常不建议死磕合约；如果你入圈后账户一直阶梯式往下掉、只充钱没提过现，说明现在的路子走不通，要么干脆停手去看看现货、空投、套利这些别的玩法，要么先把本金切份和及时提现这两条规矩立起来再动手。</li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E6%8A%95%E8%B5%84/" rel="tag"># 投资</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/2026120521/" rel="prev" title="本金只有一千刀怎么翻身？每次拿一百刀博十倍行情">
+                  <i class="fa fa-angle-left"></i> 本金只有一千刀怎么翻身？每次拿一百刀博十倍行情
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/2026120523/" rel="next" title="一年只等四五波大行情怎么找？看懂暴涨前横盘信号">
+                  一年只等四五波大行情怎么找？看懂暴涨前横盘信号 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">130k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">1:58</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

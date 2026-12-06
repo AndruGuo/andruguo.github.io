@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="本文转载自 0xSnow338 发表在 X 的长文（https:&#x2F;&#x2F;x.com&#x2F;0xSnow338&#x2F;status&#x2F;2127244217407979652），版权归原作者所有，转载仅供学习交流。    为什么你把止损严严实实设在前低支撑下面，行情偏偏像长了眼睛一样往下刺穿你的止损，扫完立刻掉头暴涨？拆透威科夫最出名的Spring假跌破洗盘逻辑与右侧安全进场尺。 几乎所有做技术分析的人都受过同一种内">
+<meta property="og:type" content="article">
+<meta property="og:title" content="为什么起飞前总要先砸破支撑？看懂威科夫假跌破">
+<meta property="og:url" content="https://andru.work/%E4%BA%A4%E6%98%93/2026120505/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="本文转载自 0xSnow338 发表在 X 的长文（https:&#x2F;&#x2F;x.com&#x2F;0xSnow338&#x2F;status&#x2F;2127244217407979652），版权归原作者所有，转载仅供学习交流。    为什么你把止损严严实实设在前低支撑下面，行情偏偏像长了眼睛一样往下刺穿你的止损，扫完立刻掉头暴涨？拆透威科夫最出名的Spring假跌破洗盘逻辑与右侧安全进场尺。 几乎所有做技术分析的人都受过同一种内">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://andru.work/%E4%BA%A4%E6%98%93/2026120505/image2026120505-1.jpg">
+<meta property="article:published_time" content="2026-11-30T03:31:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T04:33:08.617Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="交易">
+<meta property="article:tag" content="威科夫">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://andru.work/%E4%BA%A4%E6%98%93/2026120505/image2026120505-1.jpg">
+
+
+<link rel="canonical" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120505/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/%E4%BA%A4%E6%98%93/2026120505/","path":"交易/2026120505/","title":"为什么起飞前总要先砸破支撑？看懂威科夫假跌破"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>为什么起飞前总要先砸破支撑？看懂威科夫假跌破 | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%B8%BB%E5%8A%9B%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E7%A0%B8%E7%A9%BF%E8%87%AA%E5%B7%B1%E6%8A%A4%E4%BA%86%E4%B8%A4%E4%B8%AA%E6%9C%88%E7%9A%84%E5%BA%95%EF%BC%9F%E4%B8%80%E7%9F%B3%E4%B8%89%E9%B8%9F"><span class="nav-number">1.</span> <span class="nav-text">一、主力为什么要砸穿自己护了两个月的底？一石三鸟</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%BF%9D%E5%91%BD%E5%85%B3%E9%94%AE%EF%BC%9A%E6%80%8E%E4%B9%88%E5%8C%BA%E5%88%86%E2%80%9C%E5%81%87%E8%B7%8C%E7%A0%B4%E6%B4%97%E7%9B%98%E2%80%9D%E5%92%8C%E2%80%9C%E7%9C%9F%E7%A0%B4%E4%BD%8D%E6%9A%B4%E8%B7%8C%E2%80%9D%EF%BC%9F"><span class="nav-number">2.</span> <span class="nav-text">二、保命关键：怎么区分“假跌破洗盘”和“真破位暴跌”？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E6%A0%87%E5%87%86%E5%8F%B3%E4%BE%A7%E4%B9%B0%E6%B3%95%EF%BC%9A%E7%AD%89%E7%AB%99%E5%9B%9E%E7%AE%B1%E5%BA%95%E5%86%8D%E8%BF%9B%EF%BC%8C%E6%AD%A2%E6%8D%9F%E7%AA%84%E3%80%81%E8%B5%94%E7%8E%87%E6%9E%81%E9%AB%98"><span class="nav-number">3.</span> <span class="nav-text">三、标准右侧买法：等站回箱底再进，止损窄、赔率极高</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">36</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">17</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120505/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="为什么起飞前总要先砸破支撑？看懂威科夫假跌破 | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          为什么起飞前总要先砸破支撑？看懂威科夫假跌破
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-11-30 11:31:00" itemprop="dateCreated datePublished" datetime="2026-11-30T11:31:00+08:00">2026-11-30</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>1.9k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>本文转载自 0xSnow338 发表在 X 的长文（<a target="_blank" rel="noopener" href="https://x.com/0xSnow338/status/2127244217407979652%EF%BC%89%EF%BC%8C%E7%89%88%E6%9D%83%E5%BD%92%E5%8E%9F%E4%BD%9C%E8%80%85%E6%89%80%E6%9C%89%EF%BC%8C%E8%BD%AC%E8%BD%BD%E4%BB%85%E4%BE%9B%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81%E3%80%82">https://x.com/0xSnow338/status/2127244217407979652），版权归原作者所有，转载仅供学习交流。</a></p>
+</blockquote>
+<img loading="lazy" src="/%E4%BA%A4%E6%98%93/2026120505/image2026120505-1.jpg" class="">
+
+<p>为什么你把止损严严实实设在前低支撑下面，行情偏偏像长了眼睛一样往下刺穿你的止损，扫完立刻掉头暴涨？拆透威科夫最出名的Spring假跌破洗盘逻辑与右侧安全进场尺。</p>
+<p>几乎所有做技术分析的人都受过同一种内伤：横盘箱体下沿 100 撑住了三次，你照着教科书在 101 进场做多，乖乖把止损设在 98.5；结果当天半夜一根阴线直接砸到 96.5，精准把你的止损单扫出局，第二天睡醒一看，价格不仅拉回了 103，还一路狂飙到了 125。</p>
+<p>遇到一两次你觉得是倒霉，遇到十次你就明白这不是巧合。在威科夫体系里，这根让人恨得牙痒痒的破位反拉针，就是全网搜索量最高的实战形态——<strong>Spring（弹簧效应，也叫终极震仓或假跌破）</strong>。</p>
+<p>为什么主力在正式拉盘点火之前，非要多此一举往下踹穿支撑位这一脚？搞懂背后的三笔盘口账，以后再看到支撑位被刺穿，你就不会慌张割肉，反而会兴奋地盯紧上车信号。</p>
+<span id="more"></span>
+<h2 id="一、主力为什么要砸穿自己护了两个月的底？一石三鸟"><a href="#一、主力为什么要砸穿自己护了两个月的底？一石三鸟" class="headerlink" title="一、主力为什么要砸穿自己护了两个月的底？一石三鸟"></a>一、主力为什么要砸穿自己护了两个月的底？一石三鸟</h2><p>换位思考一下：假设你是刚刚在 100 到 114 箱体里吸了两个月筹码的主力，现在准备点火拉到 150。如果你直接从 102 往上硬拉，会遇到什么麻烦？</p>
+<p>箱体里跟风抄底的短线多头全坐在你车上！你刚拉到 110、115，这帮短线客就开始获利砸盘，等于你花真金白银替散户抬轿子。所以点火之前，主力一定会往下猛踹一脚击穿 100 前低，这一脚同时干成了三件大事：</p>
+<ul>
+<li><strong>第一，低价吃光多头止损盘</strong>：多头的止损单触发时，在撮合引擎里全都是不计成本的<strong>市价卖单</strong>。主力把价格砸到 96.5，散户设在 99、98、97 的止损单像瀑布一样涌出来，主力早就在 96.5 挂好了厚厚的限价买单，一分滑点不花就把最后一批便宜筹码全装进了口袋。</li>
+<li><strong>第二，骗趋势突破派进场追空当燃料</strong>：看到箱体铁底 100 跌破，全网做突破的交易员和量化脚本都会顺势开空，并把空单止损设在 102 附近。等主力迅速把价格拉回 102 上方，这批被套空头被迫止损买入，直接变成免费帮主力往上推涨的助推器。</li>
+<li><strong>第三，测试市面上还有没有死空头</strong>：如果踹穿 100 之后，除了那波止损盘之外根本没人跟着恐慌抛售（成交量很快缩下来），主力心里就有底了——外面的浮筹彻底洗干净了，往上拉再也没有阻力。</li>
+</ul>
+<h2 id="二、保命关键：怎么区分“假跌破洗盘”和“真破位暴跌”？"><a href="#二、保命关键：怎么区分“假跌破洗盘”和“真破位暴跌”？" class="headerlink" title="二、保命关键：怎么区分“假跌破洗盘”和“真破位暴跌”？"></a>二、保命关键：怎么区分“假跌破洗盘”和“真破位暴跌”？</h2><p>说到这儿你肯定要问：<strong>万一它不是假跌破，而是真的破位大瀑布往下跌 30% 怎么办？</strong></p>
+<p>问到点子上了！很多半吊子学威科夫亏大钱，就是看见跌破前低就以为是 Spring，直接在 97 挂限价买单硬接飞刀，结果一接接在半山腰。记住这条保命铁律：<strong>假跌破是“走出来确认的”，绝对不是提前挂单猜出来的！</strong></p>
+<p>当价格刺穿箱体下沿 100 时，你先按兵不动，死盯接下来 1 到 3 根 4h K 线的两个细节：</p>
+<ul>
+<li><strong>看收回的速度</strong>：真正的假跌破洗盘，主力绝不会在 96、97 底下墨迹太久（待久了散户就反应过来跟着抄底了）。它一定是在 <strong>1 到 2 根 K 线之内</strong>，拉出一根干脆有力的阳线，<strong>实体直接重新收盘站回 100 箱体底沿上方</strong>！如果跌穿 100 后连着三四根 K 线都软绵绵趴在 97 起不来，反抽 100 还被砸下去，那是真破位，碰都别碰。</li>
+<li><strong>看跌破时的成交量</strong>：最标准的优质假跌破，是刺穿前低时成交量温和甚至偏小（说明根本没多少真卖盘），而往上拉回 100 那根阳线反而带量爆发。如果跌破瞬间爆出天量大长阴且毫无下影线反弹，说明主力自己也在跑，立刻放弃做多念头。</li>
+</ul>
+<h2 id="三、标准右侧买法：等站回箱底再进，止损窄、赔率极高"><a href="#三、标准右侧买法：等站回箱底再进，止损窄、赔率极高" class="headerlink" title="三、标准右侧买法：等站回箱底再进，止损窄、赔率极高"></a>三、标准右侧买法：等站回箱底再进，止损窄、赔率极高</h2><p>假跌破之所以被称为整个威科夫体系里<strong>盈亏比最高的一枪</strong>，是因为它给了你一个极其清晰、极难被二次打掉的天然止损位——就是刚才那根假跌破下影线的最低针尖（比如 96.2）。</p>
+<ul>
+<li><strong>进场触发点</strong>：等 4h K 线实体收回到 100.5 上方（或者站回后小幅缩量回踩 100 不破时）右侧进场做多；</li>
+<li><strong>铁血止损位</strong>：直接放在假跌破针尖 96.2 下方一点（比如 95.8）。算一算，如果主力真的是洗盘完要起飞，价格绝不可能再跌回来击穿刚刚测试过的 96.2 针尖；一旦跌穿 95.8，说明看错了，亏 4% 干脆认栽；</li>
+<li><strong>两段止盈目标</strong>：第一目标先看箱体上沿 114（止损 4.5 刀博 13.5 刀，天然 <strong>1:3 盈亏比</strong>），到了箱顶先平三分之一锁住利润，剩下仓位博它直接冲破箱体走主升浪（往往能拿到 <strong>1:6 甚至更高</strong>）。<br>从今天开始，把你挂在明显前低正下方一点点的止损习惯改掉——要么等它扫完前低重新站回来你再进场吃鱼身，要么把仓位放轻留出防插针空间，再也别给主力免费送带血筹码了。</li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/%E5%A8%81%E7%A7%91%E5%A4%AB/" rel="tag"># 威科夫</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E6%8A%80%E6%9C%AF/2026112901/" rel="prev" title="OpenSpec：让 AI 写代码之前，先把话说清楚">
+                  <i class="fa fa-angle-left"></i> OpenSpec：让 AI 写代码之前，先把话说清楚
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/2026120507/" rel="next" title="图表形态 17｜撕掉加特利、蝙蝠这些动物名字，谐波形态到底在量什么">
+                  图表形态 17｜撕掉加特利、蝙蝠这些动物名字，谐波形态到底在量什么 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">130k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">1:58</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

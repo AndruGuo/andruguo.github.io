@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="本页是 AI 伙伴的跨环境恢复手册：沙箱重置后，读本页即可恢复关键上下文。安全原则：本页只存非敏感标识符与流程，绝不存任何 token&#x2F;密码&#x2F;密钥。  一、基础设施地图   资源 标识    博客主域 https:&#x2F;&#x2F;andru.work（根域直挂博客）   Passport&#x2F;API&#x2F;OTA https:&#x2F;&#x2F;app.andru.work   旧域兼容 bl">
+<meta property="og:type" content="website">
+<meta property="og:title" content="工作备忘（Agent 恢复手册）">
+<meta property="og:url" content="https://andru.work/notes/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="本页是 AI 伙伴的跨环境恢复手册：沙箱重置后，读本页即可恢复关键上下文。安全原则：本页只存非敏感标识符与流程，绝不存任何 token&#x2F;密码&#x2F;密钥。  一、基础设施地图   资源 标识    博客主域 https:&#x2F;&#x2F;andru.work（根域直挂博客）   Passport&#x2F;API&#x2F;OTA https:&#x2F;&#x2F;app.andru.work   旧域兼容 bl">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-05T04:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T04:33:08.633Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="Java,Python,Linux,CentOS,Ubuntu,个人成长">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/notes/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":false,"lang":"zh-CN","comments":"","permalink":"https://andru.work/notes/index.html","path":"notes/index.html","title":"工作备忘（Agent 恢复手册）"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>工作备忘（Agent 恢复手册） | AndruBlog
+</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+<meta name="robots" content="noindex,nofollow">
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E5%9C%B0%E5%9B%BE"><span class="nav-number">1.</span> <span class="nav-text">一、基础设施地图</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%9E%B6%E6%9E%84"><span class="nav-number">2.</span> <span class="nav-text">二、架构</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E7%8E%AF%E5%A2%83%E9%87%8D%E7%BD%AE%E6%81%A2%E5%A4%8D%E6%B5%81%E7%A8%8B%EF%BC%88%E6%8C%89%E5%BA%8F%E6%89%A7%E8%A1%8C%EF%BC%89"><span class="nav-number">3.</span> <span class="nav-text">三、环境重置恢复流程（按序执行）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E8%B8%A9%E5%9D%91%E6%B8%85%E5%8D%95"><span class="nav-number">4.</span> <span class="nav-text">四、踩坑清单</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%BE%85%E5%8A%9E%E4%B8%8E%E7%BA%A6%E5%AE%9A"><span class="nav-number">5.</span> <span class="nav-text">五、待办与约定</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">36</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">17</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner page posts-expand">
+
+
+    
+    
+    
+    <div class="post-block" lang="zh-CN"><header class="post-header">
+
+<h1 class="post-title" itemprop="name headline">工作备忘（Agent 恢复手册）
+</h1>
+
+<div class="post-meta-container">
+</div>
+
+</header>
+
+      
+      
+      
+      <div class="post-body">
+          <blockquote>
+<p>本页是 AI 伙伴的跨环境恢复手册：沙箱重置后，读本页即可恢复关键上下文。<br><strong>安全原则：本页只存非敏感标识符与流程，绝不存任何 token&#x2F;密码&#x2F;密钥。</strong></p>
+</blockquote>
+<h2 id="一、基础设施地图"><a href="#一、基础设施地图" class="headerlink" title="一、基础设施地图"></a>一、基础设施地图</h2><table>
+<thead>
+<tr>
+<th>资源</th>
+<th>标识</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>博客主域</td>
+<td><a target="_blank" rel="noopener" href="https://andru.work(根域直挂博客)/">https://andru.work（根域直挂博客）</a></td>
+</tr>
+<tr>
+<td>Passport&#x2F;API&#x2F;OTA</td>
+<td><a target="_blank" rel="noopener" href="https://app.andru.work/">https://app.andru.work</a></td>
+</tr>
+<tr>
+<td>旧域兼容</td>
+<td>blog.andru.de5.net &#x2F; blog.andru.work → 301；app.andru.de5.net → Worker 内归一化</td>
+</tr>
+<tr>
+<td>Cloudflare Account ID</td>
+<td>a40cd80594781f27b0728504738b1219</td>
+</tr>
+<tr>
+<td>CF zone（andru.work）</td>
+<td>26b72458d0688d3e54f18d45265808e9，NS gabe&#x2F;venus.ns.cloudflare.com</td>
+</tr>
+<tr>
+<td>KV namespace（ASSETS_KV）</td>
+<td>55bee065ccad4dda8c1e42f159cfbab7</td>
+</tr>
+<tr>
+<td>D1 数据库（DB）</td>
+<td>de5c7837-848b-4ab3-8906-25f525737851</td>
+</tr>
+<tr>
+<td>Worker 脚本名</td>
+<td>bookkeeping-api</td>
+</tr>
+<tr>
+<td>博客源码仓库</td>
+<td>github.com&#x2F;AndruGuo&#x2F;AndruBlog（分支 master）</td>
+</tr>
+<tr>
+<td>GH Pages 仓库</td>
+<td>github.com&#x2F;AndruGuo&#x2F;andruguo.github.io（构建产物母版）</td>
+</tr>
+<tr>
+<td>Passport 源码仓库</td>
+<td>github.com&#x2F;AndruGuo&#x2F;PassportDevice</td>
+</tr>
+</tbody></table>
+<h2 id="二、架构"><a href="#二、架构" class="headerlink" title="二、架构"></a>二、架构</h2><ul>
+<li><strong>一个 Worker 服务全家</strong>：andru.work&#x2F;www → KV <code>blog/*</code>；app.andru.work → Passport 静态页 + 记账 PWA + API + OTA（dl&#x2F;*）</li>
+<li><strong>双站发布</strong>：GitHub Pages（母版）+ Cloudflare KV（国内加速镜像）</li>
+<li><strong>KV 增量同步</strong>：仓库内 kv_sync.py（md5 清单式，只传差异，保护每日 1000 写入额度）</li>
+<li><strong>KV 免费限额</strong>：读 10 万&#x2F;写 1000&#x2F;删 1000&#x2F;天、存 1GB</li>
+</ul>
+<h2 id="三、环境重置恢复流程（按序执行）"><a href="#三、环境重置恢复流程（按序执行）" class="headerlink" title="三、环境重置恢复流程（按序执行）"></a>三、环境重置恢复流程（按序执行）</h2><ol>
+<li><strong>凭据</strong>：token 存 <code>~/hermes-secrets/</code>（home 目录，重置不丢）；CF token 软链到 &#x2F;tmp&#x2F;cf_token.txt。GitHub token 过期则请用户去 github.com&#x2F;settings&#x2F;tokens 重发（repo 权限、30 天）</li>
+<li><strong>Worker 源码</strong>：<code>GET /accounts/&lt;ACC&gt;/workers/scripts/bookkeeping-api</code> 导出（multipart 需剥壳，取 Content-Disposition: worker.js 边界内内容）；重部署 metadata 必须 <code>keep_bindings:[&quot;secret_text&quot;]</code> + 显式 KV&#x2F;D1 绑定，否则密钥丢失</li>
+<li><strong>博客源码</strong>：clone AndruBlog 仓库（github 间歇 GnuTLS -110&#x2F;timeout → <code>-c http.version=HTTP/1.1</code> + 5 次重试）；<code>npm install</code>（<strong>searchdb 插件版本是 ^1.5.0，npm 上无 2.0.0</strong>）</li>
+<li><strong>构建</strong>：<code>./node_modules/.bin/hexo generate</code>，0 ERROR 才继续</li>
+<li><strong>发布</strong>：<code>python3 kv_sync.py</code>（<strong>发布前必须确认 public&#x2F; 非空，否则会按删除逻辑清空 KV</strong>）；GitHub Pages 推送需用户 token</li>
+<li><strong>验证</strong>：curl 文章页&#x2F;图片&#x2F;robots.txt&#x2F;atom.xml(应404)&#x2F;搜索</li>
+</ol>
+<h2 id="四、踩坑清单"><a href="#四、踩坑清单" class="headerlink" title="四、踩坑清单"></a>四、踩坑清单</h2><ul>
+<li>Worker 读 KV 二进制必须 <code>getWithMetadata(key, {type:&quot;arrayBuffer&quot;})</code>，默认 text 会损坏图片</li>
+<li>KV PUT 要带浏览器 UA + 3 次重试；边缘缓存滞后（改完等十几秒或自然过期）</li>
+<li><code>hexo generate</code> 产物目录 public&#x2F; 与 KV 的 key 前缀 <code>blog/</code> 对应；CNAME、robots.txt 在 source&#x2F; 里维护</li>
+<li>RSS 永久移除：不仅删插件，Worker 层对 atom&#x2F;rss&#x2F;feed 返回真 404</li>
+<li>隐私锁死：全站 HTML 不得出现 github href &#x2F; mailto（正文文字叙述可留）</li>
+<li>NexT 8 已无图片懒加载功能 → 仓库 scripts&#x2F;lazyimg.js 渲染钩子实现</li>
+<li>未来日期文章（date 晚于当天）Hexo 默认仍生成，注意排序显示</li>
+</ul>
+<h2 id="五、待办与约定"><a href="#五、待办与约定" class="headerlink" title="五、待办与约定"></a>五、待办与约定</h2><ul>
+<li>发布流程定版：generate → git push → 用户验证 → kv_sync 增量</li>
+<li>de5.net 是一年期免费域名，到期 &#x3D; blog&#x2F;app 全灭，到期前 1-2 月提醒迁移</li>
+<li>Passport 现役 v0.7.12+28；相关发布等用户点名</li>
+<li>用户偏好：中文、简洁、先结论后理由、纯手机操作、凭据只收最小权限 token</li>
+</ul>
+
+      </div>
+      
+      
+      
+    </div>
+
+    
+    
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">130k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">1:58</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

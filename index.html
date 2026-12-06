@@ -1,0 +1,2545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="日拱一卒，功不唐捐">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AndruBlog">
+<meta property="og:url" content="https://andru.work/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="日拱一卒，功不唐捐">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="Java,Python,Linux,CentOS,Ubuntu,个人成长">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":true,"isPost":false,"lang":"zh-CN","comments":"","permalink":"","path":"index.html","title":""}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <h1 class="site-title">AndruBlog</h1>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-overview-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">36</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">17</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner index posts-expand">
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120504/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/2026120504/" class="post-title-link" itemprop="url">熊市亏掉99%后怎么滚到上亿？扒透肥宅比特币万字访谈</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-05 21:05:00" itemprop="dateCreated datePublished" datetime="2026-12-05T21:05:00+08:00">2026-12-05</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4.6k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>本文转载自 0xSnow338 发表在 X 的长文（<a target="_blank" rel="noopener" href="https://x.com/0xSnow338/status/2129100978234569131%EF%BC%89%EF%BC%8C%E5%86%85%E5%AE%B9%E4%B8%BA%E5%AF%B9%E4%BA%A4%E6%98%93%E5%91%98%E2%80%9C%E8%82%A5%E5%AE%85%E6%AF%94%E7%89%B9%E5%B8%81%E2%80%9D%E7%9A%84%E8%AE%BF%E8%B0%88%E6%95%B4%E7%90%86%EF%BC%8C%E7%89%88%E6%9D%83%E5%BD%92%E5%8E%9F%E4%BD%9C%E8%80%85%E6%89%80%E6%9C%89%EF%BC%8C%E8%BD%AC%E8%BD%BD%E4%BB%85%E4%BE%9B%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81%E3%80%82">https://x.com/0xSnow338/status/2129100978234569131），内容为对交易员“肥宅比特币”的访谈整理，版权归原作者所有，转载仅供学习交流。</a></p>
+</blockquote>
+<img src="/%E4%BA%A4%E6%98%93/2026120504/image2026120504-1.jpg" class="">
+
+<p>在币圈老玩家心里，肥宅比特币、比特皇和法师 Tony 是公认把趋势滚仓做到上亿全身而退的三位代表人物。翻出肥宅留下的微博心得原图和二零二一年初那场一万七千像素长的橙子大学问答实录，看看一个曾经在熊市亏掉九成九资产的普通人，是怎么靠当年亏损额的五十分之一重新爬起来做到上亿的。</p>
+<p>前两篇我们拆完了老恶魔和法师 Tony 的内部手稿，评论区和私信里呼声最高的就是币圈另一位早就退隐江湖的传奇人物：<strong>肥宅比特币（肥仔）</strong>。</p>
+<p>熟悉早年币 coin 实盘榜的老人都清楚肥宅的分量。从几万块起步一路在公开实盘上滚到几千万美金、折合人民币数亿身家。更难得的是，他在 2021 年初参加橙子大学访谈时一点没端着架子，把自己在 2018 年熊市怎么亏掉 99%、怎么用极小资金试收敛突破、滚仓加完之后怎么防回调爆仓，全用大白话聊了个底朝天。</p>
+<p>今天我们把保存下来的三张超长历史原图（包含他最著名的滚仓定义微博和整场万字问答记录）完整梳理出来，配齐 <strong>10 张超清图表</strong>，把肥宅这套靠「做庄家身上甩不掉的跳蚤」赢下大趋势的方法讲透。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/%E4%BA%A4%E6%98%93/2026120504/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120503/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/2026120503/" class="post-title-link" itemprop="url">精华总结：法师 Tony 的交易课与微博心得全文</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-05 21:00:00" itemprop="dateCreated datePublished" datetime="2026-12-05T21:00:00+08:00">2026-12-05</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>48k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>43 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>本文转载自 XtradingTime 整理页《精华总结》（<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/quotes/fashitony/%EF%BC%89%EF%BC%8C%E4%BD%9C%E8%80%85%E4%B8%BA%E6%B3%95%E5%B8%88">https://www.xtradingtime.com/quotes/fashitony/），作者为法师</a> Tony（Tony 老师，X：@xy_xtony）。原文是他给粉丝写的一套交易课和多年的微博心得合集，约 4.3 万字，版权归原作者所有，转载仅供学习交流。原文中“如下图所示”的配图未包含在文字版中，个别字符有乱码或截断，按原样保留。</p>
+</blockquote>
+<p>法师Tony的原文是他给粉丝写的一套交易课和多年的微博心得，题目叫「精华总结」，约 4.5 万字。主线是概率、顺势、资金管理和滚仓，也夹着不少对社会和人生的看法。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/%E4%BA%A4%E6%98%93/2026120503/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120527/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/2026120527/" class="post-title-link" itemprop="url">把合约当德州扑克怎么赢？拆透欧阳拽白交易大赛复盘实录</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-05 18:13:00" itemprop="dateCreated datePublished" datetime="2026-12-05T18:13:00+08:00">2026-12-05</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>5k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>5 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>本文转载自 0xSnow338 发表在 X 的长文（<a target="_blank" rel="noopener" href="https://x.com/0xSnow338/status/2129157316931158390%EF%BC%89%EF%BC%8C%E7%89%88%E6%9D%83%E5%BD%92%E5%8E%9F%E4%BD%9C%E8%80%85%E6%89%80%E6%9C%89%EF%BC%8C%E8%BD%AC%E8%BD%BD%E4%BB%85%E4%BE%9B%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81%E3%80%82">https://x.com/0xSnow338/status/2129157316931158390），版权归原作者所有，转载仅供学习交流。</a></p>
+</blockquote>
+<img src="/%E4%BA%A4%E6%98%93/2026120527/image2026120527-1.jpg" class="">
+
+<p>在早年币 coin 实盘榜上，欧阳拽白是公认人气最高、也最敢亮全部交割单的实战派高手之一。翻出他留下的两份绝版直播间文字实录（包含币安实盘大赛他与 J 神、荀森森包揽前三名的赛后复盘），看看他是怎么用德州扑克的层数下注法、双交易所隔离术把高风险合约打成长期赢面游戏的。</p>
+<p>前面我们拆解的老恶魔、Tony 老师和肥宅，核心武器都是中长线趋势滚仓。但现实里有很多朋友天生闲不住、每天有大把时间看盘，让他们几个月不开一单比杀了他们还难受。那爱做中短线的人，在币圈到底有没有活路？</p>
+<p>在我本地的书库那个叫《币 Coin 大 V 心得记录》的文件夹里，保存着早年实盘榜顶流、币安大赛前三名 <strong>欧阳拽白</strong> 的两场完整直播文字稿（其中一场是他和 <strong>J 神、荀森森</strong> 拿完币安大赛前三名后的同台复盘）。</p>
+<p>欧阳拽白说话特别坦诚，一点不装大师。他直言自己每周都在开单平单，并且把自己在高倍短线账户里的打法直接起名叫**「比特币德州扑克策略」**。读完这两份一万两千多字的原稿，你会发现他之所以天天玩高倍短线却没像别人一样归零，全靠一套极其聪明的账户隔离与按把握下层数的规矩。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/%E4%BA%A4%E6%98%93/2026120527/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120502/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/2026120502/" class="post-title-link" itemprop="url">不赚小钱，不亏大钱：Tony 老师滚仓心法的提炼版</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-05 17:35:00" itemprop="dateCreated datePublished" datetime="2026-12-05T17:35:00+08:00">2026-12-05</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4.8k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>今天上午把 Tony 老师（法师 Tony，X：@xy_xtony）三万四千字内部讲义转到了博客（<a href="/%E4%BA%A4%E6%98%93/2026120501/">转载全文在这篇</a>，讲义由 0xSnow338 整理发表在 X 上），然后又对着它提炼了一份九条要点。提炼完再回头看，发现那九条其实可以压得更紧：真正要刻进脑子里的，也就是下面这几件事。这篇就是把那份提炼重写成的文章，省掉讲义里的例子和复述，只留骨架和算法。</p>
+<blockquote>
+<p>内容来源：Tony 老师（法师 Tony，X：@xy_xtony，<a target="_blank" rel="noopener" href="https://x.com/xy_xtony%EF%BC%89%E7%9A%84%E5%86%85%E9%83%A8%E8%AE%B2%E4%B9%89%EF%BC%8C%E7%94%B1">https://x.com/xy_xtony）的内部讲义，由</a> 0xSnow338（XtradingTime讲交易）整理发表，文章链接：<a target="_blank" rel="noopener" href="https://x.com/0xsnow338/status/2128821892924752074">https://x.com/0xsnow338/status/2128821892924752074</a> 。Tony 老师的战绩为作者转述，未经独立核实。杠杆交易风险极高，本文只是内容提炼，不构成投资建议。</p>
+</blockquote>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/%E4%BA%A4%E6%98%93/2026120502/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120526/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/2026120526/" class="post-title-link" itemprop="url">7万做到5000万靠什么？拆透四位实盘老手保命铁律</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-05 14:29:00" itemprop="dateCreated datePublished" datetime="2026-12-05T14:29:00+08:00">2026-12-05</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>5.7k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>5 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>本文转载自 0xSnow338 发表在 X 的长文（<a target="_blank" rel="noopener" href="https://x.com/0xSnow338/status/2129100908608762248%EF%BC%89%EF%BC%8C%E7%89%88%E6%9D%83%E5%BD%92%E5%8E%9F%E4%BD%9C%E8%80%85%E6%89%80%E6%9C%89%EF%BC%8C%E8%BD%AC%E8%BD%BD%E4%BB%85%E4%BE%9B%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81%E3%80%82">https://x.com/0xSnow338/status/2129100908608762248），版权归原作者所有，转载仅供学习交流。</a></p>
+</blockquote>
+<img src="/%E4%BA%A4%E6%98%93/2026120526/image2026120526-1.jpg" class="">
+
+<p>为什么有人 5 天翻 24 倍却在两天内归零，有人 20 万滚到 90 多万只为凑够 100 万整数就一夜爆穿？翻开三位币圈实盘老兵的压箱底复盘与日本散户传奇 CIS 的交易手记，把那些价值五千万的保命真话一次凑齐。</p>
+<p>看多了动辄晒一单赚几千万的造神截图，很多新手容易产生一种致命的幻觉：以为高手每天都在满仓百倍精准抄底摸顶，以为从几万块做到几千万是一条笔直向上的爽文曲线。</p>
+<p>但在我整理的这批早期实盘档案里，最打动人的恰恰不是他们赚得最疯的那一单，而是这四位真正拿真金白银杀出来的实战老手，在讲自己和身边人**「是怎么死里逃生、怎么差点归零、又是靠哪几条笨规矩活到最后」**时的坦诚真话。</p>
+<p>这四个人分别是：拿 <strong>7 万本金</strong> 历经几次破产最终赚到 <strong>5,000 万</strong> 的币圈激进派老兵 <strong>「热心市民小高」</strong>；美股日内交易出身、管理三个币圈交易团队的 <strong>「Pento」</strong>；靠 <strong>100 个 ETH</strong> 实盘做到几乎没有单周亏损的稳健派 <strong>「万千韭菜背后的男人」</strong>；以及 Tony 老师书单里特意推荐、拿 <strong>300 万日元（约 23 万人民币）</strong> 做到 <strong>230 亿日元（约 13.8 亿人民币）</strong> 的日本散户传奇 <strong>CIS</strong>。把他们四个人的血泪经验拼在一起，刚好是一套完整的散户保命手册。</p>
+<img src="/%E4%BA%A4%E6%98%93/2026120526/image2026120526-2.jpg" class="">
+<p>一手原档实证（一）：热心市民小高 7 万赚 5,000 万实录与 Pento 复盘 EOS 凑百万整数爆仓原图<br>一手原档实证（一）：热心市民小高 7 万赚 5,000 万实录与 Pento 复盘 EOS 凑百万整数爆仓原图</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/%E4%BA%A4%E6%98%93/2026120526/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120501/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/2026120501/" class="post-title-link" itemprop="url">全网都在学滚仓暴富？扒透Tony老师三万字交易心法</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-05 11:30:00" itemprop="dateCreated datePublished" datetime="2026-12-05T11:30:00+08:00">2026-12-05</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>7.3k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>7 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>本文内容源自 Tony 老师（法师 Tony，X：@xy_xtony，<a target="_blank" rel="noopener" href="https://x.com/xy_xtony%EF%BC%89%E7%9A%84%E4%B8%89%E4%B8%87%E5%9B%9B%E5%8D%83%E5%AD%97%E5%86%85%E9%83%A8%E8%AE%B2%E4%B9%89%EF%BC%8C%E7%94%B1">https://x.com/xy_xtony）的三万四千字内部讲义，由</a> X 作者 0xSnow338（XtradingTime讲交易）整理成文发表；转载文章链接：<a target="_blank" rel="noopener" href="https://x.com/0xsnow338/status/2128821892924752074">https://x.com/0xsnow338/status/2128821892924752074</a> 。版权归原作者所有，转载仅供学习交流。</p>
+</blockquote>
+<img src="/%E4%BA%A4%E6%98%93/2026120501/image2026120501-1.jpg" class="">
+
+<p>这两天老恶魔三十五天滚出一个亿的实盘刷屏，很多人看得心痒难耐也想冲进去学滚仓。其实在币圈提起滚仓，真正把这套打法从几万块做到几千万全身而退的鼻祖是法师 Tony。翻出他当年把三万四千块学费全捐了、给三百三十个人讲的三万四千字内部课讲义和亲笔流程图，把这套不靠高倍赌命的正宗滚仓账一笔笔算清楚。</p>
+<p>这两天大家在群里看多了几天翻几百倍的实盘截图，很多朋友又开始摩拳擦掌想学「滚仓」了。但如果你去问十个散户什么叫滚仓，九个人会告诉你是浮盈了把利润全怼进去继续满仓高倍干，结果往往是顺风赚三单，一个 5% 的回调直接连本带利爆干净。</p>
+<p>在中文币圈聊趋势和滚仓，有一个绕不开的名字叫**「法师 Tony」（Tony 老师）**。早年他靠着趋势滚仓从几万块一路做到几千万人民币，难得的是他没有像很多流星一样亏回去，更没有开收费群割韭菜。当年他开过唯一一次 <strong>330 人的内部课</strong>，收上来的大概 <strong>3.4 万块入群费一分没留全捐了</strong>，留下一份足足 <strong>34,000 多字的内部讲义和微博实录</strong>。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/%E4%BA%A4%E6%98%93/2026120501/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120525/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/2026120525/" class="post-title-link" itemprop="url">币圈横盘没行情去哪抓大单边？复盘黄金破位主升浪</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-05 09:04:00" itemprop="dateCreated datePublished" datetime="2026-12-05T09:04:00+08:00">2026-12-05</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>2k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>本文转载自 0xSnow338 发表在 X 的长文（<a target="_blank" rel="noopener" href="https://x.com/0xSnow338/status/2129019130435285389%EF%BC%89%EF%BC%8C%E7%89%88%E6%9D%83%E5%BD%92%E5%8E%9F%E4%BD%9C%E8%80%85%E6%89%80%E6%9C%89%EF%BC%8C%E8%BD%AC%E8%BD%BD%E4%BB%85%E4%BE%9B%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81%E3%80%82">https://x.com/0xSnow338/status/2129019130435285389），版权归原作者所有，转载仅供学习交流。</a></p>
+</blockquote>
+<img src="/%E4%BA%A4%E6%98%93/2026120525/image2026120525-1.jpg" class="">
+
+<p>很多币圈交易者最大的亏损不是死在大跌里，而是死在长达几个月的横盘垃圾时间里硬开单。调出二零二四年春黄金捅破两千零八十美金四年铁顶狂飙四百五十刀的真实日线，拆解低波动品种五十倍逐仓稳拿十倍的降维打法。</p>
+<p>复盘过几百个交易员的交割单后，你会发现一个扎心的规律：<strong>绝大多数人前一个月在趋势行情里好不容易翻了三倍，后两个月全在横盘震荡的垃圾时间里一刀刀亏光了。</strong></p>
+<p>比特皇在原档里反复强调「没有 30% 大波动预期就耐心空仓等待」；但在今天的多资产交易环境下，我们其实多了一个极爽的选择——<strong>当币圈集体进入垃圾震荡期时，直接用稳定币去打正在走史诗级单边的黄金、原油和美股龙头！</strong></p>
+<p>只要你真正吃透了前几篇的「日线看蓄势＋一小时卡窄损」，换个代码照样是降维打击，甚至因为传统宏观大品种没有小庄家恶意画门，拿单体验舒服十倍！</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/%E4%BA%A4%E6%98%93/2026120525/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120524/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/2026120524/" class="post-title-link" itemprop="url">看四小时涨，但看十五分钟跌怎么办？四张图教会你多周期交易的细节</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-04 10:52:00" itemprop="dateCreated datePublished" datetime="2026-12-04T10:52:00+08:00">2026-12-04</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>2.7k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>本文转载自 0xSnow338 发表在 X 的长文（<a target="_blank" rel="noopener" href="https://x.com/0xSnow338/status/2128683846686380269%EF%BC%89%EF%BC%8C%E7%89%88%E6%9D%83%E5%BD%92%E5%8E%9F%E4%BD%9C%E8%80%85%E6%89%80%E6%9C%89%EF%BC%8C%E8%BD%AC%E8%BD%BD%E4%BB%85%E4%BE%9B%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81%E3%80%82">https://x.com/0xSnow338/status/2128683846686380269），版权归原作者所有，转载仅供学习交流。</a></p>
+</blockquote>
+<img src="/%E4%BA%A4%E6%98%93/2026120524/image2026120524-1.jpg" class="">
+
+<p>切到四小时觉得该做多，切到十五分钟又觉得要暴跌，大多数人的亏损都始于在大小周期之间反复摇摆。把三周期拆成四种固定组合，盘中直接按图查表决策。</p>
+<p>在开始拆解图表之前，我们得先达成一个底层共识：技术分析不是算命，而是一场彻头彻尾的概率游戏。</p>
+<p>我们在图上画出的每一根结构线、看的每一个时间周期，都不能决定下一根 K 线必然怎么走，它的唯一作用是帮你在赔率和胜率同时站在一边时才掏出筹码。</p>
+<p>做完一笔最基础的合约交易，拆到底只有四个动作：定方向、找进场点、摆好止损与止盈、等待市场给出结果。</p>
+<p>而卡住九成日内交易者的第一道鬼门关，就是打开盘面发现四小时图在涨、一小时图在横、十五分钟图在跌，瞬间大脑死机。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/%E4%BA%A4%E6%98%93/2026120524/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120523/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/2026120523/" class="post-title-link" itemprop="url">一年只等四五波大行情怎么找？看懂暴涨前横盘信号</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-04 10:51:00" itemprop="dateCreated datePublished" datetime="2026-12-04T10:51:00+08:00">2026-12-04</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>2.5k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>本文转载自 0xSnow338 发表在 X 的长文（<a target="_blank" rel="noopener" href="https://x.com/0xSnow338/status/2128683461678657735%EF%BC%89%EF%BC%8C%E7%89%88%E6%9D%83%E5%BD%92%E5%8E%9F%E4%BD%9C%E8%80%85%E6%89%80%E6%9C%89%EF%BC%8C%E8%BD%AC%E8%BD%BD%E4%BB%85%E4%BE%9B%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81%E3%80%82">https://x.com/0xSnow338/status/2128683461678657735），版权归原作者所有，转载仅供学习交流。</a></p>
+</blockquote>
+<img src="/%E4%BA%A4%E6%98%93/2026120523/image2026120523-1.jpg" class="">
+
+<p>不是随便一个周末横盘都配得上你掏出 100U 高倍子弹。比特皇两年啃完五千小时 K 线后，被问到最看重什么指标时只答了两个字：形态。拆解 BTC 与 ETH 日线和四小时图上的三大爆发温床。</p>
+<p>在比特皇那条著名微博底下，点赞最高的一条追问是：「道理都好懂，问题就在于怎么判断哪里会出现 30% 以上的波动？」</p>
+<p>翻到原档第 35 页的百人问答专场，又有读者问：「请问猴哥最常用的交易指标是哪些？哪个指标是您最关注的？」他的回答干净利落到只有两个字：<strong>「形态。」</strong></p>
+<p>他在入行头两年除了吃饭睡觉每天盯盘复盘八小时，攒够五千小时看盘量后悟透了一个本质：30% 以上的单边巨浪绝不会从天上掉下来，它在启动前一定会在 <strong>1D（日线）与 4H（四小时）</strong> 图表上留下筹码高度浓缩的形态脚印。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/%E4%BA%A4%E6%98%93/2026120523/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120522/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/2026120522/" class="post-title-link" itemprop="url">35天17万赚1亿？深扒老恶魔空单底牌与合约系统</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-03 23:27:00" itemprop="dateCreated datePublished" datetime="2026-12-03T23:27:00+08:00">2026-12-03</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>7.2k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>7 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>本文转载自 0xSnow338 发表在 X 的长文（<a target="_blank" rel="noopener" href="https://x.com/0xSnow338/status/2128511548629139640%EF%BC%89%EF%BC%8C%E7%89%88%E6%9D%83%E5%BD%92%E5%8E%9F%E4%BD%9C%E8%80%85%E6%89%80%E6%9C%89%EF%BC%8C%E8%BD%AC%E8%BD%BD%E4%BB%85%E4%BE%9B%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81%E3%80%82">https://x.com/0xSnow338/status/2128511548629139640），版权归原作者所有，转载仅供学习交流。</a></p>
+</blockquote>
+<img src="/%E4%BA%A4%E6%98%93/2026120522/image2026120522-1.jpg" class="">
+
+<p>初始资金十七万四千块，三十五天累计赚了一亿零八十三万，中途提走近四千万，账上六千一百多万的空单拿了十天没动，还在群里直说看好二零二七年大饼跌破三万五、以太跌破一千。结合这三张刚流出来的截图和他去年写的九页《老恶魔谈合约》，一条条把他的真实做法拆清楚。</p>
+<p>今天各个交易群和时间线都在传「老恶魔」的最新实盘截图。他的子账户《第七次出发》初始资金是 <strong>174,365 元（约 17.4 万人民币）</strong>，入驻 <strong>35 天</strong>，累计收益干到了 <strong>100,837,677 元（1.008 亿）</strong>，总收益率 <strong>57,831.20%</strong>。</p>
+<p>跟着实盘图一起传出来的还有两张群聊记录。面对这笔赚了大钱的空单，他在群里说：<strong>「坚定看空做空，没动仓位啊，空单拿了 10 天了。」</strong> 接着把自己的止损和想法直接亮了出来：<strong>「6.3 企稳损一半，6.5 全走，带好止损就不用看了，5.7 以上我一点都不会平仓的。」</strong> 后面更是补了两句很狠的判断：<strong>「从月线来看，2027 确实很大可能破 3.5w」「1000 以下的以太，就在 2027 年。」</strong></p>
+<p>光看截图，很容易觉得这就是胆子大、一把梭哈撞上了大跌。但如果翻出他在 2025 年 3 月 28 日写的 9 页长文《老恶魔谈合约》，再回头核对今天这三张图，你会发现他今天做的每一件事，跟一年前写下的规矩完全对得上。</p>
+<p>下面把这三张最新截图和那 9 页经验帖放在一起，从怎么分本金、怎么做短线和中线、怎么滚仓控杠杆，一直到怎么省手续费和安全出金，原原本本捋一遍。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/%E4%BA%A4%E6%98%93/2026120522/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120521/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/2026120521/" class="post-title-link" itemprop="url">本金只有一千刀怎么翻身？每次拿一百刀博十倍行情</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-03 21:43:00" itemprop="dateCreated datePublished" datetime="2026-12-03T21:43:00+08:00">2026-12-03</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>2.5k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>本文转载自 0xSnow338 发表在 X 的长文（<a target="_blank" rel="noopener" href="https://x.com/0xSnow338/status/2128485327438545259%EF%BC%89%EF%BC%8C%E7%89%88%E6%9D%83%E5%BD%92%E5%8E%9F%E4%BD%9C%E8%80%85%E6%89%80%E6%9C%89%EF%BC%8C%E8%BD%AC%E8%BD%BD%E4%BB%85%E4%BE%9B%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81%E3%80%82">https://x.com/0xSnow338/status/2128485327438545259），版权归原作者所有，转载仅供学习交流。</a></p>
+</blockquote>
+<img src="/%E4%BA%A4%E6%98%93/2026120521/image2026120521-1.jpg" class="">
+
+<p>几乎所有人都听过比特皇那句「开四五十倍进去，爆仓止损」，却有九成人漏看了前面最要命的两个前提：拿亏得起的分仓小钱，只等三十个点以上的大波动。用真实盘口把这笔数学账算透。</p>
+<p>2020 年 4 月 19 日凌晨两点，当时还没封神的比特皇在微博写下了后来流传全网的两段话：小资金想做大，最好的办法是拿能亏得起的钱，耐心等待至少 30% 以上波动、盈亏比最少 1:10 以上的机会，开高倍进去，错了爆仓止损等下一次，做对了盈利加仓，一波就能翻十几二十倍。</p>
+<p>这段话在币圈害惨了无数只看下半句的赌徒——他们把全部身家一把推进 50 倍合约，结果一根两百点的普通插针就灰飞烟灭，回头还骂这套打法纯属幸存者偏差。</p>
+<p>我把比特皇保留下来的 71 页微博原档与近五百条评论回复全部逐页啃完后发现：他之所以能先用爆仓剩下的 200U 半个月干到 26,000U，后来又拿 1 万人民币复利做到上亿，靠的根本不是赌大小，而是一套极其冷酷的**「独立逐仓彩票期望模型」**。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/%E4%BA%A4%E6%98%93/2026120521/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120520/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/2026120520/" class="post-title-link" itemprop="url">行情好时明明赚过不少钱，为什么最后全吐回市场了？</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-03 16:10:00" itemprop="dateCreated datePublished" datetime="2026-12-03T16:10:00+08:00">2026-12-03</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>1.3k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>本文转载自 0xSnow338 发表在 X 的长文（<a target="_blank" rel="noopener" href="https://x.com/0xSnow338/status/2128401412929540547%EF%BC%89%EF%BC%8C%E7%89%88%E6%9D%83%E5%BD%92%E5%8E%9F%E4%BD%9C%E8%80%85%E6%89%80%E6%9C%89%EF%BC%8C%E8%BD%AC%E8%BD%BD%E4%BB%85%E4%BE%9B%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81%E3%80%82">https://x.com/0xSnow338/status/2128401412929540547），版权归原作者所有，转载仅供学习交流。</a></p>
+</blockquote>
+<img src="/%E4%BA%A4%E6%98%93/2026120520/image2026120520-1.jpg" class="">
+
+<p>只要赶上一波大牛市主升浪，几乎每个在场的人账面上都曾大赚过几倍；可等到潮水退去一算账，95%的人不仅把赚来的利润全吐了回去，甚至还倒贴了老本。拆解五千万美金盘手的守润换挡机制。</p>
+<p>如果你在 2021 年或者 2024 年的单边大牛市里待过，你一定见过身边无数人截图晒过翻倍甚至翻五倍的浮盈账单；可神奇的是，只要过了半年熊市或宽幅震荡再聚到一起问一圈，十个人里有九个叹气说：“别提了，后来全吐回去了，还倒亏了不少。”</p>
+<p><strong>在这个市场里，赚到钱其实一点都不难，赶上一阵顺风猪都能飞起来；真正把散户与职业选手切成两个世界的，是谁能在风停的时候把赚到的钱囫囵个儿揣回家。</strong></p>
+<p>一位从疫情牛市起步、如今执掌五千万美金头寸的职业盘手坦诚复盘过这段必经之痛：<strong>一个人就算连续三年顺风顺水赚了十倍，只要在市况切换时不懂得踩刹车降档，一次不服气的逆风死磕就足以毁掉三年的全部复利。</strong></p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/%E4%BA%A4%E6%98%93/2026120520/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120518/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/2026120518/" class="post-title-link" itemprop="url">ICT/SMC 18｜日线收出大阳线，你却死在起涨前的下砸里：看懂三段式（AMD）</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-03 09:52:00" itemprop="dateCreated datePublished" datetime="2026-12-03T09:52:00+08:00">2026-12-03</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>1.6k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>本文转载自 0xSnow338 发表在 X 的长文（<a target="_blank" rel="noopener" href="https://x.com/0xSnow338/status/2128306384198656421%EF%BC%89%EF%BC%8C%E7%89%88%E6%9D%83%E5%BD%92%E5%8E%9F%E4%BD%9C%E8%80%85%E6%89%80%E6%9C%89%EF%BC%8C%E8%BD%AC%E8%BD%BD%E4%BB%85%E4%BE%9B%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81%E3%80%82">https://x.com/0xSnow338/status/2128306384198656421），版权归原作者所有，转载仅供学习交流。</a></p>
+</blockquote>
+<img src="/%E4%BA%A4%E6%98%93/2026120518/image2026120518-1.jpg" class="">
+
+<p>日线收盘看着是一根饱满的大阳线，白天盯盘的人却常在起涨前的下砸里割肉。拆开日线里的横盘蓄势、反向扫损与顺势拉升，等假动作走完再出手。</p>
+<p>盘后看日线图复盘，总觉得顺势做多简单得很：一根带长下影的大阳线拔地而起，方向一目了然。可回想一下自己白天盯盘时的真实操作，为什么明明看对了大方向，单子却死在起涨前那波跳水里，甚至忍不住反手追空，结果被拉爆在半山腰？</p>
+<p>因为绝大多数饱满的日线或周线阳线，都不是从开盘那一刻就直线往上拉的。把一根带影线的趋势 K 线切到 2h 或 4h 图上拆开看，里面几乎都藏着同一套三步节奏：ICT 管它叫三段式（简称 AMD），也就是横盘蓄势、反向假动作、顺势拉升。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/%E4%BA%A4%E6%98%93/2026120518/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120519/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/2026120519/" class="post-title-link" itemprop="url">ICT/SMC 19｜抛开庄家控盘阴谋论，做市商买卖模型到底在画什么结构</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-03 09:52:00" itemprop="dateCreated datePublished" datetime="2026-12-03T09:52:00+08:00">2026-12-03</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>1.8k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>本文转载自 0xSnow338 发表在 X 的长文（<a target="_blank" rel="noopener" href="https://x.com/0xSnow338/status/2128306429929123982%EF%BC%89%EF%BC%8C%E7%89%88%E6%9D%83%E5%BD%92%E5%8E%9F%E4%BD%9C%E8%80%85%E6%89%80%E6%9C%89%EF%BC%8C%E8%BD%AC%E8%BD%BD%E4%BB%85%E4%BE%9B%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81%E3%80%82">https://x.com/0xSnow338/status/2128306429929123982），版权归原作者所有，转载仅供学习交流。</a></p>
+</blockquote>
+<img src="/%E4%BA%A4%E6%98%93/2026120519/image2026120519-1.jpg" class="">
+
+<p>抛开庄家控盘的阴谋论，做市商模型讲的其实是一整段波段怎么搭台阶出去、撞上大周期关键区反转，再顺着沿途留下的止损单走回起点。</p>
+<p>一听到「做市商买入模型（MMBM）」和「做市商卖出模型（MMSM）」这两个名字，很多人的第一反应就是阴谋论：总觉得屏幕背后坐着一个庄家，正盯着自己那几千 U 的止损单画线。带着这种心态看盘，涨了怕诱多，跌了怕洗盘，根本没法正常做单。</p>
+<p>把那些神神叨叨的控盘故事全扔掉，只看 4h 图上实打实走出来的 K 线，你会发现一个很普遍的盘面规律：一段行情从某个横盘区出发，跌一截、横一截，像下楼梯一样砸进大周期支撑区；一旦在底部完成反转往回涨，右半边拉升的节奏，偏偏总爱跟左半边下楼梯的台阶一一对应。所谓的做市商模型，讲的就是这一去一回的波段全景路线。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/%E4%BA%A4%E6%98%93/2026120519/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120517/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/2026120517/" class="post-title-link" itemprop="url">ICT/SMC 17｜全年无休的加密市场，ICT 的关键时段和银弹还管用吗？</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-03 07:09:00" itemprop="dateCreated datePublished" datetime="2026-12-03T07:09:00+08:00">2026-12-03</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>1.7k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>本文转载自 0xSnow338 发表在 X 的长文（<a target="_blank" rel="noopener" href="https://x.com/0xSnow338/status/2128265363792207929%EF%BC%89%EF%BC%8C%E7%89%88%E6%9D%83%E5%BD%92%E5%8E%9F%E4%BD%9C%E8%80%85%E6%89%80%E6%9C%89%EF%BC%8C%E8%BD%AC%E8%BD%BD%E4%BB%85%E4%BE%9B%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81%E3%80%82">https://x.com/0xSnow338/status/2128265363792207929），版权归原作者所有，转载仅供学习交流。</a></p>
+</blockquote>
+<img src="/%E4%BA%A4%E6%98%93/2026120517/image2026120517-1.jpg" class="">
+
+<p>币圈盘面 24 小时不断，但大资金有作息。扔掉分钟级银弹的照搬执念，看懂欧美盘热度与早八点切出的 4h 关键线，用时间过滤薄盘假信号。</p>
+<p>把传统外汇和美股期指里的 ICT 搬到币圈，十个人里有八个会在时间规则上栽跟头。外网教程讲得神乎其神：每天定好闹钟，只盯纽约早盘十点到十一点那一小时的「银弹」，切到五分钟图找扫止损加缺口，做完一单收工下班。听着潇洒，真拿去打比特币或山寨币永续合约，往往不出半个月就被来回插针和手续费磨掉一层皮。</p>
+<p>问题出在哪？币圈全年无休连轴转，照搬华尔街分钟级排班表水土不服；可要是彻底无视时间、半夜三更随便乱开单，照样吃暗亏。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/%E4%BA%A4%E6%98%93/2026120517/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120516/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/2026120516/" class="post-title-link" itemprop="url">ICT/SMC 16｜一张图画了十几个框，真到回踩时到底先信哪一个？</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-02 23:12:00" itemprop="dateCreated datePublished" datetime="2026-12-02T23:12:00+08:00">2026-12-02</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>1.9k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>本文转载自 0xSnow338 发表在 X 的长文（<a target="_blank" rel="noopener" href="https://x.com/0xSnow338/status/2128145358178091300%EF%BC%89%EF%BC%8C%E7%89%88%E6%9D%83%E5%BD%92%E5%8E%9F%E4%BD%9C%E8%80%85%E6%89%80%E6%9C%89%EF%BC%8C%E8%BD%AC%E8%BD%BD%E4%BB%85%E4%BE%9B%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81%E3%80%82">https://x.com/0xSnow338/status/2128145358178091300），版权归原作者所有，转载仅供学习交流。</a></p>
+</blockquote>
+<img src="/%E4%BA%A4%E6%98%93/2026120516/image2026120516-1.jpg" class="">
+
+<p>把订单块、FVG 和 Breaker 全认齐之后，图上反而画满了横框。用四条硬标准砍掉凑数的噪音，一张 4h 图只留一浅一深两个位置。</p>
+<p>刚把订单块（OB）、失衡缺口（FVG）和破位回踩区（Breaker）认全的时候，最容易犯的毛病就是手痒乱画框。打开一张 4h 图，上面三四个缺口，中间两块横盘区，底下还有好几个订单块，整张屏幕涂得跟彩虹条码一样。等行情真往下回调了，每跌一小段就撞上一个框：在上面的浅框急着进场，一根插针就把止损扫了；等连损两笔心虚了，价格偏偏砸进最底下那个干净的支撑区直接拉起。框画得越多，做单越乱。老手看盘从来不往图上做加法，上手第一件事是挥刀删框。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/%E4%BA%A4%E6%98%93/2026120516/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120514/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/2026120514/" class="post-title-link" itemprop="url">ICT/SMC 15｜同是好信号，半山腰追多照样亏：折价区与 OTE 怎么框</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-02 15:29:00" itemprop="dateCreated datePublished" datetime="2026-12-02T15:29:00+08:00">2026-12-02</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>1.5k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>本文转载自 0xSnow338 发表在 X 的长文（<a target="_blank" rel="noopener" href="https://x.com/0xSnow338/status/2128028786038108603%EF%BC%89%EF%BC%8C%E7%89%88%E6%9D%83%E5%BD%92%E5%8E%9F%E4%BD%9C%E8%80%85%E6%89%80%E6%9C%89%EF%BC%8C%E8%BD%AC%E8%BD%BD%E4%BB%85%E4%BE%9B%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81%E3%80%82">https://x.com/0xSnow338/status/2128028786038108603），版权归原作者所有，转载仅供学习交流。</a></p>
+</blockquote>
+<img src="/%E4%BA%A4%E6%98%93/2026120514/image2026120514-1.jpg" class="">
+
+<p>同样一个订单块或 FVG，悬在半山腰和躺在山脚完全是两笔买卖。框准波段区间，用 50% 分界与 OTE 共振筛出高盈亏比位置。</p>
+<p>很多做顺势波段的朋友复盘亏损单时特别冤：日线和 4h 的多头大方向明明看准了，单子却怎么也拿不住。一段干脆的拉升刚停下脚步，回落一点碰到最上面那个 FVG 就急着冲进去接多，等进场后摆止损立马犯了难：老老实实把止损放在这波起涨低点下方，止损宽得没法看，往上到前高根本没多少肉；为了凑盈亏比硬把止损塞在半山腰小低点下面，合约盘面随便一根回调针就把单子扫走，扫完再去底下真正的支撑区起飞。</p>
+<p>总吃这种闷亏，根源在于只盯着几根 K 线留下的痕迹，忘了看这个痕迹站在整段波段的哪一截。同一个看涨订单块或 FVG，悬在半山腰以上和躺在山脚附近，完全是两笔盈亏比截然不同的交易。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/%E4%BA%A4%E6%98%93/2026120514/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120515/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/2026120515/" class="post-title-link" itemprop="url">ICT/SMC 14｜支撑被大阴线砸穿别急着删：Breaker 与反转 FVG 怎么反着用</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-02 15:29:00" itemprop="dateCreated datePublished" datetime="2026-12-02T15:29:00+08:00">2026-12-02</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>1.7k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>本文转载自 0xSnow338 发表在 X 的长文（<a target="_blank" rel="noopener" href="https://x.com/0xSnow338/status/2128028824294355424%EF%BC%89%EF%BC%8C%E7%89%88%E6%9D%83%E5%BD%92%E5%8E%9F%E4%BD%9C%E8%80%85%E6%89%80%E6%9C%89%EF%BC%8C%E8%BD%AC%E8%BD%BD%E4%BB%85%E4%BE%9B%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81%E3%80%82">https://x.com/0xSnow338/status/2128028824294355424），版权归原作者所有，转载仅供学习交流。</a></p>
+</blockquote>
+<img src="/%E4%BA%A4%E6%98%93/2026120515/image2026120515-1.jpg" class="">
+
+<p>支撑被真金白银砸穿本身就是反向信号。分清先扫前高的 Breaker、未扫高的破位区与反转 FVG，找准反抽进场带。</p>
+<p>做波段经常会撞见这么一幕：守了很久等到价格回踩一个标准的 4h 看涨订单块（OB），挂单接多刚进去，一根放量大阴线连框带止损直接砸穿；等你认赔出局后，价格慢悠悠反抽回刚才那个区间，心里犯嘀咕是不是假跌破、要不要接回来，结果价格刚摸到那块区域就一头栽下去，走出一段干脆的暴跌。</p>
+<p>剥掉生僻的洋名字，这就是经典技术分析里最朴素的两条老经验：支撑跌破变阻力，以及形态失败本身就是反向信号。原本该托住价格的区域被大阴线砸穿，等于空头当面亮了底牌。在 ICT 和 SMC 读图法里，这套失败后反过来用的思路落到了三类回踩区上：Breaker（破位回踩区）、Mitigation Block（未扫高破位区）和反转 FVG（IFVG）。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/%E4%BA%A4%E6%98%93/2026120515/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120513/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/2026120513/" class="post-title-link" itemprop="url">图表形态 19｜按形态高度量的目标位准不准？走到半路掉头怎么办</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-01 23:48:00" itemprop="dateCreated datePublished" datetime="2026-12-01T23:48:00+08:00">2026-12-01</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>1.7k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>本文转载自 0xSnow338 发表在 X 的长文（<a target="_blank" rel="noopener" href="https://x.com/0xSnow338/status/2127791858374049814%EF%BC%89%EF%BC%8C%E7%89%88%E6%9D%83%E5%BD%92%E5%8E%9F%E4%BD%9C%E8%80%85%E6%89%80%E6%9C%89%EF%BC%8C%E8%BD%AC%E8%BD%BD%E4%BB%85%E4%BE%9B%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81%E3%80%82">https://x.com/0xSnow338/status/2127791858374049814），版权归原作者所有，转载仅供学习交流。</a></p>
+</blockquote>
+<img src="/%E4%BA%A4%E6%98%93/2026120513/image2026120513-1.jpg" class="">
+
+<p>理论量度目标只是顺风局的参考上限，算盈亏比必须先看眼前最近那道阻力。用分段止盈配合移动止损，治好拿不住单与坐过山车的两难。</p>
+<p>做突破波段的人，十个有九个都在离场上吃过闷亏：照着书上教的等距量度涨幅挂好止盈死等，结果行情走到大半截就掉头往下砸，原本好端端的浮盈硬生生坐回成本价甚至扫掉止损；下回学乖了，刚拉两根阳线赶紧一把全平，结果眼睁睁看着后面走出翻倍主升浪。</p>
+<p>之所以总在卖飞和过山车之间来回摇摆，症结在于把形态的理论量度目标当成了板上钉钉的终点站，却忽略了盘面左边实打实的阻力区与半路的结构变化。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/%E4%BA%A4%E6%98%93/2026120513/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/2026120512/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/2026120512/" class="post-title-link" itemprop="url">图表形态 20｜认全二十种不如吃透两三种：怎么把图形磨成看家手艺</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-01 20:48:00" itemprop="dateCreated datePublished" datetime="2026-12-01T20:48:00+08:00">2026-12-01</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-06 12:33:08" itemprop="dateModified" datetime="2026-12-06T12:33:08+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>1.7k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>本文转载自 0xSnow338 发表在 X 的长文（<a target="_blank" rel="noopener" href="https://x.com/0xSnow338/status/2127746697526902921%EF%BC%89%EF%BC%8C%E7%89%88%E6%9D%83%E5%BD%92%E5%8E%9F%E4%BD%9C%E8%80%85%E6%89%80%E6%9C%89%EF%BC%8C%E8%BD%AC%E8%BD%BD%E4%BB%85%E4%BE%9B%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81%E3%80%82">https://x.com/0xSnow338/status/2127746697526902921），版权归原作者所有，转载仅供学习交流。</a></p>
+</blockquote>
+<img src="/%E4%BA%A4%E6%98%93/2026120512/image2026120512-1.jpg" class="">
+
+<p>认全二十种形态是为了读懂对手盘，真正下场博弈只需打磨两三种看家招式。建立成败对照库、跑够实盘样本，把图形真正变成自己的手艺。</p>
+<p>图表形态系列写到第二十篇，头肩、双顶双底、箱体、旗形、三角形、楔形、谐波全都拆了一遍。但把二十种图形全认熟之后，实盘里最危险的事，恰恰是想把这二十种全拿来做单。</p>
+<p>很多人学完一肚子技术名词，打开一张 4h 图就开始左右为难：横着画条颈线觉得像头肩顶，该摸顶做空；斜着连两条趋势线又觉得像上升三角形，该等突破追多；再拉个斐波那契，又惦记着等深回调接针。脑子里装的模板越多，盘面上的多空理由就越打架，最后盯着屏幕纠结半天，一单都不敢下。认全二十种形态是为了听懂市场在说什么，真正下场赚钱，手里留两三种最顺手的招式就够了。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/%E4%BA%A4%E6%98%93/2026120512/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+  <nav class="pagination">
+    <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="extend next" rel="next" title="下一页" aria-label="下一页" href="/page/2/"><i class="fa fa-angle-right"></i></a>
+  </nav>
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">130k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">1:58</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
