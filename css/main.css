@@ -1411,7 +1411,7 @@ pre code {
   vertical-align: middle;
 }
 .links-of-author a::before {
-  background: #6bfa0a;
+  background: #ffd687;
   display: inline-block;
   margin-right: 3px;
   transform: translateY(-2px);
@@ -2889,6 +2889,14 @@ header.header {
 .header-inner {
   background: linear-gradient(135deg, #f5f8ff 0%, #eef2fb 100%);
   border-radius: 8px;
+}
+.header {
+  padding-top: 50px !important;
+}
+@media (max-width: 767px) {
+  .header {
+    padding-top: 25px !important;
+  }
 }
 .highlight,
 pre {
