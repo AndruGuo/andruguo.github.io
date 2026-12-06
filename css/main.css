@@ -1411,7 +1411,7 @@ pre code {
   vertical-align: middle;
 }
 .links-of-author a::before {
-  background: #ff2069;
+  background: #d925ff;
   display: inline-block;
   margin-right: 3px;
   transform: translateY(-2px);
@@ -2977,13 +2977,6 @@ html.use-dark .post-toc-wrap {
 .post-toc a {
   color: #fff;
 }
-.post-toc .toc-link:hover,
-.post-toc .toc-link.active,
-.post-toc .toc-link.active .toc-text {
-  color: #fff;
-  font-weight: 700;
-}
-html .post-toc a:hover,
 html .site-state-item a:hover {
   color: #fff;
   text-decoration: none;
@@ -3018,23 +3011,7 @@ html .site-state-item a:hover {
   opacity: 0.8 !important;
   visibility: visible !important;
 }
-html .post-toc .toc-link,
-html .post-toc .toc-link:hover,
-html .post-toc .toc-link.active,
-html .post-toc .toc-link.active .toc-text,
 html .post-toc .toc-text,
-html .post-toc .toc-number,
-html .post-toc a:hover,
-html .post-toc .toc-link.active:hover .toc-text {
+html .post-toc .toc-number {
   color: #fff !important;
-  text-decoration: none !important;
-}
-html .post-toc .nav .active > a,
-html .post-toc .nav .active-current > a,
-html .post-toc .nav .active-current > a:hover,
-html .post-toc .nav .active .toc-text,
-html .post-toc .nav .active-current .toc-text {
-  color: #fff !important;
-  font-weight: 700 !important;
-  text-decoration: none !important;
 }
