@@ -1411,7 +1411,7 @@ pre code {
   vertical-align: middle;
 }
 .links-of-author a::before {
-  background: #ffc971;
+  background: #6183ab;
   display: inline-block;
   margin-right: 3px;
   transform: translateY(-2px);
@@ -2994,10 +2994,15 @@ html .site-state-item a:hover {
   right: 0 !important;
   width: 26px !important;
   height: 26px !important;
-  padding: 5px !important;
-  font-size: 12px !important;
-  line-height: 26px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
   bottom: 90px !important;
+}
+.back-to-top .fa,
+.back-to-top span {
+  font-size: 14px !important;
+  line-height: 26px !important;
+  display: block !important;
 }
 .back-to-top {
   bottom: 61px !important;
