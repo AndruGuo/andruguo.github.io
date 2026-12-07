@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
     <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;broker-order-execution-market-maker-vs-ecn&#x2F;   引子  做市商模式：平台站在你的对面  ECN&#x2F;STP 模式：平台只是一个通道  如何判断你的平台是哪种模式  两种模式都可以用，关键是了解规则  总结    你在外汇平台点下买入的那一刻，这笔订单究竟去了哪里？">
 <meta property="og:type" content="article">
@@ -28,7 +28,7 @@
 <meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;broker-order-execution-market-maker-vs-ecn&#x2F;   引子  做市商模式：平台站在你的对面  ECN&#x2F;STP 模式：平台只是一个通道  如何判断你的平台是哪种模式  两种模式都可以用，关键是了解规则  总结    你在外汇平台点下买入的那一刻，这笔订单究竟去了哪里？">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-03-09T04:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-06T23:55:07.808Z">
+<meta property="article:modified_time" content="2026-12-07T13:12:49.594Z">
 <meta property="article:author" content="Andru">
 <meta property="article:tag" content="K线">
 <meta property="article:tag" content="交易">
@@ -168,7 +168,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%95%E5%AD%90"><span class="nav-number">1.</span> <span class="nav-text">引子</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%81%9A%E5%B8%82%E5%95%86%E6%A8%A1%E5%BC%8F%EF%BC%9A%E5%B9%B3%E5%8F%B0%E7%AB%99%E5%9C%A8%E4%BD%A0%E7%9A%84%E5%AF%B9%E9%9D%A2"><span class="nav-number">2.</span> <span class="nav-text">做市商模式：平台站在你的对面</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#ECN-STP-%E6%A8%A1%E5%BC%8F%EF%BC%9A%E5%B9%B3%E5%8F%B0%E5%8F%AA%E6%98%AF%E4%B8%80%E4%B8%AA%E9%80%9A%E9%81%93"><span class="nav-number">3.</span> <span class="nav-text">ECN&#x2F;STP 模式：平台只是一个通道</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%A6%82%E4%BD%95%E5%88%A4%E6%96%AD%E4%BD%A0%E7%9A%84%E5%B9%B3%E5%8F%B0%E6%98%AF%E5%93%AA%E7%A7%8D%E6%A8%A1%E5%BC%8F"><span class="nav-number">4.</span> <span class="nav-text">如何判断你的平台是哪种模式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%A4%E7%A7%8D%E6%A8%A1%E5%BC%8F%E9%83%BD%E5%8F%AF%E4%BB%A5%E7%94%A8%EF%BC%8C%E5%85%B3%E9%94%AE%E6%98%AF%E4%BA%86%E8%A7%A3%E8%A7%84%E5%88%99"><span class="nav-number">5.</span> <span class="nav-text">两种模式都可以用，关键是了解规则</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">6.</span> <span class="nav-text">总结</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#K%E7%BA%BF%E6%A8%A1%E6%8B%9F%E5%A4%8D%E7%9B%98%E8%AE%AD%E7%BB%83"><span class="nav-number">6.1.</span> <span class="nav-text">K线模拟复盘训练</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">6.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">7.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#A%E8%82%A1%E6%9C%89%E4%BB%80%E4%B9%88%E7%89%B9%E5%88%AB%E4%B9%8B%E5%A4%84%EF%BC%9A%E5%A4%96%E6%B1%87-%E6%9C%9F%E8%B4%A7%E4%BA%A4%E6%98%93%E8%80%85%E9%9C%80%E8%A6%81%E7%9F%A5%E9%81%93%E7%9A%843%E7%82%B9"><span class="nav-number">7.1.</span> <span class="nav-text">A股有什么特别之处：外汇&#x2F;期货交易者需要知道的3点</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%82%E4%B8%8E%E4%B8%80%E4%B8%AA%E5%B8%82%E5%9C%BA%E9%9C%80%E8%A6%81%E5%87%86%E5%A4%87%E5%A4%9A%E5%B0%91%E8%B5%84%E9%87%91%EF%BC%9A%E4%B8%8D%E5%8F%AA%E6%98%AF%E5%85%A5%E5%9C%BA%E9%97%A8%E6%A7%9B%E7%9A%84%E9%97%AE%E9%A2%98"><span class="nav-number">7.2.</span> <span class="nav-text">参与一个市场需要准备多少资金：不只是入场门槛的问题</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%88%91%E7%9C%BC%E4%B8%AD%E7%9A%84A%E8%82%A1%E5%B8%82%E5%9C%BA%EF%BC%9A%E5%BA%84%E5%AE%B6%E9%80%BB%E8%BE%91%E4%B8%8E%E5%AE%9E%E6%88%98%E8%A6%81%E7%82%B9"><span class="nav-number">7.3.</span> <span class="nav-text">我眼中的A股市场：庄家逻辑与实战要点</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9%E9%9D%A0%E8%B0%B1%E7%9A%84%E5%A4%96%E6%B1%87%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0%EF%BC%9A%E7%9B%91%E7%AE%A1%E9%82%A3%E4%BA%9B%E4%BA%8B%E4%BD%A0%E5%BF%85%E9%A1%BB%E6%90%9E%E6%B8%85%E6%A5%9A"><span class="nav-number">7.4.</span> <span class="nav-text">如何选择靠谱的外汇交易平台：监管那些事你必须搞清楚</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%A4%A7%E9%83%A8%E5%88%86%E5%A4%96%E6%B1%87%E4%BA%A4%E6%98%93%E8%80%85%E4%BA%8F%E9%92%B1%EF%BC%9A%E4%B8%8D%E6%98%AF%E8%BF%90%E6%B0%94%EF%BC%8C%E6%98%AF%E7%BB%93%E6%9E%84%E6%80%A7%E9%97%AE%E9%A2%98"><span class="nav-number">7.5.</span> <span class="nav-text">为什么大部分外汇交易者亏钱：不是运气，是结构性问题</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9B%B6%E4%BD%A3%E9%87%91%E5%88%B8%E5%95%86%E9%9D%A0%E4%BB%80%E4%B9%88%E8%B5%9A%E9%92%B1%EF%BC%9A%E6%94%AF%E4%BB%98%E8%AE%A2%E5%8D%95%E6%B5%81%E6%9C%BA%E5%88%B6%E5%AE%8C%E6%95%B4%E6%8B%86%E8%A7%A3"><span class="nav-number">7.6.</span> <span class="nav-text">零佣金券商靠什么赚钱：支付订单流机制完整拆解</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%95%E5%AD%90"><span class="nav-number">1.</span> <span class="nav-text">引子</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%81%9A%E5%B8%82%E5%95%86%E6%A8%A1%E5%BC%8F%EF%BC%9A%E5%B9%B3%E5%8F%B0%E7%AB%99%E5%9C%A8%E4%BD%A0%E7%9A%84%E5%AF%B9%E9%9D%A2"><span class="nav-number">2.</span> <span class="nav-text">做市商模式：平台站在你的对面</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#ECN-STP-%E6%A8%A1%E5%BC%8F%EF%BC%9A%E5%B9%B3%E5%8F%B0%E5%8F%AA%E6%98%AF%E4%B8%80%E4%B8%AA%E9%80%9A%E9%81%93"><span class="nav-number">3.</span> <span class="nav-text">ECN&#x2F;STP 模式：平台只是一个通道</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%A6%82%E4%BD%95%E5%88%A4%E6%96%AD%E4%BD%A0%E7%9A%84%E5%B9%B3%E5%8F%B0%E6%98%AF%E5%93%AA%E7%A7%8D%E6%A8%A1%E5%BC%8F"><span class="nav-number">4.</span> <span class="nav-text">如何判断你的平台是哪种模式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%A4%E7%A7%8D%E6%A8%A1%E5%BC%8F%E9%83%BD%E5%8F%AF%E4%BB%A5%E7%94%A8%EF%BC%8C%E5%85%B3%E9%94%AE%E6%98%AF%E4%BA%86%E8%A7%A3%E8%A7%84%E5%88%99"><span class="nav-number">5.</span> <span class="nav-text">两种模式都可以用，关键是了解规则</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">6.</span> <span class="nav-text">总结</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -181,18 +181,18 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-count">1399</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-count">4</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-count">56</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -255,7 +255,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -274,14 +274,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>5.6k</span>
+      <span>4.3k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>5 分钟</span>
+      <span>4 分钟</span>
     </span>
 </div>
 
@@ -407,20 +407,6 @@
 </li>
 </ul>
 <p>免责声明：本文内容仅供学习交流，不构成任何投资建议。交易有风险，入市需谨慎。</p>
-<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
-<p>配套免费工具</p>
-<h3 id="K线模拟复盘训练"><a href="#K线模拟复盘训练" class="headerlink" title="K线模拟复盘训练"></a>K线模拟复盘训练</h3><p>用历史行情逐根K线推演，练到你能在没有后视镜的情况下做决策</p>
-<p>打开就能用，不用注册也不用付费</p>
-<p>推荐课程</p>
-<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
-<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="A股有什么特别之处：外汇-期货交易者需要知道的3点"><a href="#A股有什么特别之处：外汇-期货交易者需要知道的3点" class="headerlink" title="A股有什么特别之处：外汇&#x2F;期货交易者需要知道的3点"></a>A股有什么特别之处：外汇&#x2F;期货交易者需要知道的3点</h3><p>做外汇或期货的人，偶尔会想进A股试试水。毕竟都是金融市场，图表看起来大差不差，交易逻辑应该相通，对吗？错得很彻底。A股有三个底层规则，是外汇期货市场里根本不存在的东西，这三个规则会让你的交易习惯直接失效，让你以为对的判断变成亏钱的操作。进去之前，这三点必须搞清楚。 引子：你的交易经验可能帮了倒忙 有一类交易者，进A股之后亏得特别惨，不是新手，恰恰是做外汇或期货有了一定经验的人。</p>
-<h3 id="参与一个市场需要准备多少资金：不只是入场门槛的问题"><a href="#参与一个市场需要准备多少资金：不只是入场门槛的问题" class="headerlink" title="参与一个市场需要准备多少资金：不只是入场门槛的问题"></a>参与一个市场需要准备多少资金：不只是入场门槛的问题</h3><p>很多人问我同一个问题：我有1万块，能做外汇吗？ 这个问题本身就问错了。 引子 能做，和应该做，是两件完全不同的事。 有1万块能做外汇吗？技术上当然能。很多平台开户只需要100美金，甚至更低。这不是问题的核心。 问题的核心是：你用1万块做外汇，大概率亏完。不是因为你技术不行，而是因为这个资金量从根本上就没有给你容错的空间。 资金不只是进场门票。资金是你参与这场博弈的生</p>
-<h3 id="我眼中的A股市场：庄家逻辑与实战要点"><a href="#我眼中的A股市场：庄家逻辑与实战要点" class="headerlink" title="我眼中的A股市场：庄家逻辑与实战要点"></a>我眼中的A股市场：庄家逻辑与实战要点</h3><p>做了这么多年外汇和期货，我曾经很看不上A股。后来我进去做了一段时间，才真正明白，不是A股低级，是我不懂它的规则。 引子 有个学员跟我聊过一件事，他做外汇做了三年，系统稳了，开始盈利了，然后他说想顺便把A股也做了，逻辑很简单：两个市场都是价格波动，都能用技术分析，应该差不多。 然后他用自己的外汇那套做A股，做了半年，亏了将近三十万。 他来找我复盘，问我哪里出问题了。</p>
-<h3 id="如何选择靠谱的外汇交易平台：监管那些事你必须搞清楚"><a href="#如何选择靠谱的外汇交易平台：监管那些事你必须搞清楚" class="headerlink" title="如何选择靠谱的外汇交易平台：监管那些事你必须搞清楚"></a>如何选择靠谱的外汇交易平台：监管那些事你必须搞清楚</h3><p>很多人在外汇市场亏钱，不是因为技术差，而是一开始就选错了平台。这个错误本身不会让你输掉一笔交易，它会让你在系统层面上就输掉了，你的钱可能出不来，你的订单可能被操控，你投诉无门。 引子 我认识一个交易者，在某个平台做了将近两年。技术不算差，胜率有，系统也搭出来了。 但有一天他突然发现出金申请被一直挂起，客服起初说系统维护，然后说合规审核，再然后，没有再然后了。网</p>
-<h3 id="为什么大部分外汇交易者亏钱：不是运气，是结构性问题"><a href="#为什么大部分外汇交易者亏钱：不是运气，是结构性问题" class="headerlink" title="为什么大部分外汇交易者亏钱：不是运气，是结构性问题"></a>为什么大部分外汇交易者亏钱：不是运气，是结构性问题</h3><p>外汇经纪商每个季度都会公布一个数字，70%到80%的零售客户亏损。这个数字已经稳定存在超过十年，从没有因为市场教育越来越好而明显下降。它不是意外，是系统设计的结果。 引子 我第一次看到这个数字是在一家欧洲受监管经纪商的网页底部。按照欧盟的监管要求，所有提供差价合约（CFD）产品的经纪商，必须在显眼位置披露客户亏损比例。数字是78%。 我当时的反应是：这是一个巧合吗？</p>
-<h3 id="零佣金券商靠什么赚钱：支付订单流机制完整拆解"><a href="#零佣金券商靠什么赚钱：支付订单流机制完整拆解" class="headerlink" title="零佣金券商靠什么赚钱：支付订单流机制完整拆解"></a>零佣金券商靠什么赚钱：支付订单流机制完整拆解</h3><p>券商把佣金降到零，收入并没有消失，只是从账单上挪到了成交价里面。理解「支付订单流」这个机制，你才能算清楚自己真实付了多少钱，以及这种付费形式对你的交易方式到底是有利还是不利。文章拆解这个机制的完整链条，以及不同交易频率下的实际影响。</p>
-<p>配套免费工具</p>
-<p>K线模拟复盘训练</p>
 
     </div>
 
@@ -431,9 +417,9 @@
     <footer class="post-footer">
           <div class="post-tags">
               <a href="/tags/%E4%BA%A4%E6%98%93/" rel="tag"># 交易</a>
+              <a href="/tags/K%E7%BA%BF/" rel="tag"># K线</a>
               <a href="/tags/%E6%AD%A2%E6%8D%9F/" rel="tag"># 止损</a>
               <a href="/tags/%E5%9B%BE%E8%A1%A8%E5%BD%A2%E6%80%81/" rel="tag"># 图表形态</a>
-              <a href="/tags/K%E7%BA%BF/" rel="tag"># K线</a>
           </div>
 
         
@@ -478,13 +464,13 @@
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">7.8m</span>
+    <span title="站点总字数">6m</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">118:05</span>
+    <span title="站点阅读时长">91:09</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动

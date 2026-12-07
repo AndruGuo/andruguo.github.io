@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
     <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;strategy-decay-early-signals&#x2F;   一、四个提前信号一览  二、信号一：早期浮盈衰减，最硬的一个  三、信号二：信号触发频率漂移  四、信号三：持仓时间缩短  五、信号四：成交质量恶化  六、和事后判定那套判据的分工  七、怎么把四个信号做成日常监控  写在最后   判断一套策略是不是开">
 <meta property="og:type" content="article">
@@ -28,7 +28,7 @@
 <meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;strategy-decay-early-signals&#x2F;   一、四个提前信号一览  二、信号一：早期浮盈衰减，最硬的一个  三、信号二：信号触发频率漂移  四、信号三：持仓时间缩短  五、信号四：成交质量恶化  六、和事后判定那套判据的分工  七、怎么把四个信号做成日常监控  写在最后   判断一套策略是不是开">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-09-12T04:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-06T23:55:07.879Z">
+<meta property="article:modified_time" content="2026-12-07T13:12:49.672Z">
 <meta property="article:author" content="Andru">
 <meta property="article:tag" content="交易">
 <meta property="article:tag" content="仓位管理">
@@ -168,7 +168,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%9B%9B%E4%B8%AA%E6%8F%90%E5%89%8D%E4%BF%A1%E5%8F%B7%E4%B8%80%E8%A7%88"><span class="nav-number">1.</span> <span class="nav-text">一、四个提前信号一览</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%BF%A1%E5%8F%B7%E4%B8%80%EF%BC%9A%E6%97%A9%E6%9C%9F%E6%B5%AE%E7%9B%88%E8%A1%B0%E5%87%8F%EF%BC%8C%E6%9C%80%E7%A1%AC%E7%9A%84%E4%B8%80%E4%B8%AA"><span class="nav-number">2.</span> <span class="nav-text">二、信号一：早期浮盈衰减，最硬的一个</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E4%BF%A1%E5%8F%B7%E4%BA%8C%EF%BC%9A%E4%BF%A1%E5%8F%B7%E8%A7%A6%E5%8F%91%E9%A2%91%E7%8E%87%E6%BC%82%E7%A7%BB"><span class="nav-number">3.</span> <span class="nav-text">三、信号二：信号触发频率漂移</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%BF%A1%E5%8F%B7%E4%B8%89%EF%BC%9A%E6%8C%81%E4%BB%93%E6%97%B6%E9%97%B4%E7%BC%A9%E7%9F%AD"><span class="nav-number">4.</span> <span class="nav-text">四、信号三：持仓时间缩短</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E4%BF%A1%E5%8F%B7%E5%9B%9B%EF%BC%9A%E6%88%90%E4%BA%A4%E8%B4%A8%E9%87%8F%E6%81%B6%E5%8C%96"><span class="nav-number">5.</span> <span class="nav-text">五、信号四：成交质量恶化</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%92%8C%E4%BA%8B%E5%90%8E%E5%88%A4%E5%AE%9A%E9%82%A3%E5%A5%97%E5%88%A4%E6%8D%AE%E7%9A%84%E5%88%86%E5%B7%A5"><span class="nav-number">6.</span> <span class="nav-text">六、和事后判定那套判据的分工</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E6%80%8E%E4%B9%88%E6%8A%8A%E5%9B%9B%E4%B8%AA%E4%BF%A1%E5%8F%B7%E5%81%9A%E6%88%90%E6%97%A5%E5%B8%B8%E7%9B%91%E6%8E%A7"><span class="nav-number">7.</span> <span class="nav-text">七、怎么把四个信号做成日常监控</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">8.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E8%A7%84%E5%88%99%E5%8D%A1%E7%89%87"><span class="nav-number">8.1.</span> <span class="nav-text">交易规则卡片</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%E6%97%A5%E8%AE%B0"><span class="nav-number">8.2.</span> <span class="nav-text">交易复盘日记</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">8.3.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">9.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8C%E4%B8%80%E4%B8%AA%E4%BF%A1%E5%8F%B7%E7%9A%84%E5%8E%86%E5%8F%B2%E8%83%9C%E7%8E%87%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%83%BD%E7%9B%B4%E6%8E%A5%E7%94%A8%EF%BC%9A%E6%AF%8F%E6%A1%B6-20-%E7%AC%94%E5%8F%AA%E5%A4%9F%E5%8F%91%E7%8E%B0-35-8-%E4%B8%AA%E7%99%BE%E5%88%86%E7%82%B9%E7%9A%84%E5%B7%AE%E8%B7%9D"><span class="nav-number">9.1.</span> <span class="nav-text">同一个信号的历史胜率为什么不能直接用：每桶 20 笔只够发现 35.8 个百分点的差距</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F%E5%8E%8B%E5%8A%9B%E6%B5%8B%E8%AF%95%E6%80%8E%E4%B9%88%E5%81%9A%EF%BC%9A%E5%85%AD%E4%B8%AA%E5%9C%BA%E6%99%AF%E5%90%84%E4%BB%A3%E4%B8%80%E6%AC%A1%EF%BC%8C%E4%B8%A4%E4%B8%AA%E5%9C%BA%E6%99%AF%E5%8F%A0%E5%8A%A0%E5%B0%B1%E6%8A%8A-0-2R-%E6%89%93%E6%88%90%E8%B4%9F%E6%95%B0"><span class="nav-number">9.2.</span> <span class="nav-text">交易系统压力测试怎么做：六个场景各代一次，两个场景叠加就把 0.2R 打成负数</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E5%B9%B4%E6%8D%A2%E4%BA%86%E4%BA%94%E5%A5%97%E6%96%B9%E6%B3%95%EF%BC%9A%E5%85%88%E7%AE%97%E6%A0%B7%E6%9C%AC%E8%B4%A6%EF%BC%8C%E6%AF%8F%E6%8D%A2%E4%B8%80%E6%AC%A1%E5%B0%B1%E6%8A%8A-208-%E7%AC%94%E6%B8%85%E9%9B%B6%E9%87%8D%E6%9D%A5"><span class="nav-number">9.3.</span> <span class="nav-text">三年换了五套方法：先算样本账，每换一次就把 208 笔清零重来</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E7%9C%9F%E5%A4%B1%E6%95%88%E4%BA%86%E8%BF%98%E6%98%AF%E6%AD%A3%E5%B8%B8%E8%BF%9E%E4%BA%8F%E6%9C%9F%EF%BC%9A%E4%BA%94%E6%9D%A1%E5%88%A4%E6%8D%AE%E5%8A%A0%E4%B8%80%E5%BC%A0%E6%A6%82%E7%8E%87%E8%A1%A8"><span class="nav-number">9.4.</span> <span class="nav-text">方法真失效了还是正常连亏期：五条判据加一张概率表</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E7%AD%96%E7%95%A5%E5%9B%9E%E6%B5%8B%E6%80%8E%E4%B9%88%E5%81%9A%EF%BC%9A%E6%95%A3%E6%88%B7-5-%E6%AD%A5%E6%89%8B%E5%B7%A5%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%9B%9E%E6%B5%8B%E6%B5%81%E7%A8%8B%EF%BC%88%E9%98%B2%E8%BF%87%E6%8B%9F%E5%90%88%EF%BC%89"><span class="nav-number">9.5.</span> <span class="nav-text">交易策略回测怎么做：散户 5 步手工与软件回测流程（防过拟合）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E4%B8%AA%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F%E9%9C%80%E8%A6%81%E5%9B%9E%E6%B5%8B%E5%A4%9A%E5%B0%91%E7%AC%94%E6%89%8D%E7%AE%97%E6%9C%89%E6%95%88%EF%BC%9A%E5%85%AC%E5%BC%8F-n-%E2%89%A5-1-96%CF%83-E-%C2%B2%EF%BC%8C%E9%99%84%E5%9B%9B%E6%A1%A3%E6%9C%9F%E6%9C%9B%E5%80%BC%E5%AF%B9%E7%85%A7%E8%A1%A8"><span class="nav-number">9.6.</span> <span class="nav-text">一个交易系统需要回测多少笔才算有效：公式 n ≥ (1.96σ&#x2F;E)²，附四档期望值对照表</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%9B%9B%E4%B8%AA%E6%8F%90%E5%89%8D%E4%BF%A1%E5%8F%B7%E4%B8%80%E8%A7%88"><span class="nav-number">1.</span> <span class="nav-text">一、四个提前信号一览</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%BF%A1%E5%8F%B7%E4%B8%80%EF%BC%9A%E6%97%A9%E6%9C%9F%E6%B5%AE%E7%9B%88%E8%A1%B0%E5%87%8F%EF%BC%8C%E6%9C%80%E7%A1%AC%E7%9A%84%E4%B8%80%E4%B8%AA"><span class="nav-number">2.</span> <span class="nav-text">二、信号一：早期浮盈衰减，最硬的一个</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E4%BF%A1%E5%8F%B7%E4%BA%8C%EF%BC%9A%E4%BF%A1%E5%8F%B7%E8%A7%A6%E5%8F%91%E9%A2%91%E7%8E%87%E6%BC%82%E7%A7%BB"><span class="nav-number">3.</span> <span class="nav-text">三、信号二：信号触发频率漂移</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%BF%A1%E5%8F%B7%E4%B8%89%EF%BC%9A%E6%8C%81%E4%BB%93%E6%97%B6%E9%97%B4%E7%BC%A9%E7%9F%AD"><span class="nav-number">4.</span> <span class="nav-text">四、信号三：持仓时间缩短</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E4%BF%A1%E5%8F%B7%E5%9B%9B%EF%BC%9A%E6%88%90%E4%BA%A4%E8%B4%A8%E9%87%8F%E6%81%B6%E5%8C%96"><span class="nav-number">5.</span> <span class="nav-text">五、信号四：成交质量恶化</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%92%8C%E4%BA%8B%E5%90%8E%E5%88%A4%E5%AE%9A%E9%82%A3%E5%A5%97%E5%88%A4%E6%8D%AE%E7%9A%84%E5%88%86%E5%B7%A5"><span class="nav-number">6.</span> <span class="nav-text">六、和事后判定那套判据的分工</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E6%80%8E%E4%B9%88%E6%8A%8A%E5%9B%9B%E4%B8%AA%E4%BF%A1%E5%8F%B7%E5%81%9A%E6%88%90%E6%97%A5%E5%B8%B8%E7%9B%91%E6%8E%A7"><span class="nav-number">7.</span> <span class="nav-text">七、怎么把四个信号做成日常监控</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">8.</span> <span class="nav-text">写在最后</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -181,18 +181,18 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-count">1399</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-count">4</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-count">56</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -255,7 +255,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -274,14 +274,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>4.2k</span>
+      <span>2.8k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>4 分钟</span>
+      <span>3 分钟</span>
     </span>
 </div>
 
@@ -351,23 +351,6 @@
 <p>四个提前信号的价值就在于给这个连续过程装上刻度。早期 MFE 掉到历史的七成、信号频率掉到六成，这些是能写下来的事实，而「最近感觉不太对」不是。</p>
 <p>更实际的一点是：这四个量里有三个（频率、持仓时间、滑点）根本不需要额外统计，你的交易记录里本来就有。 缺的只是把它们算成比值，和一个写在纸上的基线。这件事一个下午能做完，之后每周十分钟。</p>
 <p>本文内容仅供教育和参考用途，不构成任何投资建议。文中阈值为可执行起点，需以自己不少于 100 笔的历史数据建立基线。交易有风险，入市须谨慎。</p>
-<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
-<p>配套免费工具</p>
-<h3 id="交易规则卡片"><a href="#交易规则卡片" class="headerlink" title="交易规则卡片"></a>交易规则卡片</h3><p>把你的进场、止损、出场规则写成卡片，下单前过一遍，防止临盘改主意</p>
-<p>打开就能用，不用注册也不用付费</p>
-<p>配套复盘工具</p>
-<h3 id="交易复盘日记"><a href="#交易复盘日记" class="headerlink" title="交易复盘日记"></a>交易复盘日记</h3><p>道理看懂了，手还是不听话。把每一笔的理由和情绪记下来，一周之后你自己就能看出问题出在哪。</p>
-<p>免费注册即可开始记录</p>
-<p>推荐课程</p>
-<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
-<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="同一个信号的历史胜率为什么不能直接用：每桶-20-笔只够发现-35-8-个百分点的差距"><a href="#同一个信号的历史胜率为什么不能直接用：每桶-20-笔只够发现-35-8-个百分点的差距" class="headerlink" title="同一个信号的历史胜率为什么不能直接用：每桶 20 笔只够发现 35.8 个百分点的差距"></a>同一个信号的历史胜率为什么不能直接用：每桶 20 笔只够发现 35.8 个百分点的差距</h3><p>把一个信号按市场环境分桶统计胜率，是用好交易记录的正确方向，但切完之后每桶只剩几十笔，这几十笔算出来的胜率精度差到几乎不能用。文章用二项分布的置信区间和双样本比例检验给出三张对照表，并证伪一条流传很广的门槛：每桶 20 笔根本不够，它只够发现胜率掉到 14% 以下的桶，而那种桶不用统计也知道它差。真正的结论是样本量决定了你只能回答什么问题，所以分桶统计的正确用法是做否决而不是做选择，文末给出四条可以直接在自己记录上执行的判据。</p>
-<h3 id="交易系统压力测试怎么做：六个场景各代一次，两个场景叠加就把-0-2R-打成负数"><a href="#交易系统压力测试怎么做：六个场景各代一次，两个场景叠加就把-0-2R-打成负数" class="headerlink" title="交易系统压力测试怎么做：六个场景各代一次，两个场景叠加就把 0.2R 打成负数"></a>交易系统压力测试怎么做：六个场景各代一次，两个场景叠加就把 0.2R 打成负数</h3><p>压力测试不是把回测再跑一遍，是把六个具体的坏条件分别代进去看期望值剩多少。基准系统胜率 40%、盈亏比 1:2、每笔期望 0.2R，胜率下调 5 个百分点后只剩 0.05R，盈亏比掉 25% 就归零，滑点每笔多吃 0.1R 只剩 0.1R，而胜率下调加滑点两个场景同时发生就变成 −0.05R。这篇给六个场景的代入算法、及格线和不通过时的改法。</p>
-<h3 id="三年换了五套方法：先算样本账，每换一次就把-208-笔清零重来"><a href="#三年换了五套方法：先算样本账，每换一次就把-208-笔清零重来" class="headerlink" title="三年换了五套方法：先算样本账，每换一次就把 208 笔清零重来"></a>三年换了五套方法：先算样本账，每换一次就把 208 笔清零重来</h3><p>三年还在换指标换方法，问题通常不在方法上，在于没有任何一套方法跑够过样本。换系统真正的代价不是学习时间，是统计样本归零：期望值 0.2R 的系统需要约 208 笔才能确认有效，三年里换五次方法，平均每套只跑 40 笔左右，t 值不到 0.9，五套系统全部处于「无法判断」的状态。这篇给出样本成本核算表和四条判据，区分问题出在方法还是出在诊断能力。</p>
-<h3 id="方法真失效了还是正常连亏期：五条判据加一张概率表"><a href="#方法真失效了还是正常连亏期：五条判据加一张概率表" class="headerlink" title="方法真失效了还是正常连亏期：五条判据加一张概率表"></a>方法真失效了还是正常连亏期：五条判据加一张概率表</h3><p>连亏到第几笔该怀疑系统，这个问题有数学答案。胜率 40% 的系统在 100 笔交易里出现一次 6 连亏的概率高达 87.3%，出现 13 连亏的概率才降到 5% 以下。这篇给出五条可计算的判据：当前回撤对比历史最大回撤、连亏笔数对比理论概率、市场环境是否切换、执行率有没有同步下降、单笔盈亏分布有没有变形，并给出停用系统的判定规则。</p>
-<h3 id="交易策略回测怎么做：散户-5-步手工与软件回测流程（防过拟合）"><a href="#交易策略回测怎么做：散户-5-步手工与软件回测流程（防过拟合）" class="headerlink" title="交易策略回测怎么做：散户 5 步手工与软件回测流程（防过拟合）"></a>交易策略回测怎么做：散户 5 步手工与软件回测流程（防过拟合）</h3><p>回测的核心价值不是调出一条完美的过去曲线，而是在真金白银亏钱前证伪逻辑漏洞、摸清最大回撤与连亏底线。本文提供散户可直接落地的 5 步标准回测法（数据准备、无歧义规则卡、手工盲读回放、大样本自动化与 70&#x2F;30 样本外验证）、3 类工具选型、5 大核心指标与防过拟合防火墙。</p>
-<h3 id="一个交易系统需要回测多少笔才算有效：公式-n-≥-1-96σ-E-²，附四档期望值对照表"><a href="#一个交易系统需要回测多少笔才算有效：公式-n-≥-1-96σ-E-²，附四档期望值对照表" class="headerlink" title="一个交易系统需要回测多少笔才算有效：公式 n ≥ (1.96σ&#x2F;E)²，附四档期望值对照表"></a>一个交易系统需要回测多少笔才算有效：公式 n ≥ (1.96σ&#x2F;E)²，附四档期望值对照表</h3><p>回测五十笔就下结论是自欺，一百笔也远远不够。所需样本量有一个可以直接算的公式，它只依赖两个数：单笔期望值和单笔标准差。这篇给出公式的来源、标准差怎么算、以及期望值 0.1R 到 0.5R 四档下所需笔数的完整对照表。核心结论是平方关系：期望值降一半，样本量需求变四倍。文末给出样本量之外必须同时满足的四个条件。</p>
-<p>配套免费工具</p>
-<p>交易规则卡片</p>
 
     </div>
 
@@ -387,13 +370,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/%E4%BA%A4%E6%98%93/20260912-trading-mentorship-group-daily/" rel="prev" title="+222.47% 回报率的分母陷阱：三类收益口径换算与「利好不涨」宏观判据">
-                  <i class="fa fa-angle-left"></i> +222.47% 回报率的分母陷阱：三类收益口径换算与「利好不涨」宏观判据
+                <a href="/%E4%BA%A4%E6%98%93/20260912-student-500u-capital-allocation-case/" rel="prev" title="小资金 4% 风险隔舱与滚仓口径拆解：为什么单笔 50 倍绝不能押上全部本金">
+                  <i class="fa fa-angle-left"></i> 小资金 4% 风险隔舱与滚仓口径拆解：为什么单笔 50 倍绝不能押上全部本金
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/%E4%BA%A4%E6%98%93/20260912-trading-made-my-temper-worse/" rel="next" title="做交易之后脾气变差了：四个可观测的外溢信号，三道不靠自控的隔离闸">
-                  做交易之后脾气变差了：四个可观测的外溢信号，三道不靠自控的隔离闸 <i class="fa fa-angle-right"></i>
+                <a href="/%E4%BA%A4%E6%98%93/20260912-single-to-multi-strategy/" rel="next" title="多策略交易怎么分配资金：相关性与仓位配比的波动率实测">
+                  多策略交易怎么分配资金：相关性与仓位配比的波动率实测 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -425,13 +408,13 @@
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">7.8m</span>
+    <span title="站点总字数">6m</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">118:05</span>
+    <span title="站点阅读时长">91:09</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动

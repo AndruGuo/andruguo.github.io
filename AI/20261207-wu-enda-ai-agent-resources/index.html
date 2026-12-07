@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="本文整理的是一套 AI Agent 学习资源：四门课加一个实战项目。所有官网链接均为 2026-12-07 核实可打开的地址；费用与时长以官网当时说明为准，报名前请再确认一次。  一句话路线吴恩达建框架 → 李宏毅补概念 → Hugging Face 动手做 → crewAI 学多 Agent 协作 → 码上飞跑一个真实生意闭环。 1. 吴恩达《Agentic AI》：先建框架 讲什么：Agen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="吴恩达 AI Agent 学习资源库：四门课 + 一个实战项目，从入门到跑通 Business Agent">
+<meta property="og:url" content="https://andru.work/AI/20261207-wu-enda-ai-agent-resources/index.html">
+<meta property="og:site_name" content="AndruBlog">
+<meta property="og:description" content="本文整理的是一套 AI Agent 学习资源：四门课加一个实战项目。所有官网链接均为 2026-12-07 核实可打开的地址；费用与时长以官网当时说明为准，报名前请再确认一次。  一句话路线吴恩达建框架 → 李宏毅补概念 → Hugging Face 动手做 → crewAI 学多 Agent 协作 → 码上飞跑一个真实生意闭环。 1. 吴恩达《Agentic AI》：先建框架 讲什么：Agen">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-07T00:10:00.000Z">
+<meta property="article:modified_time" content="2026-12-07T13:12:49.685Z">
+<meta property="article:author" content="Andru">
+<meta property="article:tag" content="AI Agent">
+<meta property="article:tag" content="DeepLearning.AI">
+<meta property="article:tag" content="Hugging Face">
+<meta property="article:tag" content="crewAI">
+<meta property="article:tag" content="吴恩达">
+<meta property="article:tag" content="李宏毅">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://andru.work/AI/20261207-wu-enda-ai-agent-resources/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://andru.work/AI/20261207-wu-enda-ai-agent-resources/","path":"AI/20261207-wu-enda-ai-agent-resources/","title":"吴恩达 AI Agent 学习资源库：四门课 + 一个实战项目，从入门到跑通 Business Agent"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>吴恩达 AI Agent 学习资源库：四门课 + 一个实战项目，从入门到跑通 Business Agent | AndruBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<script>
+(function(){
+  function b2t(){
+    var b=document.querySelector('.back-to-top');
+    if(b) b.classList.toggle('back-to-top-on', (window.scrollY||document.documentElement.scrollTop)>150);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(b2t); }, {passive:true});
+  window.addEventListener('DOMContentLoaded', b2t);
+})();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AndruBlog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录、分享、交流</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E5%8F%A5%E8%AF%9D%E8%B7%AF%E7%BA%BF"><span class="nav-number">1.</span> <span class="nav-text">一句话路线</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E5%90%B4%E6%81%A9%E8%BE%BE%E3%80%8AAgentic-AI%E3%80%8B%EF%BC%9A%E5%85%88%E5%BB%BA%E6%A1%86%E6%9E%B6"><span class="nav-number">2.</span> <span class="nav-text">1. 吴恩达《Agentic AI》：先建框架</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E6%9D%8E%E5%AE%8F%E6%AF%85%E3%80%8A%E7%94%9F%E6%88%90%E5%BC%8F-AI-%E6%97%B6%E4%BB%A3%E4%B8%8B%E7%9A%84%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0-2025%E3%80%8B%EF%BC%9A%E8%A1%A5%E6%A6%82%E5%BF%B5"><span class="nav-number">3.</span> <span class="nav-text">2. 李宏毅《生成式 AI 时代下的机器学习 2025》：补概念</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-Hugging-Face%E3%80%8AAgents-Course%E3%80%8B%EF%BC%9A%E5%8A%A8%E6%89%8B%E5%81%9A"><span class="nav-number">4.</span> <span class="nav-text">3. Hugging Face《Agents Course》：动手做</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E3%80%8AMulti-AI-Agent-Systems-with-crewAI%E3%80%8B%EF%BC%9A%E5%AD%A6%E5%A4%9A-Agent-%E5%8D%8F%E4%BD%9C"><span class="nav-number">5.</span> <span class="nav-text">4. 《Multi AI Agent Systems with crewAI》：学多 Agent 协作</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5-%E5%AE%9E%E6%88%98%E9%A1%B9%E7%9B%AE%EF%BC%9A%E7%94%A8%E7%A0%81%E4%B8%8A%E9%A3%9E%E6%90%AD%E4%B8%80%E4%B8%AA%E4%B9%89%E4%B9%8C%E5%B0%8F%E5%95%86%E5%93%81%E5%BA%97"><span class="nav-number">6.</span> <span class="nav-text">5. 实战项目：用码上飞搭一个义乌小商品店</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AD%A6%E4%B9%A0%E9%A1%BA%E5%BA%8F%E5%BB%BA%E8%AE%AE"><span class="nav-number">7.</span> <span class="nav-text">学习顺序建议</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%A4%E5%8F%A5%E6%8F%90%E9%86%92"><span class="nav-number">8.</span> <span class="nav-text">两句提醒</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Andru</p>
+  <div class="site-description" itemprop="description"> 日拱一卒，功不唐捐 </div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1399</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">4</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">56</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/AI/20261207-wu-enda-ai-agent-resources/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="吴恩达 AI Agent 学习资源库：四门课 + 一个实战项目，从入门到跑通 Business Agent | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          吴恩达 AI Agent 学习资源库：四门课 + 一个实战项目，从入门到跑通 Business Agent
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-12-07 08:10:00 / 修改时间：21:12:49" itemprop="dateCreated datePublished" datetime="2026-12-07T08:10:00+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/AI/" itemprop="url" rel="index"><span itemprop="name">AI</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>2.1k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>本文整理的是一套 AI Agent 学习资源：四门课加一个实战项目。所有官网链接均为 2026-12-07 核实可打开的地址；费用与时长以官网当时说明为准，报名前请再确认一次。</p>
+</blockquote>
+<h2 id="一句话路线"><a href="#一句话路线" class="headerlink" title="一句话路线"></a>一句话路线</h2><p>吴恩达建框架 → 李宏毅补概念 → Hugging Face 动手做 → crewAI 学多 Agent 协作 → 码上飞跑一个真实生意闭环。</p>
+<h2 id="1-吴恩达《Agentic-AI》：先建框架"><a href="#1-吴恩达《Agentic-AI》：先建框架" class="headerlink" title="1. 吴恩达《Agentic AI》：先建框架"></a>1. 吴恩达《Agentic AI》：先建框架</h2><ul>
+<li>讲什么：Agent 的四种核心设计模式——反思（Reflection）、工具调用（Tool Use）、规划（Planning）、多 Agent 协作，外加评估与生产部署。</li>
+<li>适合谁：有 Python 中级水平、了解大模型和 API 的开发者；零基础直接啃会比较吃力。</li>
+<li>官网：<a target="_blank" rel="noopener" href="https://www.deeplearning.ai/courses/agentic-ai/">https://www.deeplearning.ai/courses/agentic-ai/</a></li>
+<li>费用注意：免费旁听只能看视频；实验、测验和结业证书需要 DeepLearning.AI Pro 会员（年付约 25 美元&#x2F;月，月付约 30 美元&#x2F;月）。不是全程免费，别被“免费学习”误导。</li>
+</ul>
+<h2 id="2-李宏毅《生成式-AI-时代下的机器学习-2025》：补概念"><a href="#2-李宏毅《生成式-AI-时代下的机器学习-2025》：补概念" class="headerlink" title="2. 李宏毅《生成式 AI 时代下的机器学习 2025》：补概念"></a>2. 李宏毅《生成式 AI 时代下的机器学习 2025》：补概念</h2><ul>
+<li>讲什么：从 Agent 的视角讲大模型背后的原理——Agent 如何观察、决策、行动，记忆、工具调用、规划的边界在哪；还有预训练、微调、RLHF、模型编辑与合并、推理模型、测试时扩展（Test-Time Scaling）。</li>
+<li>适合谁：中文学习者；课程是中文授课，擅长把复杂概念讲得生活化，适合理解 Agent 为什么需要工具、记忆和规划。</li>
+<li>官网（台大课程页）：<a target="_blank" rel="noopener" href="https://course.ntu.edu.tw/courses/114-2/26696">https://course.ntu.edu.tw/courses/114-2/26696</a></li>
+<li>费用注意：公开的录影、讲义、作业免费；作业批改和学分只属于台大在校生，旁听没有证书。需要先补《生成式人工智慧与机器学习导论》的背景（共十讲，每讲约两小时）。</li>
+</ul>
+<h2 id="3-Hugging-Face《Agents-Course》：动手做"><a href="#3-Hugging-Face《Agents-Course》：动手做" class="headerlink" title="3. Hugging Face《Agents Course》：动手做"></a>3. Hugging Face《Agents Course》：动手做</h2><ul>
+<li>讲什么：从概念走向动手构建 Agent。Unit 0 入门，Unit 1 讲 Agent 基础（工具、思考、行动、观察），Unit 2 讲三大框架 smolagents、LlamaIndex、LangGraph，Unit 3 做真实用例，Unit 4 是期末项目（在榜单上评测你的 Agent），另有微调、观测评估、游戏 Agent 三个 bonus 单元。</li>
+<li>适合谁：想从“看懂”走到“做出一个能跑的 Agent”的人。</li>
+<li>官网：<a target="_blank" rel="noopener" href="https://huggingface.co/learn/agents-course">https://huggingface.co/learn/agents-course</a></li>
+<li>费用与节奏：免费，认证也免费、无截止时间；官方建议每周一章、每周约 3–4 小时，全程约 15–20 小时。前置要求是 Python 基础和大模型基础。</li>
+</ul>
+<h2 id="4-《Multi-AI-Agent-Systems-with-crewAI》：学多-Agent-协作"><a href="#4-《Multi-AI-Agent-Systems-with-crewAI》：学多-Agent-协作" class="headerlink" title="4. 《Multi AI Agent Systems with crewAI》：学多 Agent 协作"></a>4. 《Multi AI Agent Systems with crewAI》：学多 Agent 协作</h2><ul>
+<li>讲什么：进阶方向，角色分工、任务编排、复杂智能体系统设计。用开源框架 crewAI 做多 Agent 协作：给每个 Agent 设角色、目标和工具，让它们串联、并行或分层完成任务，覆盖简历定制、调研写作、客服、客户拓展、活动策划、财务分析 6 类业务流程。</li>
+<li>适合谁：已经跑通过单个 Agent，想做“一个 Agent 团队”的人。</li>
+<li>官网：<a target="_blank" rel="noopener" href="https://www.deeplearning.ai/courses/multi-ai-agent-systems-with-crewai/">https://www.deeplearning.ai/courses/multi-ai-agent-systems-with-crewai/</a></li>
+<li>讲师：João Moura，crewAI 创始人兼 CEO；课程 2024-05-15 发布，共 19 课。</li>
+</ul>
+<h2 id="5-实战项目：用码上飞搭一个义乌小商品店"><a href="#5-实战项目：用码上飞搭一个义乌小商品店" class="headerlink" title="5. 实战项目：用码上飞搭一个义乌小商品店"></a>5. 实战项目：用码上飞搭一个义乌小商品店</h2><ul>
+<li>做什么：用码上飞搭一个义乌小商品店——有真实货源、履约和客服流程。跑通后，对“Business Agent 怎么工作”会有具体感受：不只是聊天框里的 Agent，而是接单、库存、支付、售后一整条经营链路。</li>
+<li>为什么选义乌：义乌是中国最典型的源头供给市场，大量小商品商家有真实生意，却大多没有 IT 团队；码上飞 2026 年上半年开始把义乌搬到 AI 上，做的正是“商家生意 AI 化”：业务结构化、全流程 AI 化、再给应用装上 Agent 可调用的接口（AFI）。</li>
+<li>官网：<a target="_blank" rel="noopener" href="https://codeflying.net/">https://codeflying.net</a></li>
+<li>注意：官网是“说中文，做应用”的 AI 生成应用平台（小程序、APP、H5、鸿蒙元服务）；“义乌小商品店”是一个练手场景，不必照搬某个现成模板，关键是自己跑通选品、上下单、履约、客服这个闭环。</li>
+</ul>
+<h2 id="学习顺序建议"><a href="#学习顺序建议" class="headerlink" title="学习顺序建议"></a>学习顺序建议</h2><ol>
+<li>吴恩达《Agentic AI》建框架：先知道 Agent 由哪些模式组成。</li>
+<li>李宏毅补概念：搞懂大模型为什么能当 Agent，以及它的能力边界。</li>
+<li>Hugging Face 动手做：用 smolagents 或 LangGraph 做出第一个能调用工具的 Agent。</li>
+<li>crewAI 学协作：把单 Agent 扩展成一个分工明确的 Agent 团队。</li>
+<li>码上飞做项目：把前面学的落到一个真实生意场景里，跑通才算学会。</li>
+</ol>
+<h2 id="两句提醒"><a href="#两句提醒" class="headerlink" title="两句提醒"></a>两句提醒</h2><ul>
+<li>别只收藏链接：四门课里真正免费到底的只有李宏毅和 Hugging Face 这两门；DeepLearning.AI 的两门免费旁听只能看视频，要实验和证书得付费。</li>
+<li>别只看课不做项目：Agent 是做出来的，不是看出来的；义乌小店这个练手场景的价值，在于逼你处理真实的货源、订单和客服，而不是再多看一门课。</li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/AI-Agent/" rel="tag"># AI Agent</a>
+              <a href="/tags/%E5%90%B4%E6%81%A9%E8%BE%BE/" rel="tag"># 吴恩达</a>
+              <a href="/tags/DeepLearning-AI/" rel="tag"># DeepLearning.AI</a>
+              <a href="/tags/crewAI/" rel="tag"># crewAI</a>
+              <a href="/tags/Hugging-Face/" rel="tag"># Hugging Face</a>
+              <a href="/tags/%E6%9D%8E%E5%AE%8F%E6%AF%85/" rel="tag"># 李宏毅</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/%E4%BA%A4%E6%98%93/2026120532/" rel="prev" title="扒透Bit浪浪4808张交割单，为什么Bit浪浪能从1000刀两年赚553万刀">
+                  <i class="fa fa-angle-left"></i> 扒透Bit浪浪4808张交割单，为什么Bit浪浪能从1000刀两年赚553万刀
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Andru</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">6m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">91:09</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

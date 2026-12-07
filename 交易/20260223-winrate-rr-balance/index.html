@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
     <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;winrate-rr-balance&#x2F;   保本胜率曲线与期望值对照表（纯数学真相）  跷跷板效应与「伪高胜率」黑天鹅陷阱  怎么避开「伪提升」，找到最适合自己的搭配区间？  交易系统正期望校准四步清单  常见问题  既然盈亏比越高期望越大，我直接每笔交易都设 1:5 止盈行不行？  高频做市商或极短线剥头皮策略胜">
 <meta property="og:type" content="article">
@@ -28,7 +28,7 @@
 <meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;winrate-rr-balance&#x2F;   保本胜率曲线与期望值对照表（纯数学真相）  跷跷板效应与「伪高胜率」黑天鹅陷阱  怎么避开「伪提升」，找到最适合自己的搭配区间？  交易系统正期望校准四步清单  常见问题  既然盈亏比越高期望越大，我直接每笔交易都设 1:5 止盈行不行？  高频做市商或极短线剥头皮策略胜">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-02-23T04:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-06T23:55:07.797Z">
+<meta property="article:modified_time" content="2026-12-07T13:12:49.580Z">
 <meta property="article:author" content="Andru">
 <meta property="article:tag" content="交易">
 <meta property="article:tag" content="回测">
@@ -168,7 +168,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BF%9D%E6%9C%AC%E8%83%9C%E7%8E%87%E6%9B%B2%E7%BA%BF%E4%B8%8E%E6%9C%9F%E6%9C%9B%E5%80%BC%E5%AF%B9%E7%85%A7%E8%A1%A8%EF%BC%88%E7%BA%AF%E6%95%B0%E5%AD%A6%E7%9C%9F%E7%9B%B8%EF%BC%89"><span class="nav-number">1.</span> <span class="nav-text">保本胜率曲线与期望值对照表（纯数学真相）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B7%B7%E8%B7%B7%E6%9D%BF%E6%95%88%E5%BA%94%E4%B8%8E%E3%80%8C%E4%BC%AA%E9%AB%98%E8%83%9C%E7%8E%87%E3%80%8D%E9%BB%91%E5%A4%A9%E9%B9%85%E9%99%B7%E9%98%B1"><span class="nav-number">2.</span> <span class="nav-text">跷跷板效应与「伪高胜率」黑天鹅陷阱</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%8E%E4%B9%88%E9%81%BF%E5%BC%80%E3%80%8C%E4%BC%AA%E6%8F%90%E5%8D%87%E3%80%8D%EF%BC%8C%E6%89%BE%E5%88%B0%E6%9C%80%E9%80%82%E5%90%88%E8%87%AA%E5%B7%B1%E7%9A%84%E6%90%AD%E9%85%8D%E5%8C%BA%E9%97%B4%EF%BC%9F"><span class="nav-number">3.</span> <span class="nav-text">怎么避开「伪提升」，找到最适合自己的搭配区间？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F%E6%AD%A3%E6%9C%9F%E6%9C%9B%E6%A0%A1%E5%87%86%E5%9B%9B%E6%AD%A5%E6%B8%85%E5%8D%95"><span class="nav-number">4.</span> <span class="nav-text">交易系统正期望校准四步清单</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="nav-number">5.</span> <span class="nav-text">常见问题</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%97%A2%E7%84%B6%E7%9B%88%E4%BA%8F%E6%AF%94%E8%B6%8A%E9%AB%98%E6%9C%9F%E6%9C%9B%E8%B6%8A%E5%A4%A7%EF%BC%8C%E6%88%91%E7%9B%B4%E6%8E%A5%E6%AF%8F%E7%AC%94%E4%BA%A4%E6%98%93%E9%83%BD%E8%AE%BE-1-5-%E6%AD%A2%E7%9B%88%E8%A1%8C%E4%B8%8D%E8%A1%8C%EF%BC%9F"><span class="nav-number">5.1.</span> <span class="nav-text">既然盈亏比越高期望越大，我直接每笔交易都设 1:5 止盈行不行？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%AB%98%E9%A2%91%E5%81%9A%E5%B8%82%E5%95%86%E6%88%96%E6%9E%81%E7%9F%AD%E7%BA%BF%E5%89%A5%E5%A4%B4%E7%9A%AE%E7%AD%96%E7%95%A5%E8%83%9C%E7%8E%87%E5%BE%88%E9%AB%98%E3%80%81%E7%9B%88%E4%BA%8F%E6%AF%94%E4%B8%8D%E5%88%B0-1-1%EF%BC%8C%E4%BB%96%E4%BB%AC%E6%80%8E%E4%B9%88%E8%B5%9A%E9%92%B1%EF%BC%9F"><span class="nav-number">5.2.</span> <span class="nav-text">高频做市商或极短线剥头皮策略胜率很高、盈亏比不到 1:1，他们怎么赚钱？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%8D%E7%9B%98%E7%BB%9F%E8%AE%A1%E7%9B%88%E4%BA%8F%E6%AF%94%E6%97%B6%EF%BC%8C%E5%BA%94%E8%AF%A5%E7%94%A8%E3%80%8C%E8%AE%A1%E5%88%92%E7%9B%88%E4%BA%8F%E6%AF%94%E3%80%8D%E8%BF%98%E6%98%AF%E3%80%8C%E5%AE%9E%E9%99%85%E6%88%90%E4%BA%A4%E7%9B%88%E4%BA%8F%E6%AF%94%E3%80%8D%EF%BC%9F"><span class="nav-number">5.3.</span> <span class="nav-text">复盘统计盈亏比时，应该用「计划盈亏比」还是「实际成交盈亏比」？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E8%A7%84%E5%88%99%E5%8D%A1%E7%89%87"><span class="nav-number">5.4.</span> <span class="nav-text">交易规则卡片</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%E6%97%A5%E8%AE%B0"><span class="nav-number">5.5.</span> <span class="nav-text">交易复盘日记</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">5.6.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">6.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%83%9C%E7%8E%87-40-%E7%AE%97%E4%B8%8D%E7%AE%97%E5%B7%AE%EF%BC%9A%E9%85%8D-1-2-%E7%9B%88%E4%BA%8F%E6%AF%94%E7%9A%84%E6%9C%9F%E6%9C%9B%E6%98%AF-0-2R%EF%BC%8C%E4%B8%80%E5%BC%A0%E7%9F%A9%E9%98%B5%E7%9B%B4%E6%8E%A5%E6%9F%A5"><span class="nav-number">6.1.</span> <span class="nav-text">胜率 40% 算不算差：配 1:2 盈亏比的期望是 +0.2R，一张矩阵直接查</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E8%83%9C%E7%8E%87%E5%A4%9A%E5%B0%91%E7%AE%97%E6%AD%A3%E5%B8%B8%EF%BC%9F%E6%AF%94%E8%83%9C%E7%8E%87%E6%9B%B4%E9%87%8D%E8%A6%81%E7%9A%84%E6%98%AF%E8%BF%99%E4%BB%B6%E4%BA%8B"><span class="nav-number">6.2.</span> <span class="nav-text">交易胜率多少算正常？比胜率更重要的是这件事</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%B8%82%E5%9C%BA%E4%B8%8D%E5%8F%AF%E9%A2%84%E6%B5%8B%EF%BC%8C%E5%8D%B4%E6%9C%89%E4%BA%BA%E7%A8%B3%E5%AE%9A%E7%9B%88%E5%88%A9"><span class="nav-number">6.3.</span> <span class="nav-text">为什么市场不可预测，却有人稳定盈利</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Bit%E6%B5%AA%E6%B5%AA-4808-%E5%BC%A0%E4%BA%A4%E5%89%B2%E5%8D%95%E6%B7%B1%E5%BA%A6%E6%8B%86%E8%A7%A3%EF%BC%9A96-7-%E7%9A%84%E5%8D%95%E5%AD%90%E9%83%BD%E5%9C%A8%E6%89%93%E5%B9%B3%E5%BE%AE%E4%BA%8F%EF%BC%8C553-%E4%B8%87-U-%E5%88%A9%E6%B6%A6%E5%88%B0%E5%BA%95%E6%80%8E%E4%B9%88%E8%B5%9A%E5%87%BA%E6%9D%A5%E7%9A%84%EF%BC%9F"><span class="nav-number">6.4.</span> <span class="nav-text">Bit浪浪 4808 张交割单深度拆解：96.7% 的单子都在打平微亏，553 万 U 利润到底怎么赚出来的？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%9F%E6%9C%9B%E5%80%BC%E6%80%8E%E4%B9%88%E7%AE%97%EF%BC%9A%E4%B8%89%E6%AD%A5%E5%85%AC%E5%BC%8F%E5%8A%A0%E4%B8%80%E6%AC%A1%E6%88%90%E6%9C%AC%E4%BF%AE%E6%AD%A3%EF%BC%8C%E7%AE%97%E5%87%BA%E4%BD%A0%E6%AF%8F%E7%AC%94%E5%B9%B3%E5%9D%87%E8%B5%9A%E5%A4%9A%E5%B0%91"><span class="nav-number">6.5.</span> <span class="nav-text">期望值怎么算：三步公式加一次成本修正，算出你每笔平均赚多少</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%9B%88%E4%BA%8F%E6%AF%94%E6%9C%80%E5%B0%91%E8%A6%81%E5%A4%9A%E5%B0%91%E6%89%8D%E5%80%BC%E5%BE%97%E5%81%9A%EF%BC%9A1-1-5-%E5%8F%AA%E5%9C%A8%E4%B8%A4%E4%B8%AA%E8%8B%9B%E5%88%BB%E6%9D%A1%E4%BB%B6%E4%B8%8B%E5%A4%9F%E7%94%A8%EF%BC%8C%E5%A4%9A%E6%95%B0%E4%BA%BA%E7%9A%84%E9%97%A8%E6%A7%9B%E6%98%AF-1-2-4"><span class="nav-number">6.6.</span> <span class="nav-text">盈亏比最少要多少才值得做：1:1.5 只在两个苛刻条件下够用，多数人的门槛是 1:2.4</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BF%9D%E6%9C%AC%E8%83%9C%E7%8E%87%E6%9B%B2%E7%BA%BF%E4%B8%8E%E6%9C%9F%E6%9C%9B%E5%80%BC%E5%AF%B9%E7%85%A7%E8%A1%A8%EF%BC%88%E7%BA%AF%E6%95%B0%E5%AD%A6%E7%9C%9F%E7%9B%B8%EF%BC%89"><span class="nav-number">1.</span> <span class="nav-text">保本胜率曲线与期望值对照表（纯数学真相）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B7%B7%E8%B7%B7%E6%9D%BF%E6%95%88%E5%BA%94%E4%B8%8E%E3%80%8C%E4%BC%AA%E9%AB%98%E8%83%9C%E7%8E%87%E3%80%8D%E9%BB%91%E5%A4%A9%E9%B9%85%E9%99%B7%E9%98%B1"><span class="nav-number">2.</span> <span class="nav-text">跷跷板效应与「伪高胜率」黑天鹅陷阱</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%8E%E4%B9%88%E9%81%BF%E5%BC%80%E3%80%8C%E4%BC%AA%E6%8F%90%E5%8D%87%E3%80%8D%EF%BC%8C%E6%89%BE%E5%88%B0%E6%9C%80%E9%80%82%E5%90%88%E8%87%AA%E5%B7%B1%E7%9A%84%E6%90%AD%E9%85%8D%E5%8C%BA%E9%97%B4%EF%BC%9F"><span class="nav-number">3.</span> <span class="nav-text">怎么避开「伪提升」，找到最适合自己的搭配区间？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F%E6%AD%A3%E6%9C%9F%E6%9C%9B%E6%A0%A1%E5%87%86%E5%9B%9B%E6%AD%A5%E6%B8%85%E5%8D%95"><span class="nav-number">4.</span> <span class="nav-text">交易系统正期望校准四步清单</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="nav-number">5.</span> <span class="nav-text">常见问题</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%97%A2%E7%84%B6%E7%9B%88%E4%BA%8F%E6%AF%94%E8%B6%8A%E9%AB%98%E6%9C%9F%E6%9C%9B%E8%B6%8A%E5%A4%A7%EF%BC%8C%E6%88%91%E7%9B%B4%E6%8E%A5%E6%AF%8F%E7%AC%94%E4%BA%A4%E6%98%93%E9%83%BD%E8%AE%BE-1-5-%E6%AD%A2%E7%9B%88%E8%A1%8C%E4%B8%8D%E8%A1%8C%EF%BC%9F"><span class="nav-number">5.1.</span> <span class="nav-text">既然盈亏比越高期望越大，我直接每笔交易都设 1:5 止盈行不行？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%AB%98%E9%A2%91%E5%81%9A%E5%B8%82%E5%95%86%E6%88%96%E6%9E%81%E7%9F%AD%E7%BA%BF%E5%89%A5%E5%A4%B4%E7%9A%AE%E7%AD%96%E7%95%A5%E8%83%9C%E7%8E%87%E5%BE%88%E9%AB%98%E3%80%81%E7%9B%88%E4%BA%8F%E6%AF%94%E4%B8%8D%E5%88%B0-1-1%EF%BC%8C%E4%BB%96%E4%BB%AC%E6%80%8E%E4%B9%88%E8%B5%9A%E9%92%B1%EF%BC%9F"><span class="nav-number">5.2.</span> <span class="nav-text">高频做市商或极短线剥头皮策略胜率很高、盈亏比不到 1:1，他们怎么赚钱？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%8D%E7%9B%98%E7%BB%9F%E8%AE%A1%E7%9B%88%E4%BA%8F%E6%AF%94%E6%97%B6%EF%BC%8C%E5%BA%94%E8%AF%A5%E7%94%A8%E3%80%8C%E8%AE%A1%E5%88%92%E7%9B%88%E4%BA%8F%E6%AF%94%E3%80%8D%E8%BF%98%E6%98%AF%E3%80%8C%E5%AE%9E%E9%99%85%E6%88%90%E4%BA%A4%E7%9B%88%E4%BA%8F%E6%AF%94%E3%80%8D%EF%BC%9F"><span class="nav-number">5.3.</span> <span class="nav-text">复盘统计盈亏比时，应该用「计划盈亏比」还是「实际成交盈亏比」？</span></a></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -181,18 +181,18 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-count">1399</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-count">4</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-count">56</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -255,7 +255,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -274,14 +274,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>3.9k</span>
+      <span>2.5k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>4 分钟</span>
+      <span>2 分钟</span>
     </span>
 </div>
 
@@ -352,23 +352,6 @@
 <h3 id="高频做市商或极短线剥头皮策略胜率很高、盈亏比不到-1-1，他们怎么赚钱？"><a href="#高频做市商或极短线剥头皮策略胜率很高、盈亏比不到-1-1，他们怎么赚钱？" class="headerlink" title="高频做市商或极短线剥头皮策略胜率很高、盈亏比不到 1:1，他们怎么赚钱？"></a>高频做市商或极短线剥头皮策略胜率很高、盈亏比不到 1:1，他们怎么赚钱？</h3><p>高频做市和专业剥头皮能靠「高胜率 + 偏低盈亏比」稳定盈利，靠的是三大散户根本不具备的条件：极低甚至负值的挂单手续费返佣、毫秒级极速撮合避免滑点、以及铁血程序化硬止损（绝不扛单）。散户手工交易手续费高、有滑点、又容易情绪扛单，强行模仿「赢小亏大」的剥头皮几乎必亏。</p>
 <h3 id="复盘统计盈亏比时，应该用「计划盈亏比」还是「实际成交盈亏比」？"><a href="#复盘统计盈亏比时，应该用「计划盈亏比」还是「实际成交盈亏比」？" class="headerlink" title="复盘统计盈亏比时，应该用「计划盈亏比」还是「实际成交盈亏比」？"></a>复盘统计盈亏比时，应该用「计划盈亏比」还是「实际成交盈亏比」？</h3><p>必须用实际成交盈亏比（扣除手续费与滑点后的净盈亏 ÷ 初始计划风险 1R）。很多交易者开仓前画的都是 1:3 漂亮计划，实盘刚赚 0.8R 就害怕回吐提前平仓、亏钱时又移宽止损亏掉 -1.6R，导致账面计划 1:3，真实统计只有 0.5:1。只有拿真实成交数字算期望，才算看清系统的真面目。</p>
 <p>本文只讲方法与机制，不构成任何投资建议。</p>
-<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
-<p>配套免费工具</p>
-<h3 id="交易规则卡片"><a href="#交易规则卡片" class="headerlink" title="交易规则卡片"></a>交易规则卡片</h3><p>把你的进场、止损、出场规则写成卡片，下单前过一遍，防止临盘改主意</p>
-<p>打开就能用，不用注册也不用付费</p>
-<p>配套复盘工具</p>
-<h3 id="交易复盘日记"><a href="#交易复盘日记" class="headerlink" title="交易复盘日记"></a>交易复盘日记</h3><p>道理看懂了，手还是不听话。把每一笔的理由和情绪记下来，一周之后你自己就能看出问题出在哪。</p>
-<p>免费注册即可开始记录</p>
-<p>推荐课程</p>
-<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
-<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="胜率-40-算不算差：配-1-2-盈亏比的期望是-0-2R，一张矩阵直接查"><a href="#胜率-40-算不算差：配-1-2-盈亏比的期望是-0-2R，一张矩阵直接查" class="headerlink" title="胜率 40% 算不算差：配 1:2 盈亏比的期望是 +0.2R，一张矩阵直接查"></a>胜率 40% 算不算差：配 1:2 盈亏比的期望是 +0.2R，一张矩阵直接查</h3><p>胜率 40% 听起来像是十次里输六次，于是很多人把它当成系统不行的证据。但期望值只由胜率和盈亏比两个数共同决定，40% 配 1:2 的期望是每笔 +0.2R，是一套明确能赚钱的系统。这篇给出五档盈亏比乘七档胜率的完整期望值矩阵、每档盈亏比对应的保本胜率、以及交易成本会吃掉多少期望的换算表，最后说明这张矩阵在什么条件下不能用。</p>
-<h3 id="交易胜率多少算正常？比胜率更重要的是这件事"><a href="#交易胜率多少算正常？比胜率更重要的是这件事" class="headerlink" title="交易胜率多少算正常？比胜率更重要的是这件事"></a>交易胜率多少算正常？比胜率更重要的是这件事</h3><p>交易胜率多少正常，这是新手问得最多的问题之一。但真相是胜率本身没有标准答案，30%胜率配高盈亏比照样赚钱，70%胜率配差盈亏比照样亏。这篇文章用具体算账例子告诉你，为什么死磕胜率是误区，胜率和盈亏比到底哪个重要，以及比胜率更该盯住的那件事。</p>
-<h3 id="为什么市场不可预测，却有人稳定盈利"><a href="#为什么市场不可预测，却有人稳定盈利" class="headerlink" title="为什么市场不可预测，却有人稳定盈利"></a>为什么市场不可预测，却有人稳定盈利</h3><p>你每天花三个小时研究 K 线，盯着 MACD 金叉死叉，刷完所有财经博主的分析，然后入场，亏钱。你以为是自己分析得不够好，于是加倍学习，换更高级的指标，结果还是亏。真相是：不是你分析能力差，而是分析这件事本身就不能让你赚钱。 赌场从不预测骰子朝哪面，但它永远赢 在讲交易之前，先讲一个赌场的故事。 欧洲轮盘有 37 个数字（036），但赔率按 1:36 计算。实际中奖概率是 1&#x2F;3</p>
-<h3 id="Bit浪浪-4808-张交割单深度拆解：96-7-的单子都在打平微亏，553-万-U-利润到底怎么赚出来的？"><a href="#Bit浪浪-4808-张交割单深度拆解：96-7-的单子都在打平微亏，553-万-U-利润到底怎么赚出来的？" class="headerlink" title="Bit浪浪 4808 张交割单深度拆解：96.7% 的单子都在打平微亏，553 万 U 利润到底怎么赚出来的？"></a>Bit浪浪 4808 张交割单深度拆解：96.7% 的单子都在打平微亏，553 万 U 利润到底怎么赚出来的？</h3><p>全网少见的实盘大样本量化解剖：基于 Bit浪浪 2022 年 5 月至 2024 年 6 月连续 26 个月、共 4,808 张交割单统计数据，逐层拆解其盈亏振幅分布、持仓时间、74.8 万 U 手续费结构与三阶段仓位跃迁。揭示 3.14% 趋势单赚走 517.7 万 U 净利、44% 单子 5 分钟内秒砍、0 次超 10% 扛单背后的 5 条普通人真正能照搬的硬核铁律。</p>
-<h3 id="期望值怎么算：三步公式加一次成本修正，算出你每笔平均赚多少"><a href="#期望值怎么算：三步公式加一次成本修正，算出你每笔平均赚多少" class="headerlink" title="期望值怎么算：三步公式加一次成本修正，算出你每笔平均赚多少"></a>期望值怎么算：三步公式加一次成本修正，算出你每笔平均赚多少</h3><p>期望值不是一个玄学指标，它是一个三步就能算完的算术题：把每笔盈亏换成 R 倍数、代进公式、再扣掉成本。多数人只做了前两步，于是算出来的数字偏高，止损越紧偏得越多。这篇给出完整算法、六档止损幅度下的成本侵蚀表、从 R 换算成人民币的对照表，以及四个会让期望值算虚的统计错误。A股往返成本按 0.102% 计入。</p>
-<h3 id="盈亏比最少要多少才值得做：1-1-5-只在两个苛刻条件下够用，多数人的门槛是-1-2-4"><a href="#盈亏比最少要多少才值得做：1-1-5-只在两个苛刻条件下够用，多数人的门槛是-1-2-4" class="headerlink" title="盈亏比最少要多少才值得做：1:1.5 只在两个苛刻条件下够用，多数人的门槛是 1:2.4"></a>盈亏比最少要多少才值得做：1:1.5 只在两个苛刻条件下够用，多数人的门槛是 1:2.4</h3><p>盈亏比 1:1.5 对应的保本胜率正好是 40%，听起来和多数人的实测胜率差不多，于是很多人把 1:1.5 当成及格线。这个推理漏了两件事：交易成本会把保本胜率往上推，胜率本身是估出来的还带着置信区间。这篇把两样都算进去，给出按实测胜率和样本量查的最低盈亏比表，说明 1:1.5 在什么条件下才真的够用，以及为什么样本越少门槛越高。</p>
-<p>配套免费工具</p>
-<p>交易规则卡片</p>
 
     </div>
 
@@ -388,8 +371,8 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/%E4%BA%A4%E6%98%93/20260222-afraid-to-trade-after-doubling/" rel="prev" title="赚得越多越怂：为什么账户变大后你反而不会交易了？">
-                  <i class="fa fa-angle-left"></i> 赚得越多越怂：为什么账户变大后你反而不会交易了？
+                <a href="/%E4%BA%A4%E6%98%93/20260223-teach-my-kids-trading/" rel="prev" title="如果教我的孩子做交易，我一定先不教技术分析">
+                  <i class="fa fa-angle-left"></i> 如果教我的孩子做交易，我一定先不教技术分析
                 </a>
             </div>
             <div class="post-nav-item">
@@ -426,13 +409,13 @@
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">7.8m</span>
+    <span title="站点总字数">6m</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">118:05</span>
+    <span title="站点阅读时长">91:09</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动

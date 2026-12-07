@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
     <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;ai-stock-analysis-prompts&#x2F;   所有好用的提示词都有同一个骨架  提示词一：把原始资料整理成结构化表格  提示词二：找出数据之间的矛盾  提示词三：让它做反方  提示词四：把模糊的买入理由拆成可核验判据  提示词五：联网核对（需要能联网的模型）  我是怎么确认这几条提示词能用的  五条提示">
 <meta property="og:type" content="article">
@@ -28,7 +28,7 @@
 <meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;ai-stock-analysis-prompts&#x2F;   所有好用的提示词都有同一个骨架  提示词一：把原始资料整理成结构化表格  提示词二：找出数据之间的矛盾  提示词三：让它做反方  提示词四：把模糊的买入理由拆成可核验判据  提示词五：联网核对（需要能联网的模型）  我是怎么确认这几条提示词能用的  五条提示">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-09-10T04:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-06T23:55:07.864Z">
+<meta property="article:modified_time" content="2026-12-07T13:12:49.655Z">
 <meta property="article:author" content="Andru">
 <meta property="article:tag" content="交易">
 <meta property="article:tag" content="仓位管理">
@@ -166,7 +166,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%89%80%E6%9C%89%E5%A5%BD%E7%94%A8%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%E9%83%BD%E6%9C%89%E5%90%8C%E4%B8%80%E4%B8%AA%E9%AA%A8%E6%9E%B6"><span class="nav-number">1.</span> <span class="nav-text">所有好用的提示词都有同一个骨架</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8F%90%E7%A4%BA%E8%AF%8D%E4%B8%80%EF%BC%9A%E6%8A%8A%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99%E6%95%B4%E7%90%86%E6%88%90%E7%BB%93%E6%9E%84%E5%8C%96%E8%A1%A8%E6%A0%BC"><span class="nav-number">2.</span> <span class="nav-text">提示词一：把原始资料整理成结构化表格</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8F%90%E7%A4%BA%E8%AF%8D%E4%BA%8C%EF%BC%9A%E6%89%BE%E5%87%BA%E6%95%B0%E6%8D%AE%E4%B9%8B%E9%97%B4%E7%9A%84%E7%9F%9B%E7%9B%BE"><span class="nav-number">3.</span> <span class="nav-text">提示词二：找出数据之间的矛盾</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8F%90%E7%A4%BA%E8%AF%8D%E4%B8%89%EF%BC%9A%E8%AE%A9%E5%AE%83%E5%81%9A%E5%8F%8D%E6%96%B9"><span class="nav-number">4.</span> <span class="nav-text">提示词三：让它做反方</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%9B%9B%EF%BC%9A%E6%8A%8A%E6%A8%A1%E7%B3%8A%E7%9A%84%E4%B9%B0%E5%85%A5%E7%90%86%E7%94%B1%E6%8B%86%E6%88%90%E5%8F%AF%E6%A0%B8%E9%AA%8C%E5%88%A4%E6%8D%AE"><span class="nav-number">5.</span> <span class="nav-text">提示词四：把模糊的买入理由拆成可核验判据</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8F%90%E7%A4%BA%E8%AF%8D%E4%BA%94%EF%BC%9A%E8%81%94%E7%BD%91%E6%A0%B8%E5%AF%B9%EF%BC%88%E9%9C%80%E8%A6%81%E8%83%BD%E8%81%94%E7%BD%91%E7%9A%84%E6%A8%A1%E5%9E%8B%EF%BC%89"><span class="nav-number">6.</span> <span class="nav-text">提示词五：联网核对（需要能联网的模型）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%88%91%E6%98%AF%E6%80%8E%E4%B9%88%E7%A1%AE%E8%AE%A4%E8%BF%99%E5%87%A0%E6%9D%A1%E6%8F%90%E7%A4%BA%E8%AF%8D%E8%83%BD%E7%94%A8%E7%9A%84"><span class="nav-number">7.</span> <span class="nav-text">我是怎么确认这几条提示词能用的</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E6%9D%A1%E6%8F%90%E7%A4%BA%E8%AF%8D%E7%9A%84%E7%BB%84%E5%90%88%E7%94%A8%E6%B3%95"><span class="nav-number">8.</span> <span class="nav-text">五条提示词的组合用法</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">9.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A6%BB%E5%9C%BA%E7%AD%96%E7%95%A5%E8%AE%AD%E7%BB%83"><span class="nav-number">9.1.</span> <span class="nav-text">离场策略训练</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">9.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">10.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#AI%E9%A2%84%E6%B5%8B%E8%82%A1%E4%BB%B7%E5%87%86%E4%B8%8D%E5%87%86%EF%BC%9AAI%E8%83%BD%E5%86%99%E4%BB%A3%E7%A0%81%E5%8D%B4%E9%A2%84%E6%B5%8B%E4%B8%8D%E4%BA%86%E6%B6%A8%E8%B7%8C%EF%BC%8C%E5%9B%9B%E4%B8%AA%E7%BB%93%E6%9E%84%E6%80%A7%E5%8E%9F%E5%9B%A0%E5%92%8C%E4%BA%94%E4%B8%AA%E9%AA%8C%E8%AF%81%E9%97%AE%E9%A2%98"><span class="nav-number">10.1.</span> <span class="nav-text">AI预测股价准不准：AI能写代码却预测不了涨跌，四个结构性原因和五个验证问题</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%94%A8AI%E5%81%9A%E4%BA%A4%E6%98%93%E5%A4%8D%E7%9B%98%EF%BC%9A%E5%AE%83%E8%83%BD%E6%8F%AA%E5%87%BA%E4%BB%80%E4%B9%88%EF%BC%8C%E5%81%9A%E4%B8%8D%E5%88%B0%E4%BB%80%E4%B9%88%EF%BC%8C%E9%99%844%E6%9D%A1%E5%8F%AF%E7%9B%B4%E6%8E%A5%E6%8A%84%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D"><span class="nav-number">10.2.</span> <span class="nav-text">用AI做交易复盘：它能揪出什么，做不到什么，附4条可直接抄的提示词</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%89%8B%E6%9C%BA%E4%B8%8D%E9%94%99%E8%BF%87%E4%BF%A1%E5%8F%B7%E6%80%8E%E4%B9%88%E8%AE%BE%EF%BC%9A%E9%A2%84%E8%AD%A6%E3%80%81%E6%9D%A1%E4%BB%B6%E5%8D%95%E3%80%81%E5%A7%94%E6%89%98%E5%8D%95%E5%88%86%E6%B8%85%E6%A5%9A%EF%BC%8C%E5%8A%A0%E6%9D%A1%E4%BB%B6%E5%8D%95%E7%9A%84%E5%85%AD%E4%B8%AA%E7%A1%AE%E8%AE%A4%E9%A1%B9"><span class="nav-number">10.3.</span> <span class="nav-text">手机不错过信号怎么设：预警、条件单、委托单分清楚，加条件单的六个确认项</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8C%E8%8A%B1%E9%A1%BA%E6%9D%A1%E4%BB%B6%E9%80%89%E8%82%A1%EF%BC%9A%E4%B8%89%E6%9D%A1%E8%B7%AF%E5%BE%84%E7%9A%84%E5%8C%BA%E5%88%AB%EF%BC%8C%E5%8A%A0%E5%9B%9B%E4%B8%AA%E8%AE%A9%E7%BB%93%E6%9E%9C%E5%AF%B9%E4%B8%8D%E4%B8%8A%E7%9A%84%E5%8F%A3%E5%BE%84"><span class="nav-number">10.4.</span> <span class="nav-text">同花顺条件选股：三条路径的区别，加四个让结果对不上的口径</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#TradingView-%E8%AD%A6%E6%8A%A5%E8%AE%BE%E7%BD%AE%E7%9A%84%E5%85%AD%E4%B8%AA%E5%85%B3%E9%94%AE%E9%80%89%E9%A1%B9%EF%BC%9A%E9%94%99%E4%B8%80%E4%B8%AA%EF%BC%8C%E4%BB%B7%E6%A0%BC%E5%88%B0%E4%BA%86%E6%89%8B%E6%9C%BA%E4%B9%9F%E4%B8%8D%E5%93%8D"><span class="nav-number">10.5.</span> <span class="nav-text">TradingView 警报设置的六个关键选项：错一个，价格到了手机也不响</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%89%8B%E6%9C%BA%E7%82%92%E8%82%A1%E8%BD%AF%E4%BB%B6%E6%80%8E%E4%B9%88%E9%80%89%EF%BC%9A%E5%85%AD%E4%B8%AA%E7%BB%B4%E5%BA%A6%E6%9B%BF%E4%BB%A3%E6%8E%92%E5%90%8D%EF%BC%8C%E5%8A%A0%E5%9B%9B%E6%9D%A1%E6%89%8B%E6%9C%BA%E5%81%9A%E4%B8%8D%E4%BA%86%E7%9A%84%E4%BA%8B"><span class="nav-number">10.6.</span> <span class="nav-text">手机炒股软件怎么选：六个维度替代排名，加四条手机做不了的事</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%89%80%E6%9C%89%E5%A5%BD%E7%94%A8%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D%E9%83%BD%E6%9C%89%E5%90%8C%E4%B8%80%E4%B8%AA%E9%AA%A8%E6%9E%B6"><span class="nav-number">1.</span> <span class="nav-text">所有好用的提示词都有同一个骨架</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8F%90%E7%A4%BA%E8%AF%8D%E4%B8%80%EF%BC%9A%E6%8A%8A%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99%E6%95%B4%E7%90%86%E6%88%90%E7%BB%93%E6%9E%84%E5%8C%96%E8%A1%A8%E6%A0%BC"><span class="nav-number">2.</span> <span class="nav-text">提示词一：把原始资料整理成结构化表格</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8F%90%E7%A4%BA%E8%AF%8D%E4%BA%8C%EF%BC%9A%E6%89%BE%E5%87%BA%E6%95%B0%E6%8D%AE%E4%B9%8B%E9%97%B4%E7%9A%84%E7%9F%9B%E7%9B%BE"><span class="nav-number">3.</span> <span class="nav-text">提示词二：找出数据之间的矛盾</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8F%90%E7%A4%BA%E8%AF%8D%E4%B8%89%EF%BC%9A%E8%AE%A9%E5%AE%83%E5%81%9A%E5%8F%8D%E6%96%B9"><span class="nav-number">4.</span> <span class="nav-text">提示词三：让它做反方</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%9B%9B%EF%BC%9A%E6%8A%8A%E6%A8%A1%E7%B3%8A%E7%9A%84%E4%B9%B0%E5%85%A5%E7%90%86%E7%94%B1%E6%8B%86%E6%88%90%E5%8F%AF%E6%A0%B8%E9%AA%8C%E5%88%A4%E6%8D%AE"><span class="nav-number">5.</span> <span class="nav-text">提示词四：把模糊的买入理由拆成可核验判据</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8F%90%E7%A4%BA%E8%AF%8D%E4%BA%94%EF%BC%9A%E8%81%94%E7%BD%91%E6%A0%B8%E5%AF%B9%EF%BC%88%E9%9C%80%E8%A6%81%E8%83%BD%E8%81%94%E7%BD%91%E7%9A%84%E6%A8%A1%E5%9E%8B%EF%BC%89"><span class="nav-number">6.</span> <span class="nav-text">提示词五：联网核对（需要能联网的模型）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%88%91%E6%98%AF%E6%80%8E%E4%B9%88%E7%A1%AE%E8%AE%A4%E8%BF%99%E5%87%A0%E6%9D%A1%E6%8F%90%E7%A4%BA%E8%AF%8D%E8%83%BD%E7%94%A8%E7%9A%84"><span class="nav-number">7.</span> <span class="nav-text">我是怎么确认这几条提示词能用的</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E6%9D%A1%E6%8F%90%E7%A4%BA%E8%AF%8D%E7%9A%84%E7%BB%84%E5%90%88%E7%94%A8%E6%B3%95"><span class="nav-number">8.</span> <span class="nav-text">五条提示词的组合用法</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">9.</span> <span class="nav-text">写在最后</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -179,18 +179,18 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-count">1399</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-count">4</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-count">56</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -253,7 +253,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -272,14 +272,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>4.1k</span>
+      <span>2.9k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>4 分钟</span>
+      <span>3 分钟</span>
     </span>
 </div>
 
@@ -351,20 +351,6 @@
 <p>限制越多，输出越可靠。这跟大家想象中「提示词工程」的方向正好相反，但在跟钱有关的场景里，这个方向是对的。</p>
 <p>把大模型接进日常交易流程的更多做法，见让AI成为交易副驾。</p>
 <p>本文内容仅供教育和参考用途，不构成任何投资建议。交易有风险，入市须谨慎。</p>
-<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
-<p>配套免费工具</p>
-<h3 id="离场策略训练"><a href="#离场策略训练" class="headerlink" title="离场策略训练"></a>离场策略训练</h3><p>专门练最难的那一步：赚着的单子什么时候走，怎么才拿得住</p>
-<p>打开就能用，不用注册也不用付费</p>
-<p>推荐课程</p>
-<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
-<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="AI预测股价准不准：AI能写代码却预测不了涨跌，四个结构性原因和五个验证问题"><a href="#AI预测股价准不准：AI能写代码却预测不了涨跌，四个结构性原因和五个验证问题" class="headerlink" title="AI预测股价准不准：AI能写代码却预测不了涨跌，四个结构性原因和五个验证问题"></a>AI预测股价准不准：AI能写代码却预测不了涨跌，四个结构性原因和五个验证问题</h3><p>AI预测股价为什么不如写代码可靠？代码有对错的标准答案，行情没有。这篇给出四个结构性原因：价格里的噪声占比高、预测一旦被使用就会改变价格、训练数据可能已经包含答案、模型看不到实时信息。再配一张检验表和五个问题，让你在看到任何AI预测结果时，能当场判断它值不值得参考。</p>
-<h3 id="用AI做交易复盘：它能揪出什么，做不到什么，附4条可直接抄的提示词"><a href="#用AI做交易复盘：它能揪出什么，做不到什么，附4条可直接抄的提示词" class="headerlink" title="用AI做交易复盘：它能揪出什么，做不到什么，附4条可直接抄的提示词"></a>用AI做交易复盘：它能揪出什么，做不到什么，附4条可直接抄的提示词</h3><p>把交易记录丢给AI让它帮你复盘，能得到什么？实测下来它在识别行为模式和戳穿自我合理化这两件事上确实有用，但在判断行情和给出交易建议上完全不能信。这篇说清楚边界在哪，给出四条经过打磨的提示词，以及喂数据时最容易犯的三个错。</p>
-<h3 id="手机不错过信号怎么设：预警、条件单、委托单分清楚，加条件单的六个确认项"><a href="#手机不错过信号怎么设：预警、条件单、委托单分清楚，加条件单的六个确认项" class="headerlink" title="手机不错过信号怎么设：预警、条件单、委托单分清楚，加条件单的六个确认项"></a>手机不错过信号怎么设：预警、条件单、委托单分清楚，加条件单的六个确认项</h3><p>预警、条件单、委托单这三样很多人混着用，而它们的失败方式完全不同：预警只提醒不下单、条件单可能跑在你的手机上关机就失效、委托单在交易所排队但价格不动就不成交。这篇讲清三者的区别、条件单必须确认的六件事（执行位置、触发价取哪个价、触发后报市价还是限价、有效期、资金占用、失败会不会重试）、一个关机一夜的验证方法，以及条件单的四个失效场景。</p>
-<h3 id="同花顺条件选股：三条路径的区别，加四个让结果对不上的口径"><a href="#同花顺条件选股：三条路径的区别，加四个让结果对不上的口径" class="headerlink" title="同花顺条件选股：三条路径的区别，加四个让结果对不上的口径"></a>同花顺条件选股：三条路径的区别，加四个让结果对不上的口径</h3><p>同一套条件，你选出 38 只，别人选出 52 只，问题几乎都在四个口径上：数据取的是哪一天、复权怎么算、停牌和 ST 有没有被算进去、上市天数怎么界定。这篇不重复公式语法，讲的是条件选股的执行机制：智能选股、问句选股、公式选股三条路径分别能做什么不能做什么，盘中实时选股和盘后选股差在哪，四个口径怎么对齐，以及三个可直接粘贴的条件公式和条件选股的三条能力边界。</p>
-<h3 id="TradingView-警报设置的六个关键选项：错一个，价格到了手机也不响"><a href="#TradingView-警报设置的六个关键选项：错一个，价格到了手机也不响" class="headerlink" title="TradingView 警报设置的六个关键选项：错一个，价格到了手机也不响"></a>TradingView 警报设置的六个关键选项：错一个，价格到了手机也不响</h3><p>很多人抱怨警报没触发或者触发太多次，问题几乎都出在六个选项上：警报跑在服务器还是本地、触发频率选哪一档、判定用的是实时价还是收盘价、有效期多久会自动失效、通知走哪条通道、以及指标类警报会不会重绘。这篇把六个选项逐条讲清楚它的机制和限制，再给出免费档能做到什么的核实结果、指标警报的重绘陷阱、以及警报和条件单的根本区别。</p>
-<h3 id="手机炒股软件怎么选：六个维度替代排名，加四条手机做不了的事"><a href="#手机炒股软件怎么选：六个维度替代排名，加四条手机做不了的事" class="headerlink" title="手机炒股软件怎么选：六个维度替代排名，加四条手机做不了的事"></a>手机炒股软件怎么选：六个维度替代排名，加四条手机做不了的事</h3><p>「哪个软件最好」没有答案，因为决定好不好用的是六个和你自己有关的维度：行情权限买到哪一档、下单走券商直连还是第三方转发、条件单跑在服务器还是本机、数据能不能导出、支持哪些品种与市场、以及推送在你的手机上会不会被系统杀掉。这篇给出六个维度的自查方法、手机端四个改不掉的硬限制，以及把手机定位成执行端而不是决策端的三条纪律。</p>
-<p>配套免费工具</p>
-<p>离场策略训练</p>
 
     </div>
 
@@ -382,13 +368,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/%E4%BA%A4%E6%98%93/20260910-identify-trading-course-scam/" rel="prev" title="交易课程是不是割韭菜：六条一查就露馅的判据">
-                  <i class="fa fa-angle-left"></i> 交易课程是不是割韭菜：六条一查就露馅的判据
+                <a href="/%E4%BA%A4%E6%98%93/20260910-ai-stock-picking-limits/" rel="prev" title="AI选股的边界：三件可以交给它的事，三件它一定做不了">
+                  <i class="fa fa-angle-left"></i> AI选股的边界：三件可以交给它的事，三件它一定做不了
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/%E4%BA%A4%E6%98%93/20260910-identify-scam-broker/" rel="next" title="怎么辨别黑平台：七个当场就能查证的信号">
-                  怎么辨别黑平台：七个当场就能查证的信号 <i class="fa fa-angle-right"></i>
+                <a href="/%E4%BA%A4%E6%98%93/20260910-ai-quant-scam-signals/" rel="next" title="AI量化是不是骗局：六个骗局特征，四个自己就能做的验证">
+                  AI量化是不是骗局：六个骗局特征，四个自己就能做的验证 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -420,13 +406,13 @@
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">7.8m</span>
+    <span title="站点总字数">6m</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">118:05</span>
+    <span title="站点阅读时长">91:09</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动

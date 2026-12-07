@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
     <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;trading-system-circuit-breaker&#x2F;   一、连亏、回撤、笔数三类阈值怎么拼成一套  二、一套熔断机制的四层结构  三、触发层：四类触发器和它们的计量口径  四、动作层：什么算合法动作  五、判定层：谁判、什么时候判  六、冲突规则：多个触发器同时命中怎么办  七、防绕过设计：三种最常见的">
 <meta property="og:type" content="article">
@@ -28,7 +28,7 @@
 <meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;trading-system-circuit-breaker&#x2F;   一、连亏、回撤、笔数三类阈值怎么拼成一套  二、一套熔断机制的四层结构  三、触发层：四类触发器和它们的计量口径  四、动作层：什么算合法动作  五、判定层：谁判、什么时候判  六、冲突规则：多个触发器同时命中怎么办  七、防绕过设计：三种最常见的">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-09-12T04:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-06T23:55:07.880Z">
+<meta property="article:modified_time" content="2026-12-07T13:12:49.673Z">
 <meta property="article:author" content="Andru">
 <meta property="article:tag" content="交易">
 <meta property="article:tag" content="仓位管理">
@@ -168,7 +168,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E8%BF%9E%E4%BA%8F%E3%80%81%E5%9B%9E%E6%92%A4%E3%80%81%E7%AC%94%E6%95%B0%E4%B8%89%E7%B1%BB%E9%98%88%E5%80%BC%E6%80%8E%E4%B9%88%E6%8B%BC%E6%88%90%E4%B8%80%E5%A5%97"><span class="nav-number">1.</span> <span class="nav-text">一、连亏、回撤、笔数三类阈值怎么拼成一套</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%80%E5%A5%97%E7%86%94%E6%96%AD%E6%9C%BA%E5%88%B6%E7%9A%84%E5%9B%9B%E5%B1%82%E7%BB%93%E6%9E%84"><span class="nav-number">2.</span> <span class="nav-text">二、一套熔断机制的四层结构</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E8%A7%A6%E5%8F%91%E5%B1%82%EF%BC%9A%E5%9B%9B%E7%B1%BB%E8%A7%A6%E5%8F%91%E5%99%A8%E5%92%8C%E5%AE%83%E4%BB%AC%E7%9A%84%E8%AE%A1%E9%87%8F%E5%8F%A3%E5%BE%84"><span class="nav-number">3.</span> <span class="nav-text">三、触发层：四类触发器和它们的计量口径</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E5%8A%A8%E4%BD%9C%E5%B1%82%EF%BC%9A%E4%BB%80%E4%B9%88%E7%AE%97%E5%90%88%E6%B3%95%E5%8A%A8%E4%BD%9C"><span class="nav-number">4.</span> <span class="nav-text">四、动作层：什么算合法动作</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%88%A4%E5%AE%9A%E5%B1%82%EF%BC%9A%E8%B0%81%E5%88%A4%E3%80%81%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E5%88%A4"><span class="nav-number">5.</span> <span class="nav-text">五、判定层：谁判、什么时候判</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%86%B2%E7%AA%81%E8%A7%84%E5%88%99%EF%BC%9A%E5%A4%9A%E4%B8%AA%E8%A7%A6%E5%8F%91%E5%99%A8%E5%90%8C%E6%97%B6%E5%91%BD%E4%B8%AD%E6%80%8E%E4%B9%88%E5%8A%9E"><span class="nav-number">6.</span> <span class="nav-text">六、冲突规则：多个触发器同时命中怎么办</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E9%98%B2%E7%BB%95%E8%BF%87%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%B8%89%E7%A7%8D%E6%9C%80%E5%B8%B8%E8%A7%81%E7%9A%84%E7%BB%95%E6%B3%95"><span class="nav-number">7.</span> <span class="nav-text">七、防绕过设计：三种最常见的绕法</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E3%80%81%E4%B8%89%E4%B8%AA%E5%A4%B1%E6%95%88%E5%9C%BA%E6%99%AF"><span class="nav-number">8.</span> <span class="nav-text">八、三个失效场景</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">9.</span> <span class="nav-text">写在最后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%93%E4%BD%8D%E8%AE%A1%E7%AE%97%E5%AE%9E%E9%AA%8C%E5%AE%A4"><span class="nav-number">9.1.</span> <span class="nav-text">仓位计算实验室</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">9.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">10.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E7%9C%9F%E5%A4%B1%E6%95%88%E4%BA%86%E8%BF%98%E6%98%AF%E6%AD%A3%E5%B8%B8%E8%BF%9E%E4%BA%8F%E6%9C%9F%EF%BC%9A%E4%BA%94%E6%9D%A1%E5%88%A4%E6%8D%AE%E5%8A%A0%E4%B8%80%E5%BC%A0%E6%A6%82%E7%8E%87%E8%A1%A8"><span class="nav-number">10.1.</span> <span class="nav-text">方法真失效了还是正常连亏期：五条判据加一张概率表</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E5%A5%97%E6%AD%A3%E5%B8%B8%E7%B3%BB%E7%BB%9F%E6%9C%80%E5%A4%9A%E8%BF%9E%E4%BA%8F%E5%A4%9A%E5%B0%91%E7%AC%94%EF%BC%9A%E8%83%9C%E7%8E%8740-%E6%89%93100%E7%AC%94%EF%BC%8C%E5%87%BA%E7%8E%B0%E5%85%AB%E8%BF%9E%E4%BA%8F%E7%9A%84%E6%A6%82%E7%8E%87%E6%98%AF49"><span class="nav-number">10.2.</span> <span class="nav-text">一套正常系统最多连亏多少笔：胜率40%打100笔，出现八连亏的概率是49%</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E6%AE%B5%E6%AD%A3%E5%B8%B8%E7%9A%84%E5%9B%9E%E6%92%A4%E6%9C%9F%E6%9C%89%E5%A4%9A%E9%95%BF%EF%BC%9A%E7%94%A8%E7%AC%94%E6%95%B0%E7%AE%97%E4%B8%8D%E7%94%A8%E6%97%A5%E5%8E%86%E7%AE%97%EF%BC%8C%E4%B8%80%E6%AC%A1-8-%E5%9B%9E%E6%92%A4%E5%AE%8C%E6%95%B4%E8%B5%B0%E5%AE%8C%E9%80%9A%E5%B8%B8%E8%A6%81-5-%E5%88%B0-7-%E4%B8%AA%E6%9C%88"><span class="nav-number">10.3.</span> <span class="nav-text">一段正常的回撤期有多长：用笔数算不用日历算，一次 8% 回撤完整走完通常要 5 到 7 个月</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8A%E6%9D%A0%E6%9D%86%E5%89%8D%E7%9A%84%E8%87%AA%E6%9F%A5%E6%B8%85%E5%8D%95%EF%BC%9A%E4%B9%9D%E9%81%93%E9%A2%98%EF%BC%8C%E6%9C%89%E4%B8%80%E9%81%93%E7%AD%94%E4%B8%8D%E4%B8%8A%E6%9D%A5%E5%B0%B1%E5%85%88%E5%88%AB%E4%B8%8A"><span class="nav-number">10.4.</span> <span class="nav-text">上杠杆前的自查清单：九道题，有一道答不上来就先别上</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BF%9E%E4%BA%8F%E5%87%A0%E7%AC%94%E5%BF%85%E9%A1%BB%E5%BC%BA%E5%88%B6%E5%81%9C%E6%89%8B%EF%BC%9A%E4%B8%89%E6%A1%A3%E7%86%94%E6%96%AD%E6%95%B0%E5%AD%97%EF%BC%8C5%E7%AC%94%E3%80%818%E7%AC%94%E3%80%8113%E7%AC%94"><span class="nav-number">10.5.</span> <span class="nav-text">连亏几笔必须强制停手：三档熔断数字，5笔、8笔、13笔</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B4%A6%E6%88%B7%E5%9B%9E%E6%92%A4%E5%88%B0%E5%A4%9A%E5%B0%91%E8%AF%A5%E5%81%9C%E6%89%8B%EF%BC%9A%E4%B8%89%E6%A1%A3%E9%98%88%E5%80%BC-8-%E3%80%8115-%E3%80%8125-%EF%BC%8C%E5%90%84%E5%B8%A6%E6%81%A2%E5%A4%8D%E6%9D%A1%E4%BB%B6"><span class="nav-number">10.6.</span> <span class="nav-text">账户回撤到多少该停手：三档阈值 8%、15%、25%，各带恢复条件</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E8%BF%9E%E4%BA%8F%E3%80%81%E5%9B%9E%E6%92%A4%E3%80%81%E7%AC%94%E6%95%B0%E4%B8%89%E7%B1%BB%E9%98%88%E5%80%BC%E6%80%8E%E4%B9%88%E6%8B%BC%E6%88%90%E4%B8%80%E5%A5%97"><span class="nav-number">1.</span> <span class="nav-text">一、连亏、回撤、笔数三类阈值怎么拼成一套</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%80%E5%A5%97%E7%86%94%E6%96%AD%E6%9C%BA%E5%88%B6%E7%9A%84%E5%9B%9B%E5%B1%82%E7%BB%93%E6%9E%84"><span class="nav-number">2.</span> <span class="nav-text">二、一套熔断机制的四层结构</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E8%A7%A6%E5%8F%91%E5%B1%82%EF%BC%9A%E5%9B%9B%E7%B1%BB%E8%A7%A6%E5%8F%91%E5%99%A8%E5%92%8C%E5%AE%83%E4%BB%AC%E7%9A%84%E8%AE%A1%E9%87%8F%E5%8F%A3%E5%BE%84"><span class="nav-number">3.</span> <span class="nav-text">三、触发层：四类触发器和它们的计量口径</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E5%8A%A8%E4%BD%9C%E5%B1%82%EF%BC%9A%E4%BB%80%E4%B9%88%E7%AE%97%E5%90%88%E6%B3%95%E5%8A%A8%E4%BD%9C"><span class="nav-number">4.</span> <span class="nav-text">四、动作层：什么算合法动作</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%88%A4%E5%AE%9A%E5%B1%82%EF%BC%9A%E8%B0%81%E5%88%A4%E3%80%81%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E5%88%A4"><span class="nav-number">5.</span> <span class="nav-text">五、判定层：谁判、什么时候判</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%86%B2%E7%AA%81%E8%A7%84%E5%88%99%EF%BC%9A%E5%A4%9A%E4%B8%AA%E8%A7%A6%E5%8F%91%E5%99%A8%E5%90%8C%E6%97%B6%E5%91%BD%E4%B8%AD%E6%80%8E%E4%B9%88%E5%8A%9E"><span class="nav-number">6.</span> <span class="nav-text">六、冲突规则：多个触发器同时命中怎么办</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E9%98%B2%E7%BB%95%E8%BF%87%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%B8%89%E7%A7%8D%E6%9C%80%E5%B8%B8%E8%A7%81%E7%9A%84%E7%BB%95%E6%B3%95"><span class="nav-number">7.</span> <span class="nav-text">七、防绕过设计：三种最常见的绕法</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E3%80%81%E4%B8%89%E4%B8%AA%E5%A4%B1%E6%95%88%E5%9C%BA%E6%99%AF"><span class="nav-number">8.</span> <span class="nav-text">八、三个失效场景</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">9.</span> <span class="nav-text">写在最后</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -181,18 +181,18 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-count">1399</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-count">4</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-count">56</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -255,7 +255,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -274,14 +274,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>4.2k</span>
+      <span>2.9k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>4 分钟</span>
+      <span>3 分钟</span>
     </span>
 </div>
 
@@ -351,20 +351,6 @@
 <p>所以四层结构里最关键的其实是判定层的那句话：判定时点固定在收盘后。 它的全部意义就是把决定权从盘中的你手里拿走，交给一个规则文件和四个能算出来的数字。</p>
 <p>规则文件不会心痒，四个数字不会自我安慰。</p>
 <p>本文内容仅供教育和参考用途，不构成任何投资建议。交易有风险，入市须谨慎。</p>
-<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
-<p>配套免费工具</p>
-<h3 id="仓位计算实验室"><a href="#仓位计算实验室" class="headerlink" title="仓位计算实验室"></a>仓位计算实验室</h3><p>输入本金、止损距离和可承受亏损，直接算出这一笔该开多大</p>
-<p>打开就能用，不用注册也不用付费</p>
-<p>推荐课程</p>
-<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
-<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="方法真失效了还是正常连亏期：五条判据加一张概率表"><a href="#方法真失效了还是正常连亏期：五条判据加一张概率表" class="headerlink" title="方法真失效了还是正常连亏期：五条判据加一张概率表"></a>方法真失效了还是正常连亏期：五条判据加一张概率表</h3><p>连亏到第几笔该怀疑系统，这个问题有数学答案。胜率 40% 的系统在 100 笔交易里出现一次 6 连亏的概率高达 87.3%，出现 13 连亏的概率才降到 5% 以下。这篇给出五条可计算的判据：当前回撤对比历史最大回撤、连亏笔数对比理论概率、市场环境是否切换、执行率有没有同步下降、单笔盈亏分布有没有变形，并给出停用系统的判定规则。</p>
-<h3 id="一套正常系统最多连亏多少笔：胜率40-打100笔，出现八连亏的概率是49"><a href="#一套正常系统最多连亏多少笔：胜率40-打100笔，出现八连亏的概率是49" class="headerlink" title="一套正常系统最多连亏多少笔：胜率40%打100笔，出现八连亏的概率是49%"></a>一套正常系统最多连亏多少笔：胜率40%打100笔，出现八连亏的概率是49%</h3><p>连亏八笔不是系统坏了，是概率的常态。这篇用动态规划算出胜率30%到60%的系统在50笔、100笔、200笔样本里出现各种连亏长度的完整概率表，给出三条判定线：什么长度算完全正常、什么长度算偏长但不判死、什么长度才真的需要怀疑系统失效。附三个会让这张表失效的前提条件。</p>
-<h3 id="一段正常的回撤期有多长：用笔数算不用日历算，一次-8-回撤完整走完通常要-5-到-7-个月"><a href="#一段正常的回撤期有多长：用笔数算不用日历算，一次-8-回撤完整走完通常要-5-到-7-个月" class="headerlink" title="一段正常的回撤期有多长：用笔数算不用日历算，一次 8% 回撤完整走完通常要 5 到 7 个月"></a>一段正常的回撤期有多长：用笔数算不用日历算，一次 8% 回撤完整走完通常要 5 到 7 个月</h3><p>回撤期到底该熬多久，用日历问这个问题永远得不到答案。真正的算法是把回撤深度除以每笔期望值，得到需要多少笔交易才能填平，再按自己的交易频率换算成时间。这篇给出四档期望值对应四档回撤深度的完整笔数表，算清楚降仓恢复期为什么会让总时长翻倍，并给出两条判断「这已经不是正常回撤期」的界线。</p>
-<h3 id="上杠杆前的自查清单：九道题，有一道答不上来就先别上"><a href="#上杠杆前的自查清单：九道题，有一道答不上来就先别上" class="headerlink" title="上杠杆前的自查清单：九道题，有一道答不上来就先别上"></a>上杠杆前的自查清单：九道题，有一道答不上来就先别上</h3><p>上杠杆这件事的准备工作，不是想清楚风险，是把九个具体的数字写出来。这篇给九道必须能当场答出的题：两百笔样本的期望值、最大连亏笔数、那个连亏在杠杆下对应的回撤、强平距离、品种日均波幅、融资成本占期望的比例、追保资金的到账时间、单笔亏损的绝对金额、降杠杆的触发条件。附一个把第三题和第四题串起来的算例，结论是杠杆账户对自有资金的单笔风险不应超过 2%。</p>
-<h3 id="连亏几笔必须强制停手：三档熔断数字，5笔、8笔、13笔"><a href="#连亏几笔必须强制停手：三档熔断数字，5笔、8笔、13笔" class="headerlink" title="连亏几笔必须强制停手：三档熔断数字，5笔、8笔、13笔"></a>连亏几笔必须强制停手：三档熔断数字，5笔、8笔、13笔</h3><p>连亏到第几笔该停手，这个问题有具体数字，但多数人把两件事混在一起了：停手的门槛和怀疑系统的门槛完全不是一个量级。用动态规划精确计算，胜率 40% 的系统在 100 笔里出现 5 连亏的概率是 97.6%，几乎必然；要到 13 连亏才落进 5% 以下的异常区间。这篇给出三档熔断数字和每一档的恢复条件，并解释为什么第一档设在 5 笔却不允许你在那里换方法。</p>
-<h3 id="账户回撤到多少该停手：三档阈值-8-、15-、25-，各带恢复条件"><a href="#账户回撤到多少该停手：三档阈值-8-、15-、25-，各带恢复条件" class="headerlink" title="账户回撤到多少该停手：三档阈值 8%、15%、25%，各带恢复条件"></a>账户回撤到多少该停手：三档阈值 8%、15%、25%，各带恢复条件</h3><p>回撤 10% 还是 20% 该停手，这个问题的答案不该拍脑袋，它由三样东西反推出来：回本需要涨多少、按你的期望值需要多少笔才能涨回来、以及正常连亏在你的仓位下会造成多大回撤。回撤 20% 需要涨 25% 才回本，按胜率 40% 盈亏比 2 的系统计算需要约 125 笔交易。这篇给出三档阈值、每一档的强制动作和明确的恢复条件，并附完整的回本难度表。</p>
-<p>配套免费工具</p>
-<p>仓位计算实验室</p>
 
     </div>
 
@@ -384,13 +370,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/%E4%BA%A4%E6%98%93/20260911-a-share-average-down-prerequisites/" rel="prev" title="A股被套了要不要补仓：五个前提，少一个都别动手">
-                  <i class="fa fa-angle-left"></i> A股被套了要不要补仓：五个前提，少一个都别动手
+                <a href="/%E4%BA%A4%E6%98%93/20260912-trading-without-hurting-day-job/" rel="prev" title="上班做交易不影响本职工作：五条不能跨的边界，其中三条在雇主那一侧">
+                  <i class="fa fa-angle-left"></i> 上班做交易不影响本职工作：五条不能跨的边界，其中三条在雇主那一侧
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/%E4%BA%A4%E6%98%93/20260912-why-cant-hold-positions/" rel="next" title="拿不住单的七个成因怎么分辨：七个可查指标各配一条判据线，命中哪条改哪条">
-                  拿不住单的七个成因怎么分辨：七个可查指标各配一条判据线，命中哪条改哪条 <i class="fa fa-angle-right"></i>
+                <a href="/%E4%BA%A4%E6%98%93/20260912-trading-mentorship-group-daily/" rel="next" title="+222.47% 回报率的分母陷阱：三类收益口径换算与「利好不涨」宏观判据">
+                  +222.47% 回报率的分母陷阱：三类收益口径换算与「利好不涨」宏观判据 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -422,13 +408,13 @@
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">7.8m</span>
+    <span title="站点总字数">6m</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">118:05</span>
+    <span title="站点阅读时长">91:09</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动

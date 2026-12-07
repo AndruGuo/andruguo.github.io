@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"andru.work","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
     <meta name="description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;isolated-high-low&#x2F;   一、严格定义：3 根 K 线如何框定孤立高点与低点  二、15 根连续 K 线实演：用孤立低点架设阶梯移动止损  三、多空两大核心场景：顺势控仓 vs 逆势警报  场景 1：作为趋势界定与移动止损锚（主力用法）  场景 2：叠加关键位置识别趋势拐点（反转过滤）  四、防踩坑">
 <meta property="og:type" content="article">
@@ -28,7 +28,7 @@
 <meta property="og:description" content="原文：https:&#x2F;&#x2F;www.xtradingtime.com&#x2F;articles&#x2F;isolated-high-low&#x2F;   一、严格定义：3 根 K 线如何框定孤立高点与低点  二、15 根连续 K 线实演：用孤立低点架设阶梯移动止损  三、多空两大核心场景：顺势控仓 vs 逆势警报  场景 1：作为趋势界定与移动止损锚（主力用法）  场景 2：叠加关键位置识别趋势拐点（反转过滤）  四、防踩坑">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-02-24T04:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-06T23:55:07.799Z">
+<meta property="article:modified_time" content="2026-12-07T13:12:49.582Z">
 <meta property="article:author" content="Andru">
 <meta property="article:tag" content="交易">
 <meta property="article:tag" content="均线">
@@ -168,7 +168,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%B8%A5%E6%A0%BC%E5%AE%9A%E4%B9%89%EF%BC%9A3-%E6%A0%B9-K-%E7%BA%BF%E5%A6%82%E4%BD%95%E6%A1%86%E5%AE%9A%E5%AD%A4%E7%AB%8B%E9%AB%98%E7%82%B9%E4%B8%8E%E4%BD%8E%E7%82%B9"><span class="nav-number">1.</span> <span class="nav-text">一、严格定义：3 根 K 线如何框定孤立高点与低点</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%8115-%E6%A0%B9%E8%BF%9E%E7%BB%AD-K-%E7%BA%BF%E5%AE%9E%E6%BC%94%EF%BC%9A%E7%94%A8%E5%AD%A4%E7%AB%8B%E4%BD%8E%E7%82%B9%E6%9E%B6%E8%AE%BE%E9%98%B6%E6%A2%AF%E7%A7%BB%E5%8A%A8%E6%AD%A2%E6%8D%9F"><span class="nav-number">2.</span> <span class="nav-text">二、15 根连续 K 线实演：用孤立低点架设阶梯移动止损</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%A4%9A%E7%A9%BA%E4%B8%A4%E5%A4%A7%E6%A0%B8%E5%BF%83%E5%9C%BA%E6%99%AF%EF%BC%9A%E9%A1%BA%E5%8A%BF%E6%8E%A7%E4%BB%93-vs-%E9%80%86%E5%8A%BF%E8%AD%A6%E6%8A%A5"><span class="nav-number">3.</span> <span class="nav-text">三、多空两大核心场景：顺势控仓 vs 逆势警报</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9C%BA%E6%99%AF-1%EF%BC%9A%E4%BD%9C%E4%B8%BA%E8%B6%8B%E5%8A%BF%E7%95%8C%E5%AE%9A%E4%B8%8E%E7%A7%BB%E5%8A%A8%E6%AD%A2%E6%8D%9F%E9%94%9A%EF%BC%88%E4%B8%BB%E5%8A%9B%E7%94%A8%E6%B3%95%EF%BC%89"><span class="nav-number">3.1.</span> <span class="nav-text">场景 1：作为趋势界定与移动止损锚（主力用法）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9C%BA%E6%99%AF-2%EF%BC%9A%E5%8F%A0%E5%8A%A0%E5%85%B3%E9%94%AE%E4%BD%8D%E7%BD%AE%E8%AF%86%E5%88%AB%E8%B6%8B%E5%8A%BF%E6%8B%90%E7%82%B9%EF%BC%88%E5%8F%8D%E8%BD%AC%E8%BF%87%E6%BB%A4%EF%BC%89"><span class="nav-number">3.2.</span> <span class="nav-text">场景 2：叠加关键位置识别趋势拐点（反转过滤）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E9%98%B2%E8%B8%A9%E5%9D%91%E6%8C%87%E5%8D%97%EF%BC%9A%E5%AD%A4%E7%AB%8B%E9%AB%98%E4%BD%8E%E7%82%B9-4-%E5%A4%A7%E9%AB%98%E9%A2%91%E8%AF%AF%E5%8C%BA%E4%B8%8E%E8%A7%A3%E5%86%B3%E6%B3%95"><span class="nav-number">4.</span> <span class="nav-text">四、防踩坑指南：孤立高低点 4 大高频误区与解决法</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%AE%9E%E7%9B%98-5-%E6%AD%A5%E6%93%8D%E4%BD%9C%E6%A0%B8%E6%9F%A5%E6%B8%85%E5%8D%95"><span class="nav-number">5.</span> <span class="nav-text">五、实盘 5 步操作核查清单</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%92%91%E9%98%BB%E5%8A%9B%E8%AF%86%E5%88%AB%E7%BB%83%E4%B9%A0"><span class="nav-number">5.1.</span> <span class="nav-text">支撑阻力识别练习</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%88%E7%BA%A6%E9%99%AA%E8%B7%91%E5%AE%9E%E6%88%98%E8%AE%AD%E7%BB%83%E8%90%A5"><span class="nav-number">5.2.</span> <span class="nav-text">合约陪跑实战训练营</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">6.</span> <span class="nav-text">相关图解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E6%96%87%E7%AB%A0"><span class="nav-number">7.</span> <span class="nav-text">相关文章</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%AB%98%E7%82%B9%E4%BD%8E%E7%82%B9%E6%80%8E%E4%B9%88%E6%A0%87%EF%BC%9A%E5%B7%A6%E5%8F%B3%E5%90%84-2-%E6%A0%B9K%E7%BA%BF%E5%AE%9A%E6%91%86%E5%8A%A8%E7%82%B9%EF%BC%8C%E6%94%B6%E7%9B%98%E8%B7%8C%E7%A0%B4%E6%9C%80%E8%BF%91%E4%BD%8E%E7%82%B9%E7%AE%97%E7%BB%93%E6%9E%84%E7%A0%B4%E5%9D%8F"><span class="nav-number">7.1.</span> <span class="nav-text">高点低点怎么标：左右各 2 根K线定摆动点，收盘跌破最近低点算结构破坏</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AE%A2%E5%8D%95%E5%9D%97%E6%80%8E%E4%B9%88%E5%88%A4%E5%AE%9A%E6%89%8D%E7%AE%97%E6%9C%89%E6%95%88%EF%BC%9A%E5%9B%9B%E6%9D%A1%E5%88%A4%E6%8D%AE%EF%BC%8C%E5%A4%96%E5%8A%A0%E4%B8%89%E4%B8%AA%E4%BD%9C%E5%BA%9F%E6%9D%A1%E4%BB%B6"><span class="nav-number">7.2.</span> <span class="nav-text">订单块怎么判定才算有效：四条判据，外加三个作废条件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%80%E4%B9%88%E7%AE%97%E4%BE%9B%E9%9C%80%E5%8C%BA%EF%BC%9A%E5%9B%9B%E6%9D%A1%E5%88%A4%E6%8D%AE%EF%BC%8C%E4%BB%A5%E5%8F%8A%E5%AE%83%E5%92%8C%E6%94%AF%E6%92%91%E5%8E%8B%E5%8A%9B%E4%BD%8D%E5%B7%AE%E5%9C%A8%E5%93%AA%E4%B8%89%E7%82%B9"><span class="nav-number">7.3.</span> <span class="nav-text">什么算供需区：四条判据，以及它和支撑压力位差在哪三点</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%80%E4%B9%88%E7%AE%97%E9%87%8F%E4%BB%B7%E8%83%8C%E7%A6%BB%EF%BC%9A%E4%B8%89%E6%9D%A1%E5%88%A4%E6%8D%AE%EF%BC%8C%E4%BB%A5%E5%8F%8A%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%AF%A5%E7%94%A8%E5%A4%A9%E6%95%B0%E6%9D%A5%E6%95%B0"><span class="nav-number">7.4.</span> <span class="nav-text">什么算量价背离：三条判据，以及为什么不该用天数来数</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9E%E8%B0%83%E5%88%B0%E4%BB%80%E4%B9%88%E4%BD%8D%E7%BD%AE%E7%AE%97%E5%8F%8D%E8%BD%AC%EF%BC%9A%E5%9B%9B%E9%81%93%E9%98%88%E5%80%BC%EF%BC%8C%E8%B7%8C%E7%A0%B4%E7%BB%93%E6%9E%84%E4%BD%8E%E7%82%B9%E6%89%8D%E6%98%AF%E7%BB%88%E7%82%B9"><span class="nav-number">7.5.</span> <span class="nav-text">回调到什么位置算反转：四道阈值，跌破结构低点才是终点</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%B7%E6%A0%BC%E8%A1%8C%E4%B8%BA%EF%BC%88PA%EF%BC%89%E6%80%8E%E4%B9%88%E5%85%A5%E9%97%A8%EF%BC%9A%E4%B8%8D%E9%9D%A0%E6%8C%87%E6%A0%87%E7%9C%8B%E6%87%82%E8%B6%8B%E5%8A%BF%E3%80%81%E6%94%AF%E6%92%91%E4%B8%8E-K-%E7%BA%BF%E7%9A%84-4-%E6%AD%A5%E6%A1%86%E6%9E%B6"><span class="nav-number">7.6.</span> <span class="nav-text">价格行为（PA）怎么入门：不靠指标看懂趋势、支撑与 K 线的 4 步框架</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%B8%A5%E6%A0%BC%E5%AE%9A%E4%B9%89%EF%BC%9A3-%E6%A0%B9-K-%E7%BA%BF%E5%A6%82%E4%BD%95%E6%A1%86%E5%AE%9A%E5%AD%A4%E7%AB%8B%E9%AB%98%E7%82%B9%E4%B8%8E%E4%BD%8E%E7%82%B9"><span class="nav-number">1.</span> <span class="nav-text">一、严格定义：3 根 K 线如何框定孤立高点与低点</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%8115-%E6%A0%B9%E8%BF%9E%E7%BB%AD-K-%E7%BA%BF%E5%AE%9E%E6%BC%94%EF%BC%9A%E7%94%A8%E5%AD%A4%E7%AB%8B%E4%BD%8E%E7%82%B9%E6%9E%B6%E8%AE%BE%E9%98%B6%E6%A2%AF%E7%A7%BB%E5%8A%A8%E6%AD%A2%E6%8D%9F"><span class="nav-number">2.</span> <span class="nav-text">二、15 根连续 K 线实演：用孤立低点架设阶梯移动止损</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%A4%9A%E7%A9%BA%E4%B8%A4%E5%A4%A7%E6%A0%B8%E5%BF%83%E5%9C%BA%E6%99%AF%EF%BC%9A%E9%A1%BA%E5%8A%BF%E6%8E%A7%E4%BB%93-vs-%E9%80%86%E5%8A%BF%E8%AD%A6%E6%8A%A5"><span class="nav-number">3.</span> <span class="nav-text">三、多空两大核心场景：顺势控仓 vs 逆势警报</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9C%BA%E6%99%AF-1%EF%BC%9A%E4%BD%9C%E4%B8%BA%E8%B6%8B%E5%8A%BF%E7%95%8C%E5%AE%9A%E4%B8%8E%E7%A7%BB%E5%8A%A8%E6%AD%A2%E6%8D%9F%E9%94%9A%EF%BC%88%E4%B8%BB%E5%8A%9B%E7%94%A8%E6%B3%95%EF%BC%89"><span class="nav-number">3.1.</span> <span class="nav-text">场景 1：作为趋势界定与移动止损锚（主力用法）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9C%BA%E6%99%AF-2%EF%BC%9A%E5%8F%A0%E5%8A%A0%E5%85%B3%E9%94%AE%E4%BD%8D%E7%BD%AE%E8%AF%86%E5%88%AB%E8%B6%8B%E5%8A%BF%E6%8B%90%E7%82%B9%EF%BC%88%E5%8F%8D%E8%BD%AC%E8%BF%87%E6%BB%A4%EF%BC%89"><span class="nav-number">3.2.</span> <span class="nav-text">场景 2：叠加关键位置识别趋势拐点（反转过滤）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E9%98%B2%E8%B8%A9%E5%9D%91%E6%8C%87%E5%8D%97%EF%BC%9A%E5%AD%A4%E7%AB%8B%E9%AB%98%E4%BD%8E%E7%82%B9-4-%E5%A4%A7%E9%AB%98%E9%A2%91%E8%AF%AF%E5%8C%BA%E4%B8%8E%E8%A7%A3%E5%86%B3%E6%B3%95"><span class="nav-number">4.</span> <span class="nav-text">四、防踩坑指南：孤立高低点 4 大高频误区与解决法</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%AE%9E%E7%9B%98-5-%E6%AD%A5%E6%93%8D%E4%BD%9C%E6%A0%B8%E6%9F%A5%E6%B8%85%E5%8D%95"><span class="nav-number">5.</span> <span class="nav-text">五、实盘 5 步操作核查清单</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E5%9B%BE%E8%A7%A3"><span class="nav-number">6.</span> <span class="nav-text">相关图解</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -181,18 +181,18 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">1398</span>
+          <span class="site-state-item-count">1399</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-count">4</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-count">56</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -255,7 +255,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-07 07:55:07" itemprop="dateModified" datetime="2026-12-07T07:55:07+08:00">2026-12-07</time>
+      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -274,14 +274,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>3.8k</span>
+      <span>2.5k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>3 分钟</span>
+      <span>2 分钟</span>
     </span>
 </div>
 
@@ -361,25 +361,11 @@
 <li><p>破位执行不手软：一旦收盘有效击穿最近一级有效孤立点，立即按计划止盈或止损离场，绝不把已经失效的结构单拖成漫长扛单。</p>
 </li>
 </ul>
-<p>在微信里搜「Tom讲交易」即可关注，每周更新交易教学</p>
-<p>配套免费工具</p>
-<h3 id="支撑阻力识别练习"><a href="#支撑阻力识别练习" class="headerlink" title="支撑阻力识别练习"></a>支撑阻力识别练习</h3><p>随机给你一段真实行情，先画你的关键位，再看它后面到底怎么走</p>
-<p>打开就能用，不用注册也不用付费</p>
-<p>推荐课程</p>
-<h3 id="合约陪跑实战训练营"><a href="#合约陪跑实战训练营" class="headerlink" title="合约陪跑实战训练营"></a>合约陪跑实战训练营</h3><p>不只教方法，更带你实盘执行。从仓位管理到止损止盈，手把手纠正你的交易习惯，建立可复制的盈利系统。</p>
 <h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
 <p>交易区间是怎么形成的</p>
 <p>趋势推进 → 深度回调 → 突破失败 → 两高两低确立边界。区间代表共识达成了，双方都认为当前价格合理，所以买卖都很积极，这就是假突破频繁的原因。</p>
 <p>价格行为在读什么</p>
 <p>一读单根 K 线的力量强弱，二读高低点排列出的结构规律。形态的名字不重要，背后的力量变化才重要，所以同样的图形会因为前面的走势不同而有完全不同的解读。</p>
-<h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><h3 id="高点低点怎么标：左右各-2-根K线定摆动点，收盘跌破最近低点算结构破坏"><a href="#高点低点怎么标：左右各-2-根K线定摆动点，收盘跌破最近低点算结构破坏" class="headerlink" title="高点低点怎么标：左右各 2 根K线定摆动点，收盘跌破最近低点算结构破坏"></a>高点低点怎么标：左右各 2 根K线定摆动点，收盘跌破最近低点算结构破坏</h3><p>高点低点怎么标？一根K线的最高价比左边 2 根、右边 2 根都高，它就是摆动高点，等右边第 2 根收完才算数；摆动低点反过来。高点、低点一个比一个高叫头头高、底底高（HH、HL）。上升途中收盘跌破最近的摆动低点，之后 2 根K线没收回，算结构破坏：16 个品种 1,499 次里 41% 是假的，有效破坏以后 20 根内又越过原来那个同向摆动点（上升时是前高）的只有 25%。</p>
-<h3 id="订单块怎么判定才算有效：四条判据，外加三个作废条件"><a href="#订单块怎么判定才算有效：四条判据，外加三个作废条件" class="headerlink" title="订单块怎么判定才算有效：四条判据，外加三个作废条件"></a>订单块怎么判定才算有效：四条判据，外加三个作废条件</h3><p>订单块在中文交易圈至少有三套定义，宽松的那套几乎每根反向K线都能算订单块，画出来满屏都是。这篇采用 ICT 原始口径，给四条必须同时满足的判据：位移前的最后一根反向蜡烛、离开腿实体达到订单块实体的 2 倍以上、留下公允价值缺口、位移造成了结构破坏。另给三个作废条件，一个订单块被缓解过、被收盘穿透、或者超期未被触及，都不能再用。</p>
-<h3 id="什么算供需区：四条判据，以及它和支撑压力位差在哪三点"><a href="#什么算供需区：四条判据，以及它和支撑压力位差在哪三点" class="headerlink" title="什么算供需区：四条判据，以及它和支撑压力位差在哪三点"></a>什么算供需区：四条判据，以及它和支撑压力位差在哪三点</h3><p>供需区和支撑压力位画出来都是一条带子，很多人把两者当同一件事，于是用错了规则。它们的差别有三点，形成方式、被测试之后的强弱变化、以及背后的逻辑来源，其中第二点完全相反。这篇采用经典供需派口径，给四条判据：基底不超过 6 根小实体K线、离开腿达到基底高度 3 倍、区域必须是未被触及过的新鲜区、以及一套画到底该画哪两条线的统一规则。</p>
-<h3 id="什么算量价背离：三条判据，以及为什么不该用天数来数"><a href="#什么算量价背离：三条判据，以及为什么不该用天数来数" class="headerlink" title="什么算量价背离：三条判据，以及为什么不该用天数来数"></a>什么算量价背离：三条判据，以及为什么不该用天数来数</h3><p>量价背离是被说得最随意的一个词，随便找两根K线就能说成背离。真正成立的量价背离要过三条：必须是两个可比的摆动点而不是两天、后一个摆动点的量能比前一个低 30% 以上、两个摆动点间隔在 5 到 60 根K线之间。这篇顺带回答那个最常被问的问题，看几天才能下结论，答案是不数天数数摆动点，并给出背离确认和背离失效各自的触发条件。</p>
-<h3 id="回调到什么位置算反转：四道阈值，跌破结构低点才是终点"><a href="#回调到什么位置算反转：四道阈值，跌破结构低点才是终点" class="headerlink" title="回调到什么位置算反转：四道阈值，跌破结构低点才是终点"></a>回调到什么位置算反转：四道阈值，跌破结构低点才是终点</h3><p>上升趋势里价格一回调就慌，跌 5% 想跑，跌 10% 割在地板上，回头一看它又创了新高。回调和反转的分界不靠感觉，它有四道可以量出来的阈值：0.382 以内是强势回调、0.382 到 0.618 是标准入场区、跌破 0.618 要降级处理、跌破前一个结构低点才算趋势结束。这篇把每道阈值的操作对应写清楚，加上时间和量能两个辅助判据，以及四种阈值会失灵的行情。</p>
-<h3 id="价格行为（PA）怎么入门：不靠指标看懂趋势、支撑与-K-线的-4-步框架"><a href="#价格行为（PA）怎么入门：不靠指标看懂趋势、支撑与-K-线的-4-步框架" class="headerlink" title="价格行为（PA）怎么入门：不靠指标看懂趋势、支撑与 K 线的 4 步框架"></a>价格行为（PA）怎么入门：不靠指标看懂趋势、支撑与 K 线的 4 步框架</h3><p>所有技术指标都是价格的二次加工品，天生存在滞后与互相打架的问题。本文通过精确滞后测算对比裸K与均线、MACD的延迟差距，拆解价格行为（PA）从市场状态判别、关键位绘制、信号K线确认到结构止损的四步入门框架，并附12周刻意练习路径。</p>
-<p>配套免费工具</p>
-<p>支撑阻力识别练习</p>
 
     </div>
 
@@ -437,13 +423,13 @@
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">7.8m</span>
+    <span title="站点总字数">6m</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">118:05</span>
+    <span title="站点阅读时长">91:09</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
