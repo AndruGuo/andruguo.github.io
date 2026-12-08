@@ -1406,175 +1406,6 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-strategy-failed-or-normal-drawdown/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Andru">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="AndruBlog">
-      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | AndruBlog">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/%E4%BA%A4%E6%98%93/20260910-strategy-failed-or-normal-drawdown/" class="post-title-link" itemprop="url">方法真失效了还是正常连亏期：五条判据加一张概率表</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2026-09-10 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-10T12:00:00+08:00">2026-09-10</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
-      </span>
-      <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
-        </span>
-    </span>
-
-  
-    <span class="post-meta-break"></span>
-    <span class="post-meta-item" title="本文字数">
-      <span class="post-meta-item-icon">
-        <i class="far fa-file-lines"></i>
-      </span>
-      <span class="post-meta-item-text">本文字数：</span>
-      <span>3k</span>
-    </span>
-    <span class="post-meta-item" title="阅读时长">
-      <span class="post-meta-item-icon">
-        <i class="far fa-clock"></i>
-      </span>
-      <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>3 分钟</span>
-    </span>
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <blockquote>
-<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/strategy-failed-or-normal-drawdown/">https://www.xtradingtime.com/articles/strategy-failed-or-normal-drawdown/</a></p>
-</blockquote>
-<ul>
-<li><p>五条判据一览</p>
-</li>
-<li><p>判据一：当前回撤对比历史最大回撤</p>
-</li>
-<li><p>判据二：连亏笔数对比理论概率</p>
-</li>
-<li><p>判据三：市场环境是否切换</p>
-</li>
-<li><p>判据四：执行率有没有同步下降</p>
-</li>
-<li><p>判据五：盈亏分布有没有变形</p>
-</li>
-<li><p>为什么门槛设在三条</p>
-</li>
-<li><p>三种判据用不上的情况</p>
-</li>
-<li><p>写在最后</p>
-</li>
-</ul>
-<p>连亏第五笔的时候，脑子里那句「这个方法是不是失效了」几乎无法压制。但这个问题不该靠感觉回答，它有数学答案。一个胜率 40% 的正期望系统，在 100 笔交易里出现至少一次 6 连亏的概率是 87.3%。也就是说，六连亏不是异常，是这个系统的常态之一。真正该拉警报的位置比多数人以为的远得多。</p>
-<p>下面给的五条判据里，第二条直接把「几连亏算多」这件事变成了可以查表的问题。</p>
-<h2 id="五条判据一览"><a href="#五条判据一览" class="headerlink" title="五条判据一览"></a>五条判据一览</h2><p>判定规则：五条里命中三条及以上，才考虑停用系统；命中两条以下，是正常连亏期，继续按规则执行。 后面会解释为什么门槛设在三条。</p>
-<h2 id="判据一：当前回撤对比历史最大回撤"><a href="#判据一：当前回撤对比历史最大回撤" class="headerlink" title="判据一：当前回撤对比历史最大回撤"></a>判据一：当前回撤对比历史最大回撤</h2><p>先要有一个基准。 这个基准是你的系统在回测或历史实盘中出现过的最大回撤，记作 MaxDD。没有这个数字，这一条无法执行，那就先去把它算出来。</p>
-<p>判定线是 1.5 × MaxDD。</p>
-<p>为什么是 1.5 倍而不是 1 倍？因为回测的最大回撤是样本内的极值，是历史上恰好出现过的最坏情况。真实交易的样本更长，出现比历史极值更差的情况是大概率事件，用 1 倍做判定线会导致几乎每个系统都会在某个时刻被误判为失效。</p>
-<p>1.5 倍是一个在实践中够宽又不至于致命的起点。它的代价可以算：</p>
-<p>算法是 1 ÷ (1 − 回撤幅度) − 1。</p>
-<p>这张表决定了 1.5 倍这个系数能不能用。 如果你的系统历史最大回撤是 15%，1.5 倍是 22.5%，需要涨 29% 才能回本，还在可承受范围。如果历史最大回撤本身就是 35%，1.5 倍是 52.5%，需要涨 110.5% 才能回本，这个系数就太宽松了。</p>
-<p>修正规则：1.5 × MaxDD 和你能承受的绝对回撤上限，取小的那个。 回撤的容忍度该怎么在开仓前就定好，在持仓前先定义什么是正常回撤里有更完整的做法。</p>
-<h2 id="判据二：连亏笔数对比理论概率"><a href="#判据二：连亏笔数对比理论概率" class="headerlink" title="判据二：连亏笔数对比理论概率"></a>判据二：连亏笔数对比理论概率</h2><p>这是本文的核心表格。</p>
-<p>先算单次连亏的概率。 胜率为 w 的系统，连续亏 k 笔的概率是 (1 − w) 的 k 次方：</p>
-<p>但这张表不能直接用来判断，因为它算的是「从某个指定位置开始连亏 k 笔」的概率，而你实际经历的是「在很多笔交易中的某个地方出现一次连亏 k 笔」。后者要高得多。</p>
-<p>真正该用的是这张表，算的是 100 笔交易中至少出现一次 k 连亏的概率：</p>
-<p>这张表是用动态规划精确算出来的，读者可以用下面这个近似公式复现，误差在几个百分点以内：</p>
-<p>P ≈ 1 − (1 − w × (1 − w)^k)^N</p>
-<p>其中 N 是交易笔数。以胜率 40%、k 等于 8、N 等于 100 为例：0.6 的 8 次方等于 0.016796，乘以 0.4 等于 0.006718，1 减去它的 100 次方等于 0.5096，所以 P 约等于 49.0%，和精确值一致。</p>
-<p>判定标准：找出你的胜率下概率降到 5% 以下的那个 k 值。</p>
-<p>胜率 40% 的系统，连亏 13 笔才算统计上的异常事件。 多数人在第五笔就换方法了，而第五笔在这个胜率下的出现概率是 97.6%，接近必然。</p>
-<p>要注意这张表随交易笔数变化。如果你只交易了 30 笔，那么阈值会明显下移，因为样本更短，出现极端连亏的机会更少。用上面的近似公式把 N 换成你实际的笔数重算一遍即可。</p>
-<h2 id="判据三：市场环境是否切换"><a href="#判据三：市场环境是否切换" class="headerlink" title="判据三：市场环境是否切换"></a>判据三：市场环境是否切换</h2><p>这条要用可测量的指标，不能靠「感觉市场变了」。</p>
-<p>三个可以直接读数的指标：</p>
-<p>波动率水平。 用 ATR 的当前值除以过去一年 ATR 的中位数。比值低于 0.7 或高于 1.5 都算环境切换。</p>
-<p>趋势与震荡状态。 用 ADX 做机械划分，ADX ≥ 25 记为趋势，&lt; 25 记为震荡（与机械趋势规则那篇口径一致）。统计你连亏期内每天的状态分布，和系统有效期的分布比。</p>
-<p>日均振幅。 标的过去 20 日的平均振幅（最高减最低除以前收）对比前一年同期水平。</p>
-<p>判定逻辑是反过来的：如果指标显示环境明显切换了，这一条不算失效信号，因为一个趋势系统在震荡市里亏钱是设计使然，不是坏了。如果指标显示环境没变但表现变了，这一条才算命中。</p>
-<h2 id="判据四：执行率有没有同步下降"><a href="#判据四：执行率有没有同步下降" class="headerlink" title="判据四：执行率有没有同步下降"></a>判据四：执行率有没有同步下降</h2><p>这条是所有判据里最容易被跳过、但漏判代价最大的一条。</p>
-<p>动作：分别算连亏期开始之前 30 笔的执行率，和连亏期内的执行率。</p>
-<p>执行率下滑超过 15 个百分点，这一条命中，但命中的是「执行崩了」而不是「方法失效了」。</p>
-<p>连亏期里执行率下降几乎是普遍现象：止损开始犹豫、仓位开始随情绪变、看到信号不敢进。这时候账户表现变差是执行导致的，把它归因到方法上就会做出错误的处理。</p>
-<p>这一条命中时，正确的动作不是停用系统，而是降低仓位继续执行，直到执行率回到正常水平再来评估。 怎么分离方法问题和执行问题，亏钱是方法不对还是执行不对里有一套五步流程。</p>
-<h2 id="判据五：盈亏分布有没有变形"><a href="#判据五：盈亏分布有没有变形" class="headerlink" title="判据五：盈亏分布有没有变形"></a>判据五：盈亏分布有没有变形</h2><p>系统失效往往不表现为胜率下降，而表现为分布形状变了。</p>
-<p>要算两个数：</p>
-<p>平均盈亏比 &#x3D; 平均每笔盈利 ÷ 平均每笔亏损。 拿连亏期前后各 30 笔算，缩水超过 30% 记为命中。比如从 2.1 掉到 1.4，缩水 33%，命中。</p>
-<p>超额亏损单占比 &#x3D; 单笔亏损超过 1.5R 的笔数 ÷ 总笔数。 这个比例上升，通常意味着止损没有被有效执行，或者标的开始频繁跳空穿过止损位。</p>
-<p>盈亏比缩水而胜率不变，说明市场给的空间变小了，这是真正的失效信号。胜率下降但盈亏比不变，反而更可能是运气，因为胜率的抽样波动很大：在真胜率 40% 的情况下，30 笔样本的 95% 置信区间是正负 17.5 个百分点，也就是说你观察到 25% 或者 57% 都完全正常。</p>
-<h2 id="为什么门槛设在三条"><a href="#为什么门槛设在三条" class="headerlink" title="为什么门槛设在三条"></a>为什么门槛设在三条</h2><p>单条判据都会误报。</p>
-<p>回撤超过 1.5 倍 MaxDD 可能只是遇到了一段历史上没出现过的行情；连亏数落进 5% 区间意味着每 20 个系统里就有 1 个会被误杀；执行率下滑指向的是人不是系统；环境切换本身就是系统设计里预留的场景。</p>
-<p>三条同时命中的联合概率远低于任何单条，这是把误报率压下来的最简单办法。</p>
-<p>代价是反应会慢。如果你的系统本来就是低频的，三条门槛可能意味着要多亏两个月。这时可以用一个折中方案：命中两条就把仓位砍半，命中三条才完全停用。 仓位是连续变量，不必在「全仓」和「空仓」之间二选一。</p>
-<h2 id="三种判据用不上的情况"><a href="#三种判据用不上的情况" class="headerlink" title="三种判据用不上的情况"></a>三种判据用不上的情况</h2><p>总样本不足 50 笔。 所有阈值都失效，因为没有基准。这个阶段唯一的保护是把单笔仓位压到最小。</p>
-<p>系统本身就没有回测。 判据一和判据二都需要一个已知的胜率和最大回撤。没有这两个数字，连亏几笔都无法判断，因为你不知道正常长什么样。这种情况该做的是先把系统的基础指标测出来，交易系统是不是真的有效里列了必须先算清楚的几个数。</p>
-<p>标的发生了结构性变化。 品种规则改了、成分股换了、合约主力迁移了，历史数据的可比性断裂。这时候不该套用旧的阈值，该重新建立基准。</p>
-<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>这套判据最大的价值不在于它算得多准，而在于它把决定权从情绪手里拿走了。</p>
-<p>连亏第六笔的时候，你不需要问自己「还相不相信这套方法」，你只需要打开表看一眼：胜率 40%，100 笔里出现 6 连亏的概率 87.3%，五条判据命中一条。结论是继续。</p>
-<p>从回撤里出来的完整路径在从回撤中恢复里另有一套流程。但在此之前，先把「这到底算不算异常」这个问题用数字回答掉，能省掉大半的动作变形。</p>
-<p>本文内容仅供教育和参考用途，不构成任何投资建议。文中概率均基于每笔交易独立同分布的假设，实际交易存在相关性，结果会有偏差。交易有风险，入市须谨慎。</p>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
     <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-stuck-30-percent-what-now/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -2730,6 +2561,175 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-strategy-failed-or-normal-drawdown/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/20260910-strategy-failed-or-normal-drawdown/" class="post-title-link" itemprop="url">方法真失效了还是正常连亏期：五条判据加一张概率表</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-10 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-10T12:00:00+08:00">2026-09-10</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>3k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>3 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/strategy-failed-or-normal-drawdown/">https://www.xtradingtime.com/articles/strategy-failed-or-normal-drawdown/</a></p>
+</blockquote>
+<ul>
+<li><p>五条判据一览</p>
+</li>
+<li><p>判据一：当前回撤对比历史最大回撤</p>
+</li>
+<li><p>判据二：连亏笔数对比理论概率</p>
+</li>
+<li><p>判据三：市场环境是否切换</p>
+</li>
+<li><p>判据四：执行率有没有同步下降</p>
+</li>
+<li><p>判据五：盈亏分布有没有变形</p>
+</li>
+<li><p>为什么门槛设在三条</p>
+</li>
+<li><p>三种判据用不上的情况</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>连亏第五笔的时候，脑子里那句「这个方法是不是失效了」几乎无法压制。但这个问题不该靠感觉回答，它有数学答案。一个胜率 40% 的正期望系统，在 100 笔交易里出现至少一次 6 连亏的概率是 87.3%。也就是说，六连亏不是异常，是这个系统的常态之一。真正该拉警报的位置比多数人以为的远得多。</p>
+<p>下面给的五条判据里，第二条直接把「几连亏算多」这件事变成了可以查表的问题。</p>
+<h2 id="五条判据一览"><a href="#五条判据一览" class="headerlink" title="五条判据一览"></a>五条判据一览</h2><p>判定规则：五条里命中三条及以上，才考虑停用系统；命中两条以下，是正常连亏期，继续按规则执行。 后面会解释为什么门槛设在三条。</p>
+<h2 id="判据一：当前回撤对比历史最大回撤"><a href="#判据一：当前回撤对比历史最大回撤" class="headerlink" title="判据一：当前回撤对比历史最大回撤"></a>判据一：当前回撤对比历史最大回撤</h2><p>先要有一个基准。 这个基准是你的系统在回测或历史实盘中出现过的最大回撤，记作 MaxDD。没有这个数字，这一条无法执行，那就先去把它算出来。</p>
+<p>判定线是 1.5 × MaxDD。</p>
+<p>为什么是 1.5 倍而不是 1 倍？因为回测的最大回撤是样本内的极值，是历史上恰好出现过的最坏情况。真实交易的样本更长，出现比历史极值更差的情况是大概率事件，用 1 倍做判定线会导致几乎每个系统都会在某个时刻被误判为失效。</p>
+<p>1.5 倍是一个在实践中够宽又不至于致命的起点。它的代价可以算：</p>
+<p>算法是 1 ÷ (1 − 回撤幅度) − 1。</p>
+<p>这张表决定了 1.5 倍这个系数能不能用。 如果你的系统历史最大回撤是 15%，1.5 倍是 22.5%，需要涨 29% 才能回本，还在可承受范围。如果历史最大回撤本身就是 35%，1.5 倍是 52.5%，需要涨 110.5% 才能回本，这个系数就太宽松了。</p>
+<p>修正规则：1.5 × MaxDD 和你能承受的绝对回撤上限，取小的那个。 回撤的容忍度该怎么在开仓前就定好，在持仓前先定义什么是正常回撤里有更完整的做法。</p>
+<h2 id="判据二：连亏笔数对比理论概率"><a href="#判据二：连亏笔数对比理论概率" class="headerlink" title="判据二：连亏笔数对比理论概率"></a>判据二：连亏笔数对比理论概率</h2><p>这是本文的核心表格。</p>
+<p>先算单次连亏的概率。 胜率为 w 的系统，连续亏 k 笔的概率是 (1 − w) 的 k 次方：</p>
+<p>但这张表不能直接用来判断，因为它算的是「从某个指定位置开始连亏 k 笔」的概率，而你实际经历的是「在很多笔交易中的某个地方出现一次连亏 k 笔」。后者要高得多。</p>
+<p>真正该用的是这张表，算的是 100 笔交易中至少出现一次 k 连亏的概率：</p>
+<p>这张表是用动态规划精确算出来的，读者可以用下面这个近似公式复现，误差在几个百分点以内：</p>
+<p>P ≈ 1 − (1 − w × (1 − w)^k)^N</p>
+<p>其中 N 是交易笔数。以胜率 40%、k 等于 8、N 等于 100 为例：0.6 的 8 次方等于 0.016796，乘以 0.4 等于 0.006718，1 减去它的 100 次方等于 0.5096，所以 P 约等于 49.0%，和精确值一致。</p>
+<p>判定标准：找出你的胜率下概率降到 5% 以下的那个 k 值。</p>
+<p>胜率 40% 的系统，连亏 13 笔才算统计上的异常事件。 多数人在第五笔就换方法了，而第五笔在这个胜率下的出现概率是 97.6%，接近必然。</p>
+<p>要注意这张表随交易笔数变化。如果你只交易了 30 笔，那么阈值会明显下移，因为样本更短，出现极端连亏的机会更少。用上面的近似公式把 N 换成你实际的笔数重算一遍即可。</p>
+<h2 id="判据三：市场环境是否切换"><a href="#判据三：市场环境是否切换" class="headerlink" title="判据三：市场环境是否切换"></a>判据三：市场环境是否切换</h2><p>这条要用可测量的指标，不能靠「感觉市场变了」。</p>
+<p>三个可以直接读数的指标：</p>
+<p>波动率水平。 用 ATR 的当前值除以过去一年 ATR 的中位数。比值低于 0.7 或高于 1.5 都算环境切换。</p>
+<p>趋势与震荡状态。 用 ADX 做机械划分，ADX ≥ 25 记为趋势，&lt; 25 记为震荡（与机械趋势规则那篇口径一致）。统计你连亏期内每天的状态分布，和系统有效期的分布比。</p>
+<p>日均振幅。 标的过去 20 日的平均振幅（最高减最低除以前收）对比前一年同期水平。</p>
+<p>判定逻辑是反过来的：如果指标显示环境明显切换了，这一条不算失效信号，因为一个趋势系统在震荡市里亏钱是设计使然，不是坏了。如果指标显示环境没变但表现变了，这一条才算命中。</p>
+<h2 id="判据四：执行率有没有同步下降"><a href="#判据四：执行率有没有同步下降" class="headerlink" title="判据四：执行率有没有同步下降"></a>判据四：执行率有没有同步下降</h2><p>这条是所有判据里最容易被跳过、但漏判代价最大的一条。</p>
+<p>动作：分别算连亏期开始之前 30 笔的执行率，和连亏期内的执行率。</p>
+<p>执行率下滑超过 15 个百分点，这一条命中，但命中的是「执行崩了」而不是「方法失效了」。</p>
+<p>连亏期里执行率下降几乎是普遍现象：止损开始犹豫、仓位开始随情绪变、看到信号不敢进。这时候账户表现变差是执行导致的，把它归因到方法上就会做出错误的处理。</p>
+<p>这一条命中时，正确的动作不是停用系统，而是降低仓位继续执行，直到执行率回到正常水平再来评估。 怎么分离方法问题和执行问题，亏钱是方法不对还是执行不对里有一套五步流程。</p>
+<h2 id="判据五：盈亏分布有没有变形"><a href="#判据五：盈亏分布有没有变形" class="headerlink" title="判据五：盈亏分布有没有变形"></a>判据五：盈亏分布有没有变形</h2><p>系统失效往往不表现为胜率下降，而表现为分布形状变了。</p>
+<p>要算两个数：</p>
+<p>平均盈亏比 &#x3D; 平均每笔盈利 ÷ 平均每笔亏损。 拿连亏期前后各 30 笔算，缩水超过 30% 记为命中。比如从 2.1 掉到 1.4，缩水 33%，命中。</p>
+<p>超额亏损单占比 &#x3D; 单笔亏损超过 1.5R 的笔数 ÷ 总笔数。 这个比例上升，通常意味着止损没有被有效执行，或者标的开始频繁跳空穿过止损位。</p>
+<p>盈亏比缩水而胜率不变，说明市场给的空间变小了，这是真正的失效信号。胜率下降但盈亏比不变，反而更可能是运气，因为胜率的抽样波动很大：在真胜率 40% 的情况下，30 笔样本的 95% 置信区间是正负 17.5 个百分点，也就是说你观察到 25% 或者 57% 都完全正常。</p>
+<h2 id="为什么门槛设在三条"><a href="#为什么门槛设在三条" class="headerlink" title="为什么门槛设在三条"></a>为什么门槛设在三条</h2><p>单条判据都会误报。</p>
+<p>回撤超过 1.5 倍 MaxDD 可能只是遇到了一段历史上没出现过的行情；连亏数落进 5% 区间意味着每 20 个系统里就有 1 个会被误杀；执行率下滑指向的是人不是系统；环境切换本身就是系统设计里预留的场景。</p>
+<p>三条同时命中的联合概率远低于任何单条，这是把误报率压下来的最简单办法。</p>
+<p>代价是反应会慢。如果你的系统本来就是低频的，三条门槛可能意味着要多亏两个月。这时可以用一个折中方案：命中两条就把仓位砍半，命中三条才完全停用。 仓位是连续变量，不必在「全仓」和「空仓」之间二选一。</p>
+<h2 id="三种判据用不上的情况"><a href="#三种判据用不上的情况" class="headerlink" title="三种判据用不上的情况"></a>三种判据用不上的情况</h2><p>总样本不足 50 笔。 所有阈值都失效，因为没有基准。这个阶段唯一的保护是把单笔仓位压到最小。</p>
+<p>系统本身就没有回测。 判据一和判据二都需要一个已知的胜率和最大回撤。没有这两个数字，连亏几笔都无法判断，因为你不知道正常长什么样。这种情况该做的是先把系统的基础指标测出来，交易系统是不是真的有效里列了必须先算清楚的几个数。</p>
+<p>标的发生了结构性变化。 品种规则改了、成分股换了、合约主力迁移了，历史数据的可比性断裂。这时候不该套用旧的阈值，该重新建立基准。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>这套判据最大的价值不在于它算得多准，而在于它把决定权从情绪手里拿走了。</p>
+<p>连亏第六笔的时候，你不需要问自己「还相不相信这套方法」，你只需要打开表看一眼：胜率 40%，100 笔里出现 6 连亏的概率 87.3%，五条判据命中一条。结论是继续。</p>
+<p>从回撤里出来的完整路径在从回撤中恢复里另有一套流程。但在此之前，先把「这到底算不算异常」这个问题用数字回答掉，能省掉大半的动作变形。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。文中概率均基于每笔交易独立同分布的假设，实际交易存在相关性，结果会有偏差。交易有风险，入市须谨慎。</p>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
     <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-three-years-no-progress/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -3088,169 +3088,6 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-tonghuashun-vs-tdx/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Andru">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="AndruBlog">
-      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | AndruBlog">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/%E4%BA%A4%E6%98%93/20260910-tonghuashun-vs-tdx/" class="post-title-link" itemprop="url">同花顺和通达信怎么选：六个需求维度分流，三条以上偏向哪边就装哪边</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2026-09-10 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-10T12:00:00+08:00">2026-09-10</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
-      </span>
-      <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
-        </span>
-    </span>
-
-  
-    <span class="post-meta-break"></span>
-    <span class="post-meta-item" title="本文字数">
-      <span class="post-meta-item-icon">
-        <i class="far fa-file-lines"></i>
-      </span>
-      <span class="post-meta-item-text">本文字数：</span>
-      <span>2.5k</span>
-    </span>
-    <span class="post-meta-item" title="阅读时长">
-      <span class="post-meta-item-icon">
-        <i class="far fa-clock"></i>
-      </span>
-      <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>2 分钟</span>
-    </span>
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <blockquote>
-<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/tonghuashun-vs-tdx/">https://www.xtradingtime.com/articles/tonghuashun-vs-tdx/</a></p>
-</blockquote>
-<ul>
-<li><p>一、六个分流维度</p>
-</li>
-<li><p>二、六个维度逐条展开</p>
-</li>
-<li><p>三、三种典型用户的配置组合</p>
-</li>
-<li><p>四、换软件解决不了的两件事</p>
-</li>
-<li><p>五、三个常见误判</p>
-</li>
-<li><p>六、装之前的两个确认</p>
-</li>
-<li><p>写在最后</p>
-</li>
-</ul>
-<p>问「哪个更好用」得不到答案，因为这两个软件的设计目标本来就不同：一个把资讯、社区、选股、交易做成一站式入口，另一个把行情、公式、数据留给你自己组装。下面用六个维度做分流，每个维度都是一个具体的使用场景，不是优劣评价。数一下你偏向哪边，三条以上就装哪边，然后别再换。</p>
-<p>两个软件都能免费装，真正的成本不是钱，是熟练度。来回换的人两边都停在半熟，这比选错那个更贵。</p>
-<h2 id="一、六个分流维度"><a href="#一、六个分流维度" class="headerlink" title="一、六个分流维度"></a>一、六个分流维度</h2><p>判定规则：六条里三条以上偏向同一边，就把那一边当主力，另一边最多留一个单点用途。六条正好三对三的情况很少见，真遇到了就按维度一（主力设备）决定，因为设备习惯最难改。</p>
-<h2 id="二、六个维度逐条展开"><a href="#二、六个维度逐条展开" class="headerlink" title="二、六个维度逐条展开"></a>二、六个维度逐条展开</h2><p>维度一，主力设备。</p>
-<p>同花顺的移动端做得更完整，很多功能在手机上就是完整版而不是阉割版，适合一天只看两三次的上班族。通达信的重心在电脑端，手机上的体验更接近一个行情查看器。如果你八成时间只有手机，这一条几乎能单独定胜负。</p>
-<p>维度二，选股方式。</p>
-<p>同花顺提供自然语言问句选股，直接输入「连续三天放量且创六十日新高」这类描述就能出结果，学习成本几乎为零，代价是问句能表达的条件有边界，复杂逻辑组合不了。</p>
-<p>通达信走的是公式路线，学会语法之后条件可以任意嵌套，还能做序列选股（在历史每一天上跑一遍，看这个条件过去的命中情况）。语法本身不难，七八个函数就能覆盖大部分需求，同花顺选股公式怎么写里那套函数在两边是通用的，因为这类公式语法同源。</p>
-<p>维度三，信息需求。</p>
-<p>同花顺把资讯、研报、公告、龙虎榜、资金流、热度榜聚在一起，省掉了自己找的时间。这是它最大的优势，也是最大的副作用：这些信息会持续制造交易冲动，而其中大部分和你的进出场规则没有关系。</p>
-<p>如果你的方法是纯技术面的，这一整块内容对你是净负担，选界面更干净的那边反而更好。</p>
-<p>维度四，数据去向。</p>
-<p>通达信支持盘后数据下载，数据存在本地目录里，可以直接读出来做批量分析，很多人的第一套自动化就是从这里开始的。同花顺的数据更多留在应用内部，导出没有那么顺手。</p>
-<p>如果你打算把选股结果接到 Excel 或者 Python 里做统计，这一条基本可以单独定胜负。</p>
-<p>维度五，下单通道。</p>
-<p>很多券商的行情交易终端是基于通达信内核做的定制版，行情和交易在同一个界面里，看到信号可以立刻下单。这个便利有两面：反应快，冲动也快。如果你的问题恰好是下单太随意，把行情和交易分开在两个应用里反而是一种保护。</p>
-<p>券商定制版的功能是被券商裁剪过的，和官方版不完全一样，装之前先确认你要的功能在不在。</p>
-<p>维度六，指标自定义。</p>
-<p>两边都有公式编辑器，差别在于改完之后的使用场景。通达信这边改指标、跑选股、做序列验证是同一套语言，链条更顺；同花顺这边改指标之后，和它的问句选股是两套东西，衔接没那么自然。</p>
-<p>如果你只是想把 MACD 的参数从 12&#x2F;26&#x2F;9 改成别的，两边都够用，这一条不必纠结。参数怎么改才有意义，MACD 参数到底要不要调里有具体的判断方法。</p>
-<h2 id="三、三种典型用户的配置组合"><a href="#三、三种典型用户的配置组合" class="headerlink" title="三、三种典型用户的配置组合"></a>三、三种典型用户的配置组合</h2><p>组合一，上班族做波段，一天看两次。</p>
-<p>同花顺手机版看行情和资讯，券商 App 下单。不需要装通达信。这类用户装了通达信的电脑版，一年也打不开几次。</p>
-<p>组合二，想做条件选股，愿意写点公式。</p>
-<p>通达信电脑版（或者你券商的定制版）当主力，负责选股、写指标、看盘；同花顺手机版留着当资讯查询用，只在需要看某只票的公告或者龙虎榜时打开。</p>
-<p>组合三，想把数据接到 Excel 或者 Python。</p>
-<p>通达信电脑版负责导出盘后数据，分析在外部做。这条路线上同花顺基本不参与。选股逻辑本身怎么排顺序，A股选股的完整步骤里给了一个可以直接照搬的漏斗。</p>
-<p>组合四，主要做外盘。</p>
-<p>这两个都不是主力，画图分析交给 TradingView，国内软件只留一个看 A 股。免费版够不够用的判断标准在TradingView 该不该升级付费版里。</p>
-<h2 id="四、换软件解决不了的两件事"><a href="#四、换软件解决不了的两件事" class="headerlink" title="四、换软件解决不了的两件事"></a>四、换软件解决不了的两件事</h2><p>第一件，行情档位。</p>
-<p>Level-2 这类深度行情是单独收费的，跟你装哪个软件没有关系，两边都要另外付费或者通过券商权限开通。费用和权限条件以各家最新公布为准，别拿「哪个软件的行情更快」当选择依据，那是数据档位的差别，不是软件品牌的差别。</p>
-<p>第二件，策略本身。</p>
-<p>选股器只是一个过滤器，它把符合条件的票筛出来，不负责判断这些票值不值得买。同一个「放量突破」条件，在两个软件里选出来的股票是一样的，之后赚不赚钱取决于你的进出场规则，不取决于筛选界面长什么样。</p>
-<p>每天开盘前该看哪些东西，A股每日复盘怎么做里那套流程在两个软件上都能跑。</p>
-<h2 id="五、三个常见误判"><a href="#五、三个常见误判" class="headerlink" title="五、三个常见误判"></a>五、三个常见误判</h2><p>误判一，哪个的数据更准。</p>
-<p>行情数据都来自交易所，差别在延迟档位和权限等级，不在软件品牌。同一档位下两边的数据是同一份。</p>
-<p>误判二，哪个能选出牛股。</p>
-<p>选股器的价值在于把范围从五千多只压到二十只，剩下的判断工作没人替你做。指望某个软件的选股功能带来超额收益，方向就错了。</p>
-<p>误判三，两个都装更保险。</p>
-<p>来回切换的成本高于收益，尤其是快捷键和界面逻辑完全不同的两套软件。主力选一个，另一个只保留一个明确的单点用途（比如只用来查龙虎榜），别让它变成第二个主力。</p>
-<h2 id="六、装之前的两个确认"><a href="#六、装之前的两个确认" class="headerlink" title="六、装之前的两个确认"></a>六、装之前的两个确认</h2><p>确认一，你券商支持哪个。如果你打算在行情界面里直接下单，先去券商官网看它提供的是哪种终端，很多券商的定制版就是通达信内核，那这一条已经替你做了选择。</p>
-<p>确认二，功能和收费项目会变。两家的版本更新频率都不低，功能位置、免费与付费的边界都调整过多次，以两家官方最新版本的说明为准。本文给的是分流的维度，不是功能清单。</p>
-<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>工具选择上最常见的浪费，是把「哪个更好」这个问题当成了一个可以有答案的问题，然后花两周去比较，再花两个月来回换。</p>
-<p>这两个软件加起来的功能差异，对一个进出场规则清楚的人来说，影响大概是每天几分钟；对一个规则不清楚的人来说，影响是零。</p>
-<p>先把规则写下来，再回头看这六个维度，你会发现其中四条根本用不上，选择一下子就变简单了。</p>
-<p>本文内容仅供教育和参考用途，不构成任何投资建议。软件功能、版本与收费项目以两家官方最新公布为准。交易有风险，入市须谨慎。</p>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
     <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-trade-plan-template/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -3396,6 +3233,169 @@
 <p>它真正改变的不是你这一笔的胜负，而是三个月后你手上有什么。没有计划的人，三个月后只有一条资金曲线；有计划的人，三个月后有一批可以分类统计的样本。 后者才能回答「我到底哪里做错了」。</p>
 <p>要判断这批样本够不够下结论，笔数门槛的算法在回测多少笔才算有效里。三个月把这套东西建起来的施工顺序在三个月建立自己的交易规则里。</p>
 <p>本文内容仅供教育和参考用途，不构成任何投资建议。文中算例的价格与比例仅用于演示计算过程。交易有风险，入市须谨慎。</p>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-tonghuashun-vs-tdx/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/20260910-tonghuashun-vs-tdx/" class="post-title-link" itemprop="url">同花顺和通达信怎么选：六个需求维度分流，三条以上偏向哪边就装哪边</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-10 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-10T12:00:00+08:00">2026-09-10</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>2.5k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/tonghuashun-vs-tdx/">https://www.xtradingtime.com/articles/tonghuashun-vs-tdx/</a></p>
+</blockquote>
+<ul>
+<li><p>一、六个分流维度</p>
+</li>
+<li><p>二、六个维度逐条展开</p>
+</li>
+<li><p>三、三种典型用户的配置组合</p>
+</li>
+<li><p>四、换软件解决不了的两件事</p>
+</li>
+<li><p>五、三个常见误判</p>
+</li>
+<li><p>六、装之前的两个确认</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>问「哪个更好用」得不到答案，因为这两个软件的设计目标本来就不同：一个把资讯、社区、选股、交易做成一站式入口，另一个把行情、公式、数据留给你自己组装。下面用六个维度做分流，每个维度都是一个具体的使用场景，不是优劣评价。数一下你偏向哪边，三条以上就装哪边，然后别再换。</p>
+<p>两个软件都能免费装，真正的成本不是钱，是熟练度。来回换的人两边都停在半熟，这比选错那个更贵。</p>
+<h2 id="一、六个分流维度"><a href="#一、六个分流维度" class="headerlink" title="一、六个分流维度"></a>一、六个分流维度</h2><p>判定规则：六条里三条以上偏向同一边，就把那一边当主力，另一边最多留一个单点用途。六条正好三对三的情况很少见，真遇到了就按维度一（主力设备）决定，因为设备习惯最难改。</p>
+<h2 id="二、六个维度逐条展开"><a href="#二、六个维度逐条展开" class="headerlink" title="二、六个维度逐条展开"></a>二、六个维度逐条展开</h2><p>维度一，主力设备。</p>
+<p>同花顺的移动端做得更完整，很多功能在手机上就是完整版而不是阉割版，适合一天只看两三次的上班族。通达信的重心在电脑端，手机上的体验更接近一个行情查看器。如果你八成时间只有手机，这一条几乎能单独定胜负。</p>
+<p>维度二，选股方式。</p>
+<p>同花顺提供自然语言问句选股，直接输入「连续三天放量且创六十日新高」这类描述就能出结果，学习成本几乎为零，代价是问句能表达的条件有边界，复杂逻辑组合不了。</p>
+<p>通达信走的是公式路线，学会语法之后条件可以任意嵌套，还能做序列选股（在历史每一天上跑一遍，看这个条件过去的命中情况）。语法本身不难，七八个函数就能覆盖大部分需求，同花顺选股公式怎么写里那套函数在两边是通用的，因为这类公式语法同源。</p>
+<p>维度三，信息需求。</p>
+<p>同花顺把资讯、研报、公告、龙虎榜、资金流、热度榜聚在一起，省掉了自己找的时间。这是它最大的优势，也是最大的副作用：这些信息会持续制造交易冲动，而其中大部分和你的进出场规则没有关系。</p>
+<p>如果你的方法是纯技术面的，这一整块内容对你是净负担，选界面更干净的那边反而更好。</p>
+<p>维度四，数据去向。</p>
+<p>通达信支持盘后数据下载，数据存在本地目录里，可以直接读出来做批量分析，很多人的第一套自动化就是从这里开始的。同花顺的数据更多留在应用内部，导出没有那么顺手。</p>
+<p>如果你打算把选股结果接到 Excel 或者 Python 里做统计，这一条基本可以单独定胜负。</p>
+<p>维度五，下单通道。</p>
+<p>很多券商的行情交易终端是基于通达信内核做的定制版，行情和交易在同一个界面里，看到信号可以立刻下单。这个便利有两面：反应快，冲动也快。如果你的问题恰好是下单太随意，把行情和交易分开在两个应用里反而是一种保护。</p>
+<p>券商定制版的功能是被券商裁剪过的，和官方版不完全一样，装之前先确认你要的功能在不在。</p>
+<p>维度六，指标自定义。</p>
+<p>两边都有公式编辑器，差别在于改完之后的使用场景。通达信这边改指标、跑选股、做序列验证是同一套语言，链条更顺；同花顺这边改指标之后，和它的问句选股是两套东西，衔接没那么自然。</p>
+<p>如果你只是想把 MACD 的参数从 12&#x2F;26&#x2F;9 改成别的，两边都够用，这一条不必纠结。参数怎么改才有意义，MACD 参数到底要不要调里有具体的判断方法。</p>
+<h2 id="三、三种典型用户的配置组合"><a href="#三、三种典型用户的配置组合" class="headerlink" title="三、三种典型用户的配置组合"></a>三、三种典型用户的配置组合</h2><p>组合一，上班族做波段，一天看两次。</p>
+<p>同花顺手机版看行情和资讯，券商 App 下单。不需要装通达信。这类用户装了通达信的电脑版，一年也打不开几次。</p>
+<p>组合二，想做条件选股，愿意写点公式。</p>
+<p>通达信电脑版（或者你券商的定制版）当主力，负责选股、写指标、看盘；同花顺手机版留着当资讯查询用，只在需要看某只票的公告或者龙虎榜时打开。</p>
+<p>组合三，想把数据接到 Excel 或者 Python。</p>
+<p>通达信电脑版负责导出盘后数据，分析在外部做。这条路线上同花顺基本不参与。选股逻辑本身怎么排顺序，A股选股的完整步骤里给了一个可以直接照搬的漏斗。</p>
+<p>组合四，主要做外盘。</p>
+<p>这两个都不是主力，画图分析交给 TradingView，国内软件只留一个看 A 股。免费版够不够用的判断标准在TradingView 该不该升级付费版里。</p>
+<h2 id="四、换软件解决不了的两件事"><a href="#四、换软件解决不了的两件事" class="headerlink" title="四、换软件解决不了的两件事"></a>四、换软件解决不了的两件事</h2><p>第一件，行情档位。</p>
+<p>Level-2 这类深度行情是单独收费的，跟你装哪个软件没有关系，两边都要另外付费或者通过券商权限开通。费用和权限条件以各家最新公布为准，别拿「哪个软件的行情更快」当选择依据，那是数据档位的差别，不是软件品牌的差别。</p>
+<p>第二件，策略本身。</p>
+<p>选股器只是一个过滤器，它把符合条件的票筛出来，不负责判断这些票值不值得买。同一个「放量突破」条件，在两个软件里选出来的股票是一样的，之后赚不赚钱取决于你的进出场规则，不取决于筛选界面长什么样。</p>
+<p>每天开盘前该看哪些东西，A股每日复盘怎么做里那套流程在两个软件上都能跑。</p>
+<h2 id="五、三个常见误判"><a href="#五、三个常见误判" class="headerlink" title="五、三个常见误判"></a>五、三个常见误判</h2><p>误判一，哪个的数据更准。</p>
+<p>行情数据都来自交易所，差别在延迟档位和权限等级，不在软件品牌。同一档位下两边的数据是同一份。</p>
+<p>误判二，哪个能选出牛股。</p>
+<p>选股器的价值在于把范围从五千多只压到二十只，剩下的判断工作没人替你做。指望某个软件的选股功能带来超额收益，方向就错了。</p>
+<p>误判三，两个都装更保险。</p>
+<p>来回切换的成本高于收益，尤其是快捷键和界面逻辑完全不同的两套软件。主力选一个，另一个只保留一个明确的单点用途（比如只用来查龙虎榜），别让它变成第二个主力。</p>
+<h2 id="六、装之前的两个确认"><a href="#六、装之前的两个确认" class="headerlink" title="六、装之前的两个确认"></a>六、装之前的两个确认</h2><p>确认一，你券商支持哪个。如果你打算在行情界面里直接下单，先去券商官网看它提供的是哪种终端，很多券商的定制版就是通达信内核，那这一条已经替你做了选择。</p>
+<p>确认二，功能和收费项目会变。两家的版本更新频率都不低，功能位置、免费与付费的边界都调整过多次，以两家官方最新版本的说明为准。本文给的是分流的维度，不是功能清单。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>工具选择上最常见的浪费，是把「哪个更好」这个问题当成了一个可以有答案的问题，然后花两周去比较，再花两个月来回换。</p>
+<p>这两个软件加起来的功能差异，对一个进出场规则清楚的人来说，影响大概是每天几分钟；对一个规则不清楚的人来说，影响是零。</p>
+<p>先把规则写下来，再回头看这六个维度，你会发现其中四条根本用不上，选择一下子就变简单了。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。软件功能、版本与收费项目以两家官方最新公布为准。交易有风险，入市须谨慎。</p>
 
       
     </div>

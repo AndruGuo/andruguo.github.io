@@ -709,6 +709,174 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-excel-trading-stats-formula/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/20260910-excel-trading-stats-formula/" class="post-title-link" itemprop="url">Excel 统计交易的公式怎么写：可直接粘贴的十四条，含用滚动最大值算的真回撤</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-10 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-10T12:00:00+08:00">2026-09-10</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>3.5k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>3 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/excel-trading-stats-formula/">https://www.xtradingtime.com/articles/excel-trading-stats-formula/</a></p>
+</blockquote>
+<ul>
+<li><p>一、先把列位定死</p>
+</li>
+<li><p>二、七条辅助列公式，写在第 2 行然后下拉</p>
+</li>
+<li><p>三、七条统计区公式</p>
+</li>
+<li><p>四、用五笔假数据验算一遍</p>
+</li>
+<li><p>五、旧版 Excel 和 WPS 的替代写法</p>
+</li>
+<li><p>六、粘贴之后报错，先查这五样</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>统计交易这件事，卡住绝大多数人的不是不会写公式，是表格的列位没定死，写一半发现要插一列，前面的公式全乱。所以这篇先把列位固定下来，再给公式。另外要先说一个网上流传最广的错误：最大回撤不能用最高权益减最低权益。只要最低点出现在最高点之前，这个算法算出来的数字会比真实回撤大一倍以上，文末的验算里有一个具体例子，真值 5%，错误算法给出 10.38%。</p>
+<h2 id="一、先把列位定死"><a href="#一、先把列位定死" class="headerlink" title="一、先把列位定死"></a>一、先把列位定死</h2><p>新建一个工作表，第 1 行写表头，数据从第 2 行开始。下面所有公式都按数据填到第 201 行（也就是 200 笔）来写，笔数更多就把 201 改成更大的数字。</p>
+<p>手工录入区（A 到 H 列）：</p>
+<p>G 列是整张表的地基，两个细节必须做对。</p>
+<p>G 列填净额。 手续费、过户费、印花税全部先扣掉再填。A股印花税自 2023 年 8 月 28 日起按 0.05% 单边收取（卖出时收），此前是 0.1%。填毛利的人算出来的期望值一定是正的，因为交易成本刚好被藏在了小数点后面，而它恰恰是大部分人由盈转亏的那部分。</p>
+<p>H 列是「计划的」风险，不是实际亏损。 它在开仓那一刻就确定了，之后不管止损有没有守住都不改。这一列的价值在下一节。</p>
+<p>公式区（I 到 O 列），统计区（P 到 Q 列）：</p>
+<p>Q1 这个单元格填初始资金（比如 100000），P1 写上「初始资金」四个字做标签。Q1 必须先填，不填后面一半公式会报 #DIV&#x2F;0!。</p>
+<h2 id="二、七条辅助列公式，写在第-2-行然后下拉"><a href="#二、七条辅助列公式，写在第-2-行然后下拉" class="headerlink" title="二、七条辅助列公式，写在第 2 行然后下拉"></a>二、七条辅助列公式，写在第 2 行然后下拉</h2><p>这一组每条都写在对应列的第 2 行，写完选中单元格，鼠标移到右下角小方块，双击或者往下拖到第 201 行。</p>
+<p>I2（R 倍数）：</p>
+<p>算出来是这笔赚了或亏了几倍的计划风险。凡是这一列小于 −1 的行，都是止损没守住，是执行问题不是行情问题。 这是整张表里诊断价值最高的一列。</p>
+<p>J2（累计权益）：</p>
+<p>注意 $G$2:G2 这个写法，起点锚死、终点不锚，下拉之后会变成 $G$2:G3、$G$2:G4，这样才是累计。两个都锚死或者都不锚，结果就全错了。</p>
+<p>K2（历史最高权益，滚动最大值）：</p>
+<p>这条是全文最关键的一行。 它算的是「截至这一笔为止，权益曾经到过的最高点」，而不是整段历史的最高点。写法和上一条一样，起点锚死、终点跟着往下走。</p>
+<p>公式里为什么要带上 $Q$1：如果第一笔就亏钱，权益从 100000 掉到 97000，此时曾经的最高点是 100000（开始交易之前的初始资金），不是 97000。漏掉 $Q$1 的话，第一笔亏损的回撤会被算成 0。</p>
+<p>L2（回撤金额）：</p>
+<p>M2（回撤比例）：</p>
+<p>M 列要设成百分比格式，否则显示成 0.05 而不是 5%。</p>
+<p>N2 和 N3（连亏计数器）：</p>
+<p>第 2 行单独写一条，因为它上面是表头没法引用：</p>
+<p>第 3 行写下面这条，然后从 N3 往下拉：</p>
+<p>这一列的含义是「截至这一笔，已经连亏了几笔」，赢一笔就归零。</p>
+<p>O2 和 O3（连赢计数器）： 同样的写法，把符号反过来。O2 填 &#x3D;IF(G2&gt;0,1,0)，O3 填 &#x3D;IF(G3&gt;0,O2+1,0) 然后下拉。</p>
+<p>关于空行：公式可以放心拖到第 201 行，没有记录的行不会污染统计。原因是空单元格在 SUM 里按 0 算，而 空&lt;0 在 Excel 里判定为 FALSE，所以连亏计数器不会被空行往上加。唯一的副作用是权益列在空行上显示成初始资金，看着别扭但不影响任何统计值。</p>
+<h2 id="三、七条统计区公式"><a href="#三、七条统计区公式" class="headerlink" title="三、七条统计区公式"></a>三、七条统计区公式</h2><p>P 列写标签，Q 列放公式。</p>
+<p>Q6 的胜率分母用的是「盈利笔数加亏损笔数」，不是 COUNT(G2:G201)。区别在于打平的那些笔（盈亏正好为 0）被排除掉了。用 COUNT 做分母会把打平的笔算进分母却不算进分子，胜率被系统性地压低。</p>
+<p>Q11 存在的意义是验算。期望值有两种算法，一种是直接对 G 列取平均，一种是用「胜率乘平均盈利减去败率乘平均亏损」。在没有打平交易的情况下，这两个数字必须完全相等。 如果 Q10 和 Q11 不一样，说明你有打平的笔，或者某一列的范围写错了。这是一条免费的自检。</p>
+<p>Q16 的写法值得解释一下：COUNT(G2:G201) 数出你实际填了几笔，INDEX 取出连亏计数列里对应那一行的值。这样不管你填了 5 笔还是 150 笔，它永远指向最后一笔。</p>
+<p>这些数字满 50 笔之前不要看。 20 笔算出来的胜率和盈亏比波动极大，本批统一口径是 50 笔为统计下限，样本量为什么是这个数，回测样本量要多少笔那篇有推导。</p>
+<h2 id="四、用五笔假数据验算一遍"><a href="#四、用五笔假数据验算一遍" class="headerlink" title="四、用五笔假数据验算一遍"></a>四、用五笔假数据验算一遍</h2><p>光给公式不验算，等于把风险丢给读者。下面用 5 笔数据把每一条都算一遍。</p>
+<p>初始资金 Q1 填 100000，每笔的计划风险 H 列都填 3000。</p>
+<p>逐格核对 K 列。K2 取 100000 和 97000 里的大者，得 100000。K3 取 100000、97000、95000 里的大者，还是 100000。K4 加进 101000，最大值变成 101000。K5 加进 106000，最大值变成 106000。K6 加进 102000，最大值仍是 106000。峰值只升不降，这就是「滚动最大值」四个字的含义。</p>
+<p>统计区的结果：</p>
+<p>两条验算都对上了：期望值的两种算法都是 400，期望 R 用「期望金额除以单笔风险」和「直接对 I 列取平均」也都是 0.1333。</p>
+<p>现在看错误算法。 用最高权益减最低权益：106000 − 95000 &#x3D; 11000，除以 106000 得 10.38%。真值是 5.00%。</p>
+<p>差了一倍多，原因很清楚：最低点 95000 出现在第 3 笔，最高点 106000 出现在第 5 笔，最低点在最高点之前。你根本没有从 106000 跌到 95000 过，这段「回撤」是凭空拼出来的。滚动最大值的作用就是保证每个回撤都只和它之前的峰值比。</p>
+<p>顺带看一眼 I 列：第 6 行是 −1.33R，说明这笔的止损被击穿了 33%，可能是跳空也可能是没按纪律砍。这一行会在复盘里被单独拎出来，收盘后复盘看哪七个数据里它是第四个数据。</p>
+<h2 id="五、旧版-Excel-和-WPS-的替代写法"><a href="#五、旧版-Excel-和-WPS-的替代写法" class="headerlink" title="五、旧版 Excel 和 WPS 的替代写法"></a>五、旧版 Excel 和 WPS 的替代写法</h2><p>本文十四条公式全部只用了 SUM、MAX、COUNT、COUNTIF、SUMIF、AVERAGEIF、ABS、IF、IFERROR、INDEX 这十个函数。这么克制是刻意的，下面这些函数一个都没用：</p>
+<p>还需要替换的只有两个：</p>
+<p>IFERROR 在 Excel 2003 里不存在。 把 &#x3D;IFERROR(A,0) 改写成 &#x3D;IF(ISERROR(A),0,A)，代价是括号里的表达式要写两遍。</p>
+<p>AVERAGEIF 在 Excel 2003 里不存在。 Q7 改成 &#x3D;SUMIF(G2:G201,”&gt;0”)&#x2F;COUNTIF(G2:G201,”&gt;0”)，Q8 改成 &#x3D;ABS(SUMIF(G2:G201,”&lt;0”)&#x2F;COUNTIF(G2:G201,”&lt;0”))。</p>
+<p>另外给一个「一个公式算最长连亏」的写法，供不想加辅助列的人用：</p>
+<p>这是数组公式，在 Excel 2019 及更早版本和多数 WPS 版本里，输入完必须按 Ctrl + Shift + Enter 而不是 Enter，否则结果是错的（而且不报错，这是它最危险的地方）。 按对了，编辑栏里公式两端会自动出现大括号。M365 和 Excel 2021 直接按 Enter 即可。用上面那五笔数据验证，这条公式返回 2，和辅助列的结果一致。</p>
+<p>除非你有非去掉辅助列不可的理由，否则建议用 N 列的笨办法。辅助列的好处是出错时你能一行一行看出是哪笔算错了，一行式公式错了只能重写。</p>
+<h2 id="六、粘贴之后报错，先查这五样"><a href="#六、粘贴之后报错，先查这五样" class="headerlink" title="六、粘贴之后报错，先查这五样"></a>六、粘贴之后报错，先查这五样</h2><p>还有一个和版本无关的坑：部分系统区域设置下，函数的参数分隔符是分号而不是逗号。 如果你把 &#x3D;COUNTIF(G2:G201,”&gt;0”) 粘进去提示公式有误，试着把逗号换成分号。判断方法是随便点开一个自带函数看它用的是哪个符号。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>这张表算完之后，真正要看的只有三个数：期望值、最大回撤比例、最长连亏。</p>
+<p>期望值告诉你这套方法值不值得继续做，最大回撤告诉你在它开始赚钱之前你要承受多少，最长连亏告诉你需要多强的心理准备。很多人只看胜率，而胜率是这三个数里信息量最低的一个，胜率 70% 照样能亏钱，原因在胜率很高为什么还是亏钱里。</p>
+<p>表格搭好之后不要再改列位。你会想加列，忍住，加到 R 列往后去加。 一旦在中间插列，前面所有的绝对引用都会错位，而这种错位不报错，它只是安静地给你一个错的数字。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。公式在 Excel 2016 及以上和 WPS 个人版环境下验证通过，旧版请按第五节替换。交易有风险，入市须谨慎。</p>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
     <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-evaluate-strategy-metrics/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -1976,174 +2144,6 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-excel-trading-stats-formula/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Andru">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="AndruBlog">
-      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | AndruBlog">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/%E4%BA%A4%E6%98%93/20260910-excel-trading-stats-formula/" class="post-title-link" itemprop="url">Excel 统计交易的公式怎么写：可直接粘贴的十四条，含用滚动最大值算的真回撤</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2026-09-10 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-10T12:00:00+08:00">2026-09-10</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
-      </span>
-      <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
-        </span>
-    </span>
-
-  
-    <span class="post-meta-break"></span>
-    <span class="post-meta-item" title="本文字数">
-      <span class="post-meta-item-icon">
-        <i class="far fa-file-lines"></i>
-      </span>
-      <span class="post-meta-item-text">本文字数：</span>
-      <span>3.5k</span>
-    </span>
-    <span class="post-meta-item" title="阅读时长">
-      <span class="post-meta-item-icon">
-        <i class="far fa-clock"></i>
-      </span>
-      <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>3 分钟</span>
-    </span>
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <blockquote>
-<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/excel-trading-stats-formula/">https://www.xtradingtime.com/articles/excel-trading-stats-formula/</a></p>
-</blockquote>
-<ul>
-<li><p>一、先把列位定死</p>
-</li>
-<li><p>二、七条辅助列公式，写在第 2 行然后下拉</p>
-</li>
-<li><p>三、七条统计区公式</p>
-</li>
-<li><p>四、用五笔假数据验算一遍</p>
-</li>
-<li><p>五、旧版 Excel 和 WPS 的替代写法</p>
-</li>
-<li><p>六、粘贴之后报错，先查这五样</p>
-</li>
-<li><p>写在最后</p>
-</li>
-</ul>
-<p>统计交易这件事，卡住绝大多数人的不是不会写公式，是表格的列位没定死，写一半发现要插一列，前面的公式全乱。所以这篇先把列位固定下来，再给公式。另外要先说一个网上流传最广的错误：最大回撤不能用最高权益减最低权益。只要最低点出现在最高点之前，这个算法算出来的数字会比真实回撤大一倍以上，文末的验算里有一个具体例子，真值 5%，错误算法给出 10.38%。</p>
-<h2 id="一、先把列位定死"><a href="#一、先把列位定死" class="headerlink" title="一、先把列位定死"></a>一、先把列位定死</h2><p>新建一个工作表，第 1 行写表头，数据从第 2 行开始。下面所有公式都按数据填到第 201 行（也就是 200 笔）来写，笔数更多就把 201 改成更大的数字。</p>
-<p>手工录入区（A 到 H 列）：</p>
-<p>G 列是整张表的地基，两个细节必须做对。</p>
-<p>G 列填净额。 手续费、过户费、印花税全部先扣掉再填。A股印花税自 2023 年 8 月 28 日起按 0.05% 单边收取（卖出时收），此前是 0.1%。填毛利的人算出来的期望值一定是正的，因为交易成本刚好被藏在了小数点后面，而它恰恰是大部分人由盈转亏的那部分。</p>
-<p>H 列是「计划的」风险，不是实际亏损。 它在开仓那一刻就确定了，之后不管止损有没有守住都不改。这一列的价值在下一节。</p>
-<p>公式区（I 到 O 列），统计区（P 到 Q 列）：</p>
-<p>Q1 这个单元格填初始资金（比如 100000），P1 写上「初始资金」四个字做标签。Q1 必须先填，不填后面一半公式会报 #DIV&#x2F;0!。</p>
-<h2 id="二、七条辅助列公式，写在第-2-行然后下拉"><a href="#二、七条辅助列公式，写在第-2-行然后下拉" class="headerlink" title="二、七条辅助列公式，写在第 2 行然后下拉"></a>二、七条辅助列公式，写在第 2 行然后下拉</h2><p>这一组每条都写在对应列的第 2 行，写完选中单元格，鼠标移到右下角小方块，双击或者往下拖到第 201 行。</p>
-<p>I2（R 倍数）：</p>
-<p>算出来是这笔赚了或亏了几倍的计划风险。凡是这一列小于 −1 的行，都是止损没守住，是执行问题不是行情问题。 这是整张表里诊断价值最高的一列。</p>
-<p>J2（累计权益）：</p>
-<p>注意 $G$2:G2 这个写法，起点锚死、终点不锚，下拉之后会变成 $G$2:G3、$G$2:G4，这样才是累计。两个都锚死或者都不锚，结果就全错了。</p>
-<p>K2（历史最高权益，滚动最大值）：</p>
-<p>这条是全文最关键的一行。 它算的是「截至这一笔为止，权益曾经到过的最高点」，而不是整段历史的最高点。写法和上一条一样，起点锚死、终点跟着往下走。</p>
-<p>公式里为什么要带上 $Q$1：如果第一笔就亏钱，权益从 100000 掉到 97000，此时曾经的最高点是 100000（开始交易之前的初始资金），不是 97000。漏掉 $Q$1 的话，第一笔亏损的回撤会被算成 0。</p>
-<p>L2（回撤金额）：</p>
-<p>M2（回撤比例）：</p>
-<p>M 列要设成百分比格式，否则显示成 0.05 而不是 5%。</p>
-<p>N2 和 N3（连亏计数器）：</p>
-<p>第 2 行单独写一条，因为它上面是表头没法引用：</p>
-<p>第 3 行写下面这条，然后从 N3 往下拉：</p>
-<p>这一列的含义是「截至这一笔，已经连亏了几笔」，赢一笔就归零。</p>
-<p>O2 和 O3（连赢计数器）： 同样的写法，把符号反过来。O2 填 &#x3D;IF(G2&gt;0,1,0)，O3 填 &#x3D;IF(G3&gt;0,O2+1,0) 然后下拉。</p>
-<p>关于空行：公式可以放心拖到第 201 行，没有记录的行不会污染统计。原因是空单元格在 SUM 里按 0 算，而 空&lt;0 在 Excel 里判定为 FALSE，所以连亏计数器不会被空行往上加。唯一的副作用是权益列在空行上显示成初始资金，看着别扭但不影响任何统计值。</p>
-<h2 id="三、七条统计区公式"><a href="#三、七条统计区公式" class="headerlink" title="三、七条统计区公式"></a>三、七条统计区公式</h2><p>P 列写标签，Q 列放公式。</p>
-<p>Q6 的胜率分母用的是「盈利笔数加亏损笔数」，不是 COUNT(G2:G201)。区别在于打平的那些笔（盈亏正好为 0）被排除掉了。用 COUNT 做分母会把打平的笔算进分母却不算进分子，胜率被系统性地压低。</p>
-<p>Q11 存在的意义是验算。期望值有两种算法，一种是直接对 G 列取平均，一种是用「胜率乘平均盈利减去败率乘平均亏损」。在没有打平交易的情况下，这两个数字必须完全相等。 如果 Q10 和 Q11 不一样，说明你有打平的笔，或者某一列的范围写错了。这是一条免费的自检。</p>
-<p>Q16 的写法值得解释一下：COUNT(G2:G201) 数出你实际填了几笔，INDEX 取出连亏计数列里对应那一行的值。这样不管你填了 5 笔还是 150 笔，它永远指向最后一笔。</p>
-<p>这些数字满 50 笔之前不要看。 20 笔算出来的胜率和盈亏比波动极大，本批统一口径是 50 笔为统计下限，样本量为什么是这个数，回测样本量要多少笔那篇有推导。</p>
-<h2 id="四、用五笔假数据验算一遍"><a href="#四、用五笔假数据验算一遍" class="headerlink" title="四、用五笔假数据验算一遍"></a>四、用五笔假数据验算一遍</h2><p>光给公式不验算，等于把风险丢给读者。下面用 5 笔数据把每一条都算一遍。</p>
-<p>初始资金 Q1 填 100000，每笔的计划风险 H 列都填 3000。</p>
-<p>逐格核对 K 列。K2 取 100000 和 97000 里的大者，得 100000。K3 取 100000、97000、95000 里的大者，还是 100000。K4 加进 101000，最大值变成 101000。K5 加进 106000，最大值变成 106000。K6 加进 102000，最大值仍是 106000。峰值只升不降，这就是「滚动最大值」四个字的含义。</p>
-<p>统计区的结果：</p>
-<p>两条验算都对上了：期望值的两种算法都是 400，期望 R 用「期望金额除以单笔风险」和「直接对 I 列取平均」也都是 0.1333。</p>
-<p>现在看错误算法。 用最高权益减最低权益：106000 − 95000 &#x3D; 11000，除以 106000 得 10.38%。真值是 5.00%。</p>
-<p>差了一倍多，原因很清楚：最低点 95000 出现在第 3 笔，最高点 106000 出现在第 5 笔，最低点在最高点之前。你根本没有从 106000 跌到 95000 过，这段「回撤」是凭空拼出来的。滚动最大值的作用就是保证每个回撤都只和它之前的峰值比。</p>
-<p>顺带看一眼 I 列：第 6 行是 −1.33R，说明这笔的止损被击穿了 33%，可能是跳空也可能是没按纪律砍。这一行会在复盘里被单独拎出来，收盘后复盘看哪七个数据里它是第四个数据。</p>
-<h2 id="五、旧版-Excel-和-WPS-的替代写法"><a href="#五、旧版-Excel-和-WPS-的替代写法" class="headerlink" title="五、旧版 Excel 和 WPS 的替代写法"></a>五、旧版 Excel 和 WPS 的替代写法</h2><p>本文十四条公式全部只用了 SUM、MAX、COUNT、COUNTIF、SUMIF、AVERAGEIF、ABS、IF、IFERROR、INDEX 这十个函数。这么克制是刻意的，下面这些函数一个都没用：</p>
-<p>还需要替换的只有两个：</p>
-<p>IFERROR 在 Excel 2003 里不存在。 把 &#x3D;IFERROR(A,0) 改写成 &#x3D;IF(ISERROR(A),0,A)，代价是括号里的表达式要写两遍。</p>
-<p>AVERAGEIF 在 Excel 2003 里不存在。 Q7 改成 &#x3D;SUMIF(G2:G201,”&gt;0”)&#x2F;COUNTIF(G2:G201,”&gt;0”)，Q8 改成 &#x3D;ABS(SUMIF(G2:G201,”&lt;0”)&#x2F;COUNTIF(G2:G201,”&lt;0”))。</p>
-<p>另外给一个「一个公式算最长连亏」的写法，供不想加辅助列的人用：</p>
-<p>这是数组公式，在 Excel 2019 及更早版本和多数 WPS 版本里，输入完必须按 Ctrl + Shift + Enter 而不是 Enter，否则结果是错的（而且不报错，这是它最危险的地方）。 按对了，编辑栏里公式两端会自动出现大括号。M365 和 Excel 2021 直接按 Enter 即可。用上面那五笔数据验证，这条公式返回 2，和辅助列的结果一致。</p>
-<p>除非你有非去掉辅助列不可的理由，否则建议用 N 列的笨办法。辅助列的好处是出错时你能一行一行看出是哪笔算错了，一行式公式错了只能重写。</p>
-<h2 id="六、粘贴之后报错，先查这五样"><a href="#六、粘贴之后报错，先查这五样" class="headerlink" title="六、粘贴之后报错，先查这五样"></a>六、粘贴之后报错，先查这五样</h2><p>还有一个和版本无关的坑：部分系统区域设置下，函数的参数分隔符是分号而不是逗号。 如果你把 &#x3D;COUNTIF(G2:G201,”&gt;0”) 粘进去提示公式有误，试着把逗号换成分号。判断方法是随便点开一个自带函数看它用的是哪个符号。</p>
-<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>这张表算完之后，真正要看的只有三个数：期望值、最大回撤比例、最长连亏。</p>
-<p>期望值告诉你这套方法值不值得继续做，最大回撤告诉你在它开始赚钱之前你要承受多少，最长连亏告诉你需要多强的心理准备。很多人只看胜率，而胜率是这三个数里信息量最低的一个，胜率 70% 照样能亏钱，原因在胜率很高为什么还是亏钱里。</p>
-<p>表格搭好之后不要再改列位。你会想加列，忍住，加到 R 列往后去加。 一旦在中间插列，前面所有的绝对引用都会错位，而这种错位不报错，它只是安静地给你一个错的数字。</p>
-<p>本文内容仅供教育和参考用途，不构成任何投资建议。公式在 Excel 2016 及以上和 WPS 个人版环境下验证通过，旧版请按第五节替换。交易有风险，入市须谨慎。</p>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
     <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-futures-beginner-rules/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -2606,160 +2606,6 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-futures-product-for-beginners/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Andru">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="AndruBlog">
-      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | AndruBlog">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/%E4%BA%A4%E6%98%93/20260910-futures-product-for-beginners/" class="post-title-link" itemprop="url">哪个期货品种适合新手：四条可以自己查的标准，查完剩下的就那几个</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2026-09-10 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-10T12:00:00+08:00">2026-09-10</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
-      </span>
-      <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
-        </span>
-    </span>
-
-  
-    <span class="post-meta-break"></span>
-    <span class="post-meta-item" title="本文字数">
-      <span class="post-meta-item-icon">
-        <i class="far fa-file-lines"></i>
-      </span>
-      <span class="post-meta-item-text">本文字数：</span>
-      <span>2.5k</span>
-    </span>
-    <span class="post-meta-item" title="阅读时长">
-      <span class="post-meta-item-icon">
-        <i class="far fa-clock"></i>
-      </span>
-      <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>2 分钟</span>
-    </span>
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <blockquote>
-<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/futures-product-for-beginners/">https://www.xtradingtime.com/articles/futures-product-for-beginners/</a></p>
-</blockquote>
-<ul>
-<li><p>一、四条标准与门槛值</p>
-</li>
-<li><p>二、流动性：先看持仓量，再看成交量</p>
-</li>
-<li><p>三、合约价值：门槛是账户的一半，不是保证金够不够</p>
-</li>
-<li><p>四、日均振幅：1% 到 2.5% 这个区间不是随便定的</p>
-</li>
-<li><p>五、交易时段：有没有夜盘决定了你的隔夜风险</p>
-</li>
-<li><p>六、四条筛完剩下什么</p>
-</li>
-<li><p>七、还有两条容易被忽略的提醒</p>
-</li>
-<li><p>写在最后</p>
-</li>
-</ul>
-<p>新手问哪个品种适合自己，得到的答案通常是「做螺纹钢」或者「做豆粕」。这些答案不一定错，但没有可迁移性，明年市场变了你还是不会挑。品种筛选其实是一件纯查数据的事，四条标准全都能在交易软件里当场查到，不需要任何判断力。这篇把四条标准和各自的门槛值给全，你自己就能筛。</p>
-<p>四条标准分别是流动性、合约价值、日均振幅、交易时段。顺序不能换，流动性不过关的品种，后面三条再好看都不用看。</p>
-<h2 id="一、四条标准与门槛值"><a href="#一、四条标准与门槛值" class="headerlink" title="一、四条标准与门槛值"></a>一、四条标准与门槛值</h2><h2 id="二、流动性：先看持仓量，再看成交量"><a href="#二、流动性：先看持仓量，再看成交量" class="headerlink" title="二、流动性：先看持仓量，再看成交量"></a>二、流动性：先看持仓量，再看成交量</h2><p>打开交易软件的品种列表，按持仓量排序，这是最快的筛选动作。</p>
-<p>**门槛值给 20 万手成交量加 15 万手持仓量，理由是这个量级能保证盘口一档的挂单足够厚。**新手的下单量通常在 1 到 5 手，在这个流动性下几乎不产生冲击成本，买卖价差就是一个最小变动价位。</p>
-<p>成交量和持仓量要一起看，只看一个会看错。</p>
-<p>成交量大但持仓量小，说明这个品种当天的交易主要是日内来回，隔夜留仓的人少。这种品种日内波动可能很剧烈，收盘前容易出现集中平仓。</p>
-<p>持仓量大但成交量小，说明这是个「压舱」品种，参与者持有周期长，日内波动小，但你想快速离场时对手盘不足。</p>
-<p>还有一个新手常踩的坑：**别做非主力合约。**同一个品种的不同月份合约流动性差距能有几十倍。远月合约看着价格更「便宜」或者趋势更「顺」，但盘口只有几手挂单，进去容易出来难。永远选持仓量第一名的那个月份。</p>
-<h2 id="三、合约价值：门槛是账户的一半，不是保证金够不够"><a href="#三、合约价值：门槛是账户的一半，不是保证金够不够" class="headerlink" title="三、合约价值：门槛是账户的一半，不是保证金够不够"></a>三、合约价值：门槛是账户的一半，不是保证金够不够</h2><p>这是最容易被跳过的一条，也是新手爆仓最集中的原因。</p>
-<p>**你承担的风险由合约价值决定，不由保证金决定。**保证金只是押金的大小，你实际在跟着波动的是整张合约的货值。</p>
-<p>铜的一手保证金约 4.7 万，看起来 10 万账户「够开一手」。但铜的合约价值接近 39 万，铜价动 1% 就是 3900 元，占 10 万账户的 3.9%。同样的一天，螺纹钢一手合约价值 3.2 万，动 1% 只有 320 元。</p>
-<p>**门槛设为账户资金的 50%，意思是 10 万账户不碰合约价值超过 5 万的品种。**这个数不是拍的，它保证了单个品种日内波动 2% 时账户波动不超过 1%，你还有余地开第二个品种或者加仓。</p>
-<p>各品种的合约价值和一手保证金对照表在做一手期货要多少钱里，直接查表就能筛掉一半品种。</p>
-<h2 id="四、日均振幅：1-到-2-5-这个区间不是随便定的"><a href="#四、日均振幅：1-到-2-5-这个区间不是随便定的" class="headerlink" title="四、日均振幅：1% 到 2.5% 这个区间不是随便定的"></a>四、日均振幅：1% 到 2.5% 这个区间不是随便定的</h2><p>用日线的 ATR(14) 除以当前价格，得到日均振幅百分比。多数交易软件的 ATR 指标能直接加到日线图上。</p>
-<p>下限 1% 的理由：期货的往返手续费加滑点大致相当于价格的 0.05% 到 0.15%。日均振幅低于 1% 的品种，一次波段能给的空间本来就窄，成本占比过高。</p>
-<p>上限 2.5% 的理由：这条和杠杆有关。多数品种的保证金比例在 9% 到 13% 之间，对应保证金归零距离就是 9% 到 13%。日均振幅 2.5% 的品种，理论上四到五个交易日的单边就能把满仓头寸打穿。振幅再往上，你的止损距离必须拉得很宽，反过来又逼你把手数减到只能开一手。</p>
-<p>具体计算方式和杠杆的关系在期货杠杆多少倍里展开。</p>
-<p>被这条筛掉的典型品种包括生猪、原油、部分化工品在特定行情下，以及一切正在连续涨跌停的品种。</p>
-<h2 id="五、交易时段：有没有夜盘决定了你的隔夜风险"><a href="#五、交易时段：有没有夜盘决定了你的隔夜风险" class="headerlink" title="五、交易时段：有没有夜盘决定了你的隔夜风险"></a>五、交易时段：有没有夜盘决定了你的隔夜风险</h2><p>国内期货的日盘是上午 9:00 到 11:30、下午 13:30 到 15:00，夜盘从 21:00 开始，不同品种收盘时间不同，有的到 23:00，有的到次日 1:00 或 2:30。具体时段以交易所公告为准，节假日安排会临时调整。</p>
-<p>**有夜盘的品种，外盘晚上的波动会被夜盘吸收掉一部分。**你如果醒着，还能在夜盘处理头寸。</p>
-<p>**没有夜盘的品种，欧美盘一整晚的变化会全部压缩到第二天早上 9:00 的第一根 K 线里。**这意味着你的止损可能被直接跳过，成交在一个远比止损价更差的位置。</p>
-<p>对新手来说这条的意义是：**你的止损在有夜盘的品种上更接近「真的能执行」。**止损距离怎么定可以参考止损设多少个点合适，但前提是这个止损有机会成交。</p>
-<h2 id="六、四条筛完剩下什么"><a href="#六、四条筛完剩下什么" class="headerlink" title="六、四条筛完剩下什么"></a>六、四条筛完剩下什么</h2><p>按上面四条标准过一遍，国内活跃合约里通常能留下这么几类。</p>
-<p>小资金起步（3 万到 10 万账户）：螺纹钢、豆粕、甲醇、PTA、玉米、菜粕。这几个的共同点是合约价值都在 3 万元以内，流动性排在前列，日均振幅在 1% 到 2% 之间，全部有夜盘。</p>
-<p>账户到 10 万以上可以加入：豆油、棕榈油、纯碱、白银。合约价值升到 8 万到 11 万，振幅略高。</p>
-<p>明确建议新手先避开的三类：</p>
-<p>第一类是受突发因素驱动的农产品，比如生猪、鸡蛋、苹果。这类品种的价格可以被一条疫情消息或者一场霜冻直接打到停板，技术分析在这种跳变面前没有意义。</p>
-<p>第二类是与外盘强联动且日均振幅超过 3% 的品种，比如原油。它的波动主要发生在你睡觉的时间。</p>
-<p>第三类是股指期货和国债期货。这两类有 50 万元的资金门槛以及知识测试、交易经历等适当性要求，具体条件以期货公司和交易所的最新规定为准，而且合约价值超过百万，不是起步阶段该碰的。</p>
-<h2 id="七、还有两条容易被忽略的提醒"><a href="#七、还有两条容易被忽略的提醒" class="headerlink" title="七、还有两条容易被忽略的提醒"></a>七、还有两条容易被忽略的提醒</h2><p>**别同时做超过两个品种。**新手同时盯三个以上品种，结果通常是每个都只看了一半。而且很多品种之间高度相关，豆粕和菜粕、豆油和棕榈油、螺纹钢和热卷，同时做两个相关品种等于把仓位翻倍而自己以为分散了。</p>
-<p>**筛出来的品种要固定至少三个月。**换品种就是换一套价格习性，你在螺纹钢上积累的手感在原油上不成立。想清楚这一点，就不会每周追着热点换品种。</p>
-<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>这四条标准的价值不在于告诉你做哪个，在于让你能自己重做一遍筛选。市场结构会变，今天流动性最好的品种三年后未必还是，但成交量、持仓量、合约价值、ATR、交易时段这五个数据永远查得到。</p>
-<p>先按标准筛，再谈方法。品种选错，方法再对也是白搭。整个入门顺序可以参考期货入门先记住五条机制。</p>
-<p>本文内容仅供教育和参考用途，不构成任何投资建议。交易有风险，入市须谨慎。</p>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
     <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-gold-price-drivers/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -2893,6 +2739,160 @@
 <p>一年以上：以央行购金和货币贬值预期为主线，实际利率的短期波动全部当噪音，回调的深浅用前两者判断该不该加。</p>
 <p>顺带说一句，判断驱动方向和决定开多大仓是两件事。方向对了仓位错了照样亏，每笔交易该开多大仓位和杠杆开多少倍算安全处理的是后半段。黄金的杠杆品种尤其要小心，外汇杠杆100倍和500倍差在哪里的有效杠杆算法对 XAUUSD 完全适用。</p>
 <h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>黄金没有内在价值锚，所以谈它的涨跌必须落到具体的驱动因素和具体的观测指标上。把这五个指标各自的免费数据源加进书签，每周花十分钟看一眼方向，比读一百篇分析有用。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。交易有风险，入市须谨慎。</p>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-futures-product-for-beginners/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/20260910-futures-product-for-beginners/" class="post-title-link" itemprop="url">哪个期货品种适合新手：四条可以自己查的标准，查完剩下的就那几个</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-10 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-10T12:00:00+08:00">2026-09-10</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>2.5k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/futures-product-for-beginners/">https://www.xtradingtime.com/articles/futures-product-for-beginners/</a></p>
+</blockquote>
+<ul>
+<li><p>一、四条标准与门槛值</p>
+</li>
+<li><p>二、流动性：先看持仓量，再看成交量</p>
+</li>
+<li><p>三、合约价值：门槛是账户的一半，不是保证金够不够</p>
+</li>
+<li><p>四、日均振幅：1% 到 2.5% 这个区间不是随便定的</p>
+</li>
+<li><p>五、交易时段：有没有夜盘决定了你的隔夜风险</p>
+</li>
+<li><p>六、四条筛完剩下什么</p>
+</li>
+<li><p>七、还有两条容易被忽略的提醒</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>新手问哪个品种适合自己，得到的答案通常是「做螺纹钢」或者「做豆粕」。这些答案不一定错，但没有可迁移性，明年市场变了你还是不会挑。品种筛选其实是一件纯查数据的事，四条标准全都能在交易软件里当场查到，不需要任何判断力。这篇把四条标准和各自的门槛值给全，你自己就能筛。</p>
+<p>四条标准分别是流动性、合约价值、日均振幅、交易时段。顺序不能换，流动性不过关的品种，后面三条再好看都不用看。</p>
+<h2 id="一、四条标准与门槛值"><a href="#一、四条标准与门槛值" class="headerlink" title="一、四条标准与门槛值"></a>一、四条标准与门槛值</h2><h2 id="二、流动性：先看持仓量，再看成交量"><a href="#二、流动性：先看持仓量，再看成交量" class="headerlink" title="二、流动性：先看持仓量，再看成交量"></a>二、流动性：先看持仓量，再看成交量</h2><p>打开交易软件的品种列表，按持仓量排序，这是最快的筛选动作。</p>
+<p>**门槛值给 20 万手成交量加 15 万手持仓量，理由是这个量级能保证盘口一档的挂单足够厚。**新手的下单量通常在 1 到 5 手，在这个流动性下几乎不产生冲击成本，买卖价差就是一个最小变动价位。</p>
+<p>成交量和持仓量要一起看，只看一个会看错。</p>
+<p>成交量大但持仓量小，说明这个品种当天的交易主要是日内来回，隔夜留仓的人少。这种品种日内波动可能很剧烈，收盘前容易出现集中平仓。</p>
+<p>持仓量大但成交量小，说明这是个「压舱」品种，参与者持有周期长，日内波动小，但你想快速离场时对手盘不足。</p>
+<p>还有一个新手常踩的坑：**别做非主力合约。**同一个品种的不同月份合约流动性差距能有几十倍。远月合约看着价格更「便宜」或者趋势更「顺」，但盘口只有几手挂单，进去容易出来难。永远选持仓量第一名的那个月份。</p>
+<h2 id="三、合约价值：门槛是账户的一半，不是保证金够不够"><a href="#三、合约价值：门槛是账户的一半，不是保证金够不够" class="headerlink" title="三、合约价值：门槛是账户的一半，不是保证金够不够"></a>三、合约价值：门槛是账户的一半，不是保证金够不够</h2><p>这是最容易被跳过的一条，也是新手爆仓最集中的原因。</p>
+<p>**你承担的风险由合约价值决定，不由保证金决定。**保证金只是押金的大小，你实际在跟着波动的是整张合约的货值。</p>
+<p>铜的一手保证金约 4.7 万，看起来 10 万账户「够开一手」。但铜的合约价值接近 39 万，铜价动 1% 就是 3900 元，占 10 万账户的 3.9%。同样的一天，螺纹钢一手合约价值 3.2 万，动 1% 只有 320 元。</p>
+<p>**门槛设为账户资金的 50%，意思是 10 万账户不碰合约价值超过 5 万的品种。**这个数不是拍的，它保证了单个品种日内波动 2% 时账户波动不超过 1%，你还有余地开第二个品种或者加仓。</p>
+<p>各品种的合约价值和一手保证金对照表在做一手期货要多少钱里，直接查表就能筛掉一半品种。</p>
+<h2 id="四、日均振幅：1-到-2-5-这个区间不是随便定的"><a href="#四、日均振幅：1-到-2-5-这个区间不是随便定的" class="headerlink" title="四、日均振幅：1% 到 2.5% 这个区间不是随便定的"></a>四、日均振幅：1% 到 2.5% 这个区间不是随便定的</h2><p>用日线的 ATR(14) 除以当前价格，得到日均振幅百分比。多数交易软件的 ATR 指标能直接加到日线图上。</p>
+<p>下限 1% 的理由：期货的往返手续费加滑点大致相当于价格的 0.05% 到 0.15%。日均振幅低于 1% 的品种，一次波段能给的空间本来就窄，成本占比过高。</p>
+<p>上限 2.5% 的理由：这条和杠杆有关。多数品种的保证金比例在 9% 到 13% 之间，对应保证金归零距离就是 9% 到 13%。日均振幅 2.5% 的品种，理论上四到五个交易日的单边就能把满仓头寸打穿。振幅再往上，你的止损距离必须拉得很宽，反过来又逼你把手数减到只能开一手。</p>
+<p>具体计算方式和杠杆的关系在期货杠杆多少倍里展开。</p>
+<p>被这条筛掉的典型品种包括生猪、原油、部分化工品在特定行情下，以及一切正在连续涨跌停的品种。</p>
+<h2 id="五、交易时段：有没有夜盘决定了你的隔夜风险"><a href="#五、交易时段：有没有夜盘决定了你的隔夜风险" class="headerlink" title="五、交易时段：有没有夜盘决定了你的隔夜风险"></a>五、交易时段：有没有夜盘决定了你的隔夜风险</h2><p>国内期货的日盘是上午 9:00 到 11:30、下午 13:30 到 15:00，夜盘从 21:00 开始，不同品种收盘时间不同，有的到 23:00，有的到次日 1:00 或 2:30。具体时段以交易所公告为准，节假日安排会临时调整。</p>
+<p>**有夜盘的品种，外盘晚上的波动会被夜盘吸收掉一部分。**你如果醒着，还能在夜盘处理头寸。</p>
+<p>**没有夜盘的品种，欧美盘一整晚的变化会全部压缩到第二天早上 9:00 的第一根 K 线里。**这意味着你的止损可能被直接跳过，成交在一个远比止损价更差的位置。</p>
+<p>对新手来说这条的意义是：**你的止损在有夜盘的品种上更接近「真的能执行」。**止损距离怎么定可以参考止损设多少个点合适，但前提是这个止损有机会成交。</p>
+<h2 id="六、四条筛完剩下什么"><a href="#六、四条筛完剩下什么" class="headerlink" title="六、四条筛完剩下什么"></a>六、四条筛完剩下什么</h2><p>按上面四条标准过一遍，国内活跃合约里通常能留下这么几类。</p>
+<p>小资金起步（3 万到 10 万账户）：螺纹钢、豆粕、甲醇、PTA、玉米、菜粕。这几个的共同点是合约价值都在 3 万元以内，流动性排在前列，日均振幅在 1% 到 2% 之间，全部有夜盘。</p>
+<p>账户到 10 万以上可以加入：豆油、棕榈油、纯碱、白银。合约价值升到 8 万到 11 万，振幅略高。</p>
+<p>明确建议新手先避开的三类：</p>
+<p>第一类是受突发因素驱动的农产品，比如生猪、鸡蛋、苹果。这类品种的价格可以被一条疫情消息或者一场霜冻直接打到停板，技术分析在这种跳变面前没有意义。</p>
+<p>第二类是与外盘强联动且日均振幅超过 3% 的品种，比如原油。它的波动主要发生在你睡觉的时间。</p>
+<p>第三类是股指期货和国债期货。这两类有 50 万元的资金门槛以及知识测试、交易经历等适当性要求，具体条件以期货公司和交易所的最新规定为准，而且合约价值超过百万，不是起步阶段该碰的。</p>
+<h2 id="七、还有两条容易被忽略的提醒"><a href="#七、还有两条容易被忽略的提醒" class="headerlink" title="七、还有两条容易被忽略的提醒"></a>七、还有两条容易被忽略的提醒</h2><p>**别同时做超过两个品种。**新手同时盯三个以上品种，结果通常是每个都只看了一半。而且很多品种之间高度相关，豆粕和菜粕、豆油和棕榈油、螺纹钢和热卷，同时做两个相关品种等于把仓位翻倍而自己以为分散了。</p>
+<p>**筛出来的品种要固定至少三个月。**换品种就是换一套价格习性，你在螺纹钢上积累的手感在原油上不成立。想清楚这一点，就不会每周追着热点换品种。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>这四条标准的价值不在于告诉你做哪个，在于让你能自己重做一遍筛选。市场结构会变，今天流动性最好的品种三年后未必还是，但成交量、持仓量、合约价值、ATR、交易时段这五个数据永远查得到。</p>
+<p>先按标准筛，再谈方法。品种选错，方法再对也是白搭。整个入门顺序可以参考期货入门先记住五条机制。</p>
 <p>本文内容仅供教育和参考用途，不构成任何投资建议。交易有风险，入市须谨慎。</p>
 
       
@@ -3072,161 +3072,6 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-half-hour-trading-routine/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Andru">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="AndruBlog">
-      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | AndruBlog">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/%E4%BA%A4%E6%98%93/20260910-half-hour-trading-routine/" class="post-title-link" itemprop="url">上班族每天半小时交易流程：四个时段分工，其中两段压不得</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2026-09-10 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-10T12:00:00+08:00">2026-09-10</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
-      </span>
-      <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
-        </span>
-    </span>
-
-  
-    <span class="post-meta-break"></span>
-    <span class="post-meta-item" title="本文字数">
-      <span class="post-meta-item-icon">
-        <i class="far fa-file-lines"></i>
-      </span>
-      <span class="post-meta-item-text">本文字数：</span>
-      <span>2k</span>
-    </span>
-    <span class="post-meta-item" title="阅读时长">
-      <span class="post-meta-item-icon">
-        <i class="far fa-clock"></i>
-      </span>
-      <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>2 分钟</span>
-    </span>
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <blockquote>
-<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/half-hour-trading-routine/">https://www.xtradingtime.com/articles/half-hour-trading-routine/</a></p>
-</blockquote>
-<ul>
-<li><p>一、四个时段分工表</p>
-</li>
-<li><p>二、盘前十二分钟：唯一能慢慢想的时间</p>
-</li>
-<li><p>三、盘中六分钟：只执行不判断</p>
-</li>
-<li><p>四、盘后十二分钟：两件事，不是一件</p>
-</li>
-<li><p>五、可以整段砍掉的五件事</p>
-</li>
-<li><p>六、时间预算决定你能做多长周期</p>
-</li>
-<li><p>七、怎么验收这套流程跑通了</p>
-</li>
-<li><p>写在最后</p>
-</li>
-</ul>
-<p>「没时间盯盘」这句话里藏着一个错误假设：交易的核心工作发生在盘中。实际上盘中是整条流程里价值最低、最该被压缩的一段。真正决定盈亏的两件事是盘前把单子写完和盘后把数据记完，这两段加起来二十四分钟，剩下六分钟够用了。这篇给出一套三十分钟的时段分工，以及哪些环节可以整段删掉。</p>
-<p>先说结论：三十分钟的分配比例应该是盘前四成、盘后四成、盘中两成。多数上班族是反过来的，一整天偷偷摸摸看十几次行情，加起来远超三十分钟，却一条盘前计划都没写。</p>
-<h2 id="一、四个时段分工表"><a href="#一、四个时段分工表" class="headerlink" title="一、四个时段分工表"></a>一、四个时段分工表</h2><p>合计三十分钟。这张表里唯一可以完全删掉的是午间那三分钟，删掉之后是二十七分钟，流程照样成立。</p>
-<p>盘前和盘后为什么不能压，下面两节分别说清楚。</p>
-<h2 id="二、盘前十二分钟：唯一能慢慢想的时间"><a href="#二、盘前十二分钟：唯一能慢慢想的时间" class="headerlink" title="二、盘前十二分钟：唯一能慢慢想的时间"></a>二、盘前十二分钟：唯一能慢慢想的时间</h2><p>盘前是一天里唯一没有价格跳动、没有盈亏浮动、没有群消息的时间窗。任何在这个窗口之外做出的决定，都是在情绪和噪音里做的。</p>
-<p>十二分钟里必须写完五项，缺一项就当天不做这笔：</p>
-<p>标的代码，以及选它的那一条理由（不是三条，就一条，写不出一条说明你也没想清楚）。</p>
-<p>触发价，写成一个可以判定真假的条件，比如「日线收盘站上 20 日均线且量比大于 1.5」，不能写「回调到位」。</p>
-<p>止损价，以及这个价位对应的亏损金额，金额要精确到元。</p>
-<p>仓位，按单笔风险 1% 反推股数，不是按「感觉」给。具体算法在每笔交易该用多少仓位里。</p>
-<p>失效条件，即「出现什么情况我今天就取消这笔计划」。</p>
-<p>五项写完通常需要八到十分钟。第一次做会超时，做满两周就能压进十二分钟。完整的表单格式可以直接抄交易计划模板。</p>
-<h2 id="三、盘中六分钟：只执行不判断"><a href="#三、盘中六分钟：只执行不判断" class="headerlink" title="三、盘中六分钟：只执行不判断"></a>三、盘中六分钟：只执行不判断</h2><p>盘中的三分钟做的事情少得出奇：把盘前写好的价格挂成条件单，确认止损单已经在账户里，然后关掉软件。</p>
-<p>三条硬禁令：</p>
-<p>不在盘中新增标的。盘中冒出来的标的百分之百来自涨幅榜、热榜或者群消息，它们不在你的盘前清单上，不做。</p>
-<p>不用市价单。市价单是冲动的唯一出口，限价单强制你给出一个具体数字，这个动作本身就会拦下一部分乱进。</p>
-<p>不改止损。改止损这个动作在盘中只会往一个方向改。</p>
-<p>午间那三分钟只做检查，不做新决策。如果早上的条件单已经触发，看一眼成交价和止损单状态，一分钟就够。</p>
-<p>盯盘冲动如果压不住，多半不是意志力问题，而是仓位开大了，这个换算关系在一有仓位就想盯盘里有完整公式。</p>
-<h2 id="四、盘后十二分钟：两件事，不是一件"><a href="#四、盘后十二分钟：两件事，不是一件" class="headerlink" title="四、盘后十二分钟：两件事，不是一件"></a>四、盘后十二分钟：两件事，不是一件</h2><p>盘后大多数人只做复盘，漏掉了第二件，结果第二天早上十二分钟根本不够用。</p>
-<p>前面十分钟做复盘。看哪七个数据、每个数据耗时多少，收盘后复盘看哪七个数据里给了完整清单和十分钟精简版，这里不重复。</p>
-<p>后面两分钟做候选池：从今天扫过的标的里挑出三到五只，写进明天的观察名单。有了这份名单，明早的十二分钟才是「在五只里选」，而不是「从四千多只里找」。</p>
-<p>从四千多只里找这件事，十二分钟做不完，这就是盘前十二分钟经常崩掉的真实原因。</p>
-<h2 id="五、可以整段砍掉的五件事"><a href="#五、可以整段砍掉的五件事" class="headerlink" title="五、可以整段砍掉的五件事"></a>五、可以整段砍掉的五件事</h2><p>最后那一条最值钱。把自选股的排序改成按代码排，把默认打开的图表周期改成日线，这两个设置改完，盘中的注意力消耗会直接下去一半。</p>
-<h2 id="六、时间预算决定你能做多长周期"><a href="#六、时间预算决定你能做多长周期" class="headerlink" title="六、时间预算决定你能做多长周期"></a>六、时间预算决定你能做多长周期</h2><p>这是这套流程里唯一一条需要算的：你能承担的最小持仓周期，约等于你的检查间隔乘以二十。</p>
-<p>每天检查两次，间隔约三小时（一个交易日算四小时），乘以二十等于六十小时，约等于十五个交易日。也就是说三十分钟的时间预算，只能支撑持仓周期两周以上、以日线为决策周期的做法。</p>
-<p>这个换算解释了为什么上班族做日内必亏：日内决策周期是五分钟，需要的检查间隔是十五秒，一天三十分钟连零头都不够。</p>
-<p>所以三种情况这套流程不适用：做日内或者 T+0 的、持仓周期短于三天的、以及做外汇和加密这类二十四小时品种的（后者要另外定义你的「交易时段」，否则永远在盘中）。</p>
-<h2 id="七、怎么验收这套流程跑通了"><a href="#七、怎么验收这套流程跑通了" class="headerlink" title="七、怎么验收这套流程跑通了"></a>七、怎么验收这套流程跑通了</h2><p>用一个数：执行率，即实际成交的笔数里有多少笔完全按盘前那张单子执行（价格、仓位、止损三项全对才算一笔）。</p>
-<p>连续二十个交易日执行率达到 80%，说明流程跑通了，可以考虑加资金。低于 80% 先别加钱，也别换方法，问题在流程不在方法。</p>
-<p>执行率怎么统计、要记哪些字段，交易日志模板里有一份现成的表。</p>
-<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>三十分钟这个数字本身不重要，重要的是分配顺序：先保盘前，再保盘后，最后才轮到盘中。</p>
-<p>大多数上班族的时间账是反的，他们在盘中零零碎碎花掉了一小时，却从来没有一个完整的十二分钟用来把一笔交易想明白。把这一小时压缩成六分钟，省下来的时间放到盘前，账户表现的变化通常比换任何一套方法都明显。</p>
-<p>时间不够从来不是不能做交易的理由，时间花错地方才是。</p>
-<p>本文内容仅供教育和参考用途，不构成任何投资建议。文中时间分配与周期换算需结合个人作息和品种调整。交易有风险，入市须谨慎。</p>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
     <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-hammer-candle-criteria/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -3373,6 +3218,190 @@
 <p>阻力变薄了、看空的人少了、耐心的资金还在。而且止损位更明确：第一次时你不知道回落会到哪，第二次时那个低点已经画出来了。但红利只在第二次，三次以上就说明争夺太激烈。</p>
 <p>插针、爆量与急涨急跌</p>
 <p>插针的含义取决于它落在什么位置，爆量的含义取决于它出现在趋势的哪一段。共同的处理原则是不在当根动作，等三根确认。</p>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260910-head-and-shoulders-top-criteria/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/20260910-head-and-shoulders-top-criteria/" class="post-title-link" itemprop="url">头肩顶怎么判定才算成立：五条判据，少一条都只是长得像</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-10 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-10T12:00:00+08:00">2026-09-10</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>2.5k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/head-and-shoulders-top-criteria/">https://www.xtradingtime.com/articles/head-and-shoulders-top-criteria/</a></p>
+</blockquote>
+<ul>
+<li><p>判据一：三个高点的相对关系</p>
+</li>
+<li><p>判据二：颈线怎么画</p>
+</li>
+<li><p>判据三：成交量必须配合</p>
+</li>
+<li><p>判据四：右肩的时间对称性</p>
+</li>
+<li><p>判据五：颈线必须被有效跌破</p>
+</li>
+<li><p>三种最常见的假头肩顶</p>
+</li>
+<li><p>第一种：右肩超过头</p>
+</li>
+<li><p>第二种：头部放量</p>
+</li>
+<li><p>第三种：跌破颈线后快速收回</p>
+</li>
+<li><p>形态成立之后：目标位和止损</p>
+</li>
+<li><p>一句话的自查清单</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>头肩顶是被讲得最多也被用错得最多的形态。多数人的判定方法是「看起来有三个高点，中间那个最高」，然后就开始做空。但只满足这一条的形态，失败率高得惊人。真正的头肩顶需要同时满足五条判据，缺一条都只能算长得像。这篇把五条判据逐条给出可检验的标准。</p>
+<p>先说一句最重要的：头肩顶在颈线被有效跌破之前，都不是头肩顶，只是一个可能变成头肩顶的形状。</p>
+<p>绝大多数亏损来自在这句话之前就动手。</p>
+<h2 id="判据一：三个高点的相对关系"><a href="#判据一：三个高点的相对关系" class="headerlink" title="判据一：三个高点的相对关系"></a>判据一：三个高点的相对关系</h2><p>这是最基础也最容易被含糊过去的一条。</p>
+<p>必须同时满足：</p>
+<p>头（中间的高点）必须明显高于左肩和右肩。「明显」的量化标准是超出至少一个ATR，肉眼看着差不多高的不算。</p>
+<p>右肩的高点不能超过头。一旦超过，这个形态就作废了，不是「变形的头肩顶」，是根本不成立。</p>
+<p>左肩和右肩的高度可以不等，这一点很多教材讲错。右肩比左肩低是更强的信号，说明反弹力度在衰减。右肩略高于左肩也可以接受，只要没超过头。</p>
+<p>三个高点之间必须有清晰的回落，回落幅度太浅（不到前一段涨幅的三分之一）说明多空还没有真正换手，形态基础不牢。</p>
+<h2 id="判据二：颈线怎么画"><a href="#判据二：颈线怎么画" class="headerlink" title="判据二：颈线怎么画"></a>判据二：颈线怎么画</h2><p>颈线是连接两个回落低点的直线，这两个低点分别在左肩之后和头之后。</p>
+<p>画法上有三个细节决定成败：</p>
+<p>用收盘价还是最低价连线，两者结果不同。建议用收盘价，因为影线容易受单根K线的极端波动影响。</p>
+<p>颈线可以倾斜，不必是水平的。向下倾斜的颈线是更弱的形态（说明支撑在下移），向上倾斜的颈线反而需要更谨慎，因为跌破它需要更大的力度。</p>
+<p>只有两个点能确定一条直线，所以颈线本身没有验证力。 它的意义在于给出一个明确的触发位置，而不是在于它有多准。</p>
+<h2 id="判据三：成交量必须配合"><a href="#判据三：成交量必须配合" class="headerlink" title="判据三：成交量必须配合"></a>判据三：成交量必须配合</h2><p>这是最容易被忽略、但最能过滤假形态的一条。</p>
+<p>标准的量能形态是递减的：</p>
+<p>左肩形成时成交量最大，头形成时成交量应该小于左肩，右肩形成时成交量应该更小。</p>
+<p>这个递减代表的含义是：每一次新高，愿意追进去的人在减少。这才是顶部形成的真实机制。</p>
+<p>如果头部的成交量明显大于左肩，这个形态的可靠性大幅下降。 放量创新高通常意味着还有增量资金进场，不是衰竭的信号。</p>
+<p>跌破颈线的那一刻，成交量应该放大。缩量跌破颈线的失败率很高。</p>
+<p>关于量价配合的完整读法，新手看价老手看量那篇给了六种形态的对照。</p>
+<h2 id="判据四：右肩的时间对称性"><a href="#判据四：右肩的时间对称性" class="headerlink" title="判据四：右肩的时间对称性"></a>判据四：右肩的时间对称性</h2><p>这条在多数教材里根本不提，但实战中很有用。</p>
+<p>右肩形成所用的时间，应该和左肩大致相当，通常在左肩时间的 0.6 到 1.5 倍之间。</p>
+<p>右肩形成得太快（不到左肩时间的一半），说明这只是一次快速反抽，市场还没有充分换手，形态不稳。</p>
+<p>右肩拖得太久（超过左肩的两倍），形态的有效性会随时间衰减，市场很可能已经进入横盘而不是顶部反转。</p>
+<p>时间维度是形态判定里最被低估的部分。同样的图形，走了5根K线和走了25根K线，含义完全不同。</p>
+<h2 id="判据五：颈线必须被有效跌破"><a href="#判据五：颈线必须被有效跌破" class="headerlink" title="判据五：颈线必须被有效跌破"></a>判据五：颈线必须被有效跌破</h2><p>前面四条都满足，形态仍然只是「潜在的」。触发条件只有一个：颈线被有效跌破。</p>
+<p>「有效」需要满足：</p>
+<p>收盘价跌破，不是盘中触及。盘中跌破然后收回来，是典型的假突破。</p>
+<p>跌破幅度超过颈线附近的正常波动，一个可操作的标准是超过 0.5 个ATR，或者用 3% 这类固定比例（视品种而定）。</p>
+<p>跌破当天成交量放大。</p>
+<p>假突破的识别有两个具体条件，假突破不是随机的那篇讲得更细，这里的颈线跌破适用同一套判据。</p>
+<h2 id="三种最常见的假头肩顶"><a href="#三种最常见的假头肩顶" class="headerlink" title="三种最常见的假头肩顶"></a>三种最常见的假头肩顶</h2><h3 id="第一种：右肩超过头"><a href="#第一种：右肩超过头" class="headerlink" title="第一种：右肩超过头"></a>第一种：右肩超过头</h3><p>图形上看还是三个峰，但右肩比头高。这不是变形，是形态作废。</p>
+<p>这种情况通常意味着上涨还在延续，做空是逆势。</p>
+<h3 id="第二种：头部放量"><a href="#第二种：头部放量" class="headerlink" title="第二种：头部放量"></a>第二种：头部放量</h3><p>三个高点的相对关系都对，但头部成交量是最大的。</p>
+<p>这往往是主升浪的中继，不是顶部。量价背离是这个形态的核心，缺了它剩下的只是图形。</p>
+<h3 id="第三种：跌破颈线后快速收回"><a href="#第三种：跌破颈线后快速收回" class="headerlink" title="第三种：跌破颈线后快速收回"></a>第三种：跌破颈线后快速收回</h3><p>跌破了，但当天收盘拉回颈线上方，或者次日就收复。</p>
+<p>这是典型的诱空。处理方式是立刻承认形态失败并离场，不要期待它「再跌一次」。</p>
+<p>形态失败之后价格常常会走出一段强势上涨，因为做空的人被迫回补。这一点在识破假突破里有完整的机制拆解。</p>
+<h2 id="形态成立之后：目标位和止损"><a href="#形态成立之后：目标位和止损" class="headerlink" title="形态成立之后：目标位和止损"></a>形态成立之后：目标位和止损</h2><p>目标位的常规算法是：颈线到头的垂直距离，从跌破点向下投影同样的距离。</p>
+<p>这只是一个参考，不是承诺。实际操作中建议在到达目标位的 60% 到 70% 时开始分批减仓。</p>
+<p>止损放在右肩高点上方。这是形态失效的位置，不是你能承受多少的位置。止损位怎么定的完整方法在止损应该设多少个点里。</p>
+<h2 id="一句话的自查清单"><a href="#一句话的自查清单" class="headerlink" title="一句话的自查清单"></a>一句话的自查清单</h2><p>下单前把这五条过一遍，任何一条打问号就不做：</p>
+<p>头明显高于两肩，右肩没超过头，量能递减，右肩时间对称，颈线已被放量收盘跌破。</p>
+<p>五条全中才动手。这个标准会让你错过很多「看起来像」的机会，但错过不花钱，做错要花钱。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>头肩顶这个形态之所以出名，不是因为它准，而是因为它把顶部形成的机制画出来了：每一次新高的追涨意愿都在衰减，直到有人开始认真卖。</p>
+<p>理解了这个机制，你会发现判据一到判据三其实是同一件事的三种表述。图形只是结果，量能递减才是原因。</p>
+<p>真正难的从来不是认出这个形状，是忍住不在颈线跌破之前动手。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。形态判定的数值标准需结合具体品种和周期调整。交易有风险，入市须谨慎。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>八种反转形态的开单点</p>
+<p>八种其实是四种，看涨看跌完全对称；而扩散三角本质是头肩的变体，所以核心结构只有三个。形状不同，说的是同一句话：逆势力量在耗尽。两个开单点里，大多数人应该默认用回测那一个。</p>
+<p>三重过滤进场法</p>
+<p>环境 → 位置 → 信号，从粗到细，一层不过就停。这个顺序的价值在于先做成本低的判断，反过来的话，你会花很多时间分析一个环境根本不对的机会。</p>
+<p>二次进场为什么比第一次好</p>
+<p>阻力变薄了、看空的人少了、耐心的资金还在。而且止损位更明确：第一次时你不知道回落会到哪，第二次时那个低点已经画出来了。但红利只在第二次，三次以上就说明争夺太激烈。</p>
 
       
     </div>

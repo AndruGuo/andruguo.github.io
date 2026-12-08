@@ -211,7 +211,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-binance-20k-to-500w-what-made-it-work/">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-bollinger-parameter-selection/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -229,7 +229,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/%E4%BA%A4%E6%98%93/20260912-binance-20k-to-500w-what-made-it-work/" class="post-title-link" itemprop="url">399 天实盘账单拆解：最大回撤 20.63% 与低杠杆约束如何决定复利生死</a>
+          <a href="/%E4%BA%A4%E6%98%93/20260912-bollinger-parameter-selection/" class="post-title-link" itemprop="url">布林带参数 20 和 2 要不要改：用 250 根 K 线量出你自己的带外比例</a>
         </h2>
 
         <div class="post-meta-container">
@@ -266,14 +266,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>4.1k</span>
+      <span>2.4k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>4 分钟</span>
+      <span>2 分钟</span>
     </span>
 </div>
 
@@ -285,78 +285,67 @@
     
     <div class="post-body" itemprop="articleBody">
           <blockquote>
-<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/binance-20k-to-500w-what-made-it-work/">https://www.xtradingtime.com/articles/binance-20k-to-500w-what-made-it-work/</a></p>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/bollinger-parameter-selection/">https://www.xtradingtime.com/articles/bollinger-parameter-selection/</a></p>
 </blockquote>
 <ul>
-<li><p>一、先摆明立场，再核对原始账单的内部一致性</p>
+<li><p>一、N 和 k 各控制什么</p>
 </li>
-<li><p>二、原帖算错了一个复利算例，改对之后风险提示更刺眼</p>
+<li><p>二、20 和 2 的出处，以及原著给过的配对规则</p>
 </li>
-<li><p>三、把「最大回撤 20.63%」换算成真金白银的复利乘数</p>
+<li><p>三、自测方法：数你自己品种的带外比例</p>
 </li>
-<li><p>四、「不用高杠杆」翻译成可算公式：爆仓距离与存活天数</p>
+<li><p>四、日线和小时线要不要不一样：先想清楚 N 代表什么</p>
 </li>
-<li><p>五、止损打不爆账户，真正能复制的 5 条负向清单</p>
+<li><p>五、分档参考表</p>
+</li>
+<li><p>六、什么时候不该动参数</p>
 </li>
 <li><p>写在最后</p>
 </li>
-<li><p>常见问题</p>
-</li>
-<li><ol>
-<li>这份 399 天实盘账单的数据是真的吗，我照着做能复刻吗？</li>
-</ol>
-</li>
-<li><ol start="2">
-<li>既然「每月 25% 一年是 14.6 倍」，为什么说这反而是条风险提示？</li>
-</ol>
-</li>
-<li><ol start="3">
-<li>为什么说严守单笔 1% 风险几乎不可能靠止损把账户亏光？</li>
-</ol>
-</li>
-<li><ol start="4">
-<li>「爆仓距离 除以 日均波幅 ≥ 3」适用于普通现货或股票交易吗？</li>
-</ol>
-</li>
 </ul>
-<p>看一份高收益率实盘账单，最容易把注意力吸走的是顶部的累计收益率，但那一行数字其实给不了你任何可执行的东西。真正能翻译成风控参数的，往往藏在不起眼的两行里：最大回撤控制在 20.63%，以及在资产滚大后坚决不用高杠杆。本文把一份网上公开流传的 399 天账单放在显微镜下做纯数学拆解，顺手纠偏原帖里一个算错的复利算例。你会发现，纠偏之后复利的威力比原帖自己说的还要惊人，而这恰恰暴露了为什么控制回撤与拒绝高杠杆才是决定复利生死的底线。</p>
-<h2 id="一、先摆明立场，再核对原始账单的内部一致性"><a href="#一、先摆明立场，再核对原始账单的内部一致性" class="headerlink" title="一、先摆明立场，再核对原始账单的内部一致性"></a>一、先摆明立场，再核对原始账单的内部一致性</h2><p>先立两条硬边界：本文对公开发帖账户数据的真实性不做独立核实，也不构成对任何加密衍生品或业绩的背书。 网上流传的数据在总收益率、余额倍数与折合人民币金额之间存在不同时点截图与出金口径差异，我们只挑其中能用小学到高中数学验算清楚、且能迁移到个人交易风控的逻辑来拆。</p>
-<p>下表原样整理自该公开数据页（币 COIN 平台 2024 年 3 月 9 日至 2025 年 4 月 11 日历史截图）及原帖自述，并用暗夜画中画证据终端保留一手档案快照以便读者直接对照核验：</p>
-<p>把出金 339,004 美元加回剩余资产 401,246 美元再减去本金 20,096 美元，正好得到 720,154 美元（与页面累计收益 720,250 美元误差不足百美元），除以本金约 3,584%，解释了页面 3,585% 与余额 19.97 倍之间的全部差额。更重要的是，按 13.1 个月和月均 24.83% 复利反推的 18.3 倍，与余额口径 19.97 倍在月度均值近似的合理误差内互相对得上。</p>
-<h2 id="二、原帖算错了一个复利算例，改对之后风险提示更刺眼"><a href="#二、原帖算错了一个复利算例，改对之后风险提示更刺眼" class="headerlink" title="二、原帖算错了一个复利算例，改对之后风险提示更刺眼"></a>二、原帖算错了一个复利算例，改对之后风险提示更刺眼</h2><p>原帖在论证「低杠杆复利足以滚大资金」时写过一句口算：「一个月 25%，一年就是 12 倍；两个 12 倍就是 100 倍（按字面乘法是 144 倍）」。这里把 12 个月当成了 12 倍，算错在反方向低估了复利乘数。按精确复利公式重新核算：</p>
-<p>1.25 的 12 次方是 14.6 倍（不是 12 倍），24 次方是 211.8 倍（比 144 倍还高出 47%）。更值得反过来读的是原帖后续提到的 2,500 万人民币目标与「每月 20% 收益即可」：按原帖采用的 7.2 汇率估算，从 2 万美元起步做到 2,500 万人民币约需 173.6 倍。按每月 20% 复利推演，24 个月只能走到 79.5 倍（到不了），走到第 28.3 个月即达线，而走满 36 个月会直接暴涨到 708.8 倍（约 1,417.6 万美元）。</p>
-<p>这个数字本身就是全篇最硬的一条风险警钟：「每月 20%」听起来无比温和，温和到许多新手觉得努努力自己也能做到，但它在 36 个月尺度上对应 708.8 倍的天文数字。 人脑对百分比天生是线性直觉，看到每月 20% 下意识以为三年赚 720%，真实复利净收益率却高达 70,780%（总资产达 708.8 倍）。人类总是同时犯两个错误：低估复利的连乘威力，又严重高估高月化收益率的可持续年限。 真正拉开差距的从来不是某个月爆发赚了多少，而是稳定维持的时间有多长。</p>
-<h2 id="三、把「最大回撤-20-63-」换算成真金白银的复利乘数"><a href="#三、把「最大回撤-20-63-」换算成真金白银的复利乘数" class="headerlink" title="三、把「最大回撤 20.63%」换算成真金白银的复利乘数"></a>三、把「最大回撤 20.63%」换算成真金白银的复利乘数</h2><p>正因为复利是连乘，中途任何一次深幅回撤都不是「少赚一个月」，而是把整条资产曲线整体打折并向后硬推。先看单纯的回本账单：回撤 20.63% 之后，必须从低点上涨 25.99%（约 26%）才能回到原点；哪怕按每月 20% 的极高增速追赶，也要消耗整整 1.27 个月（不仅当月白干，还倒吞掉下个月的四分之一进度）。</p>
-<p>再看上方复利曲线图右侧的 36 个月连乘杀伤模拟（均基于月均 20% 基准）：</p>
+<p>20 和 2 是不是最优的，日线和小时线要不要不一样，这个问题没有标准答案，是因为多数人问的时候没想清楚这两个数字各自在控制什么。拆开就清楚了：N 控制中轨代表的趋势尺度，k 控制带外事件的稀有度，而稀有度可以从你自己的品种上量出来。</p>
+<p>先划边界：它是趋势指标不是震荡指标，见布林带不是震荡指标；收口开口轨道三种用法见布林带怎么用；收口窄到什么程度算变盘前夜见布林带收口的量化阈值。本篇只回答参数怎么定。</p>
+<h2 id="一、N-和-k-各控制什么"><a href="#一、N-和-k-各控制什么" class="headerlink" title="一、N 和 k 各控制什么"></a>一、N 和 k 各控制什么</h2><p>布林带的公式只有一行：</p>
+<p>上轨 &#x3D; MA(N) + k × σ(N)，中轨 &#x3D; MA(N)，下轨 &#x3D; MA(N) − k × σ(N)</p>
+<p>σ 是最近 N 根收盘价的标准差，行情软件用的是总体标准差（除以 N）而非样本标准差（除以 N−1），自己用表格复算时要对齐这个口径，否则轨道会比软件略宽。</p>
+<p>两个参数分工很干净：</p>
+<p>N 决定中轨代表哪一段趋势。 N&#x3D;20 的中轨是最近 20 根 K 线的平均成本，N 越大中轨越钝，方向变化越慢。</p>
+<p>k 决定带外事件有多稀有。 k 只改变带子的宽窄，不改变形状。k 越大，价格跑到带外的次数越少，每一次带外越值得当回事。</p>
+<p>拆开之后，「参数怎么选」就是两个独立的问题：中轨代表多长的尺度，带外事件要多稀有。</p>
+<h2 id="二、20-和-2-的出处，以及原著给过的配对规则"><a href="#二、20-和-2-的出处，以及原著给过的配对规则" class="headerlink" title="二、20 和 2 的出处，以及原著给过的配对规则"></a>二、20 和 2 的出处，以及原著给过的配对规则</h2><p>20 和 2 是 John Bollinger 在《Bollinger on Bollinger Bands》里给出的默认值。同一本书里他还给过一组配对建议，很少有人提：</p>
+<p>规律是 N 变大，k 要跟着变大。 N 越大，窗口里包含的均值漂移越多，用同一个 k 会让带子相对收窄，带外事件过于频繁。所以单独改 N 是错的，k 必须同步跟。</p>
+<p>k&#x3D;2 的统计含义要说清楚：正态分布下，落在 ±2 个标准差之外的概率是 4.6%。 但价格收益率尖峰厚尾，极端值频率高于正态预测，实测带外比例通常高于 4.6%。偏离多少因品种而异，这正是下一节要量的东西。</p>
+<h2 id="三、自测方法：数你自己品种的带外比例"><a href="#三、自测方法：数你自己品种的带外比例" class="headerlink" title="三、自测方法：数你自己品种的带外比例"></a>三、自测方法：数你自己品种的带外比例</h2><p>本文最该动手做的就是这一节，一个表格就能完成。</p>
+<p>第一步：取样本。 导出该品种最近 250 根 K 线的收盘价（日线约一年）。周期用你实际交易的那个，不要拿日线的结论去套 60 分钟线。</p>
+<p>第二步：算三条轨。 对第 21 根往后的每一根，算前 20 根收盘价的均值和总体标准差，得到三条轨。前 20 根窗口不满要丢掉，剩约 230 个有效点。</p>
+<p>第三步：计数。 数收盘价高于上轨或低于下轨的根数。只看收盘价，盘中刺穿不算。</p>
+<p>第四步：算比例。 带外根数除以有效点数，理论参考值 4.6%。</p>
+<p>第五步：判读。</p>
+<p>高于 8% 意味着一年二十多次带外，这个频率下它不构成任何稀缺信号；低于 3% 是另一个极端，一年触发不到七次，样本少到无法验证。</p>
+<h2 id="四、日线和小时线要不要不一样：先想清楚-N-代表什么"><a href="#四、日线和小时线要不要不一样：先想清楚-N-代表什么" class="headerlink" title="四、日线和小时线要不要不一样：先想清楚 N 代表什么"></a>四、日线和小时线要不要不一样：先想清楚 N 代表什么</h2><p>这个问题的答案取决于你要 N 代表什么，因为 N 是根数，不是时间。</p>
+<p>A 股一个交易日交易 4 小时（9:30 到 11:30、13:00 到 15:00），60 分钟线一天正好 4 根。于是：</p>
 <ul>
-<li><p>36 个月全部零中断达标：终点 708.8 倍；</p>
+<li><p>日线 N&#x3D;20，中轨覆盖约 20 个交易日，接近一个月</p>
 </li>
-<li><p>中途仅仅出现 1 个月 -20.63% 回撤：终点骤降至 468.8 倍，单月失守直接砍掉 33.9% 终值；</p>
-</li>
-<li><p>若每半年出现 1 次 -20.63%（三年共 6 次）：终点直接被压碎成 59.3 倍，只剩原曲线的 8.4%！</p>
+<li><p>60 分钟线 N&#x3D;20，中轨只覆盖 5 个交易日，一周</p>
 </li>
 </ul>
-<p>这就把「最大回撤 20.63%」从一句飘在空中的口号还原成了可计算的数学价值。这份账单能走完 399 天，绝不是因为每个月都踩中百倍暴富，而是因为没有出现一个把前半年利润连根拔起的失控月份。关于个人账户应当在 8%、15%、25% 哪一档触发强制降仓与停手恢复流程，可对照站内 账户回撤到多少该停手（20.63% 恰落在强约束硬线与系统停用红线之间）。</p>
-<h2 id="四、「不用高杠杆」翻译成可算公式：爆仓距离与存活天数"><a href="#四、「不用高杠杆」翻译成可算公式：爆仓距离与存活天数" class="headerlink" title="四、「不用高杠杆」翻译成可算公式：爆仓距离与存活天数"></a>四、「不用高杠杆」翻译成可算公式：爆仓距离与存活天数</h2><p>原帖自述早期 2 万美元阶段用过 2 到 3 倍杠杆，滚至 20 万美元后基本改用现货与低倍敞口（另须说明：原帖提及「主流 100% 到 150% 仓位、山寨 50% 到 80% 仓位」指的是相对总权益的名义仓位敞口，并非动辄数十倍的高杠杆）。</p>
-<p>想让「不用高杠杆」落地成每天无需犹豫的纪律，必须换算成一条公式：理论爆仓距离 &#x3D; 1 除以 杠杆倍数 - 维持保证金率（按 0.5% 估算），再拿这个距离除以标的日均波幅（以比特币 BTC 日均约 3%、主流山寨币日均约 6% 为教学基准），算出仓位在正常日内波动下的理论寿命：</p>
-<p>这张对照表直接揭开高杠杆的数学宿命：</p>
-<ul>
-<li><p>50 倍与 100 倍在任何主流加密品种上存活期都不足半天：50 倍杠杆扣完维持保证金率仅剩 1.50% 爆仓距离，100 倍更是只剩 0.50%。这不是「胆子大风险高」，而是数学上注定会在正常波动里被交易所强平，任何走满 399 天的复利账户都不可能常态化运行在这个区间。</p>
-</li>
-<li><p>一条免查表的开仓硬红线：按站内 杠杆开多少倍算安全 与 合约开多少倍杠杆 推导的判据，爆仓距离除以标的日均波幅小于 3，这个仓位直接不开。比特币日均 3% 对应的安全区落在个位数低倍，主流山寨日均 6% 对应的安全区更是贴近 2 到 3 倍以内。</p>
-</li>
-<li><p>杠杆倍数与有效仓位必须分开算：50 倍杠杆只投入总账户 2% 资金（逐仓模式）最坏亏损 2%，可能比 2 倍杠杆全仓梭哈更不容易伤筋动骨。真正决定最大亏损的是总仓位敞口，杠杆决定的是你距离交易所强制平仓有多近，详析可见 晒单图上的 100 倍杠杆没有任何意义 与 爆仓是什么意思、会倒欠平台钱吗。</p>
-</li>
-</ul>
-<h2 id="五、止损打不爆账户，真正能复制的-5-条负向清单"><a href="#五、止损打不爆账户，真正能复制的-5-条负向清单" class="headerlink" title="五、止损打不爆账户，真正能复制的 5 条负向清单"></a>五、止损打不爆账户，真正能复制的 5 条负向清单</h2><p>交易圈常流传八个字：「错了止损，对了拿住」。听上去像减肥里「管住嘴就能瘦」一样像废话，现实却是人人花钱买课换指标，偏偏不肯执行认错止损。这八个字不是知识点，而是执行率，执行率只能靠写死的数字约束托底。</p>
-<p>算一笔可证伪的账就能明白为什么亏光本金的路都在止损之外：只要你严守单笔最大风险 1%，连亏 100 笔后账户还剩 36.60%，连亏 229 笔账户仍剩 10.01%，直到连亏 230 笔才会跌破 10%！ 再结合该账单 78.31% 的历史胜率（单笔失败率 21.69%）测算，连续亏损 3 笔的概率是 1.02%，连亏 5 笔的概率仅 0.048%。换言之，严守固定小额单笔风险的止损动作本身，在数学上几乎没有能力打爆一个账户（具体按止损距离反推仓位公式见 一笔交易该用多少仓位）。</p>
-<p>真正把账户推向归零的，全是跳出 1% 约束的四条老路：错了不止损、止损后不服气报复加仓、浮亏死扛到爆仓、以及重仓一把梭哈。因此一份高收益账单里，行情红利与盈利结果不可复制，唯一能 100% 复制的是这五条「不要」负向清单：</p>
-<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>把这份 399 天账单剥去煽动性的暴富外壳，留在桌面上真正有分量的只有两条铁律：一是用硬性回撤红线守住复利不被单次大亏腰斩，二是用「爆仓距离 除以 日均波幅 ≥ 3」的低杠杆约束把止损权牢牢攥在自己手里。盈利永远依赖特定周期的市场馈赠，但拒绝犯致命错事的五条负向清单，从今天这笔交易开始就能照搬。</p>
-<h2 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h2><h3 id="1-这份-399-天实盘账单的数据是真的吗，我照着做能复刻吗？"><a href="#1-这份-399-天实盘账单的数据是真的吗，我照着做能复刻吗？" class="headerlink" title="1. 这份 399 天实盘账单的数据是真的吗，我照着做能复刻吗？"></a>1. 这份 399 天实盘账单的数据是真的吗，我照着做能复刻吗？</h3><p>本文明确对公开网络截图的账户真伪不做独立核实，而且即便数据属实，历史特定单边行情下的高月化收益率也绝不具备可复现性。文章拆解它的目的恰恰是为了反浮夸：用复利数学证明月均 20% 以上极难长期维持，并提炼出回撤控制与低杠杆这两条对任何市场都成立的风控规则。</p>
-<h3 id="2-既然「每月-25-一年是-14-6-倍」，为什么说这反而是条风险提示？"><a href="#2-既然「每月-25-一年是-14-6-倍」，为什么说这反而是条风险提示？" class="headerlink" title="2. 既然「每月 25% 一年是 14.6 倍」，为什么说这反而是条风险提示？"></a>2. 既然「每月 25% 一年是 14.6 倍」，为什么说这反而是条风险提示？</h3><p>因为连乘效应会让看似温和的月化数字在两三年内膨胀到不切实际的几百甚至几千倍（每月 20% 三年 708.8 倍、每月 25% 三年 3,081.5 倍）。现实金融市场容量、流动性与波动周期决定了几乎不可能长期线性复利，认清这一点能帮你戒掉盲目追求高月化、动辄加杠杆赌暴利的执念。</p>
-<h3 id="3-为什么说严守单笔-1-风险几乎不可能靠止损把账户亏光？"><a href="#3-为什么说严守单笔-1-风险几乎不可能靠止损把账户亏光？" class="headerlink" title="3. 为什么说严守单笔 1% 风险几乎不可能靠止损把账户亏光？"></a>3. 为什么说严守单笔 1% 风险几乎不可能靠止损把账户亏光？</h3><p>按复利残值算，每笔严格只亏当前权益的 1%（乘以 0.99），连续亏损 100 笔后本金仍留存 36.60%，连续亏损 229 笔还剩 10.01%，直到连亏 230 笔才会跌破 10%。实盘中绝大多数爆仓账户都不是因为止损太勤，而是因为某一两笔失控扛单或浮亏加仓一次性打破了单笔风险上限。</p>
-<h3 id="4-「爆仓距离-除以-日均波幅-≥-3」适用于普通现货或股票交易吗？"><a href="#4-「爆仓距离-除以-日均波幅-≥-3」适用于普通现货或股票交易吗？" class="headerlink" title="4. 「爆仓距离 除以 日均波幅 ≥ 3」适用于普通现货或股票交易吗？"></a>4. 「爆仓距离 除以 日均波幅 ≥ 3」适用于普通现货或股票交易吗？</h3><p>现货或无杠杆股票不存在交易所强制平仓机制（爆仓距离可视作 100%），该判据主要针对带保证金强平机制的期货与合约衍生品场景；但在股票或无杠杆交易中，同样需要用「单笔止损幅度 乘 仓位比例 ≤ 总账户最大允许单笔风险」来防范单次极端跳空演变成致命回撤。</p>
-<p>免责声明：本文内容仅供风险管理与数学复利规律教育参考，不构成任何投资建议或业绩背书。文中引用的公开帖子与平台数据截图均来自历史公开资料，本文未做独立真实性核查，亦不代表可复现的投资回报。加密货币合约交易具有极高波动与本金全部亏损风险，且在部分司法管辖区不受法律保护或受严格监管限制，相关损失须由参与者自行承担。交易有风险，入市须谨慎。</p>
+<p>两者差了四倍。所以问题真正的形态是：</p>
+<p>如果你希望两个周期的中轨代表同一段日历时间（比如你在 60 分钟图上想看到「一个月的平均成本」这条线），那么 60 分钟线要用 N≈80，k 按配对规则抬到 2.1 左右。</p>
+<p>如果你希望中轨代表「最近 20 根的局部波动」（在 60 分钟图上做周内级别波段，只关心这一周的成本重心），那么 N 保持 20 就是对的，和日线用同一个数字不冲突。</p>
+<p>这两种意图没有对错，但必须先选一个。参数选择的混乱，九成来自于没想清楚要哪一个就开始调数字。 均线也是同一件事，见均线周期怎么选。</p>
+<h2 id="五、分档参考表"><a href="#五、分档参考表" class="headerlink" title="五、分档参考表"></a>五、分档参考表</h2><p>下面是起点值，不是最优值，每一档都要按上一节的方法在自己品种上验一遍。</p>
+<p>表里 k 的取值全部来自 Bollinger 的配对规则，没有一个是拍出来的。</p>
+<h2 id="六、什么时候不该动参数"><a href="#六、什么时候不该动参数" class="headerlink" title="六、什么时候不该动参数"></a>六、什么时候不该动参数</h2><p>改了参数，所有基于旧参数统计出来的阈值全部作废。 收口判据里那个「带宽进入近 125 个交易日最低 10% 分位」，是按 20 和 2 算出来的。把 N 改成 10，带宽波动幅度显著变大，10% 分位对应的绝对数值完全不同，整套判据要重新统计。你改的从来不只是两个数字。</p>
+<p>每多试一组参数，就多一次过拟合的机会。 在同一批历史数据上试的组合越多，最好的那一组因为运气被选中的概率越高，要排除这种运气，需要的独立样本按试错次数的平方级增长。50 笔的样本下限本来就只够验证一组参数，见回测要多少样本才算数。</p>
+<p>一个具体反例：连续三次因为错过行情而调参数。第一次上轨被突破后价格还在涨，把 k 从 2 调到 2.5；第二次带子太宽信号太少，把 N 从 20 缩到 10；第三次嫌中轨太敏感，N 改回 20 而 k 留在 2.5。三次之后参数只比最初多了 0.5 个 k，但中间所有统计记录已经混在一起，没有一组样本还能用。</p>
+<p>唯一该动参数的时机，是自测给出了越界读数（带外比例高于 8% 或低于 3%），改完之后重新攒满 50 笔样本再评估。因为一次行情没抓住就调参数，基本都是在给自己制造噪音。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>20 和 2 流传下来，不是因为它在每个品种上都最优，而是因为它在大多数品种上都不算差，且有明确出处。把它当默认值合理，当真理就错了。</p>
+<p>真正该做的只有一件事：把你最常做的品种拉出 250 根 K 线，数一遍带外比例。这个数字比任何人给你的参数都更接近答案。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。交易有风险，入市须谨慎。</p>
+<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
+<p>中轨回归战法</p>
+<p>价格偏离中轨太远会回归，这是均值回归最朴素的逻辑，胜率不错但盈亏比只有 1:1。最大的风险是趋势行情里的沿轨运行，那时候每一次触及上轨做空都是错的。</p>
 
       
     </div>
@@ -711,6 +700,163 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-backtest-data-length/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/20260912-backtest-data-length/" class="post-title-link" itemprop="url">回测要用多长时间的数据：先算笔数不算年数，日线策略一年只有 25 笔</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-12 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-12T12:00:00+08:00">2026-09-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>3k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>3 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/backtest-data-length/">https://www.xtradingtime.com/articles/backtest-data-length/</a></p>
+</blockquote>
+<ul>
+<li><p>一、最硬的那个算式：年数换成笔数</p>
+</li>
+<li><p>二、换个周期，答案完全不同</p>
+</li>
+<li><p>三、第二道门槛：市场状态覆盖</p>
+</li>
+<li><p>四、加一年数据到底多买了什么</p>
+</li>
+<li><p>五、数据不够时的三条路</p>
+</li>
+<li><p>六、一份可以照抄的判定清单</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>回测该用多长的数据，这个问题的正确问法不是「几年」，是「几笔」和「几种市场状态」。年数只是这两个量的一个很差的代理：日线策略一年约 250 根 K 线，平均每 10 根出一个信号的话，一年只有 25 笔，要攒到 208 笔的显著性门槛需要 8.3 年。而同样的信号密度放到 15 分钟周期上，半年就够了。这篇把换算表全部给出来。</p>
+<p>先给两道门槛，两道都要过：样本笔数 ≥ 208 笔，且覆盖至少三种市场状态（含一次幅度 20% 以上的下跌段）。</p>
+<h2 id="一、最硬的那个算式：年数换成笔数"><a href="#一、最硬的那个算式：年数换成笔数" class="headerlink" title="一、最硬的那个算式：年数换成笔数"></a>一、最硬的那个算式：年数换成笔数</h2><p>A股一年约 243 个交易日，为便于估算取 250 根日线 K 线。假设你的策略平均每 k 根 K 线出一个信号：</p>
+<p>年信号数 &#x3D; 年 K 线根数 ÷ k</p>
+<p>这张表是本篇最硬的论据：一个每 10 根日线出一个信号的策略，五年数据只能给你 125 笔，t 值约 1.52，够不着 95% 显著。 而 208 笔这个门槛来自 n ≥ (1.96σ&#x2F;E)²，代入期望值 0.2R、标准差 1.47R 得 207.4，推导见回测样本量要多少。</p>
+<p>反过来看，一个每 40 根日线才出一个信号的策略，你想用实盘或回测证明它有效，需要 33 年数据。这类策略在个人交易者的时间尺度上是不可验证的，无论你用多长的历史数据，中间市场结构早就变过好几轮。</p>
+<h2 id="二、换个周期，答案完全不同"><a href="#二、换个周期，答案完全不同" class="headerlink" title="二、换个周期，答案完全不同"></a>二、换个周期，答案完全不同</h2><p>同样的信号密度（每 10 根 K 线一个），放到不同周期上，年信号数差两个数量级。</p>
+<p>所以「回测一年够不够」这个问题在不同周期上有相反的答案：</p>
+<p>做 5 分钟的策略，一年数据给你 1200 笔，笔数远超门槛。 这时候一年的数据在笔数上绰绰有余，瓶颈完全转移到市场状态覆盖上（见第三节）。</p>
+<p>做日线的策略，一年数据给你 25 笔，t 值 0.68。 这个样本量下回测出来的胜率盈亏比全是噪声，改参数改的也是噪声。</p>
+<p>一条常被忽略的推论：短周期策略不能靠拉长数据解决状态覆盖问题，长周期策略不能靠缩短周期解决笔数问题。 两道门槛必须分开处理。</p>
+<h2 id="三、第二道门槛：市场状态覆盖"><a href="#三、第二道门槛：市场状态覆盖" class="headerlink" title="三、第二道门槛：市场状态覆盖"></a>三、第二道门槛：市场状态覆盖</h2><p>笔数够了不代表回测有效。208 笔全部来自 2020 年那一段单边上涨，你测的是「这个策略在单边上涨里行不行」，不是「这个策略行不行」。</p>
+<p>最低要求是覆盖三种状态：一段明确的上涨、一段明确的下跌、一段横盘震荡。 其中下跌段必须包含一次幅度 20% 以上的回落，因为策略的致命伤几乎全部暴露在这类行情里。</p>
+<p>怎么判断你的数据覆盖了几种状态，有一个不依赖主观判断的做法：</p>
+<p>把回测区间按时间三等分，分别算三段的期望值。 三段符号一致，说明策略在这几种环境下都成立；有一段显著为负，说明你找到了策略的失效环境，这比整体正期望有价值得多。</p>
+<p>再算三段里每段的最大回撤。 如果三段的最大回撤差异超过三倍，说明这个策略对市场状态高度敏感，回测的整体数字被最好的那一段拉高了。</p>
+<p>A股的一个现实是：一轮完整的牛熊通常要三到五年展开。所以 A股日线策略的数据长度下限，实际上是被状态覆盖顶到五年以上的，而不是被笔数顶上去的。 两道门槛在日线上恰好指向同一个方向，这也是「五年」这个经验值流传广泛的原因。它是对的，但理由不是「五年这个数字好」。</p>
+<h2 id="四、加一年数据到底多买了什么"><a href="#四、加一年数据到底多买了什么" class="headerlink" title="四、加一年数据到底多买了什么"></a>四、加一年数据到底多买了什么</h2><p>回测数据每加一年，你买到的是两样东西，价格完全不同。</p>
+<p>买到的第一样是笔数，边际价值按平方递减。 t 值和 √n 成正比，从 100 笔加到 200 笔，t 值从 1.36 升到 1.92，提升 41%；从 400 笔加到 500 笔，t 值从 2.72 升到 3.04，只提升 12%。样本从不足到够用那一段最值钱，够用之后加数据的收益很快摊平。</p>
+<p>买到的第二样是状态，边际价值取决于新增的这一年是不是新状态。 2021 年再加一个 2022 年，如果两年都是震荡，等于没加。加一年 2008 或 2015 那样的极端段，价值比加五年平常行情都大。</p>
+<p>这推出一条选数据的原则：数据不够长的时候，优先往回补含极端行情的年份，而不是往前补最近的年份。 很多人只用最近三年数据，理由是「市场结构变了」，但这三年如果是同一种状态，等于一次状态都没测到。</p>
+<p>数据太长也有代价：十五年前的交易制度、涨跌幅限制、费率结构都和现在不同。A股印花税 2023-08-28 才从 0.1% 减半到 0.05%，主板 ST 股涨跌幅 2026-07-06 才从 5% 放宽到 10%。用当前费率去跑十年前的数据，回测收益会被系统性高估。 处理办法是分段设置成本参数，而不是一刀切。</p>
+<h2 id="五、数据不够时的三条路"><a href="#五、数据不够时的三条路" class="headerlink" title="五、数据不够时的三条路"></a>五、数据不够时的三条路</h2><p>多数人手上没有 208 笔，也没有三种状态。下面三条按可靠性排序，前两条可以叠加使用。</p>
+<p>第一条：多品种并行。 同一套逻辑在 10 个相关性低的品种上跑，笔数直接乘以 10，日线策略从 8.3 年压到 10 个月。前提是这 10 个品种之间的相关性要低，高度相关的品种跑出来的样本在统计上不算独立笔数。相关性对有效样本的压缩幅度，参照单一策略怎么过渡到多策略组合里的组合方差表。</p>
+<p>第二条：蒙特卡洛重排序。 把已有的 80 笔盈亏打乱顺序重排一万次，能看出资金曲线的分布形态和最大回撤的置信区间。它不增加信息量（还是那 80 笔），但能把「这条曲线是不是靠运气」这个问题回答得比肉眼看图好得多。做法见蒙特卡洛模拟。</p>
+<p>第三条：样本外留白。 数据总长的最后 30% 完全不看，参数在前 70% 上定死之后再在这段上跑一遍。这一条不增加笔数，但能挡掉最常见的那个错误：用同一批数据调参再用它验证。回测的其余陷阱见回测的七个致命陷阱。</p>
+<p>不在这三条里的做法：延长回测期直到结果变好。 这是过拟合的另一种形式，只是把参数搜索换成了区间搜索。</p>
+<h2 id="六、一份可以照抄的判定清单"><a href="#六、一份可以照抄的判定清单" class="headerlink" title="六、一份可以照抄的判定清单"></a>六、一份可以照抄的判定清单</h2><p>拿到一个策略和一段历史数据，按顺序过这六条。</p>
+<p>第一，数信号。 在这段数据上跑一遍，数出总信号数。低于 50 笔直接停，这批回测不产生任何结论。</p>
+<p>第二，算 t 值。 t &#x3D; 平均 R 值 × √n ÷ R 值的样本标准差。低于 1.96 的话，结论只能写成「方向性提示」，不能写成「策略有效」。</p>
+<p>第三，三等分检查符号。 三段期望值符号不一致时，先找出失效的那一段属于什么行情，把它写进策略的失效场景，而不是当异常值剔掉。</p>
+<p>第四，查有没有 20% 以上的下跌段。 没有的话往回补数据，补到有为止。</p>
+<p>第五，按时间段设置成本参数。 跨越 2023-08 的数据要分段设印花税，跨越制度调整的品种同理。</p>
+<p>第六，留 30% 样本外。 参数定死后才动这一段，且只跑一次。跑第二次就不再是样本外了。</p>
+<p>六条全过，这次回测的结论可以写进交易系统文档。过不了的，标注清楚卡在第几条，不要把「数据不够」写成「策略有效但需要观察」。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>「回测多长时间的数据才够」这个问题之所以难回答，是因为它把两个独立的约束压进了一个单位。年数既不度量笔数，也不度量状态，它只是这两者的一个模糊代理。</p>
+<p>把它拆开之后，答案变得很具体：日线策略要 8 年左右才够笔数，5 年左右才够状态，取大的那个；15 分钟策略半年就够笔数，但仍要 3 到 5 年才够状态，同样取大的那个。</p>
+<p>所以短周期策略的数据长度是被状态顶上去的，长周期策略是被笔数顶上去的。两者的答案碰巧都落在「五年上下」，但走到那里的路完全不同，而路的不同决定了数据不够时你该往哪个方向补。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。K 线根数按 A股每年约 243 个交易日、估算取 250 计，其他市场需按各自交易日历调整。交易有风险，入市须谨慎。</p>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
     <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-career-change-to-trading-at-35/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -850,159 +996,6 @@
 <p>在这个框架下，35 岁不晚。真正晚的情况是另一种：35 岁才开始验证，却打算在 36 岁就辞职。 那样做的话，第二节那 143 万会在还没有任何证据支持的情况下先花出去。</p>
 <p>今天能做的第一件事，是数一下自己实盘记录里有多少笔，执行率是多少。这两个数决定了你现在处在四年里的哪一年。</p>
 <p>本文内容仅供教育和参考用途，不构成任何投资建议。文中薪资、支出与成本数据为演示用的假设值，请按自己的实际情况重算。交易有风险，入市须谨慎。</p>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-catch-the-big-move/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Andru">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="AndruBlog">
-      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | AndruBlog">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/%E4%BA%A4%E6%98%93/20260912-catch-the-big-move/" class="post-title-link" itemprop="url">全年只有三到五波大行情：保证自己在场的五个可查指标，各配一条判据线</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2026-09-12 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-12T12:00:00+08:00">2026-09-12</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
-      </span>
-      <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
-        </span>
-    </span>
-
-  
-    <span class="post-meta-break"></span>
-    <span class="post-meta-item" title="本文字数">
-      <span class="post-meta-item-icon">
-        <i class="far fa-file-lines"></i>
-      </span>
-      <span class="post-meta-item-text">本文字数：</span>
-      <span>3k</span>
-    </span>
-    <span class="post-meta-item" title="阅读时长">
-      <span class="post-meta-item-icon">
-        <i class="far fa-clock"></i>
-      </span>
-      <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>3 分钟</span>
-    </span>
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <blockquote>
-<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/catch-the-big-move/">https://www.xtradingtime.com/articles/catch-the-big-move/</a></p>
-</blockquote>
-<ul>
-<li><p>一、五个指标和各自的判据线</p>
-</li>
-<li><p>二、指标一和指标二：把「空仓」从态度变成两个数</p>
-</li>
-<li><p>三、指标三：持仓时长中位数是「拿得住」的唯一读数</p>
-</li>
-<li><p>四、指标四：止损兑现率决定了「小亏换大赢」这句话成不成立</p>
-</li>
-<li><p>五、指标五：执行率把「心态」这件事收进了一个数</p>
-</li>
-<li><p>六、五个指标之上还有一个硬顶：年笔数</p>
-</li>
-<li><p>七、「活下去」可以写成一条回撤上限</p>
-</li>
-<li><p>八、三个失效场景</p>
-</li>
-<li><p>写在最后</p>
-</li>
-</ul>
-<p>做久了会发现一件事：BTC、ETH 这类主流品种，一年里真正走出单边的大趋势通常就三到五波。这个数字一旦当真，「怎么抓住大行情」的性质就变了，它不再是一个看盘技术问题，而是一个行为预算问题。全年绝大多数时间里正确的动作是不动，而那三到五波来的时候你在不在场，取决于剩下那些日子你有没有把子弹和注意力提前打光。这篇把「在场」翻译成五个能从交割单里直接数出来的指标，每个配一条判据线。</p>
-<p>先说清楚这篇不讲什么。一段行情是不是真的启动了，这属于形态判定，站内有专门的六条判据，在怎么判断一段行情是主升浪那篇里。本篇假设你已经能认出来，只处理另一个问题：认出来的那一刻，你还有没有条件在场。</p>
-<h2 id="一、五个指标和各自的判据线"><a href="#一、五个指标和各自的判据线" class="headerlink" title="一、五个指标和各自的判据线"></a>一、五个指标和各自的判据线</h2><p>这五个指标有一个共同点：都不看盈亏。 一波大行情会不会发生不由你决定，它发生的时候你在不在场，完全由这五个数决定。用盈亏来检查自己有没有准备好是没用的，因为盈亏同时受行情和行为两方面影响，分不开。</p>
-<p>五个里有三个不达标，行情来了你大概率也吃不到，这跟你能不能认出信号无关。</p>
-<h2 id="二、指标一和指标二：把「空仓」从态度变成两个数"><a href="#二、指标一和指标二：把「空仓」从态度变成两个数" class="headerlink" title="二、指标一和指标二：把「空仓」从态度变成两个数"></a>二、指标一和指标二：把「空仓」从态度变成两个数</h2><p>「会等待比会交易更重要」这句话说了很多年，问题是它没法验证。一个人说自己会等，你无法反驳，他自己也无法检验。把它换成两个数就可以了。</p>
-<p>单日交易笔数上限。 这个上限不是自制力指标，是信号密度指标。一条带完整触发条件、确认条件和否决条件的规则，在单一品种上一天能出现的次数是有限的：日线级别的波段规则，一天 1 笔就是常态；日内规则最多 3 笔。一天最多做几笔那篇给了完整的分档表和推导。做了 8 笔，意味着其中至少 5 笔是在某个条件上放宽了标准。</p>
-<p>计划外交易占比。 判据线是 20%，超过就算过度交易。这个数比笔数上限更有诊断力，因为它区分了两种看起来一样的多笔交易：按规则触发了 3 次，和心里痒了 3 次。前者不算问题，后者才是。</p>
-<p>把这两个数合起来看，「空仓的智慧」就有了一个可以核对的形态：单日笔数为零的那些天，在你全年的记录里占多大比例。 一年三到五波大行情，意味着真正需要动作的日子是少数。如果你的记录里几乎没有零笔的日子，那不是你比别人勤奋，是你的信号标准比你以为的松得多。</p>
-<h2 id="三、指标三：持仓时长中位数是「拿得住」的唯一读数"><a href="#三、指标三：持仓时长中位数是「拿得住」的唯一读数" class="headerlink" title="三、指标三：持仓时长中位数是「拿得住」的唯一读数"></a>三、指标三：持仓时长中位数是「拿得住」的唯一读数</h2><p>「拿得住单」也是一句无法验证的话。能验证的是持仓时长。</p>
-<p>做法是先建基线：取最近 30 笔，把每笔的持仓时长排序，取中位数。用中位数不用平均值，因为平均值会被少数几笔超长持仓拉高，而那几笔往往恰恰是死扛的亏损单，把它们算进去会得出你很能拿的结论。</p>
-<p>之后每 30 笔重测一次。中位数比基线缩短 30% 以上就是恶化信号，说明你的持有能力在退，而不是行情变短了。</p>
-<p>这里要接一个具体的数。原来那句「浮盈从 20% 回撤到 10% 就慌了」，换算成回吐率是（20 − 10）÷ 20 &#x3D; 50%。回吐率怎么算那篇给了三档正常上限，50% 这个数对趋势跟踪类的持仓来说落在正常区间内，也就是说，那个让人慌的回撤在数值上根本不构成离场理由。真正该走的线不是靠慌不慌来定的，是提前算出来写死的。</p>
-<h2 id="四、指标四：止损兑现率决定了「小亏换大赢」这句话成不成立"><a href="#四、指标四：止损兑现率决定了「小亏换大赢」这句话成不成立" class="headerlink" title="四、指标四：止损兑现率决定了「小亏换大赢」这句话成不成立"></a>四、指标四：止损兑现率决定了「小亏换大赢」这句话成不成立</h2><p>「用无数次小的止损，换一次大的趋势利润」这个思路是对的，但它有一个前提经常被忽略：每一次小止损都必须真的按计划价兑现。</p>
-<p>算一下就知道为什么。假设试单的单笔风险是 0.5R，试十次错九次，成本是 4.5R。要划算，抓到的那一次至少得吃到 5R 以上。这个账在止损兑现率 100% 的前提下是成立的。但只要有两次没止住，一次扛成 2R，账面就变成 4.5 − 1 + 4 &#x3D; 7.5R 的成本，同一次大趋势就不够覆盖了。</p>
-<p>所以止损兑现率的判据线只能是 100%，没有 95% 这个档。这个指标还要把「提前跑」也算作不兑现，没到止损位就因为难受先平掉，同样破坏这笔账。</p>
-<p>试单成功之后怎么加仓是另一个问题，加多少由回吐容忍度反解，金字塔加仓每次减多少给了三仓完整算例和四档参考值。加仓的原则只有一条：只在浮盈中加，不在亏损中补。 前者是顺势放大已经被市场验证的判断，后者是逆势放大一个还没被验证的判断。</p>
-<h2 id="五、指标五：执行率把「心态」这件事收进了一个数"><a href="#五、指标五：执行率把「心态」这件事收进了一个数" class="headerlink" title="五、指标五：执行率把「心态」这件事收进了一个数"></a>五、指标五：执行率把「心态」这件事收进了一个数</h2><p>「反脆弱的心态」「让系统代替情绪」这两个说法指向的是同一件可测的事：情绪来的时候，规则还执行不执行。</p>
-<p>执行率 &#x3D;（总笔数 − 违规笔数）÷ 总笔数，判据线是 90%。算之前要先把违规定义死，只有四类算违规：改止损、改仓位、无信号入场、有信号且无否决条件却未入场。 定义太宽会把执行率严重低估，比如把「否决条件生效所以没做」也算成违规，那是规则被正确执行了。</p>
-<p>执行率的价值在于它和盈亏完全无关。按规则做了但亏了，执行率是 100%；凭感觉做对了，执行率是 0。只有这样它才能在账户回撤之前先报警。</p>
-<p>执行率跌破 90% 之后不要急着下决心。先把最近 30 笔的违规逐笔打标，看分布：集中在某一条规则上，说明是规则参数有毛病；集中在连亏之后，说明需要熔断机制；完全均匀，才轮到怀疑仓位。</p>
-<h2 id="六、五个指标之上还有一个硬顶：年笔数"><a href="#六、五个指标之上还有一个硬顶：年笔数" class="headerlink" title="六、五个指标之上还有一个硬顶：年笔数"></a>六、五个指标之上还有一个硬顶：年笔数</h2><p>以上五个都是过程指标，还有一个总量约束。一年做多少笔交易算合理那篇用成本反推给了答案：A 股往返显性成本 0.102%，一年做 100 笔的成本是净值的 9.7%，做 1000 笔是 64%。</p>
-<p>这个数和「一年三到五波」是同一件事的两面。行情给的机会本来就少，而每多做一笔，你都要先替券商赚一次。 两个约束取更小的那个。</p>
-<h2 id="七、「活下去」可以写成一条回撤上限"><a href="#七、「活下去」可以写成一条回撤上限" class="headerlink" title="七、「活下去」可以写成一条回撤上限"></a>七、「活下去」可以写成一条回撤上限</h2><p>回撤的恢复是不对称的，这是纯算术：</p>
-<p>回撤 50% 需要翻倍才回到原点。 所以「先活下去」不是一句劝告，它可以直接写成一个数字：先定一条账户级最大回撤上限，触及就降档或停手，这条线在开仓之前就该写好。</p>
-<p>这条线定在哪里，一个可用的起点是它必须低于你能承受的睡眠底线，也就是拿着这个回撤你晚上还睡得着。仓位大到影响睡眠，上面五个指标会同时恶化，因为判断力是被仓位压下去的，不是被意志力撑起来的。</p>
-<h2 id="八、三个失效场景"><a href="#八、三个失效场景" class="headerlink" title="八、三个失效场景"></a>八、三个失效场景</h2><p>样本不足 30 笔的时候，五个指标全都测不准。 中位数和比率在小样本下波动极大，10 笔里有 2 笔计划外就是 20%，再多一笔就是 30%，这种跳动不携带信息。先攒够 30 笔再开始判。</p>
-<p>换品种或换周期之后，基线要重取。 从日内转波段，持仓时长中位数会自然拉长几倍，拿旧基线比会得出完全相反的结论。</p>
-<p>「一年三到五波」是主流大市值品种的经验值。 小市值品种和新上线品种的节奏完全不同，有的一年能有十几波，有的两年没有一波。这个频率数字不要跨品种套用，自己数一遍历史更靠谱。</p>
-<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>牛市永远是给老手准备的，新手赶上了反而更慌。这句话听起来像是在说经验，其实说的是准备状态：老手在行情启动那天，五个指标都还在达标区间里，所以他有条件在场。</p>
-<p>第一次错过是正常的。但第二次如果还是同样的原因错过，那就不是运气问题了，是这五个数从来没有被量过。</p>
-<p>本文内容仅供教育和参考用途，不构成任何投资建议。文中判据线为通用起点，需结合自身样本量与交易周期调整。交易有风险，入市须谨慎。</p>
 
       
     </div>
@@ -1661,167 +1654,6 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-bollinger-parameter-selection/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Andru">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="AndruBlog">
-      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | AndruBlog">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/%E4%BA%A4%E6%98%93/20260912-bollinger-parameter-selection/" class="post-title-link" itemprop="url">布林带参数 20 和 2 要不要改：用 250 根 K 线量出你自己的带外比例</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2026-09-12 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-12T12:00:00+08:00">2026-09-12</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
-      </span>
-      <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
-        </span>
-    </span>
-
-  
-    <span class="post-meta-break"></span>
-    <span class="post-meta-item" title="本文字数">
-      <span class="post-meta-item-icon">
-        <i class="far fa-file-lines"></i>
-      </span>
-      <span class="post-meta-item-text">本文字数：</span>
-      <span>2.4k</span>
-    </span>
-    <span class="post-meta-item" title="阅读时长">
-      <span class="post-meta-item-icon">
-        <i class="far fa-clock"></i>
-      </span>
-      <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>2 分钟</span>
-    </span>
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <blockquote>
-<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/bollinger-parameter-selection/">https://www.xtradingtime.com/articles/bollinger-parameter-selection/</a></p>
-</blockquote>
-<ul>
-<li><p>一、N 和 k 各控制什么</p>
-</li>
-<li><p>二、20 和 2 的出处，以及原著给过的配对规则</p>
-</li>
-<li><p>三、自测方法：数你自己品种的带外比例</p>
-</li>
-<li><p>四、日线和小时线要不要不一样：先想清楚 N 代表什么</p>
-</li>
-<li><p>五、分档参考表</p>
-</li>
-<li><p>六、什么时候不该动参数</p>
-</li>
-<li><p>写在最后</p>
-</li>
-</ul>
-<p>20 和 2 是不是最优的，日线和小时线要不要不一样，这个问题没有标准答案，是因为多数人问的时候没想清楚这两个数字各自在控制什么。拆开就清楚了：N 控制中轨代表的趋势尺度，k 控制带外事件的稀有度，而稀有度可以从你自己的品种上量出来。</p>
-<p>先划边界：它是趋势指标不是震荡指标，见布林带不是震荡指标；收口开口轨道三种用法见布林带怎么用；收口窄到什么程度算变盘前夜见布林带收口的量化阈值。本篇只回答参数怎么定。</p>
-<h2 id="一、N-和-k-各控制什么"><a href="#一、N-和-k-各控制什么" class="headerlink" title="一、N 和 k 各控制什么"></a>一、N 和 k 各控制什么</h2><p>布林带的公式只有一行：</p>
-<p>上轨 &#x3D; MA(N) + k × σ(N)，中轨 &#x3D; MA(N)，下轨 &#x3D; MA(N) − k × σ(N)</p>
-<p>σ 是最近 N 根收盘价的标准差，行情软件用的是总体标准差（除以 N）而非样本标准差（除以 N−1），自己用表格复算时要对齐这个口径，否则轨道会比软件略宽。</p>
-<p>两个参数分工很干净：</p>
-<p>N 决定中轨代表哪一段趋势。 N&#x3D;20 的中轨是最近 20 根 K 线的平均成本，N 越大中轨越钝，方向变化越慢。</p>
-<p>k 决定带外事件有多稀有。 k 只改变带子的宽窄，不改变形状。k 越大，价格跑到带外的次数越少，每一次带外越值得当回事。</p>
-<p>拆开之后，「参数怎么选」就是两个独立的问题：中轨代表多长的尺度，带外事件要多稀有。</p>
-<h2 id="二、20-和-2-的出处，以及原著给过的配对规则"><a href="#二、20-和-2-的出处，以及原著给过的配对规则" class="headerlink" title="二、20 和 2 的出处，以及原著给过的配对规则"></a>二、20 和 2 的出处，以及原著给过的配对规则</h2><p>20 和 2 是 John Bollinger 在《Bollinger on Bollinger Bands》里给出的默认值。同一本书里他还给过一组配对建议，很少有人提：</p>
-<p>规律是 N 变大，k 要跟着变大。 N 越大，窗口里包含的均值漂移越多，用同一个 k 会让带子相对收窄，带外事件过于频繁。所以单独改 N 是错的，k 必须同步跟。</p>
-<p>k&#x3D;2 的统计含义要说清楚：正态分布下，落在 ±2 个标准差之外的概率是 4.6%。 但价格收益率尖峰厚尾，极端值频率高于正态预测，实测带外比例通常高于 4.6%。偏离多少因品种而异，这正是下一节要量的东西。</p>
-<h2 id="三、自测方法：数你自己品种的带外比例"><a href="#三、自测方法：数你自己品种的带外比例" class="headerlink" title="三、自测方法：数你自己品种的带外比例"></a>三、自测方法：数你自己品种的带外比例</h2><p>本文最该动手做的就是这一节，一个表格就能完成。</p>
-<p>第一步：取样本。 导出该品种最近 250 根 K 线的收盘价（日线约一年）。周期用你实际交易的那个，不要拿日线的结论去套 60 分钟线。</p>
-<p>第二步：算三条轨。 对第 21 根往后的每一根，算前 20 根收盘价的均值和总体标准差，得到三条轨。前 20 根窗口不满要丢掉，剩约 230 个有效点。</p>
-<p>第三步：计数。 数收盘价高于上轨或低于下轨的根数。只看收盘价，盘中刺穿不算。</p>
-<p>第四步：算比例。 带外根数除以有效点数，理论参考值 4.6%。</p>
-<p>第五步：判读。</p>
-<p>高于 8% 意味着一年二十多次带外，这个频率下它不构成任何稀缺信号；低于 3% 是另一个极端，一年触发不到七次，样本少到无法验证。</p>
-<h2 id="四、日线和小时线要不要不一样：先想清楚-N-代表什么"><a href="#四、日线和小时线要不要不一样：先想清楚-N-代表什么" class="headerlink" title="四、日线和小时线要不要不一样：先想清楚 N 代表什么"></a>四、日线和小时线要不要不一样：先想清楚 N 代表什么</h2><p>这个问题的答案取决于你要 N 代表什么，因为 N 是根数，不是时间。</p>
-<p>A 股一个交易日交易 4 小时（9:30 到 11:30、13:00 到 15:00），60 分钟线一天正好 4 根。于是：</p>
-<ul>
-<li><p>日线 N&#x3D;20，中轨覆盖约 20 个交易日，接近一个月</p>
-</li>
-<li><p>60 分钟线 N&#x3D;20，中轨只覆盖 5 个交易日，一周</p>
-</li>
-</ul>
-<p>两者差了四倍。所以问题真正的形态是：</p>
-<p>如果你希望两个周期的中轨代表同一段日历时间（比如你在 60 分钟图上想看到「一个月的平均成本」这条线），那么 60 分钟线要用 N≈80，k 按配对规则抬到 2.1 左右。</p>
-<p>如果你希望中轨代表「最近 20 根的局部波动」（在 60 分钟图上做周内级别波段，只关心这一周的成本重心），那么 N 保持 20 就是对的，和日线用同一个数字不冲突。</p>
-<p>这两种意图没有对错，但必须先选一个。参数选择的混乱，九成来自于没想清楚要哪一个就开始调数字。 均线也是同一件事，见均线周期怎么选。</p>
-<h2 id="五、分档参考表"><a href="#五、分档参考表" class="headerlink" title="五、分档参考表"></a>五、分档参考表</h2><p>下面是起点值，不是最优值，每一档都要按上一节的方法在自己品种上验一遍。</p>
-<p>表里 k 的取值全部来自 Bollinger 的配对规则，没有一个是拍出来的。</p>
-<h2 id="六、什么时候不该动参数"><a href="#六、什么时候不该动参数" class="headerlink" title="六、什么时候不该动参数"></a>六、什么时候不该动参数</h2><p>改了参数，所有基于旧参数统计出来的阈值全部作废。 收口判据里那个「带宽进入近 125 个交易日最低 10% 分位」，是按 20 和 2 算出来的。把 N 改成 10，带宽波动幅度显著变大，10% 分位对应的绝对数值完全不同，整套判据要重新统计。你改的从来不只是两个数字。</p>
-<p>每多试一组参数，就多一次过拟合的机会。 在同一批历史数据上试的组合越多，最好的那一组因为运气被选中的概率越高，要排除这种运气，需要的独立样本按试错次数的平方级增长。50 笔的样本下限本来就只够验证一组参数，见回测要多少样本才算数。</p>
-<p>一个具体反例：连续三次因为错过行情而调参数。第一次上轨被突破后价格还在涨，把 k 从 2 调到 2.5；第二次带子太宽信号太少，把 N 从 20 缩到 10；第三次嫌中轨太敏感，N 改回 20 而 k 留在 2.5。三次之后参数只比最初多了 0.5 个 k，但中间所有统计记录已经混在一起，没有一组样本还能用。</p>
-<p>唯一该动参数的时机，是自测给出了越界读数（带外比例高于 8% 或低于 3%），改完之后重新攒满 50 笔样本再评估。因为一次行情没抓住就调参数，基本都是在给自己制造噪音。</p>
-<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>20 和 2 流传下来，不是因为它在每个品种上都最优，而是因为它在大多数品种上都不算差，且有明确出处。把它当默认值合理，当真理就错了。</p>
-<p>真正该做的只有一件事：把你最常做的品种拉出 250 根 K 线，数一遍带外比例。这个数字比任何人给你的参数都更接近答案。</p>
-<p>本文内容仅供教育和参考用途，不构成任何投资建议。交易有风险，入市须谨慎。</p>
-<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
-<p>中轨回归战法</p>
-<p>价格偏离中轨太远会回归，这是均值回归最朴素的逻辑，胜率不错但盈亏比只有 1:1。最大的风险是趋势行情里的沿轨运行，那时候每一次触及上轨做空都是错的。</p>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
     <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-excel-equity-curve/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -2286,6 +2118,159 @@
 <p>高胜率、高盈亏比、高频率最多同时占两个；既不错过又不追高做不到；既拿住趋势又不回吐也做不到。认清之后选一个方向走到底，把代价提前算清楚。</p>
 <p>入场点位的三档分层</p>
 <p>同一段行情有三个进场点，往后挪一档进场价格变差、确认程度变高，这两件事永远同向变化，所以不存在哪一档最好。最贵的错误是在三档之间漂移，那样三档的缺点全占，优点一个不占。</p>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-catch-the-big-move/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/20260912-catch-the-big-move/" class="post-title-link" itemprop="url">全年只有三到五波大行情：保证自己在场的五个可查指标，各配一条判据线</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-12 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-12T12:00:00+08:00">2026-09-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>3k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>3 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/catch-the-big-move/">https://www.xtradingtime.com/articles/catch-the-big-move/</a></p>
+</blockquote>
+<ul>
+<li><p>一、五个指标和各自的判据线</p>
+</li>
+<li><p>二、指标一和指标二：把「空仓」从态度变成两个数</p>
+</li>
+<li><p>三、指标三：持仓时长中位数是「拿得住」的唯一读数</p>
+</li>
+<li><p>四、指标四：止损兑现率决定了「小亏换大赢」这句话成不成立</p>
+</li>
+<li><p>五、指标五：执行率把「心态」这件事收进了一个数</p>
+</li>
+<li><p>六、五个指标之上还有一个硬顶：年笔数</p>
+</li>
+<li><p>七、「活下去」可以写成一条回撤上限</p>
+</li>
+<li><p>八、三个失效场景</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>做久了会发现一件事：BTC、ETH 这类主流品种，一年里真正走出单边的大趋势通常就三到五波。这个数字一旦当真，「怎么抓住大行情」的性质就变了，它不再是一个看盘技术问题，而是一个行为预算问题。全年绝大多数时间里正确的动作是不动，而那三到五波来的时候你在不在场，取决于剩下那些日子你有没有把子弹和注意力提前打光。这篇把「在场」翻译成五个能从交割单里直接数出来的指标，每个配一条判据线。</p>
+<p>先说清楚这篇不讲什么。一段行情是不是真的启动了，这属于形态判定，站内有专门的六条判据，在怎么判断一段行情是主升浪那篇里。本篇假设你已经能认出来，只处理另一个问题：认出来的那一刻，你还有没有条件在场。</p>
+<h2 id="一、五个指标和各自的判据线"><a href="#一、五个指标和各自的判据线" class="headerlink" title="一、五个指标和各自的判据线"></a>一、五个指标和各自的判据线</h2><p>这五个指标有一个共同点：都不看盈亏。 一波大行情会不会发生不由你决定，它发生的时候你在不在场，完全由这五个数决定。用盈亏来检查自己有没有准备好是没用的，因为盈亏同时受行情和行为两方面影响，分不开。</p>
+<p>五个里有三个不达标，行情来了你大概率也吃不到，这跟你能不能认出信号无关。</p>
+<h2 id="二、指标一和指标二：把「空仓」从态度变成两个数"><a href="#二、指标一和指标二：把「空仓」从态度变成两个数" class="headerlink" title="二、指标一和指标二：把「空仓」从态度变成两个数"></a>二、指标一和指标二：把「空仓」从态度变成两个数</h2><p>「会等待比会交易更重要」这句话说了很多年，问题是它没法验证。一个人说自己会等，你无法反驳，他自己也无法检验。把它换成两个数就可以了。</p>
+<p>单日交易笔数上限。 这个上限不是自制力指标，是信号密度指标。一条带完整触发条件、确认条件和否决条件的规则，在单一品种上一天能出现的次数是有限的：日线级别的波段规则，一天 1 笔就是常态；日内规则最多 3 笔。一天最多做几笔那篇给了完整的分档表和推导。做了 8 笔，意味着其中至少 5 笔是在某个条件上放宽了标准。</p>
+<p>计划外交易占比。 判据线是 20%，超过就算过度交易。这个数比笔数上限更有诊断力，因为它区分了两种看起来一样的多笔交易：按规则触发了 3 次，和心里痒了 3 次。前者不算问题，后者才是。</p>
+<p>把这两个数合起来看，「空仓的智慧」就有了一个可以核对的形态：单日笔数为零的那些天，在你全年的记录里占多大比例。 一年三到五波大行情，意味着真正需要动作的日子是少数。如果你的记录里几乎没有零笔的日子，那不是你比别人勤奋，是你的信号标准比你以为的松得多。</p>
+<h2 id="三、指标三：持仓时长中位数是「拿得住」的唯一读数"><a href="#三、指标三：持仓时长中位数是「拿得住」的唯一读数" class="headerlink" title="三、指标三：持仓时长中位数是「拿得住」的唯一读数"></a>三、指标三：持仓时长中位数是「拿得住」的唯一读数</h2><p>「拿得住单」也是一句无法验证的话。能验证的是持仓时长。</p>
+<p>做法是先建基线：取最近 30 笔，把每笔的持仓时长排序，取中位数。用中位数不用平均值，因为平均值会被少数几笔超长持仓拉高，而那几笔往往恰恰是死扛的亏损单，把它们算进去会得出你很能拿的结论。</p>
+<p>之后每 30 笔重测一次。中位数比基线缩短 30% 以上就是恶化信号，说明你的持有能力在退，而不是行情变短了。</p>
+<p>这里要接一个具体的数。原来那句「浮盈从 20% 回撤到 10% 就慌了」，换算成回吐率是（20 − 10）÷ 20 &#x3D; 50%。回吐率怎么算那篇给了三档正常上限，50% 这个数对趋势跟踪类的持仓来说落在正常区间内，也就是说，那个让人慌的回撤在数值上根本不构成离场理由。真正该走的线不是靠慌不慌来定的，是提前算出来写死的。</p>
+<h2 id="四、指标四：止损兑现率决定了「小亏换大赢」这句话成不成立"><a href="#四、指标四：止损兑现率决定了「小亏换大赢」这句话成不成立" class="headerlink" title="四、指标四：止损兑现率决定了「小亏换大赢」这句话成不成立"></a>四、指标四：止损兑现率决定了「小亏换大赢」这句话成不成立</h2><p>「用无数次小的止损，换一次大的趋势利润」这个思路是对的，但它有一个前提经常被忽略：每一次小止损都必须真的按计划价兑现。</p>
+<p>算一下就知道为什么。假设试单的单笔风险是 0.5R，试十次错九次，成本是 4.5R。要划算，抓到的那一次至少得吃到 5R 以上。这个账在止损兑现率 100% 的前提下是成立的。但只要有两次没止住，一次扛成 2R，账面就变成 4.5 − 1 + 4 &#x3D; 7.5R 的成本，同一次大趋势就不够覆盖了。</p>
+<p>所以止损兑现率的判据线只能是 100%，没有 95% 这个档。这个指标还要把「提前跑」也算作不兑现，没到止损位就因为难受先平掉，同样破坏这笔账。</p>
+<p>试单成功之后怎么加仓是另一个问题，加多少由回吐容忍度反解，金字塔加仓每次减多少给了三仓完整算例和四档参考值。加仓的原则只有一条：只在浮盈中加，不在亏损中补。 前者是顺势放大已经被市场验证的判断，后者是逆势放大一个还没被验证的判断。</p>
+<h2 id="五、指标五：执行率把「心态」这件事收进了一个数"><a href="#五、指标五：执行率把「心态」这件事收进了一个数" class="headerlink" title="五、指标五：执行率把「心态」这件事收进了一个数"></a>五、指标五：执行率把「心态」这件事收进了一个数</h2><p>「反脆弱的心态」「让系统代替情绪」这两个说法指向的是同一件可测的事：情绪来的时候，规则还执行不执行。</p>
+<p>执行率 &#x3D;（总笔数 − 违规笔数）÷ 总笔数，判据线是 90%。算之前要先把违规定义死，只有四类算违规：改止损、改仓位、无信号入场、有信号且无否决条件却未入场。 定义太宽会把执行率严重低估，比如把「否决条件生效所以没做」也算成违规，那是规则被正确执行了。</p>
+<p>执行率的价值在于它和盈亏完全无关。按规则做了但亏了，执行率是 100%；凭感觉做对了，执行率是 0。只有这样它才能在账户回撤之前先报警。</p>
+<p>执行率跌破 90% 之后不要急着下决心。先把最近 30 笔的违规逐笔打标，看分布：集中在某一条规则上，说明是规则参数有毛病；集中在连亏之后，说明需要熔断机制；完全均匀，才轮到怀疑仓位。</p>
+<h2 id="六、五个指标之上还有一个硬顶：年笔数"><a href="#六、五个指标之上还有一个硬顶：年笔数" class="headerlink" title="六、五个指标之上还有一个硬顶：年笔数"></a>六、五个指标之上还有一个硬顶：年笔数</h2><p>以上五个都是过程指标，还有一个总量约束。一年做多少笔交易算合理那篇用成本反推给了答案：A 股往返显性成本 0.102%，一年做 100 笔的成本是净值的 9.7%，做 1000 笔是 64%。</p>
+<p>这个数和「一年三到五波」是同一件事的两面。行情给的机会本来就少，而每多做一笔，你都要先替券商赚一次。 两个约束取更小的那个。</p>
+<h2 id="七、「活下去」可以写成一条回撤上限"><a href="#七、「活下去」可以写成一条回撤上限" class="headerlink" title="七、「活下去」可以写成一条回撤上限"></a>七、「活下去」可以写成一条回撤上限</h2><p>回撤的恢复是不对称的，这是纯算术：</p>
+<p>回撤 50% 需要翻倍才回到原点。 所以「先活下去」不是一句劝告，它可以直接写成一个数字：先定一条账户级最大回撤上限，触及就降档或停手，这条线在开仓之前就该写好。</p>
+<p>这条线定在哪里，一个可用的起点是它必须低于你能承受的睡眠底线，也就是拿着这个回撤你晚上还睡得着。仓位大到影响睡眠，上面五个指标会同时恶化，因为判断力是被仓位压下去的，不是被意志力撑起来的。</p>
+<h2 id="八、三个失效场景"><a href="#八、三个失效场景" class="headerlink" title="八、三个失效场景"></a>八、三个失效场景</h2><p>样本不足 30 笔的时候，五个指标全都测不准。 中位数和比率在小样本下波动极大，10 笔里有 2 笔计划外就是 20%，再多一笔就是 30%，这种跳动不携带信息。先攒够 30 笔再开始判。</p>
+<p>换品种或换周期之后，基线要重取。 从日内转波段，持仓时长中位数会自然拉长几倍，拿旧基线比会得出完全相反的结论。</p>
+<p>「一年三到五波」是主流大市值品种的经验值。 小市值品种和新上线品种的节奏完全不同，有的一年能有十几波，有的两年没有一波。这个频率数字不要跨品种套用，自己数一遍历史更靠谱。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>牛市永远是给老手准备的，新手赶上了反而更慌。这句话听起来像是在说经验，其实说的是准备状态：老手在行情启动那天，五个指标都还在达标区间里，所以他有条件在场。</p>
+<p>第一次错过是正常的。但第二次如果还是同样的原因错过，那就不是运气问题了，是这五个数从来没有被量过。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。文中判据线为通用起点，需结合自身样本量与交易周期调整。交易有风险，入市须谨慎。</p>
 
       
     </div>
@@ -2979,166 +2964,6 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-from-giving-back-to-consistent/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Andru">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="AndruBlog">
-      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | AndruBlog">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/%E4%BA%A4%E6%98%93/20260912-from-giving-back-to-consistent/" class="post-title-link" itemprop="url">「赚了又亏回去」差在哪：四个漏点各有一个能从记录里算出的数</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2026-09-12 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-12T12:00:00+08:00">2026-09-12</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
-      </span>
-      <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
-        </span>
-    </span>
-
-  
-    <span class="post-meta-break"></span>
-    <span class="post-meta-item" title="本文字数">
-      <span class="post-meta-item-icon">
-        <i class="far fa-file-lines"></i>
-      </span>
-      <span class="post-meta-item-text">本文字数：</span>
-      <span>3k</span>
-    </span>
-    <span class="post-meta-item" title="阅读时长">
-      <span class="post-meta-item-icon">
-        <i class="far fa-clock"></i>
-      </span>
-      <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>3 分钟</span>
-    </span>
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <blockquote>
-<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/from-giving-back-to-consistent/">https://www.xtradingtime.com/articles/from-giving-back-to-consistent/</a></p>
-</blockquote>
-<ul>
-<li><p>一、四个漏点和各自的及格线</p>
-</li>
-<li><p>二、漏点一：超额亏损单</p>
-</li>
-<li><p>三、漏点二：连亏之后放大仓位</p>
-</li>
-<li><p>四、漏点三：盈利单提前跑</p>
-</li>
-<li><p>五、漏点四：盈利之后交易频率上升</p>
-</li>
-<li><p>六、优先修复顺序</p>
-</li>
-<li><p>七、四个数都及格但仍在回吐的两种情况</p>
-</li>
-<li><p>写在最后</p>
-</li>
-</ul>
-<p>「赚了又亏回去」这个状态的特征是：账户曲线有明显的上升段，说明方法本身能抓到行情；但每个上升段之后都跟着一个幅度相当的下降段，把成果抹平。这不是方法问题，方法要是不行，上升段就不会出现。这是四个漏点在轮流放水，而四个漏点每一个都能从交易记录里算出一个具体的数。</p>
-<p>先把四个数摆出来，后面逐个展开算法。</p>
-<h2 id="一、四个漏点和各自的及格线"><a href="#一、四个漏点和各自的及格线" class="headerlink" title="一、四个漏点和各自的及格线"></a>一、四个漏点和各自的及格线</h2><p>四个数都只需要一份带入场价、出场价、止损价、仓位、时间的交易记录，不需要额外统计。字段清单见交易日志该记哪些字段。</p>
-<p>四个数里超标最多的那个，就是你回吐的主因。 下面给每个数对期望值的侵蚀量，这个量决定了修复顺序。</p>
-<h2 id="二、漏点一：超额亏损单"><a href="#二、漏点一：超额亏损单" class="headerlink" title="二、漏点一：超额亏损单"></a>二、漏点一：超额亏损单</h2><p>算法：把所有亏损单的绝对 R 值列出来，最大值除以平均值。</p>
-<p>一笔本该亏 1R 的单子没止损，最后亏了 4R。它一笔就抵消掉 20 笔 +0.2R 的期望。</p>
-<p>侵蚀量可以直接算。假设正常期望 0.2R，超额亏损平均每 50 笔出现一次、每次多亏 2R，那么每笔的期望被拉低 2 ÷ 50 &#x3D; 0.04R，净期望从 0.200R 掉到 0.160R，损失 20%。如果频率是每 20 笔一次，侵蚀量 0.10R，期望直接腰斩。</p>
-<p>及格线 1.5 的含义是：最大的那笔亏损不超过平均亏损的一倍半。 超过 3 就说明风控有漏洞，此时统计出来的期望值是虚的，任何基于它的判断都不成立。</p>
-<p>这是四个漏点里侵蚀量最大、也最容易修的一个。 修法只有一条：止损单和开仓单同时挂进系统，不用脑子记。挂不下扳机是另一个问题，二分诊断见止损扣不下扳机。</p>
-<h2 id="三、漏点二：连亏之后放大仓位"><a href="#三、漏点二：连亏之后放大仓位" class="headerlink" title="三、漏点二：连亏之后放大仓位"></a>三、漏点二：连亏之后放大仓位</h2><p>算法：找出所有「前面连亏 3 笔」的那些笔，算它们的平均风险金额，除以全样本的平均风险金额。</p>
-<p>这个比值大于 1，说明你在连亏后加了仓。加仓的动机通常是想快点扳回来，而它的数学后果正好相反。</p>
-<p>代入具体数字：单笔风险常态 1%，连亏 3 笔后加到 2%，此时你处在一个概率上很可能继续的连亏段里。胜率 40% 的系统在 100 笔里出现 8 连亏的概率是 49.0%，完整概率表见一套正常系统最多连亏多少笔。8 连亏在 1% 仓位下回撤 7.7%，在后 5 笔加到 2% 的情况下回撤 12.4%，深了六成。</p>
-<p>7.7% 卡在回撤软线 8% 以下，12.4% 已经跨过软线逼近硬线 15%，而跨过软线意味着按规则要减半仓位。所以这个动作的后果是：它让你在最该保持仓位稳定的时候，提前触发了强制减仓。</p>
-<p>及格线 1.1 的含义是允许 10% 的自然波动，超过就是系统性加仓。 修法是把连亏熔断写死：5 笔冷却、8 笔降仓到 1&#x2F;4、13 笔停用诊断，三档依据见连亏到第几笔必须停手。</p>
-<h2 id="四、漏点三：盈利单提前跑"><a href="#四、漏点三：盈利单提前跑" class="headerlink" title="四、漏点三：盈利单提前跑"></a>四、漏点三：盈利单提前跑</h2><p>算法：对每一笔盈利单，算「实际盈利 ÷ 这笔持仓期间的最大浮盈」，取中位数。</p>
-<p>最大浮盈要从行情数据回查，多数交易软件的历史 K 线可以看出来。这个数叫兑现率。</p>
-<p>兑现率低意味着你在把大盈利变成小盈利。它对期望值的侵蚀通过盈亏比传导：盈亏比从 2.0 掉到 1.7，胜率 40% 的期望从 +0.200R 掉到 +0.080R，损失六成。 而兑现率从 0.75 掉到 0.64 就能造成这个变化。</p>
-<p>这是四个漏点里最隐蔽的一个，因为它不制造亏损，只制造「赚得少」，在情绪上完全不痛。很多人的资金曲线之所以是上去一点又下来一点，就是因为上升段被兑现率削平了，而下降段是满幅的。</p>
-<p>及格线 0.60 的取法： 兑现率不可能接近 1，因为出场点必然晚于最高点。0.60 意味着你平均拿到了浮盈的六成，这是移动止损类出场方式的正常水平。低于 0.40 说明你是在浮盈出现后主动平仓，而不是被规则请出去的。</p>
-<p>修法不是「拿住」，那是道理不是规则。修法是把出场规则化：要么固定止盈位，要么移动止损，二选一写死，不许盘中改。 浮盈要不要减半、赚 20% 该不该走这类具体决策站内已有专篇，本篇不重复。</p>
-<h2 id="五、漏点四：盈利之后交易频率上升"><a href="#五、漏点四：盈利之后交易频率上升" class="headerlink" title="五、漏点四：盈利之后交易频率上升"></a>五、漏点四：盈利之后交易频率上升</h2><p>算法：把交易记录按周汇总，找出所有盈利周，算它们的下一周笔数平均值，除以全样本的平均周笔数。</p>
-<p>赚钱之后手痒是最常见的一种，它的伤害不来自单笔质量，来自成本和信号稀释。</p>
-<p>侵蚀量分两部分算。成本部分： 频率上升 30%，成本总额同比例上升，止损幅度 2% 时成本占 R 是 5.1%，多做的那 30% 笔数额外贡献约 0.015R 的成本摊薄。信号质量部分更大： 多出来的那 30% 笔通常是标准放松的结果，它们的期望值接近零甚至为负。假设这部分笔的期望是 −0.05R，那么整体期望从 0.200R 被拉到 0.200 × 0.77 + (−0.05) × 0.23 &#x3D; 0.143R，损失接近三成。</p>
-<p>及格线 1.3 的含义是：盈利之后允许小幅活跃，但不能多做三成以上。 修法是把每日或每周的开仓笔数上限写死，超出的信号只记录不执行，这条规则在盘前就生效，不受当周盈亏影响。</p>
-<h2 id="六、优先修复顺序"><a href="#六、优先修复顺序" class="headerlink" title="六、优先修复顺序"></a>六、优先修复顺序</h2><p>四个数都超标的话，按下面顺序修，一次只修一个，每修完跑 30 笔再看。</p>
-<p>第一顺位：超额亏损。 侵蚀量最大且最易修，修完之前其他三个数的统计都是失真的。</p>
-<p>第二顺位：盈利单提前跑。 侵蚀量仅次于第一个，且它是唯一一个能让期望值往上走而不是止损的漏点。</p>
-<p>第三顺位：连亏后加仓。 它的侵蚀量在期望值上看不算最大，但它决定回撤深度，而回撤深度决定你会不会在系统还有效的时候被迫停用。</p>
-<p>第四顺位：盈利后加频。 修法最简单（写个笔数上限），但它通常是前三个的伴生症状，前面修完这个会自己缓解一部分。</p>
-<p>不要四个一起修。 一起修的结果是三十笔之后你不知道是哪个动作起了作用，也不知道哪个动作在起反作用。一次改一条，这条规则在周复盘里同样适用，日复盘和周复盘各管什么见日复盘和周复盘各回答什么。</p>
-<h2 id="七、四个数都及格但仍在回吐的两种情况"><a href="#七、四个数都及格但仍在回吐的两种情况" class="headerlink" title="七、四个数都及格但仍在回吐的两种情况"></a>七、四个数都及格但仍在回吐的两种情况</h2><p>情况一：样本还不够。 四个数都及格、期望值为正，但账户仍在起伏，这很可能是正常波动而不是漏点。胜率 40% 的系统每月做 21 笔时，单月亏损概率是 26.3%，四个月里会有一个月是亏的。判定「稳定盈利」的门槛是 208 笔加 t 值 1.96，见稳定盈利的标准是什么。</p>
-<p>情况二：期望值本身太薄。 四个漏点都堵上了，但净期望只有 0.05R，那么任何一点成本或滑点的波动都能把它推到负值。这种情况下该做的不是继续修执行，是改盈亏比，算法见期望值怎么算。</p>
-<p>这两种情况和「有漏点」的区别在于：有漏点时，上升段和下降段的成因不同（上升靠系统，下降靠失误）；没有漏点时，两者成因相同，都是同一个分布的两侧。</p>
-<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>「赚了又亏回去」之所以比一直亏更让人难受，是因为它反复证明你有能力赚到，又反复把证据拿走。</p>
-<p>但这个状态在诊断上其实是个好消息：上升段的存在，说明入场逻辑是有效的，剩下的全是出场和仓位的事，而这两样完全在你的控制范围内。 入场靠市场配合，出场和仓位不靠。</p>
-<p>四个数算一遍大概要两个小时，修一个漏点要三十笔。把两个小时和一百二十笔花掉，比再学一套新方法的性价比高得多，因为新方法解决不了任何一个这四个漏点。</p>
-<p>本文内容仅供教育和参考用途，不构成任何投资建议。侵蚀量基于胜率 40%、盈亏比 1:2 的基准系统计算，实际数值需用自己的样本重算。交易有风险，入市须谨慎。</p>
-<h2 id="相关图解"><a href="#相关图解" class="headerlink" title="相关图解"></a>相关图解</h2><p>一张图看完这件事，适合存下来随时翻</p>
-<p>胜率与盈亏比的矩阵</p>
-<p>期望值由两个变量决定，任何一个都不能单独说明问题。最差的组合是用高胜率的心态做高盈亏比的方法：赚一点就跑，亏了却扛着，两头都占不到。</p>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
     <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-futures-beginner-leverage-cap/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -3448,6 +3273,188 @@
 <h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>期货软件这件事上，最贵的不是年费，是「用了两年之后发现它不能用了」的迁移成本：条件单要重设，画线要重画，操作习惯要重建。所以选的时候把稳定性排在功能前面。</p>
 <p>一个最小可用组合是这样的：期货公司自有交易端作为兜底并且练熟，一个行情软件用来看图，条件单放在服务器端。在这个基础上，你缺什么再加什么，而不是先买一套最贵的再去找用途。</p>
 <p>本文内容仅供教育和参考用途，不构成任何投资建议。交易有风险，入市须谨慎。</p>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://andru.work/%E4%BA%A4%E6%98%93/20260912-household-asset-allocation-cap/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Andru">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AndruBlog">
+      <meta itemprop="description" content=" 日拱一卒，功不唐捐 ">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | AndruBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/%E4%BA%A4%E6%98%93/20260912-household-asset-allocation-cap/" class="post-title-link" itemprop="url">交易资金占家庭净资产的上限：三档 5% / 10% / 20%，按负债率和收入稳定性定档</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-12 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-12T12:00:00+08:00">2026-09-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-07 21:12:49" itemprop="dateModified" datetime="2026-12-07T21:12:49+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E4%BA%A4%E6%98%93/" itemprop="url" rel="index"><span itemprop="name">交易</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>2.5k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <blockquote>
+<p>原文：<a target="_blank" rel="noopener" href="https://www.xtradingtime.com/articles/household-asset-allocation-cap/">https://www.xtradingtime.com/articles/household-asset-allocation-cap/</a></p>
+</blockquote>
+<ul>
+<li><p>一、分母不是家庭净资产，要先扣掉自住房净值</p>
+</li>
+<li><p>二、三档上限，三个变量定档</p>
+</li>
+<li><p>三、25% 回撤在各档下的影响</p>
+</li>
+<li><p>四、关键的一步算：提高占比不改善收益与回撤的比值</p>
+</li>
+<li><p>五、两个完整算例</p>
+</li>
+<li><p>六、三个容易算错的地方</p>
+</li>
+<li><p>写在最后</p>
+</li>
+</ul>
+<p>「拿多少钱做交易」这个问题，用百分比回答之前要先解决两件事：百分比的分母是什么，以及为什么不能自己定。这篇先修正分母，再给三个变量的定档方法，然后算一件可能和直觉相反的事：提高占比并不改善收益与回撤的比例关系。稳定盈利后要不要拿家里的钱做交易那篇讨论的是要不要拿，这篇接着讲拿多少。</p>
+<h2 id="一、分母不是家庭净资产，要先扣掉自住房净值"><a href="#一、分母不是家庭净资产，要先扣掉自住房净值" class="headerlink" title="一、分母不是家庭净资产，要先扣掉自住房净值"></a>一、分母不是家庭净资产，要先扣掉自住房净值</h2><p>多数人算这个比例时用的分母是家庭总资产或者家庭净资产，两个都偏大。</p>
+<p>正确的分母是可动用净资产：家庭净资产减去自住房净值。</p>
+<p>理由很直接：自住房净值在交易发生回撤时不能用来承担损失。它要变现，就意味着改变居住状态，而这件事的成本远超过账户里的数字。一个不能被动用的资产，不该出现在承受力的计算里。</p>
+<p>算法是三步：</p>
+<p>第一步，家庭净资产 &#x3D; 家庭总资产减去全部负债。</p>
+<p>第二步，自住房净值 &#x3D; 自住房市值减去对应的房贷余额。</p>
+<p>第三步，可动用净资产 &#x3D; 家庭净资产减去自住房净值。</p>
+<p>有出租房或者第二套房的，如果它随时可以卖而不影响生活，可以留在可动用净资产里；如果它承担着子女入学或者养老安排，按自住房处理扣掉。</p>
+<h2 id="二、三档上限，三个变量定档"><a href="#二、三档上限，三个变量定档" class="headerlink" title="二、三档上限，三个变量定档"></a>二、三档上限，三个变量定档</h2><p>基准档是可动用净资产的 10%，然后按三个变量加减，上下限为 5% 和 20%。</p>
+<p>三个变量为什么是这三个： 负债率决定了家庭对现金流中断的承受力；收入稳定性决定了亏损能不能被后续收入慢慢吸收；资产规模决定了同样的百分比对应的绝对金额能不能执行得了一套正常的风控。</p>
+<p>另外有一条不分档的硬约束：交易资金之外，家庭必须另有 12 个月必要支出的应急金。 这条约束在可动用净资产较小的家庭里会先于百分比咬合，这也是规模低于 50 万时要封顶 5% 的原因。</p>
+<h2 id="三、25-回撤在各档下的影响"><a href="#三、25-回撤在各档下的影响" class="headerlink" title="三、25% 回撤在各档下的影响"></a>三、25% 回撤在各档下的影响</h2><p>站内回撤三档口径是 8% 减半、15% 停手、25% 停用。25% 是制度上限，也是算影响时该用的那个数。</p>
+<p>把 20% 定为上限的理由在这张表里：5% 是一个家庭通常能在不改变任何安排的前提下吸收的量级，再往上就开始挤占其他计划。</p>
+<p>回撤三档各自的恢复数学，账户回撤到多少必须停手那篇算过完整过程。</p>
+<h2 id="四、关键的一步算：提高占比不改善收益与回撤的比值"><a href="#四、关键的一步算：提高占比不改善收益与回撤的比值" class="headerlink" title="四、关键的一步算：提高占比不改善收益与回撤的比值"></a>四、关键的一步算：提高占比不改善收益与回撤的比值</h2><p>这一节是这篇里最该算清楚的部分。</p>
+<p>假设：可动用净资产 100 万，年化期望 15%，一次回撤 25%。</p>
+<p>最后一列完全不变。 这个结果是线性关系的必然结果，但它推出的结论很有用：</p>
+<p>提高占比不改变这笔配置的性价比，只是把收益和回撤同比放大。所以「拿多少」这个决策，唯一的依据是这个家能不能承受对应的那个回撤数，和你想赚多少完全无关。</p>
+<p>还有一层，它让上表比看起来更不划算。</p>
+<p>交易资金的绝对金额跨过你验证过的阈值之后，执行率会下降，年化期望会跟着掉。这个现象的三个可观测信号在资金放大后失真的三个可观测信号那篇里。把这一层算进去：占比从 10% 提到 30%，年化期望如果从 15% 掉到 10%，那一列的比值就从 1 : 1.67 恶化到 1 : 2.5。</p>
+<p>也就是说，提高占比在最好的情况下是持平，在真实情况下是恶化。</p>
+<h2 id="五、两个完整算例"><a href="#五、两个完整算例" class="headerlink" title="五、两个完整算例"></a>五、两个完整算例</h2><p>算例一：双职工家庭。</p>
+<p>总资产 400 万（自住房 300 万、金融资产 100 万），房贷余额 100 万。</p>
+<ul>
+<li><p>家庭净资产 &#x3D; 400 − 100 &#x3D; 300 万</p>
+</li>
+<li><p>自住房净值 &#x3D; 300 − 100 &#x3D; 200 万</p>
+</li>
+<li><p>可动用净资产 &#x3D; 300 − 200 &#x3D; 100 万</p>
+</li>
+<li><p>负债率 &#x3D; 100 ÷ 400 &#x3D; 25%，落在 20% 到 50% 区间，不调整</p>
+</li>
+<li><p>双职工，月收入波动低于 10%，+5 个百分点</p>
+</li>
+<li><p>可动用净资产 100 万，落在 50 万到 300 万，不调整</p>
+</li>
+<li><p>上限 &#x3D; 10% + 5% &#x3D; 15%，即 15 万</p>
+</li>
+</ul>
+<p>验算影响：一次 25% 回撤 &#x3D; 3.75 万，占可动用净资产 3.75%，占家庭净资产 1.25%。年度期望收益 2.25 万。</p>
+<p>算例二：单收入、高负债家庭。</p>
+<p>可动用净资产 40 万，负债率 55%，单份收入月波动 20%。</p>
+<ul>
+<li><p>基准 10%</p>
+</li>
+<li><p>负债率高于 50%，−5 个百分点</p>
+</li>
+<li><p>收入波动 20%，不调整</p>
+</li>
+<li><p>可动用净资产低于 50 万，封顶 5%</p>
+</li>
+<li><p>上限 &#x3D; 5%，即 2 万</p>
+</li>
+</ul>
+<p>这个结果需要接着往下算一步。2 万的账户在 A 股上有一个执行问题：单笔风险 1%、止损 5% 时仓位是 4000 元，这个金额在股价稍高的标的上买不到一手，会被迫把单笔风险抬到 3% 以上。金额拦截的完整算法在大学生用生活费炒股的三条硬拦截那篇的第二节。</p>
+<p>所以算例二的真正结论不是「可以拿 2 万」，而是「这个家庭现在的可行解是先不做实盘，或者只做止损幅度较大的低频中线」。 上限算出来之后必须再过一遍执行性这一关。</p>
+<h2 id="六、三个容易算错的地方"><a href="#六、三个容易算错的地方" class="headerlink" title="六、三个容易算错的地方"></a>六、三个容易算错的地方</h2><p>第一，把浮盈算进分母。 交易账户的浮盈不能计入可动用净资产来支撑更高的上限。浮盈会在回撤中消失，而按浮盈提高的资金规模不会自动退回去。正确做法是每季度按账户的期初余额重算一次上限。</p>
+<p>第二，把家庭应急金和交易资金放在同一个账户。 物理隔离的意思是不同账户、不绑定同一个快捷支付通道。放在同一个账户里的隔离，在连亏第五笔的时候不存在。</p>
+<p>第三，上限被当成了目标。 算出 15% 不等于应该用满 15%。上限是不能超过的数，起步金额应该远低于它，按验证过的绝对金额逐档往上推。逐档推进的方法在加资金一次加多少那篇里。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>这篇的计算里，第四节那张表最值得记住。</p>
+<p>收益与回撤的比值不随占比改变，这意味着「拿多少」从来不是一个优化收益的问题，而是一个设定损失边界的问题。</p>
+<p>在这个框架下，第二节那张加减表要做的事很简单：把一个主观的「我觉得可以」，换成三个可以查得到的数。负债率查得到，收入波动查得到，可动用净资产算得出来。三个数填完，上限就不需要商量了。</p>
+<p>本文内容仅供教育和参考用途，不构成任何投资建议。文中金额、比例与收益数据为演示用的假设值，不代表任何真实账户表现。交易有风险，入市须谨慎。</p>
 
       
     </div>
